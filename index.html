@@ -7421,3 +7421,121 @@
   setTimeout(cleanProfileTexts, 2200);
 })();
 </script>
+<style id="karimi-balanced-3d-buttons-v6">
+  /* ۱. متعادل‌سازی اندازه متن‌ها و کارت‌ها در همه گوشی‌ها (حتی با فونت بزرگ سیستمی) */
+  .app-viewport {
+    font-size: 14px !important;
+    overflow-x: hidden !important;
+  }
+
+  #tabHomeView > .wallet-hero-card,
+  #creditWalletHomeCard {
+    padding: 13px !important;
+    border-radius: 20px !important;
+  }
+
+  #tabHomeView > .wallet-hero-card .wallet-main-amount {
+    font-size: 1.42rem !important;
+    line-height: 1.2 !important;
+  }
+
+  #creditWalletHomeCard .credit-wallet-balance-val {
+    font-size: 1.28rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* مرتب کردن برچسب‌ها و ردیف آیدی تا دوخطی ناهماهنگ نشوند */
+  #creditWalletHomeCard .credit-wallet-pill {
+    font-size: 0.72rem !important;
+    padding: 4px 10px !important;
+    white-space: nowrap !important;
+  }
+
+  #creditWalletHomeCard .wallet-id-strip {
+    padding: 6px 9px !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #creditWalletHomeCard .wallet-id-text,
+  #creditWalletHomeCard .wallet-id-text b {
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #creditWalletHomeCard .wallet-id-strip > span:last-child {
+    font-size: 0.7rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* ۲. دکمه‌های برجسته با حس لمس و فشرده شدن واقعی */
+  .mini-copy-btn {
+    border-radius: 10px !important;
+    padding: 4px 10px !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 3px 0 rgba(15, 23, 42, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(0) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease !important;
+  }
+  .mini-copy-btn:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.22), 0 2px 5px rgba(0, 0, 0, 0.12) !important;
+    filter: brightness(0.95) !important;
+  }
+
+  /* دکمه‌های اصلی زیر کیف پول کردیت */
+  #creditWalletHomeCard .credit-wallet-actions {
+    gap: 7px !important;
+    margin-top: 10px !important;
+  }
+
+  #creditWalletHomeCard .credit-wallet-act-btn {
+    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%) !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    padding: 8px 5px !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    box-shadow: 0 3px 0 #94a3b8, 0 6px 12px rgba(15, 23, 42, 0.14) !important;
+    transform: translateY(0) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn:active {
+    transform: translateY(3px) !important;
+    box-shadow: 0 0 0 #94a3b8, 0 2px 5px rgba(15, 23, 42, 0.12) !important;
+    filter: brightness(0.96) !important;
+  }
+
+  /* دکمه برجسته اصلی «از حساب به کیف» */
+  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #7dd3fc !important;
+    box-shadow: 0 3px 0 #0369a1, 0 7px 16px rgba(2, 132, 199, 0.42) !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw:active {
+    transform: translateY(3px) !important;
+    box-shadow: 0 0 0 #0369a1, 0 2px 6px rgba(2, 132, 199, 0.3) !important;
+  }
+
+  /* دکمه‌های تب انتقال و شارژ هم برجسته شوند */
+  #tabServicesView .fancy-opt-cta,
+  #btnExecuteTopupAfn {
+    box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25), 0 6px 14px rgba(15, 23, 42, 0.14) !important;
+    transform: translateY(0) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  }
+  #tabServicesView .fancy-opt-cta:active,
+  #btnExecuteTopupAfn:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25), 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+  }
+</style>
