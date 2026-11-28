@@ -7539,3 +7539,399 @@
     box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25), 0 2px 6px rgba(15, 23, 42, 0.1) !important;
   }
 </style>
+<style id="karimi-all-in-one-ui-v8">
+  /* مخفی کردن بنر رنگارنگ قبلی در صورت وجود */
+  #karimiNoticeGraphicBanner {
+    display: none !important;
+  }
+
+  /* پس‌زمینه کلی آرام، متعادل و بدون اسکرول افقی */
+  body,
+  .app-viewport {
+    background: #eef1f5 !important;
+    font-size: 13.5px !important;
+    overflow-x: hidden !important;
+  }
+
+  .app-body {
+    padding-bottom: 98px !important;
+  }
+
+  /* هدر بالا: سبز زمردی بسیار تیره و باوقار */
+  .top-bar {
+    background: #063f32 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 3px 12px rgba(6, 63, 50, 0.16) !important;
+  }
+
+  /* ردیف خوش‌آمدگویی مرتب */
+  .greeting-row {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  /* کارت ۱ (صفحه اصلی): موجودی حساب — سبز زمردی سنگین */
+  #tabHomeView > .wallet-hero-card {
+    background: linear-gradient(155deg, #064e3b 0%, #04392b 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 18px !important;
+    padding: 13px !important;
+    box-shadow: 0 8px 20px rgba(6, 78, 59, 0.16) !important;
+    color: #ffffff !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-badge,
+  #tabHomeView > .wallet-hero-card .eye-toggle-btn,
+  #tabHomeView > .wallet-hero-card .mini-copy-btn {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #f8fafc !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-currency-chip {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-main-amount {
+    font-size: 1.42rem !important;
+    line-height: 1.2 !important;
+    color: #ffffff !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-main-amount.is-negative-balance {
+    color: #fca5a5 !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-id-strip {
+    background: rgba(0, 0, 0, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-id-text,
+  #tabHomeView > .wallet-hero-card .wallet-id-text b {
+    color: #f1f5f9 !important;
+    font-size: 0.72rem !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-stat-box {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #f8fafc !important;
+  }
+
+  /* سوئیچر ارز */
+  .currency-switcher {
+    background: #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 3px !important;
+  }
+  .curr-pill-btn {
+    border-radius: 9px !important;
+    font-size: 0.75rem !important;
+    padding: 6px !important;
+  }
+  .curr-pill-btn.active {
+    background: #064e3b !important;
+    color: #ffffff !important;
+  }
+
+  /* کارت ۲ (صفحه اصلی): کیف پول کردیت — ذغالی/سرمه‌ای مات و رسمی */
+  #creditWalletHomeCard {
+    background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 18px !important;
+    padding: 13px !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16) !important;
+    color: #f8fafc !important;
+  }
+  #creditWalletHomeCard .credit-wallet-pill,
+  #creditWalletHomeCard .wallet-currency-chip {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #f1f5f9 !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+  }
+  #creditWalletHomeCard .credit-wallet-balance-val {
+    font-size: 1.28rem !important;
+    line-height: 1.2 !important;
+    color: #ffffff !important;
+  }
+  #creditWalletHomeCard .wallet-id-strip {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  #creditWalletHomeCard .wallet-id-text,
+  #creditWalletHomeCard .wallet-id-text b,
+  #creditWalletHomeCard .wallet-id-strip span {
+    color: #e2e8f0 !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* دکمه‌های برجسته با حس لمس واقعی */
+  .mini-copy-btn {
+    border-radius: 9px !important;
+    padding: 4px 10px !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  }
+  .mini-copy-btn:active {
+    transform: translateY(2px) !important;
+    box-shadow: none !important;
+  }
+
+  #creditWalletHomeCard .credit-wallet-actions {
+    gap: 7px !important;
+    margin-top: 10px !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 11px !important;
+    padding: 8px 5px !important;
+    font-size: 0.69rem !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    box-shadow: 0 2px 0 #94a3b8, 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 0 0 #94a3b8 !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw {
+    background: #059669 !important;
+    color: #ffffff !important;
+    border: 1px solid #10b981 !important;
+    box-shadow: 0 2px 0 #065f46, 0 5px 12px rgba(5, 150, 105, 0.3) !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 0 0 #065f46 !important;
+  }
+
+  /* کارت ۳ (صفحه اصلی): اطلاعیه تمیز و ساده */
+  #homeAnnouncementCard {
+    background: #ffffff !important;
+    border: 1px solid #dbe2ea !important;
+    border-radius: 18px !important;
+    padding: 13px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+    text-align: right !important;
+  }
+  #homeAnnouncementCard .admin-notice-badge {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #064e3b !important;
+    margin-bottom: 8px !important;
+  }
+  #homeAnnouncementText {
+    color: #1e293b !important;
+    font-size: 0.8rem !important;
+    line-height: 1.75 !important;
+  }
+
+  /* تب انتقال و شارژ و فرم ارسال کردیت */
+  #tabServicesView .launch-hub-card,
+  #tabServicesView .action-panel {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 20px !important;
+    padding: 13px !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06) !important;
+  }
+  #tabServicesView .fancy-menu-option {
+    border-radius: 16px !important;
+    padding: 11px 12px !important;
+  }
+  #tabServicesView .fancy-menu-option.disabled-service {
+    background: #f8fafc !important;
+    border: 1px dashed #cbd5e1 !important;
+    opacity: 0.68 !important;
+  }
+  #panelTopupAfn .panel-banner-header {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important;
+    border-radius: 15px !important;
+    padding: 11px 13px !important;
+    margin-bottom: 9px !important;
+  }
+  #tabServicesView .form-group {
+    margin-bottom: 7px !important;
+  }
+  #tabServicesView .form-group label {
+    font-size: 0.73rem !important;
+    margin-bottom: 3px !important;
+  }
+  #tabServicesView input,
+  #tabServicesView select {
+    border-radius: 13px !important;
+    padding: 9px 11px !important;
+    font-size: 0.9rem !important;
+  }
+  #btnExecuteTopupAfn {
+    background: #065f46 !important;
+    border-radius: 13px !important;
+    padding: 11px !important;
+    box-shadow: 0 2px 0 #064e3b, 0 5px 12px rgba(6, 78, 59, 0.25) !important;
+  }
+  #btnExecuteTopupAfn:active {
+    transform: translateY(2px) !important;
+    box-shadow: none !important;
+  }
+
+  /* تب حساب کاربری مرتب و تمیز */
+  #tabProfileView > .wallet-hero-card {
+    background: linear-gradient(155deg, #064e3b 0%, #0f172a 100%) !important;
+    border-radius: 18px !important;
+    padding: 13px !important;
+    color: #ffffff !important;
+  }
+  #tabProfileView .menu-stack-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
+  }
+  #tabProfileView .menu-row-item > span:last-child,
+  #tabProfileView #mgmtSessionBadge {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    padding: 4px 10px !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+  }
+  #tabProfileView #mgmtSessionBadge {
+    background: #064e3b !important;
+    color: #ffffff !important;
+    border-color: #064e3b !important;
+  }
+  #tabProfileView .menu-row-item:last-child > span:last-child {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border-color: #fecaca !important;
+  }
+
+  /* منوی پایین: ذغالی سنگین و یک‌دست */
+  #bottomNavBar.bottom-nav-bar {
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 18px !important;
+    width: calc(100% - 18px) !important;
+    max-width: 480px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    padding: 6px !important;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25) !important;
+  }
+  #bottomNavBar .nav-tab-btn {
+    color: #94a3b8 !important;
+    border-radius: 13px !important;
+    padding: 5px 2px !important;
+  }
+  #bottomNavBar .nav-tab-btn.active {
+    background: #065f46 !important;
+    color: #ffffff !important;
+  }
+  #bottomNavBar .nav-tab-btn.active .nav-text {
+    color: #ffffff !important;
+  }
+</style>
+
+<script>
+(function () {
+  // ۱. قرمز شدن خودکار مانده منفی
+  function syncNegativeBalanceColor() {
+    const el = document.getElementById('odometerValue');
+    if (!el) return;
+    const raw = (el.textContent || '').replace(/,/g, '').trim();
+    const isNeg = raw.startsWith('-') || parseFloat(raw) < 0;
+    el.classList.toggle('is-negative-balance', isNeg);
+  }
+
+  // ۲. راهنمای داخل فیلد مبلغ افغانی و تمیزکاری متون حساب کاربری
+  function applyTextPolish() {
+    const amtInput = document.getElementById('afnAmountInput');
+    if (amtInput) {
+      amtInput.placeholder = 'مبلغ افغانی (AFN) را اینجا وارد کنید';
+    }
+
+    const mgmtTitle = document.getElementById('mgmtMenuTitle');
+    if (mgmtTitle && mgmtTitle.textContent.includes('app_settings')) {
+      mgmtTitle.textContent = 'مدیریت و تنظیمات';
+    }
+
+    document.querySelectorAll('#tabProfileView .menu-row-title').forEach(t => {
+      const txt = t.textContent || '';
+      if (txt.includes('ورود و تایید با اثر انگشت')) {
+        t.textContent = 'ورود با اثر انگشت / قفل گوشی';
+      } else if (txt.includes('تایید تراکنش با قفل گوشی')) {
+        t.textContent = 'تایید تراکنش با قفل گوشی';
+      }
+    });
+
+    const rows = document.querySelectorAll('#tabProfileView .menu-row-item');
+    rows.forEach((row, idx) => {
+      const badge = row.querySelector('span:last-child');
+      if (badge && badge.textContent.trim() === '‹') {
+        badge.textContent = (idx === rows.length - 1) ? 'خروج' : 'تغییر';
+      }
+    });
+  }
+
+  // ۳. خواندن متن اطلاعیه از app_notice در Supabase
+  async function getClient() {
+    if (typeof _supabase !== 'undefined' && _supabase && typeof _supabase.from === 'function') {
+      return _supabase;
+    }
+    try {
+      const resp = await fetch('/api/config', { cache: 'no-store' });
+      if (!resp.ok) return null;
+      const cfg = await resp.json();
+      if (cfg && cfg.supabaseUrl && cfg.supabaseKey && window.supabase && typeof window.supabase.createClient === 'function') {
+        return window.supabase.createClient(String(cfg.supabaseUrl).trim(), String(cfg.supabaseKey).trim());
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function applyNotice() {
+    const noticeTextEl = document.getElementById('homeAnnouncementText');
+    if (!noticeTextEl) return;
+    const client = await getClient();
+    if (!client) return;
+    try {
+      const { data, error } = await client
+        .from('app_notice')
+        .select('notice_text')
+        .limit(1);
+      if (error || !Array.isArray(data) || data.length === 0) return;
+      const val = data[0] && data[0].notice_text;
+      if (typeof val === 'string' && val.trim() !== '') {
+        noticeTextEl.textContent = val.trim();
+      }
+    } catch (_) {}
+  }
+
+  syncNegativeBalanceColor();
+  applyTextPolish();
+  applyNotice();
+
+  const target = document.getElementById('odometerValue');
+  if (target && typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(syncNegativeBalanceColor);
+    obs.observe(target, { childList: true, characterData: true, subtree: true });
+  }
+
+  setInterval(syncNegativeBalanceColor, 600);
+  setTimeout(applyTextPolish, 800);
+  setTimeout(applyTextPolish, 2200);
+  setTimeout(applyNotice, 1200);
+  setTimeout(applyNotice, 3000);
+})();
+</script>
