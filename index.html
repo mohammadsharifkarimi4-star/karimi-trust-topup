@@ -7111,3 +7111,174 @@
   setInterval(syncNegativeBalanceColor, 600);
 })();
 </script>
+<style id="karimi-services-tab-ui-v3">
+  #tabServicesView .launch-hub-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 22px !important;
+    padding: 14px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  #tabServicesView .fancy-menu-option {
+    border-radius: 18px !important;
+    padding: 12px 13px !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+  }
+
+  /* 1. انتقال موجودی: سبز زمردی */
+  #srvMenuOptTransfer {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+    border-color: #6ee7b7 !important;
+  }
+  #srvMenuOptTransfer .fancy-opt-badge {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  }
+  #srvMenuOptTransfer .fancy-opt-cta {
+    background: #059669 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* 2. کردیت: آبی اقیانوسی */
+  #srvMenuOptAfn {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+    border-color: #7dd3fc !important;
+  }
+  #srvMenuOptAfn .fancy-opt-badge {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  }
+  #srvMenuOptAfn .fancy-opt-cta {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* 3. شارژ کردن حساب: کهربایی / طلایی */
+  #srvMenuOptChargeAcc {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border-color: #fcd34d !important;
+  }
+  #srvMenuOptChargeAcc .fancy-opt-badge {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+  }
+  #srvMenuOptChargeAcc .fancy-opt-cta {
+    background: #d97706 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* گزینه‌های غیرفعال / در حال کار */
+  #tabServicesView .fancy-menu-option.disabled-service {
+    background: #f8fafc !important;
+    border: 1px dashed #cbd5e1 !important;
+    opacity: 0.68 !important;
+    box-shadow: none !important;
+  }
+  #tabServicesView .fancy-menu-option.disabled-service .fancy-opt-badge {
+    background: #94a3b8 !important;
+  }
+  #tabServicesView .fancy-menu-option.disabled-service .fancy-opt-cta {
+    background: #e2e8f0 !important;
+    color: #475569 !important;
+    border-color: #cbd5e1 !important;
+    font-size: 0.66rem !important;
+  }
+</style>
+<style id="karimi-topup-form-ui-v4">
+  /* کارت فرم عملیات با سایه و عمق واقعی */
+  #tabServicesView .action-panel {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 24px !important;
+    padding: 14px !important;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09) !important;
+  }
+
+  /* هدر برجسته مخصوص فرم ارسال کردیت (آبی اقیانوسی هماهنگ با دکمه کردیت) */
+  #panelTopupAfn .panel-banner-header {
+    background: linear-gradient(135deg, #0369a1 0%, #0284c7 60%, #0ea5e9 100%) !important;
+    border-radius: 16px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25) !important;
+  }
+  #panelTopupAfn .panel-banner-header .mini-copy-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+    padding: 4px 11px !important;
+  }
+
+  /* بنر بروزرسانی جمع‌وجورتر */
+  #tabServicesView .mandatory-sync-banner {
+    border-radius: 14px !important;
+    padding: 8px 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* نزدیک کردن فاصله بین شماره موبایل و مبلغ و زیباسازی کادرهای ورودی */
+  #tabServicesView .form-group {
+    margin-bottom: 7px !important;
+  }
+  #tabServicesView .form-group label {
+    font-size: 0.74rem !important;
+    color: #334155 !important;
+    margin-bottom: 3px !important;
+    padding-right: 4px !important;
+  }
+  #tabServicesView input,
+  #tabServicesView select {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    font-size: 0.92rem !important;
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04) !important;
+    transition: all 0.2s ease !important;
+  }
+  #tabServicesView input::placeholder {
+    color: #94a3b8 !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+  }
+  #tabServicesView input:focus,
+  #tabServicesView select:focus {
+    border-color: #0284c7 !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14) !important;
+  }
+
+  /* باکس محاسبه معادل دینار */
+  #panelTopupAfn .calc-summary-box {
+    background: #f0f9ff !important;
+    border: 1px solid #bae6fd !important;
+    color: #0369a1 !important;
+    border-radius: 14px !important;
+    padding: 9px 10px !important;
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+  }
+  #panelTopupAfn .calc-summary-box.error {
+    background: #fef2f2 !important;
+    border-color: #fecaca !important;
+    color: #b91c1c !important;
+  }
+
+  /* دکمه تایید برجسته */
+  #btnExecuteTopupAfn {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    border-radius: 15px !important;
+    padding: 12px !important;
+    font-size: 0.92rem !important;
+    box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28) !important;
+  }
+</style>
+
+<script>
+(function () {
+  const amtInput = document.getElementById('afnAmountInput');
+  if (amtInput) {
+    amtInput.placeholder = 'مبلغ افغانی (AFN) را اینجا وارد کنید';
+  }
+})();
+</script>
