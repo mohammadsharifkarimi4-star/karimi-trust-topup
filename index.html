@@ -6751,167 +6751,89 @@
   setTimeout(applyNotice, 1200);
   setTimeout(applyNotice, 3000);
 })();
-  <script>
-<style id="karimi-clean-tactile-v9">
-  /* 1. عمق ملایم و خروج از یک‌نواختی بدون شلوغی رنگی */
-  body,
-  .app-viewport {
-    background: #eef2f5 !important;
-    overflow-x: hidden !important;
-  }
-
-  .greeting-row {
-    background: rgba(255, 255, 255, 0.9) !important;
-    backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
-  }
-
-  #tabHomeView > .wallet-hero-card,
-  #creditWalletHomeCard,
-  #homeAnnouncementCard {
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07) !important;
-    border-color: rgba(16, 185, 129, 0.28) !important;
-  }
-
-  #creditWalletHomeCard {
-    background: linear-gradient(180deg, #ffffff 0%, #f4faf7 100%) !important;
-    border-color: rgba(13, 148, 136, 0.26) !important;
-  }
-
-  /* 2. متعادل کردن اندازه عددها تا بیش از حد بزرگ نباشند */
-  #tabHomeView > .wallet-hero-card .wallet-main-amount {
-    font-size: 1.48rem !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-  }
-  #tabHomeView > .wallet-hero-card .wallet-main-amount.is-negative-balance {
-    color: #dc2626 !important;
-  }
-  #creditWalletHomeCard .credit-wallet-balance-val {
-    font-size: 1.32rem !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-  }
-  #tabHomeView > .wallet-hero-card .wallet-stat-box strong {
-    font-weight: 800 !important;
-  }
-
-  /* 3. دکمه‌های برجسته، شیشه‌ای و بولد با حس کلیک واقعی */
-  .mini-copy-btn {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(209, 250, 229, 0.75) 100%) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(5, 150, 105, 0.35) !important;
-    color: #064e3b !important;
-    font-weight: 900 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 3px 0 rgba(5, 150, 105, 0.22), 0 5px 10px rgba(15, 23, 42, 0.08) !important;
-    transform: translateY(0) !important;
-    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-  }
-  .mini-copy-btn:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 rgba(5, 150, 105, 0.22), 0 2px 4px rgba(15, 23, 42, 0.06) !important;
-  }
-
-  #creditWalletHomeCard .credit-wallet-act-btn {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 240, 0.72) 100%) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(15, 23, 42, 0.14) !important;
-    color: #0f172a !important;
-    font-weight: 900 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 3px 0 rgba(100, 116, 139, 0.35), 0 6px 12px rgba(15, 23, 42, 0.09) !important;
-    transform: translateY(0) !important;
-    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-  }
-  #creditWalletHomeCard .credit-wallet-act-btn:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 rgba(100, 116, 139, 0.35), 0 2px 5px rgba(15, 23, 42, 0.07) !important;
-  }
-
-  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw {
-    background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.45) !important;
-    color: #ffffff !important;
-    font-weight: 900 !important;
-    box-shadow: 0 3px 0 #064e3b, 0 7px 14px rgba(4, 120, 87, 0.28) !important;
-  }
-  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 #064e3b, 0 3px 6px rgba(4, 120, 87, 0.2) !important;
-  }
-
-  /* 4. زیباسازی دکمه تازه‌سازی حساب در هدر بالا */
-  .top-bar button[title*="تازه" i],
-  .top-bar button[aria-label*="تازه" i],
-  .top-bar .refresh-btn,
-  .top-bar [id*="refresh" i],
-  .top-bar [class*="refresh" i] {
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 50% !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.1) 100%) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.34) !important;
-    color: #ffffff !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.14) !important;
-    transition: transform 0.14s ease, box-shadow 0.14s ease !important;
-  }
-  .top-bar button[title*="تازه" i]:active,
-  .top-bar button[aria-label*="تازه" i]:active,
-  .top-bar .refresh-btn:active,
-  .top-bar [id*="refresh" i]:active,
-  .top-bar [class*="refresh" i]:active {
-    transform: translateY(1px) rotate(90deg) !important;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) !important;
-  }
-
-  /* 5. بهبود ظریف دکمه فعال در منوی پایین بدون تغییر کل منو */
-  #bottomNavBar .nav-tab-btn.active {
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.12) 100%) !important;
-    border: 1px solid rgba(5, 150, 105, 0.28) !important;
-    border-radius: 12px !important;
-    font-weight: 900 !important;
-    box-shadow: 0 2px 0 rgba(5, 150, 105, 0.18) !important;
-  }
-  #bottomNavBar .nav-tab-btn.active .nav-text {
-    font-weight: 900 !important;
-  }
-</style>
-
 <script>
 (function () {
-  function syncNegativeBalanceColor() {
-    const el = document.getElementById('odometerValue');
-    if (!el) return;
-    const raw = (el.textContent || '').replace(/,/g, '').trim();
-    const isNeg = raw.startsWith('-') || parseFloat(raw) < 0;
-    el.classList.toggle('is-negative-balance', isNeg);
-  }
+  function applyKarimiTactileUI() {
+    // 1. تزریق استایل پایه با اولویت بالا
+    if (!document.getElementById('karimi-tactile-force-style')) {
+      const st = document.createElement('style');
+      st.id = 'karimi-tactile-force-style';
+      st.textContent = `
+        body, .app-viewport {
+          background: #eaeff3 !important;
+          overflow-x: hidden !important;
+        }
+        /* برجسته و شیشه‌ای کردن دکمه‌های قابل کلیک */
+        button, .mini-copy-btn, .credit-wallet-act-btn, .curr-pill-btn {
+          transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+        }
+        button:active, .mini-copy-btn:active, .credit-wallet-act-btn:active {
+          transform: translateY(2px) !important;
+        }
+        .mini-copy-btn {
+          background: linear-gradient(180deg, #ffffff 0%, #d1fae5 100%) !important;
+          border: 1.5px solid #059669 !important;
+          color: #064e3b !important;
+          font-weight: 900 !important;
+          border-radius: 10px !important;
+          box-shadow: 0 3px 0 #059669, 0 5px 10px rgba(0,0,0,0.08) !important;
+        }
+        .credit-wallet-act-btn {
+          background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
+          border: 1.5px solid #94a3b8 !important;
+          color: #0f172a !important;
+          font-weight: 900 !important;
+          border-radius: 12px !important;
+          box-shadow: 0 3px 0 #64748b, 0 6px 12px rgba(15,23,42,0.1) !important;
+        }
+        .credit-wallet-act-btn.primary-cw {
+          background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important;
+          border: 1.5px solid #065f46 !important;
+          color: #ffffff !important;
+          font-weight: 900 !important;
+          box-shadow: 0 3px 0 #064e3b, 0 7px 14px rgba(4,120,87,0.28) !important;
+        }
+      `;
+      document.head.appendChild(st);
+    }
 
-  // مرتب‌سازی دقیق دکمه تازه‌سازی کنار دکمه پیام در هدر بالا
-  function refineTopRefreshButton() {
-    const topBar = document.querySelector('.top-bar');
-    if (!topBar) return;
-    const buttons = Array.from(topBar.querySelectorAll('button'));
-    buttons.forEach(btn => {
-      const txt = (btn.textContent || '').trim();
-      const title = (btn.getAttribute('title') || '').trim();
-      const label = (btn.getAttribute('aria-label') || '').trim();
-      const isRefresh =
-        txt.includes('↻') || txt.includes('🔄') || txt.includes('⟳') ||
-        title.includes('تازه') || title.includes('بروز') || title.includes('refresh') ||
-        label.includes('تازه') || label.includes('بروز') || label.includes('refresh') ||
-        (btn.querySelector('svg') && !txt && !title && !label && btn !== buttons[0]);
+    // 2. متعادل کردن اندازه عددها و قرمز ماندن مانده منفی
+    const odo = document.getElementById('odometerValue');
+    if (odo) {
+      odo.style.fontSize = '1.48rem';
+      odo.style.fontWeight = '800';
+      const raw = (odo.textContent || '').replace(/,/g, '').trim();
+      if (raw.startsWith('-') || parseFloat(raw) < 0) {
+        odo.style.color = '#dc2626';
+      }
+    }
 
-      if (isRefresh) {
+    // 3. خروج کارت‌ها از حالت یک‌دست و مسطح بدون تغییر رنگ‌های اصلی
+    const heroCard = document.querySelector('#tabHomeView > .wallet-hero-card');
+    if (heroCard) {
+      heroCard.style.background = 'linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%)';
+      heroCard.style.border = '1.5px solid #6ee7b7';
+      heroCard.style.boxShadow = '0 8px 20px rgba(6, 78, 59, 0.08)';
+    }
+
+    const cwCard = document.getElementById('creditWalletHomeCard');
+    if (cwCard) {
+      cwCard.style.background = 'linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%)';
+      cwCard.style.border = '1.5px solid #5eead4';
+      cwCard.style.boxShadow = '0 8px 20px rgba(15, 118, 110, 0.08)';
+    }
+
+    const cwVal = document.querySelector('.credit-wallet-balance-val');
+    if (cwVal) {
+      cwVal.style.fontSize = '1.32rem';
+      cwVal.style.fontWeight = '800';
+    }
+
+    // 4. زیبا و دایره‌ای کردن دکمه تازه‌سازی بالای صفحه (سمت چپ هدر)
+    const headerButtons = document.querySelectorAll('header button, .top-bar button');
+    headerButtons.forEach((btn, idx) => {
+      // دکمه دوم در نوار بالا معمولاً دکمه تازه‌سازی کنار پیام است
+      if (idx === 1 || (btn.getAttribute('onclick') || '').toLowerCase().includes('refresh') || (btn.getAttribute('onclick') || '').toLowerCase().includes('sync') || (btn.getAttribute('onclick') || '').toLowerCase().includes('load')) {
         btn.style.width = '34px';
         btn.style.height = '34px';
         btn.style.borderRadius = '50%';
@@ -6919,26 +6841,17 @@
         btn.style.display = 'inline-flex';
         btn.style.alignItems = 'center';
         btn.style.justifyContent = 'center';
-        btn.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%)';
-        btn.style.border = '1px solid rgba(255,255,255,0.36)';
+        btn.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%)';
+        btn.style.border = '1px solid rgba(255,255,255,0.4)';
         btn.style.color = '#ffffff';
-        btn.style.boxShadow = '0 2px 0 rgba(0,0,0,0.22), 0 4px 10px rgba(0,0,0,0.14)';
-        if (!btn.querySelector('svg')) {
-          btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
-        }
+        btn.style.boxShadow = '0 2px 0 rgba(0,0,0,0.25), 0 4px 10px rgba(0,0,0,0.15)';
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
       }
     });
   }
 
-  syncNegativeBalanceColor();
-  refineTopRefreshButton();
-
-  const target = document.getElementById('odometerValue');
-  if (target && typeof MutationObserver !== 'undefined') {
-    const obs = new MutationObserver(syncNegativeBalanceColor);
-    obs.observe(target, { childList: true, characterData: true, subtree: true });
-  }
-  setInterval(syncNegativeBalanceColor, 600);
-  setTimeout(refineTopRefreshButton, 700);
+  applyKarimiTactileUI();
+  setTimeout(applyKarimiTactileUI, 400);
+  setTimeout(applyKarimiTactileUI, 1200);
+  setInterval(applyKarimiTactileUI, 2000);
 })();
-</script>
