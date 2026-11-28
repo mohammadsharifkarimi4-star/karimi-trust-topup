@@ -6751,164 +6751,439 @@
   setTimeout(applyNotice, 1200);
   setTimeout(applyNotice, 3000);
 })();
-<script>
-(()=>{const s=document.createElement('style');s.textContent=`
-html,body,.app-viewport,.app-body{background:#cfd8d4!important}
-button,.mini-copy-btn,.credit-wallet-act-btn,.curr-pill-btn{font-weight:900!important;box-shadow:0 3px 0 rgba(15,23,42,.22),0 5px 10px rgba(0,0,0,.08)!important;transition:transform .12s ease,box-shadow .12s ease,opacity .2s ease!important}
-button:active,.mini-copy-btn:active,.credit-wallet-act-btn:active{transform:translateY(2px)!important;box-shadow:0 1px 0 rgba(15,23,42,.22)!important}
-header button,.top-bar button{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:12px!important;box-shadow:0 2px 0 rgba(0,0,0,.22),0 4px 10px rgba(0,0,0,.14)!important}
-#karimiFullLoader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(15,23,42,.42);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s ease}
-#karimiFullLoader.show{opacity:1;pointer-events:auto}
-#karimiFullLoader .ring{width:38px;height:38px;border:4px solid rgba(255,255,255,.28);border-top-color:#10b981;border-radius:50%;animation:karimiSpin .75s linear infinite}
-#karimiFullLoader .lbl{color:#fff;font-size:.82rem;font-weight:800}
-@keyframes karimiSpin{to{transform:rotate(360deg)}}
-`;document.head.appendChild(s);
-const ld=document.createElement('div');ld.id='karimiFullLoader';ld.className='show';ld.innerHTML='<div class="ring"></div><div class="lbl">در حال بارگذاری...</div>';document.body.appendChild(ld);
-const hideLd=()=>ld.classList.remove('show');
-const showLd=(ms=900)=>{ld.classList.add('show');clearTimeout(ld._t);ld._t=setTimeout(hideLd,ms)};
-setTimeout(hideLd,700);window.addEventListener('load',()=>setTimeout(hideLd,300));
-document.addEventListener('click',e=>{const b=e.target.closest('header button,.top-bar button');if(b)showLd(850)});
-})();
-<script>
-  <style id="karimi-profile-tab-ui-v5">
-  /* ۱. بازطراحی کارت پروفایل بالای صفحه حساب کاربری */
-  #tabProfileView > .wallet-hero-card {
-    background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 22px !important;
-    padding: 15px !important;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2) !important;
-    color: #ffffff !important;
+<style id="karimi-modern-ui-upgrade">
+  /* پس‌زمینه کلی آرام‌تر و خلوت‌تر */
+  body {
+    background: #eef2f6 !important;
   }
-  #tabProfileView > .wallet-hero-card .avatar-monogram {
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: 14px !important;
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-    font-size: 1.15rem !important;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
-  }
-  #tabProfileView #profileFullName {
-    color: #ffffff !important;
-    font-size: 1.02rem !important;
-  }
-  #tabProfileView > .wallet-hero-card > div:first-child > div:last-child > div:last-child {
-    color: #a7f3d0 !important;
-    font-size: 0.74rem !important;
-  }
-  #tabProfileView .wallet-id-strip {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-radius: 12px !important;
-    padding: 7px 10px !important;
-  }
-  #tabProfileView .wallet-id-text,
-  #tabProfileView .wallet-id-text b,
-  #tabProfileView .wallet-id-text span {
-    color: #f1f5f9 !important;
-    font-size: 0.74rem !important;
-  }
-  #tabProfileView .mini-copy-btn {
-    background: rgba(16, 185, 129, 0.24) !important;
-    border: 1px solid rgba(52, 211, 153, 0.45) !important;
-    color: #ecfdf5 !important;
-    border-radius: 9px !important;
-    padding: 4px 10px !important;
-    white-space: nowrap !important;
+  .app-viewport {
+    background: #f4f7fa !important;
   }
 
-  /* ۲. کارت منوی تنظیمات تمیز و مرتب */
-  #tabProfileView .menu-stack-card {
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
+  /* هدر بالای صفحه با کنتراست مدرن */
+  .top-bar {
+    background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%) !important;
+    padding: 13px 16px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14) !important;
+  }
+
+  /* ردیف خوش‌آمدگویی ساده و بدون کادر اضافه */
+  .greeting-row {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.7) !important;
+    border-radius: 16px !important;
+    padding: 10px 14px !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  }
+  .counterparty-pill {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+  }
+  .counterparty-pill small { color: #64748b !important; }
+  .counterparty-pill strong { color: #0f172a !important; }
+
+  /* ۱. کارت موجودی حساب اصلی: تم سبز زمردی لوکس و تیره برای کنتراست بالا */
+  #tabHomeView > .wallet-hero-card {
+    background: linear-gradient(135deg, #065f46 0%, #047857 55%, #064e3b 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
     border-radius: 22px !important;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
-    padding: 4px 0 !important;
+    padding: 16px !important;
+    box-shadow: 0 12px 28px rgba(6, 78, 59, 0.24) !important;
+    color: #ffffff !important;
   }
-  #tabProfileView .menu-row-item {
-    padding: 13px 14px !important;
-    gap: 10px !important;
-    transition: background 0.15s ease !important;
+  #tabHomeView > .wallet-hero-card .wallet-badge {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #ecfdf5 !important;
   }
-  #tabProfileView .menu-row-item:active {
-    background: #f8fafc !important;
+  #tabHomeView > .wallet-hero-card .eye-toggle-btn {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
   }
-  #tabProfileView .menu-row-icon {
-    width: 38px !important;
-    height: 38px !important;
-    border-radius: 12px !important;
+  #tabHomeView > .wallet-hero-card .wallet-balance-label {
+    color: #a7f3d0 !important;
   }
-  #tabProfileView .menu-row-title {
-    font-size: 0.83rem !important;
-    color: #0f172a !important;
+  #tabHomeView > .wallet-hero-card .wallet-main-amount {
+    color: #ffffff !important;
+    font-size: 1.75rem !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
   }
-  #tabProfileView .menu-row-sub {
-    font-size: 0.69rem !important;
-    color: #64748b !important;
+  #tabHomeView > .wallet-hero-card .wallet-currency-chip {
+    background: #fbbf24 !important;
+    color: #064e3b !important;
+    font-weight: 900 !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-id-strip {
+    background: rgba(6, 40, 30, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-id-text,
+  #tabHomeView > .wallet-hero-card .wallet-id-text b {
+    color: #ecfdf5 !important;
+  }
+  #tabHomeView > .wallet-hero-card .mini-copy-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-stat-box {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+  #tabHomeView > .wallet-hero-card .wallet-stat-box span:first-child {
+    color: #d1fae5 !important;
+  }
+  #tabHomeView > .wallet-hero-card #odometerCredit {
+    color: #6ee7b7 !important;
+  }
+  #tabHomeView > .wallet-hero-card #odometerDebit {
+    color: #fca5a5 !important;
+  }
+
+  /* سوئیچر ارزها: تمیز، مینیمال و شناور */
+  .currency-switcher {
+    background: #e2e8f0 !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 4px !important;
+  }
+  .curr-pill-btn {
+    border-radius: 10px !important;
+    font-size: 0.8rem !important;
+    padding: 7px 6px !important;
+    transition: all 0.2s ease !important;
+  }
+  .curr-pill-btn.active {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18) !important;
+  }
+
+  /* ۲. کارت کیف پول کردیت: تم سرمه‌ای/آبی اقیانوسی برای تفکیک کامل از حساب اصلی */
+  #creditWalletHomeCard {
+    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    border-radius: 22px !important;
+    padding: 15px !important;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.2) !important;
+    color: #f8fafc !important;
+  }
+  #creditWalletHomeCard .credit-wallet-pill {
+    background: rgba(56, 189, 248, 0.16) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    color: #7dd3fc !important;
+  }
+  #creditWalletHomeCard .mini-copy-btn {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #e0f2fe !important;
+  }
+  #creditWalletHomeCard .wallet-balance-label {
+    color: #94a3b8 !important;
+  }
+  #creditWalletHomeCard .credit-wallet-balance-val {
+    color: #38bdf8 !important;
+    font-size: 1.5rem !important;
+  }
+  #creditWalletHomeCard .wallet-currency-chip {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+  }
+  #creditWalletHomeCard .wallet-id-strip {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  }
+  #creditWalletHomeCard .wallet-id-text,
+  #creditWalletHomeCard .wallet-id-text b,
+  #creditWalletHomeCard .wallet-id-strip span {
+    color: #cbd5e1 !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #f1f5f9 !important;
+    padding: 9px 6px !important;
+    border-radius: 11px !important;
+  }
+  #creditWalletHomeCard .credit-wallet-act-btn.primary-cw {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35) !important;
+  }
+
+  /* ۳. کارت اطلاعیه: تم گرم کهربایی/کرم با بنر گرافیکی زیبا */
+  #homeAnnouncementCard {
+    background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border: 1.5px solid #fcd34d !important;
+    border-radius: 20px !important;
+    padding: 14px !important;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.1) !important;
+    text-align: right !important;
+    overflow: hidden !important;
+  }
+  #homeAnnouncementCard .admin-notice-badge {
+    background: #ffffff !important;
+    border: 1px solid #f59e0b !important;
+    color: #b45309 !important;
+    margin-bottom: 10px !important;
+  }
+  #homeAnnouncementText {
+    color: #451a03 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.8 !important;
+  }
+  .karimi-notice-visual-banner {
+    width: 100%;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    background: linear-gradient(120deg, #064e3b 0%, #0f766e 50%, #d97706 100%);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.16);
+  }
+  .karimi-notice-visual-banner-text strong {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: #fef3c7;
+  }
+  .karimi-notice-visual-banner-text span {
+    display: block;
+    font-size: 0.7rem;
+    color: #ecfdf5;
+    margin-top: 2px;
+  }
+</style>
+
+<script>
+(async function () {
+  // ۱. افزودن تصویر گرافیکی سبک (SVG) بالای متن اطلاعیه بدون نیاز به لینک خارجی
+  const noticeCard = document.getElementById('homeAnnouncementCard');
+  const noticeTextEl = document.getElementById('homeAnnouncementText');
+
+  if (noticeCard && noticeTextEl && !document.getElementById('karimiNoticeGraphicBanner')) {
+    const banner = document.createElement('div');
+    banner.id = 'karimiNoticeGraphicBanner';
+    banner.className = 'karimi-notice-visual-banner';
+    banner.innerHTML = `
+      <div class="karimi-notice-visual-banner-text">
+        <strong>ارسال آنی کردیت و خدمات مالی</strong>
+        <span>سریع، مطمئن و در هر ساعت شبانه‌روز</span>
+      </div>
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="rgba(255,255,255,0.16)"/>
+        <path d="M32 14L46 20V31C46 40.5 40.1 48.9 32 52C23.9 48.9 18 40.5 18 31V20L32 14Z" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="M26 32L30.5 36.5L39 27" stroke="#064E3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+    noticeCard.insertBefore(banner, noticeTextEl);
+  }
+
+  // ۲. خواندن همیشگی متن اطلاعیه از جدول app_notice در Supabase
+  if (!noticeTextEl) return;
+
+  async function getClient() {
+    if (typeof _supabase !== 'undefined' && _supabase && typeof _supabase.from === 'function') {
+      return _supabase;
+    }
+    try {
+      const resp = await fetch('/api/config', { cache: 'no-store' });
+      if (!resp.ok) return null;
+      const cfg = await resp.json();
+      if (cfg && cfg.supabaseUrl && cfg.supabaseKey && window.supabase && typeof window.supabase.createClient === 'function') {
+        return window.supabase.createClient(String(cfg.supabaseUrl).trim(), String(cfg.supabaseKey).trim());
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function applyNotice() {
+    const client = await getClient();
+    if (!client) return;
+    try {
+      const { data, error } = await client
+        .from('app_notice')
+        .select('notice_text')
+        .limit(1);
+      if (error || !Array.isArray(data) || data.length === 0) return;
+      const val = data[0] && data[0].notice_text;
+      if (typeof val === 'string' && val.trim() !== '') {
+        noticeTextEl.textContent = val.trim();
+      }
+    } catch (_) {}
+  }
+
+  await applyNotice();
+  setTimeout(applyNotice, 1200);
+  setTimeout(applyNotice, 3000);
+})();
+</script>
+<style id="karimi-ui-polish-v2">
+  /* 1. استایل اختصاصی عدد منفی در کارت موجودی اصلی */
+  #tabHomeView > .wallet-hero-card .wallet-main-amount.is-negative-balance {
+    color: #fca5a5 !important;
+    text-shadow: 0 0 14px rgba(248, 113, 113, 0.45) !important;
+  }
+
+  /* 2. بازطراحی مدرن و شیشه‌ای منوی ثابت پایین */
+  #bottomNavBar.bottom-nav-bar {
+    background: rgba(15, 23, 42, 0.94) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 22px !important;
+    width: calc(100% - 20px) !important;
+    max-width: 480px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    padding: 7px 6px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.32) !important;
+    gap: 3px !important;
+  }
+
+  #bottomNavBar .nav-tab-btn {
+    color: #94a3b8 !important;
+    border-radius: 15px !important;
+    padding: 6px 2px !important;
+    transition: all 0.22s ease !important;
+    position: relative !important;
+  }
+
+  #bottomNavBar .nav-tab-btn .nav-icon {
+    font-size: 1.15rem !important;
+    transition: transform 0.2s ease !important;
+  }
+
+  #bottomNavBar .nav-tab-btn .nav-text {
+    font-size: 0.64rem !important;
+    font-weight: 800 !important;
     margin-top: 2px !important;
   }
 
-  /* ۳. یک‌دست و مدرن کردن دکمه‌های سمت چپ ردیف‌ها */
-  #tabProfileView .menu-row-item > span:last-child,
-  #tabProfileView #mgmtSessionBadge {
-    background: #f1f5f9 !important;
-    color: #0f172a !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 10px !important;
-    padding: 5px 11px !important;
-    font-size: 0.72rem !important;
-    font-weight: 800 !important;
-    min-width: 64px !important;
-    text-align: center !important;
-    flex-shrink: 0 !important;
-  }
-  #tabProfileView #mgmtSessionBadge {
-    background: #0f172a !important;
+  #bottomNavBar .nav-tab-btn.active {
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
     color: #ffffff !important;
-    border-color: #0f172a !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38) !important;
+    transform: translateY(-2px) !important;
   }
-  #tabProfileView .menu-row-item:last-child > span:last-child {
-    background: #fef2f2 !important;
-    color: #dc2626 !important;
-    border-color: #fecaca !important;
+
+  #bottomNavBar .nav-tab-btn.active .nav-icon {
+    transform: scale(1.08) !important;
+  }
+
+  #bottomNavBar .nav-tab-btn.active .nav-text {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+  }
+
+  /* فضای تنفس پایین صفحه تا محتوا زیر منوی شناور نرود */
+  .app-body {
+    padding-bottom: 105px !important;
   }
 </style>
 
 <script>
 (function () {
-  function cleanProfileTexts() {
-    // حذف (app_settings) و کوتاه کردن عنوان مدیریت
-    const mgmtTitle = document.getElementById('mgmtMenuTitle');
-    if (mgmtTitle && mgmtTitle.textContent.includes('app_settings')) {
-      mgmtTitle.textContent = 'مدیریت و تنظیمات';
-    }
-
-    // کوتاه کردن تیترهای شلوغ در تب حساب کاربری
-    const titles = document.querySelectorAll('#tabProfileView .menu-row-title');
-    titles.forEach(t => {
-      const txt = t.textContent || '';
-      if (txt.includes('ورود و تایید با اثر انگشت')) {
-        t.textContent = 'ورود با اثر انگشت / قفل گوشی';
-      } else if (txt.includes('تایید تراکنش با قفل گوشی')) {
-        t.textContent = 'تایید تراکنش با قفل گوشی';
-      }
-    });
-
-    // جایگزینی فلش‌های ساده (‹) با برچسب دکمه‌ای تمیز
-    const rows = document.querySelectorAll('#tabProfileView .menu-row-item');
-    rows.forEach((row, idx) => {
-      const badge = row.querySelector('span:last-child');
-      if (badge && badge.textContent.trim() === '‹') {
-        badge.textContent = (idx === rows.length - 1) ? 'خروج' : 'تغییر';
-      }
-    });
+  function syncNegativeBalanceColor() {
+    const el = document.getElementById('odometerValue');
+    if (!el) return;
+    const raw = (el.textContent || '').replace(/,/g, '').trim();
+    const isNeg = raw.startsWith('-') || parseFloat(raw) < 0;
+    el.classList.toggle('is-negative-balance', isNeg);
   }
 
-  cleanProfileTexts();
-  setTimeout(cleanProfileTexts, 800);
-  setTimeout(cleanProfileTexts, 2200);
+  syncNegativeBalanceColor();
+
+  const target = document.getElementById('odometerValue');
+  if (target && typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(syncNegativeBalanceColor);
+    obs.observe(target, { childList: true, characterData: true, subtree: true });
+  }
+  setInterval(syncNegativeBalanceColor, 600);
 })();
 </script>
+<style id="karimi-services-tab-ui-v3">
+  #tabServicesView .launch-hub-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 22px !important;
+    padding: 14px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  #tabServicesView .fancy-menu-option {
+    border-radius: 18px !important;
+    padding: 12px 13px !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+  }
+
+  /* 1. انتقال موجودی: سبز زمردی */
+  #srvMenuOptTransfer {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+    border-color: #6ee7b7 !important;
+  }
+  #srvMenuOptTransfer .fancy-opt-badge {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  }
+  #srvMenuOptTransfer .fancy-opt-cta {
+    background: #059669 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* 2. کردیت: آبی اقیانوسی */
+  #srvMenuOptAfn {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+    border-color: #7dd3fc !important;
+  }
+  #srvMenuOptAfn .fancy-opt-badge {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  }
+  #srvMenuOptAfn .fancy-opt-cta {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* 3. شارژ کردن حساب: کهربایی / طلایی */
+  #srvMenuOptChargeAcc {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border-color: #fcd34d !important;
+  }
+  #srvMenuOptChargeAcc .fancy-opt-badge {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+  }
+  #srvMenuOptChargeAcc .fancy-opt-cta {
+    background: #d97706 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  /* گزینه‌های غیرفعال / در حال کار */
+  #tabServicesView .fancy-menu-option.disabled-service {
+    background: #f8fafc !important;
+    border: 1px dashed #cbd5e1 !important;
+    opacity: 0.68 !important;
+    box-shadow: none !important;
+  }
+  #tabServicesView .fancy-menu-option.disabled-service .fancy-opt-badge {
+    background: #94a3b8 !important;
+  }
+  #tabServicesView .fancy-menu-option.disabled-service .fancy-opt-cta {
+    background: #e2e8f0 !important;
+    color: #475569 !important;
+    border-color: #cbd5e1 !important;
+    font-size: 0.66rem !important;
+  }
+</style>
 <style id="karimi-topup-form-ui-v4">
   /* کارت فرم عملیات با سایه و عمق واقعی */
   #tabServicesView .action-panel {
@@ -7006,82 +7281,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('header button,.t
   }
 })();
 </script>
-<style id="karimi-services-tab-ui-v3">
-  #tabServicesView .launch-hub-card {
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 22px !important;
-    padding: 14px !important;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
-  }
-
-  #tabServicesView .fancy-menu-option {
-    border-radius: 18px !important;
-    padding: 12px 13px !important;
-    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
-  }
-
-  /* 1. انتقال موجودی: سبز زمردی */
-  #srvMenuOptTransfer {
-    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
-    border-color: #6ee7b7 !important;
-  }
-  #srvMenuOptTransfer .fancy-opt-badge {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-  }
-  #srvMenuOptTransfer .fancy-opt-cta {
-    background: #059669 !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-
-  /* 2. کردیت: آبی اقیانوسی */
-  #srvMenuOptAfn {
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
-    border-color: #7dd3fc !important;
-  }
-  #srvMenuOptAfn .fancy-opt-badge {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
-  }
-  #srvMenuOptAfn .fancy-opt-cta {
-    background: #0284c7 !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-
-  /* 3. شارژ کردن حساب: کهربایی / طلایی */
-  #srvMenuOptChargeAcc {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
-    border-color: #fcd34d !important;
-  }
-  #srvMenuOptChargeAcc .fancy-opt-badge {
-    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
-  }
-  #srvMenuOptChargeAcc .fancy-opt-cta {
-    background: #d97706 !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-
-  /* گزینه‌های غیرفعال / در حال کار */
-  #tabServicesView .fancy-menu-option.disabled-service {
-    background: #f8fafc !important;
-    border: 1px dashed #cbd5e1 !important;
-    opacity: 0.68 !important;
-    box-shadow: none !important;
-  }
-  #tabServicesView .fancy-menu-option.disabled-service .fancy-opt-badge {
-    background: #94a3b8 !important;
-  }
-  #tabServicesView .fancy-menu-option.disabled-service .fancy-opt-cta {
-    background: #e2e8f0 !important;
-    color: #475569 !important;
-    border-color: #cbd5e1 !important;
-    font-size: 0.66rem !important;
-  }
-</style>
-<script>
-  <style id="karimi-profile-tab-ui-v5">
+<style id="karimi-profile-tab-ui-v5">
   /* ۱. بازطراحی کارت پروفایل بالای صفحه حساب کاربری */
   #tabProfileView > .wallet-hero-card {
     background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%) !important;
@@ -7219,4 +7419,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('header button,.t
   setTimeout(cleanProfileTexts, 800);
   setTimeout(cleanProfileTexts, 2200);
 })();
-  
+</script>
