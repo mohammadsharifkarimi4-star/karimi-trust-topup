@@ -7080,3 +7080,143 @@ document.addEventListener('click',e=>{const b=e.target.closest('header button,.t
     font-size: 0.66rem !important;
   }
 </style>
+<script>
+  <style id="karimi-profile-tab-ui-v5">
+  /* ۱. بازطراحی کارت پروفایل بالای صفحه حساب کاربری */
+  #tabProfileView > .wallet-hero-card {
+    background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 22px !important;
+    padding: 15px !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2) !important;
+    color: #ffffff !important;
+  }
+  #tabProfileView > .wallet-hero-card .avatar-monogram {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    font-size: 1.15rem !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
+  }
+  #tabProfileView #profileFullName {
+    color: #ffffff !important;
+    font-size: 1.02rem !important;
+  }
+  #tabProfileView > .wallet-hero-card > div:first-child > div:last-child > div:last-child {
+    color: #a7f3d0 !important;
+    font-size: 0.74rem !important;
+  }
+  #tabProfileView .wallet-id-strip {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 12px !important;
+    padding: 7px 10px !important;
+  }
+  #tabProfileView .wallet-id-text,
+  #tabProfileView .wallet-id-text b,
+  #tabProfileView .wallet-id-text span {
+    color: #f1f5f9 !important;
+    font-size: 0.74rem !important;
+  }
+  #tabProfileView .mini-copy-btn {
+    background: rgba(16, 185, 129, 0.24) !important;
+    border: 1px solid rgba(52, 211, 153, 0.45) !important;
+    color: #ecfdf5 !important;
+    border-radius: 9px !important;
+    padding: 4px 10px !important;
+    white-space: nowrap !important;
+  }
+
+  /* ۲. کارت منوی تنظیمات تمیز و مرتب */
+  #tabProfileView .menu-stack-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+    padding: 4px 0 !important;
+  }
+  #tabProfileView .menu-row-item {
+    padding: 13px 14px !important;
+    gap: 10px !important;
+    transition: background 0.15s ease !important;
+  }
+  #tabProfileView .menu-row-item:active {
+    background: #f8fafc !important;
+  }
+  #tabProfileView .menu-row-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+  }
+  #tabProfileView .menu-row-title {
+    font-size: 0.83rem !important;
+    color: #0f172a !important;
+  }
+  #tabProfileView .menu-row-sub {
+    font-size: 0.69rem !important;
+    color: #64748b !important;
+    margin-top: 2px !important;
+  }
+
+  /* ۳. یک‌دست و مدرن کردن دکمه‌های سمت چپ ردیف‌ها */
+  #tabProfileView .menu-row-item > span:last-child,
+  #tabProfileView #mgmtSessionBadge {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 5px 11px !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    min-width: 64px !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+  }
+  #tabProfileView #mgmtSessionBadge {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-color: #0f172a !important;
+  }
+  #tabProfileView .menu-row-item:last-child > span:last-child {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border-color: #fecaca !important;
+  }
+</style>
+
+<script>
+(function () {
+  function cleanProfileTexts() {
+    // حذف (app_settings) و کوتاه کردن عنوان مدیریت
+    const mgmtTitle = document.getElementById('mgmtMenuTitle');
+    if (mgmtTitle && mgmtTitle.textContent.includes('app_settings')) {
+      mgmtTitle.textContent = 'مدیریت و تنظیمات';
+    }
+
+    // کوتاه کردن تیترهای شلوغ در تب حساب کاربری
+    const titles = document.querySelectorAll('#tabProfileView .menu-row-title');
+    titles.forEach(t => {
+      const txt = t.textContent || '';
+      if (txt.includes('ورود و تایید با اثر انگشت')) {
+        t.textContent = 'ورود با اثر انگشت / قفل گوشی';
+      } else if (txt.includes('تایید تراکنش با قفل گوشی')) {
+        t.textContent = 'تایید تراکنش با قفل گوشی';
+      }
+    });
+
+    // جایگزینی فلش‌های ساده (‹) با برچسب دکمه‌ای تمیز
+    const rows = document.querySelectorAll('#tabProfileView .menu-row-item');
+    rows.forEach((row, idx) => {
+      const badge = row.querySelector('span:last-child');
+      if (badge && badge.textContent.trim() === '‹') {
+        badge.textContent = (idx === rows.length - 1) ? 'خروج' : 'تغییر';
+      }
+    });
+  }
+
+  cleanProfileTexts();
+  setTimeout(cleanProfileTexts, 800);
+  setTimeout(cleanProfileTexts, 2200);
+})();
+  
