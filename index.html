@@ -6752,106 +6752,20 @@
   setTimeout(applyNotice, 3000);
 })();
 <script>
-(function () {
-  function applyKarimiTactileUI() {
-    // 1. تزریق استایل پایه با اولویت بالا
-    if (!document.getElementById('karimi-tactile-force-style')) {
-      const st = document.createElement('style');
-      st.id = 'karimi-tactile-force-style';
-      st.textContent = `
-        body, .app-viewport {
-          background: #eaeff3 !important;
-          overflow-x: hidden !important;
-        }
-        /* برجسته و شیشه‌ای کردن دکمه‌های قابل کلیک */
-        button, .mini-copy-btn, .credit-wallet-act-btn, .curr-pill-btn {
-          transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-        }
-        button:active, .mini-copy-btn:active, .credit-wallet-act-btn:active {
-          transform: translateY(2px) !important;
-        }
-        .mini-copy-btn {
-          background: linear-gradient(180deg, #ffffff 0%, #d1fae5 100%) !important;
-          border: 1.5px solid #059669 !important;
-          color: #064e3b !important;
-          font-weight: 900 !important;
-          border-radius: 10px !important;
-          box-shadow: 0 3px 0 #059669, 0 5px 10px rgba(0,0,0,0.08) !important;
-        }
-        .credit-wallet-act-btn {
-          background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
-          border: 1.5px solid #94a3b8 !important;
-          color: #0f172a !important;
-          font-weight: 900 !important;
-          border-radius: 12px !important;
-          box-shadow: 0 3px 0 #64748b, 0 6px 12px rgba(15,23,42,0.1) !important;
-        }
-        .credit-wallet-act-btn.primary-cw {
-          background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important;
-          border: 1.5px solid #065f46 !important;
-          color: #ffffff !important;
-          font-weight: 900 !important;
-          box-shadow: 0 3px 0 #064e3b, 0 7px 14px rgba(4,120,87,0.28) !important;
-        }
-      `;
-      document.head.appendChild(st);
-    }
-
-    // 2. متعادل کردن اندازه عددها و قرمز ماندن مانده منفی
-    const odo = document.getElementById('odometerValue');
-    if (odo) {
-      odo.style.fontSize = '1.48rem';
-      odo.style.fontWeight = '800';
-      const raw = (odo.textContent || '').replace(/,/g, '').trim();
-      if (raw.startsWith('-') || parseFloat(raw) < 0) {
-        odo.style.color = '#dc2626';
-      }
-    }
-
-    // 3. خروج کارت‌ها از حالت یک‌دست و مسطح بدون تغییر رنگ‌های اصلی
-    const heroCard = document.querySelector('#tabHomeView > .wallet-hero-card');
-    if (heroCard) {
-      heroCard.style.background = 'linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%)';
-      heroCard.style.border = '1.5px solid #6ee7b7';
-      heroCard.style.boxShadow = '0 8px 20px rgba(6, 78, 59, 0.08)';
-    }
-
-    const cwCard = document.getElementById('creditWalletHomeCard');
-    if (cwCard) {
-      cwCard.style.background = 'linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%)';
-      cwCard.style.border = '1.5px solid #5eead4';
-      cwCard.style.boxShadow = '0 8px 20px rgba(15, 118, 110, 0.08)';
-    }
-
-    const cwVal = document.querySelector('.credit-wallet-balance-val');
-    if (cwVal) {
-      cwVal.style.fontSize = '1.32rem';
-      cwVal.style.fontWeight = '800';
-    }
-
-    // 4. زیبا و دایره‌ای کردن دکمه تازه‌سازی بالای صفحه (سمت چپ هدر)
-    const headerButtons = document.querySelectorAll('header button, .top-bar button');
-    headerButtons.forEach((btn, idx) => {
-      // دکمه دوم در نوار بالا معمولاً دکمه تازه‌سازی کنار پیام است
-      if (idx === 1 || (btn.getAttribute('onclick') || '').toLowerCase().includes('refresh') || (btn.getAttribute('onclick') || '').toLowerCase().includes('sync') || (btn.getAttribute('onclick') || '').toLowerCase().includes('load')) {
-        btn.style.width = '34px';
-        btn.style.height = '34px';
-        btn.style.borderRadius = '50%';
-        btn.style.padding = '0';
-        btn.style.display = 'inline-flex';
-        btn.style.alignItems = 'center';
-        btn.style.justifyContent = 'center';
-        btn.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%)';
-        btn.style.border = '1px solid rgba(255,255,255,0.4)';
-        btn.style.color = '#ffffff';
-        btn.style.boxShadow = '0 2px 0 rgba(0,0,0,0.25), 0 4px 10px rgba(0,0,0,0.15)';
-        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
-      }
-    });
-  }
-
-  applyKarimiTactileUI();
-  setTimeout(applyKarimiTactileUI, 400);
-  setTimeout(applyKarimiTactileUI, 1200);
-  setInterval(applyKarimiTactileUI, 2000);
+(()=>{const s=document.createElement('style');s.textContent=`
+html,body,.app-viewport,.app-body{background:#cfd8d4!important}
+button,.mini-copy-btn,.credit-wallet-act-btn,.curr-pill-btn{font-weight:900!important;box-shadow:0 3px 0 rgba(15,23,42,.22),0 5px 10px rgba(0,0,0,.08)!important;transition:transform .12s ease,box-shadow .12s ease,opacity .2s ease!important}
+button:active,.mini-copy-btn:active,.credit-wallet-act-btn:active{transform:translateY(2px)!important;box-shadow:0 1px 0 rgba(15,23,42,.22)!important}
+header button,.top-bar button{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:12px!important;box-shadow:0 2px 0 rgba(0,0,0,.22),0 4px 10px rgba(0,0,0,.14)!important}
+#karimiFullLoader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(15,23,42,.42);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s ease}
+#karimiFullLoader.show{opacity:1;pointer-events:auto}
+#karimiFullLoader .ring{width:38px;height:38px;border:4px solid rgba(255,255,255,.28);border-top-color:#10b981;border-radius:50%;animation:karimiSpin .75s linear infinite}
+#karimiFullLoader .lbl{color:#fff;font-size:.82rem;font-weight:800}
+@keyframes karimiSpin{to{transform:rotate(360deg)}}
+`;document.head.appendChild(s);
+const ld=document.createElement('div');ld.id='karimiFullLoader';ld.className='show';ld.innerHTML='<div class="ring"></div><div class="lbl">در حال بارگذاری...</div>';document.body.appendChild(ld);
+const hideLd=()=>ld.classList.remove('show');
+const showLd=(ms=900)=>{ld.classList.add('show');clearTimeout(ld._t);ld._t=setTimeout(hideLd,ms)};
+setTimeout(hideLd,700);window.addEventListener('load',()=>setTimeout(hideLd,300));
+document.addEventListener('click',e=>{const b=e.target.closest('header button,.top-bar button');if(b)showLd(850)});
 })();
