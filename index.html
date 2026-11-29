@@ -6871,9 +6871,7 @@
     min-height: 0;
   }
 
-  .afg-compact-controls {
-    flex-shrink: 0;
-  }
+  .afg-compact-controls { flex-shrink: 0; }
 
   .afg-field { margin-bottom: 8px; }
 
@@ -6997,9 +6995,7 @@
     flex-shrink: 0;
   }
 
-  .afg-footer-box {
-    flex-shrink: 0;
-  }
+  .afg-footer-box { flex-shrink: 0; }
 
   .afg-submit-btn {
     width: 100%;
@@ -7032,7 +7028,8 @@
   .afg-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
   .afg-msg.info { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
 
-  /* پنل مدیریت مخفی داخل همین صفحه */
+  /* پنل ورود و مدیریت مالک */
+  #afg-owner-login-box,
   #afg-admin-drawer {
     display: none;
     background: #ffffff;
@@ -7040,11 +7037,12 @@
     border-radius: 16px;
     padding: 12px;
     margin-bottom: 10px;
-    max-height: 55vh;
+    max-height: 60vh;
     overflow-y: auto;
     flex-shrink: 0;
   }
 
+  #afg-owner-login-box.open,
   #afg-admin-drawer.open { display: block; }
 
   .afg-admin-head {
@@ -7055,6 +7053,27 @@
     font-size: 0.78rem;
     font-weight: 900;
     color: #0f172a;
+  }
+
+  .afg-login-field {
+    margin-bottom: 8px;
+  }
+
+  .afg-login-field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-bottom: 3px;
+    color: #1e293b;
+  }
+
+  .afg-login-field input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 800;
   }
 
   .afg-admin-rate-row {
@@ -7078,7 +7097,7 @@
     color: #ffffff;
     border: none;
     border-radius: 10px;
-    padding: 7px 11px;
+    padding: 8px 12px;
     font-size: 0.74rem;
     font-weight: 800;
     cursor: pointer;
@@ -7116,6 +7135,24 @@
       <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
     </div>
 
+    <!-- فرم ورود مالک از طریق owner_settings -->
+    <div id="afg-owner-login-box">
+      <div class="afg-admin-head">
+        <span>ورود مدیریت مالک</span>
+        <button type="button" id="afg-owner-login-close" class="afg-close-btn">بستن</button>
+      </div>
+      <div class="afg-login-field">
+        <label for="afg-owner-email">ایمیل مالک</label>
+        <input type="email" id="afg-owner-email" dir="ltr" autocomplete="email" placeholder="ایمیل ثبت‌شده مالک" />
+      </div>
+      <div class="afg-login-field">
+        <label for="afg-owner-pin">رمز (PIN) مالک</label>
+        <input type="password" id="afg-owner-pin" inputmode="numeric" dir="ltr" autocomplete="current-password" placeholder="رمز مالک" />
+      </div>
+      <button type="button" id="afg-owner-login-submit" class="afg-admin-save-btn" style="width:100%;">تایید و ورود به مدیریت</button>
+    </div>
+
+    <!-- پنل مدیریت بعد از تایید مالک -->
     <div id="afg-admin-drawer">
       <div class="afg-admin-head">
         <span>مدیریت نرخ و مخفی‌سازی بسته‌ها</span>
@@ -7220,6 +7257,12 @@
     const submitBtn = document.getElementById("afg-submit-btn");
 
     const secretTriggerEl = document.getElementById("afg-secret-admin-trigger");
+    const ownerLoginBoxEl = document.getElementById("afg-owner-login-box");
+    const ownerLoginCloseBtn = document.getElementById("afg-owner-login-close");
+    const ownerEmailInput = document.getElementById("afg-owner-email");
+    const ownerPinInput = document.getElementById("afg-owner-pin");
+    const ownerLoginSubmitBtn = document.getElementById("afg-owner-login-submit");
+
     const adminDrawerEl = document.getElementById("afg-admin-drawer");
     const adminCloseBtn = document.getElementById("afg-admin-close-btn");
     const adminRateInput = document.getElementById("afg-admin-rate-input");
@@ -7233,7 +7276,6 @@
       return Number.isFinite(num) ? num : NaN;
     }
 
-    // خواندن نرخ فقط از ستون Bundles_afn_to_iqd_rate (بدون استفاده از ستون دیگر)
     function readStrictBundlesRateFromState() {
       const st = (typeof appSettingsState !== "undefined" && appSettingsState) ? appSettingsState : {};
       const candidates = [
@@ -7294,8 +7336,7 @@
         ? String(getCurrentCreditWalletId() || "").trim()
         : (accId ? `CW-${accId}` : "");
       const walletBalance = typeof getCurrentCreditWalletBalanceIqd === "function"
-        ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0)
-        : 0;
+        ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0) : 0;
       return { accId, accName, walletId, walletBalance };
     }
 
@@ -7319,6 +7360,7 @@
       closeBtn.addEventListener("click", function () {
         reopenIfAuthCanceled = false;
         window.__pendingBundlePurchaseCtx = null;
+        if (ownerLoginBoxEl) ownerLoginBoxEl.classList.remove("open");
         if (adminDrawerEl) adminDrawerEl.classList.remove("open");
         closeModal();
       });
@@ -7329,37 +7371,84 @@
         if (e.target === modalEl) {
           reopenIfAuthCanceled = false;
           window.__pendingBundlePurchaseCtx = null;
+          if (ownerLoginBoxEl) ownerLoginBoxEl.classList.remove("open");
           if (adminDrawerEl) adminDrawerEl.classList.remove("open");
           closeModal();
         }
       });
     }
 
-    // باز کردن بخش مدیریت مخفی با ۳ ضربه سریع روی عنوان
+    // باز کردن فرم ورود مالک با ۳ ضربه سریع روی عنوان
     if (secretTriggerEl) {
-      secretTriggerEl.addEventListener("click", async function () {
+      secretTriggerEl.addEventListener("click", function () {
         secretTapCount += 1;
         clearTimeout(secretTapTimer);
         secretTapTimer = setTimeout(function () { secretTapCount = 0; }, 900);
 
         if (secretTapCount >= 3) {
           secretTapCount = 0;
-          const { accId } = getActiveAccountInfo();
-          if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function" && accId) {
-            if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
-              const hasPin = await ensureAccountHasPin(accId);
-              if (!hasPin) return;
-            }
-            window.__pendingBundleAdminOpen = true;
-            openOperationAuthModal(
-              "ورود به مدیریت بسته‌ها",
-              "برای تغییر نرخ یا مخفی‌سازی بسته‌ها رمز حساب را وارد کنید.",
-              { kind: "afg_bundle_admin_auth" }
-            );
-          } else if (adminDrawerEl) {
-            adminDrawerEl.classList.toggle("open");
-            renderAdminDrawerContent();
+          if (adminDrawerEl && adminDrawerEl.classList.contains("open")) {
+            adminDrawerEl.classList.remove("open");
+            return;
           }
+          if (ownerLoginBoxEl) {
+            if (ownerEmailInput) ownerEmailInput.value = "";
+            if (ownerPinInput) ownerPinInput.value = "";
+            ownerLoginBoxEl.classList.add("open");
+            if (ownerEmailInput) ownerEmailInput.focus();
+          }
+        }
+      });
+    }
+
+    if (ownerLoginCloseBtn && ownerLoginBoxEl) {
+      ownerLoginCloseBtn.addEventListener("click", function () {
+        ownerLoginBoxEl.classList.remove("open");
+      });
+    }
+
+    // بررسی ایمیل و رمز مالک مستقیماً از جدول public.owner_settings
+    if (ownerLoginSubmitBtn) {
+      ownerLoginSubmitBtn.addEventListener("click", async function () {
+        const inputEmail = String(ownerEmailInput ? ownerEmailInput.value : "").trim().toLowerCase();
+        const rawPin = String(ownerPinInput ? ownerPinInput.value : "").trim();
+        const inputPin = typeof toEnglishDigits === "function" ? toEnglishDigits(rawPin) : rawPin;
+
+        if (!inputEmail || !inputPin) {
+          showStatus("error", "ایمیل و رمز مالک را وارد کنید.");
+          return;
+        }
+
+        if (typeof supabaseClient === "undefined" || !supabaseClient) {
+          showStatus("error", "اتصال دیتابیس برقرار نیست.");
+          return;
+        }
+
+        try {
+          const { data, error } = await supabaseClient
+            .from("owner_settings")
+            .select("id, email, pin")
+            .eq("id", "master_owner")
+            .maybeSingle();
+
+          if (error) throw error;
+
+          const dbEmail = String(data?.email || "").trim().toLowerCase();
+          const rawDbPin = String(data?.pin || "").trim();
+          const dbPin = typeof toEnglishDigits === "function" ? toEnglishDigits(rawDbPin) : rawDbPin;
+
+          if (!dbEmail || !dbPin || inputEmail !== dbEmail || inputPin !== dbPin) {
+            showStatus("error", "ایمیل یا رمز مالک صحیح نیست.");
+            return;
+          }
+
+          if (ownerLoginBoxEl) ownerLoginBoxEl.classList.remove("open");
+          if (adminDrawerEl) adminDrawerEl.classList.add("open");
+          await syncBundleRateAndWallet();
+          renderAdminDrawerContent();
+          showStatus("success", "وارد بخش مدیریت شدید.");
+        } catch (err) {
+          showStatus("error", err?.message || "خطا در بررسی اطلاعات مالک.");
         }
       });
     }
@@ -7384,7 +7473,7 @@
       adminBundlesListEl.innerHTML = "";
       currentBundles.forEach((b, idx) => {
         const key = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
-        const title = sanitizePersianText(b.title || b.name || b.bundle_name || "بسته");
+        const title = translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته");
         const row = document.createElement("div");
         row.className = "afg-admin-bundle-row";
         const chk = document.createElement("input");
@@ -7415,13 +7504,13 @@
           if (typeof supabaseClient !== "undefined" && supabaseClient) {
             const { error } = await supabaseClient
               .from("app_settings")
-              .update({ bundles_afn_to_iqd_rate: newRate })
+              .update({ Bundles_afn_to_iqd_rate: newRate })
               .neq("id", 0);
             if (error) throw error;
           }
           if (typeof appSettingsState === "object" && appSettingsState) {
-            appSettingsState.bundles_afn_to_iqd_rate = newRate;
             appSettingsState.Bundles_afn_to_iqd_rate = newRate;
+            appSettingsState.bundles_afn_to_iqd_rate = newRate;
           }
           bundleRateIqd = newRate;
           renderBundleCards();
@@ -7442,21 +7531,56 @@
       return Math.round(Number(amount || 0)).toLocaleString("en-US") + " دینار";
     }
 
-    function sanitizePersianText(rawTitle) {
-      return String(rawTitle || "بسته")
+    function translateBundleTextToPersian(rawText) {
+      let s = String(rawText || "بسته")
         .replace(/\b\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)\b/gi, "")
         .replace(/کسر\s*با\s*مالیات\s*:?/gi, "")
         .replace(/قیمت\s*پایه\s*:?/gi, "")
         .replace(/\|/g, " ")
-        .replace(/@\s*$/g, "")
-        .replace(/\s{2,}/g, " ")
-        .trim();
+        .replace(/@\s*$/g, "");
+
+      const replacements = [
+        [/\bmonthly\b/gi, "ماهانه"],
+        [/\bweekly\b/gi, "هفتگی"],
+        [/\bdaily\b/gi, "روزانه"],
+        [/\bnightly\b/gi, "شبانه"],
+        [/\bnight\b/gi, "شبانه"],
+        [/\bhourly\b/gi, "ساعتی"],
+        [/\bhours?\b/gi, "ساعته"],
+        [/\bdata\s*bundle\b/gi, "بسته اینترنت"],
+        [/\bdata\b/gi, "اینترنت"],
+        [/\bcombo\b/gi, "ترکیبی"],
+        [/\bon-net\b/gi, "هم‌شبکه"],
+        [/\boff-net\b/gi, "سایر شبکه‌ها"],
+        [/\bmin(?:utes?)?\b/gi, "دقیقه"],
+        [/\bsms\b/gi, "پیامک"],
+        [/\bvoice\b/gi, "تماس"],
+        [/\bcall\b/gi, "تماس"],
+        [/\bunlimited\b/gi, "نامحدود"],
+        [/\bvalidity\b/gi, "اعتبار"],
+        [/\bday\b/gi, "روز"],
+        [/\bdays\b/gi, "روزه"]
+      ];
+
+      for (const [regex, fa] of replacements) {
+        s = s.replace(regex, fa);
+      }
+
+      return s.replace(/\s{2,}/g, " ").trim() || "بسته";
     }
 
-    // فقط برای محاسبه داخلی در پس‌زمینه
+    // استخراج قیمت افغانی فقط برای محاسبه داخلی در پس‌زمینه
     function extractBundleAfnPrice(bundle) {
       if (!bundle || typeof bundle !== "object") return 0;
-      const candidates = [bundle.tprice, bundle.price_afn, bundle.amount_afn, bundle.afn_price, bundle.afnAmount, bundle.price, bundle.amount];
+      const candidates = [
+        bundle.tprice,
+        bundle.price_afn,
+        bundle.amount_afn,
+        bundle.afn_price,
+        bundle.afnAmount,
+        bundle.price,
+        bundle.amount
+      ];
       for (const c of candidates) {
         const n = parseNum(c);
         if (Number.isFinite(n) && n > 0) return n;
@@ -7489,7 +7613,6 @@
       return "internet";
     }
 
-    // قفل روی ۱۰ رقم عددی و شروع با 07
     function normalizeTenDigitPhoneInput(raw) {
       const en = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw || "")) : String(raw || "");
       let digits = en.replace(/\D/g, "");
@@ -7588,16 +7711,16 @@
       listEl.innerHTML = "";
       filtered.forEach((b, idx) => {
         const id = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
-        const cleanTitle = sanitizePersianText(b.title || b.name || b.bundle_name || "بسته");
+        const faTitle = translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته");
         const afnPrice = extractBundleAfnPrice(b);
         const dinarPrice = computeBundleDinarPrice(b);
-        const subText = sanitizePersianText(b.subheader || b.duration || b.validity || "");
+        const subText = translateBundleTextToPersian(b.subheader || b.duration || b.validity || "");
 
         const card = document.createElement("div");
         card.className = "afg-bundle-item";
         card.innerHTML = `
           <div class="afg-bundle-info">
-            <div class="afg-bundle-name">${cleanTitle}</div>
+            <div class="afg-bundle-name">${faTitle}</div>
             ${subText ? `<div class="afg-bundle-meta">${subText}</div>` : ""}
           </div>
           <div class="afg-bundle-price">${dinarPrice > 0 ? formatDinar(dinarPrice) : "—"}</div>
@@ -7606,7 +7729,11 @@
         card.addEventListener("click", function () {
           listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
           card.classList.add("active");
-          selectedBundleData = { bundleId: id, bundleTitle: cleanTitle, afnPrice, iqdPrice: dinarPrice };
+          selectedBundleData = { bundleId: id, bundleTitle: faTitle, afnPrice, iqdPrice: dinarPrice };
+          if (statusBox) {
+            statusBox.className = "afg-msg";
+            statusBox.innerHTML = "";
+          }
           if (phoneEl && phoneEl.value.trim().length < 10) {
             phoneEl.focus();
           }
@@ -7677,7 +7804,7 @@
             <div class="afg-row-icon">📦</div>
             <div class="afg-row-texts">
               <span class="afg-row-title">بسته‌های اینترنت و تماس شبکه‌های افغانستان</span>
-              <span class="afg-row-sub">کسر مستقیم به دینار از کیف پول کردیت</span>
+              <span class="afg-row-sub">مبلغ مستقیم از کیف پول کردیت کسر می‌شود</span>
             </div>
           </div>
           <span class="afg-row-open-btn">باز کردن</span>
@@ -7713,7 +7840,7 @@
 
         if (!apiSucceeded) {
           if (typeof hideRealLoading === "function") hideRealLoading();
-          const errMsg = sanitizePersianText(data.company_message || data.message || data.error || "ثبت بسته از سمت شرکت ناموفق بود.");
+          const errMsg = translateBundleTextToPersian(data.company_message || data.message || data.error || "ثبت بسته از سمت شرکت ناموفق بود.");
           await openModal(null, true);
           showStatus("error", errMsg);
           return;
@@ -7734,7 +7861,7 @@
         const txId = "BND-" + Math.floor(100000 + Math.random() * 900000);
         const nowIso = new Date().toISOString();
         const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || txId).trim();
-        const companyMsg = sanitizePersianText(data.company_message || data.message || "بسته با موفقیت فعال شد.");
+        const companyMsg = translateBundleTextToPersian(data.company_message || data.message || "بسته با موفقیت فعال شد.");
 
         if (typeof updateCreditWalletBalanceInDb === "function") {
           const balUpd = await updateCreditWalletBalanceInDb(ctx.walletId, ctx.accId, nextBal);
@@ -7807,7 +7934,7 @@
         await syncBundleRateAndWallet();
 
         if (!bundleRateIqd || bundleRateIqd <= 0) {
-          showStatus("error", "نرخ تبدیل بسته در تنظیمات ثبت نشده است.");
+          showStatus("error", "نرخ تبدیل بسته (Bundles_afn_to_iqd_rate) تنظیم نشده است.");
           return;
         }
 
@@ -7898,17 +8025,6 @@
 
     const prevExecuteConfirmed = window.executeConfirmedAction;
     window.executeConfirmedAction = async function (actionObj) {
-      if (actionObj && actionObj.kind === "afg_bundle_admin_auth") {
-        window.__pendingBundleAdminOpen = false;
-        if (modalEl && !modalEl.classList.contains("is-open")) {
-          await openModal(null, true);
-        }
-        if (adminDrawerEl) {
-          adminDrawerEl.classList.add("open");
-          renderAdminDrawerContent();
-        }
-        return;
-      }
       if (actionObj && actionObj.kind === "afg_bundle_purchase") {
         const ctx = actionObj.data || window.__pendingBundlePurchaseCtx;
         window.__pendingBundlePurchaseCtx = null;
