@@ -6941,7 +6941,7 @@
     <div class="afg-top-bar">
       <div>
         <h2 class="afg-title">فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</h2>
-        <p class="afg-subtitle">انتخاب اپراتور، نوع بسته و مدت زمان با نمایش نرخ دینار</p>
+        <p class="afg-subtitle">انتخاب اپراتور، نوع بسته و مدت زمان با نرخ دینار</p>
       </div>
       <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
     </div>
@@ -7007,7 +7007,7 @@
   (function () {
     const BUNDLES_ENDPOINT = "/api/iimobile-bundles";
 
-    // نرخ پیش‌فرض تبدیل هر ۱ افغانی به دینار عراق (تا زمانی که نرخ دیتابیس در صفحه/پنجره قرار گیرد)
+    // نرخ تبدیل هر ۱ افغانی به دینار عراق (در صورت وجود نرخ در دیتابیس/صفحه، خودکار به‌روز می‌شود)
     let afnToIqdRate = Number(window.AFG_BUNDLE_AFN_TO_IQD || window.afnToIqdRate || 18);
     let currentBundles = [];
     let lastFetchedOp = "";
@@ -7023,7 +7023,6 @@
     const iqdPreviewEl = document.getElementById("afg-iqd-preview");
     const statusBox = document.getElementById("afg-status-box");
 
-    // امکان دریافت نرخ دینار از دیتابیس اگر تابعی در صفحه یا پنجره موجود باشد
     async function syncRateFromDatabase() {
       try {
         if (typeof window.getAfgBundleRateIqd === "function") {
@@ -7033,7 +7032,7 @@
           const { data } = await window.supabase
             .from("exchange_rates")
             .select("*")
-            .limit(20);
+            .limit(30);
           if (Array.isArray(data)) {
             const row = data.find((item) => {
               const pair = String(item.pair || item.currency_pair || item.name || item.code || "").toLowerCase();
@@ -7077,11 +7076,20 @@
       return n.toLocaleString("en-US") + " دینار";
     }
 
+    // حذف هرگونه ذکر مبلغ افغانی از متن عنوان بسته برای مشتری
+    function sanitizeTitleForCustomer(rawTitle) {
+      return String(rawTitle || "بسته")
+        .replace(/\b\d+(?:[.,]\d+)?\s*(?:AFN|afn|؋|افغانی)\b/g, "")
+        .replace(/@\s*$/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
     function computeBundleIqdPrice(bundle) {
       const directIqd = Number(bundle.iqd_price ?? bundle.price_iqd ?? bundle.dinar_price ?? 0);
       if (directIqd > 0) return directIqd;
 
-      const rawAfn = Number(bundle.afn_price ?? bundle.price_afn ?? bundle.amount ?? bundle.price ?? 0);
+      const rawAfn = Number(bundle.tprice ?? bundle.price ?? bundle.afn_price ?? bundle.price_afn ?? bundle.amount ?? 0);
       if (rawAfn > 0 && afnToIqdRate > 0) {
         return rawAfn * afnToIqdRate;
       }
@@ -7090,12 +7098,12 @@
 
     function detectPeriod(bundle) {
       const text = String(
-        bundle.period || bundle.duration || bundle.validity || bundle.title || bundle.name || ""
+        bundle.period || bundle.subheader || bundle.duration || bundle.validity || bundle.title || bundle.name || ""
       ).toLowerCase();
       if (text.includes("night") || text.includes("شب")) return "nightly";
-      if (text.includes("day") || text.includes("1d") || text.includes("روز")) return "daily";
-      if (text.includes("week") || text.includes("7d") || text.includes("هفت")) return "weekly";
-      if (text.includes("month") || text.includes("30d") || text.includes("ماه")) return "monthly";
+      if (text.includes("daily") || text.includes("1 day") || text.includes("روز")) return "daily";
+      if (text.includes("week") || text.includes("7 day") || text.includes("هفت")) return "weekly";
+      if (text.includes("month") || text.includes("30 day") || text.includes("ماه")) return "monthly";
       return "other";
     }
 
@@ -7136,7 +7144,7 @@
 
       try {
         await syncRateFromDatabase();
-        const res = await callBundlesApi({ action: "list", operator: op });
+        const res = await callBundlesApi({ action: "list", operator: op, lang: "en" });
         if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
           currentBundles = res.data.bundles;
           lastFetchedOp = op;
@@ -7187,15 +7195,15 @@
 
       filtered.forEach((b, idx) => {
         const id = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
-        const title = String(b.title || b.name || b.bundle_name || b.label || "بسته").trim();
+        const cleanTitle = sanitizeTitleForCustomer(b.title || b.name || b.bundle_name || "بسته");
         const iqdPrice = computeBundleIqdPrice(b);
         const priceLabel = iqdPrice > 0 ? ` — ${formatIqd(iqdPrice)}` : "";
 
         const opt = document.createElement("option");
         opt.value = id;
-        opt.textContent = `${title}${priceLabel}`;
+        opt.textContent = `${cleanTitle}${priceLabel}`;
         opt.dataset.iqdPrice = String(iqdPrice || "");
-        opt.dataset.title = title;
+        opt.dataset.title = cleanTitle;
         planEl.appendChild(opt);
       });
     }
