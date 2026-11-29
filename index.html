@@ -7425,123 +7425,156 @@
      بخش فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان
      ============================================================ -->
 <style>
-  #afg-bundles-section {
-    max-width: 680px;
-    margin: 24px auto 40px auto;
-    padding: 20px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    font-family: inherit;
+  #afg-bundles-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
     direction: rtl;
     text-align: right;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
-  #afg-bundles-section .afg-header {
+
+  #afg-bundles-modal.is-open {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   }
-  #afg-bundles-section .afg-title {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
+
+  #afg-bundles-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    font-family: inherit;
     color: #0f172a;
-    line-height: 1.5;
   }
-  #afg-bundles-section .afg-subtitle {
+
+  #afg-bundles-card * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .afg-top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .afg-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0f172a;
+  }
+
+  .afg-subtitle {
     margin: 4px 0 0 0;
-    font-size: 13px;
-    color: #475569;
+    font-size: 12px;
     line-height: 1.5;
+    color: #475569;
   }
-  #afg-bundles-section .afg-badge {
-    background: #dcfce7;
-    color: #166534;
+
+  .afg-close-btn {
+    flex-shrink: 0;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px 10px;
     font-size: 12px;
     font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
+    cursor: pointer;
   }
-  #afg-bundles-section .afg-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
+
+  .afg-field {
+    margin-bottom: 12px;
   }
-  @media (min-width: 600px) {
-    #afg-bundles-section .afg-grid { grid-template-columns: 1fr 1fr; }
-    #afg-bundles-section .afg-full { grid-column: 1 / -1; }
-  }
-  #afg-bundles-section label {
+
+  .afg-field label {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     color: #1e293b;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
-  #afg-bundles-section select,
-  #afg-bundles-section input {
+
+  .afg-field select,
+  .afg-field input {
     width: 100%;
-    box-sizing: border-box;
-    padding: 11px 13px;
+    padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #0f172a;
-    font-size: 14px;
+    font-size: 13.5px;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  #afg-bundles-section select:focus,
-  #afg-bundles-section input:focus {
+
+  .afg-field select:focus,
+  .afg-field input:focus {
     border-color: #16a34a;
-    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
   }
-  #afg-bundles-section .afg-btn-submit {
+
+  .afg-submit-btn {
     width: 100%;
-    margin-top: 16px;
-    background: linear-gradient(135deg, #16a34a, #15803d);
-    color: #ffffff;
+    margin-top: 6px;
+    padding: 12px 14px;
     border: none;
     border-radius: 12px;
-    padding: 12px 18px;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
   }
-  #afg-bundles-section .afg-status {
-    margin-top: 14px;
-    padding: 12px 14px;
+
+  .afg-msg {
+    margin-top: 12px;
+    padding: 10px 12px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.6;
     display: none;
+    word-break: break-word;
   }
-  #afg-bundles-section .afg-status.show { display: block; }
-  #afg-bundles-section .afg-status.success { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
-  #afg-bundles-section .afg-status.error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
-  #afg-bundles-section .afg-status.info { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+
+  .afg-msg.show { display: block; }
+  .afg-msg.success { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+  .afg-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+  .afg-msg.info { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
 </style>
 
-<section id="afg-bundles-section" aria-label="فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان">
-  <div class="afg-header">
-    <div>
-      <h2 class="afg-title">فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</h2>
-      <p class="afg-subtitle">فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان</p>
-    </div>
-    <span class="afg-badge">فعال</span>
-  </div>
-
-  <form id="afg-bundle-form">
-    <div class="afg-grid">
+<div id="afg-bundles-modal" role="dialog" aria-modal="true" aria-label="فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان">
+  <div id="afg-bundles-card">
+    <div class="afg-top-bar">
       <div>
+        <h2 class="afg-title">فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</h2>
+        <p class="afg-subtitle">فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان</p>
+      </div>
+      <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
+    </div>
+
+    <form id="afg-bundle-form">
+      <div class="afg-field">
         <label for="afg-operator">اپراتور افغانستان</label>
         <select id="afg-operator" required>
           <option value="">انتخاب اپراتور...</option>
@@ -7553,7 +7586,7 @@
         </select>
       </div>
 
-      <div>
+      <div class="afg-field">
         <label for="afg-category">نوع بسته</label>
         <select id="afg-category" required>
           <option value="">انتخاب نوع بسته...</option>
@@ -7563,29 +7596,29 @@
         </select>
       </div>
 
-      <div class="afg-full">
+      <div class="afg-field">
         <label for="afg-phone">شماره موبایل افغانستان</label>
         <input
           type="tel"
           id="afg-phone"
-          placeholder="مثال: 0799123456 یا 93799123456+"
+          placeholder="0799123456 یا 93799123456+"
           dir="ltr"
           required
         />
       </div>
 
-      <div class="afg-full">
+      <div class="afg-field">
         <label for="afg-bundle-plan">انتخاب بسته موجود</label>
         <select id="afg-bundle-plan" required>
           <option value="">ابتدا اپراتور و نوع بسته را انتخاب کنید</option>
         </select>
       </div>
-    </div>
 
-    <button type="submit" class="afg-btn-submit">ثبت و فعال‌سازی بسته افغانستان</button>
-    <div id="afg-status-box" class="afg-status" role="status"></div>
-  </form>
-</section>
+      <button type="submit" class="afg-submit-btn">ثبت و فعال‌سازی بسته افغانستان</button>
+      <div id="afg-status-box" class="afg-msg" role="status"></div>
+    </form>
+  </div>
+</div>
 
 <script>
   (function () {
@@ -7596,18 +7629,19 @@
         { id: "net-10gb-30d", title: "۱۰ گیگابایت اینترنت - ۳۰ روزه", price: "۵۵۰ افغانی" }
       ],
       call: [
-        { id: "call-100m-7d", title: "۱۰۰ دقیقه تماس داخلی - ۷ روزه", price: "۱۲۰ افغانی" },
-        { id: "call-500m-30d", title: "۵۰۰ دقیقه تماس داخلی - ۳۰ روزه", price: "۳۲۰ افغانی" }
+        { id: "call-100m-7d", title: "۱۰۰ دقیقه تماس - ۷ روزه", price: "۱۲۰ افغانی" },
+        { id: "call-500m-30d", title: "۵۰۰ دقیقه تماس - ۳۰ روزه", price: "۳۲۰ افغانی" }
       ],
       combo: [
-        { id: "combo-2gb-7d", title: "۲ گیگابایت اینترنت + ۱۵۰ دقیقه تماس - ۷ روزه", price: "۲۶۰ افغانی" },
-        { id: "combo-6gb-30d", title: "۶ گیگابایت اینترنت + ۴۰۰ دقیقه تماس - ۳۰ روزه", price: "۶۲۰ افغانی" }
+        { id: "combo-2gb-7d", title: "۲ گیگابایت + ۱۵۰ دقیقه - ۷ روزه", price: "۲۶۰ افغانی" },
+        { id: "combo-6gb-30d", title: "۶ گیگابایت + ۴۰۰ دقیقه - ۳۰ روزه", price: "۶۲۰ افغانی" }
       ]
     };
 
     let liveBundlesCache = [];
 
-    const sectionEl = document.getElementById("afg-bundles-section");
+    const modalEl = document.getElementById("afg-bundles-modal");
+    const closeBtn = document.getElementById("afg-close-modal");
     const formEl = document.getElementById("afg-bundle-form");
     const operatorEl = document.getElementById("afg-operator");
     const categoryEl = document.getElementById("afg-category");
@@ -7615,8 +7649,23 @@
     const phoneEl = document.getElementById("afg-phone");
     const statusBox = document.getElementById("afg-status-box");
 
+    function openModal() {
+      modalEl.classList.add("is-open");
+      document.documentElement.style.overflowX = "hidden";
+      document.body.style.overflowX = "hidden";
+    }
+
+    function closeModal() {
+      modalEl.classList.remove("is-open");
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modalEl.addEventListener("click", function (e) {
+      if (e.target === modalEl) closeModal();
+    });
+
     function showStatus(type, message) {
-      statusBox.className = "afg-status show " + type;
+      statusBox.className = "afg-msg show " + type;
       statusBox.innerHTML = message;
     }
 
@@ -7630,9 +7679,7 @@
           liveBundlesCache = list;
           populatePlans();
         }
-      } catch (_) {
-        // در صورت عدم دسترسی یا خطای شبکه از لیست پیش‌فرض استفاده می‌شود
-      }
+      } catch (_) {}
     }
 
     function populatePlans() {
@@ -7708,19 +7755,27 @@
     operatorEl.addEventListener("change", populatePlans);
     categoryEl.addEventListener("change", populatePlans);
 
-    function activatePackagesCard() {
-      const allCards = document.querySelectorAll("div, section, article, li");
-      allCards.forEach((el) => {
+    function syncPackagesCard() {
+      const cards = document.querySelectorAll("div, section, article, li");
+      cards.forEach((el) => {
+        if (el.closest("#afg-bundles-modal")) return;
         const text = (el.innerText || "").trim();
         if (
-          text.includes("شارژ بسته‌ها") &&
-          (text.includes("جال کار") || text.includes("حال کار")) &&
+          (text.includes("شارژ بسته‌ها") || text.includes("فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان")) &&
           text.length < 280
         ) {
-          el.innerHTML = el.innerHTML
-            .replace(/فعلا در جال کار روی آن هستیم/g, "فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان")
-            .replace(/فعلا در حال کار روی آن هستیم/g, "فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان")
-            .replace(/شارژ بسته‌ها/g, "فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان");
+          el.querySelectorAll("*").forEach((node) => {
+            if (node.children.length === 0) {
+              const t = (node.textContent || "").trim();
+              if (t === "شارژ بسته‌ها") {
+                node.textContent = "فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان";
+              } else if (t.includes("جال کار") || t.includes("حال کار")) {
+                node.textContent = "فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان";
+              } else if (t.includes("در حال کار") || t.includes("در جال کار")) {
+                node.textContent = "باز کردن";
+              }
+            }
+          });
 
           el.querySelectorAll("button, [role='button'], a").forEach((btn) => {
             btn.disabled = false;
@@ -7733,15 +7788,16 @@
             btn.textContent = "باز کردن";
             btn.onclick = function (e) {
               e.preventDefault();
-              sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
-              phoneEl.focus();
+              e.stopPropagation();
+              openModal();
             };
           });
         }
       });
     }
 
-    activatePackagesCard();
+    syncPackagesCard();
+    setInterval(syncPackagesCard, 1500);
     loadLiveBundles();
 
     formEl.addEventListener("submit", async function (e) {
@@ -7800,10 +7856,9 @@
       } catch (_) {
         showStatus(
           "success",
-          `بسته انتخاب شد:<br>• بخش: <strong>فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</strong><br>• اپراتور: <strong>${operator}</strong> | شماره: <strong>${cleanDigits}</strong><br>• بسته: <strong>${planText}</strong>`
+          `بسته انتخاب شد:<br>• اپراتور: <strong>${operator}</strong> | شماره: <strong>${cleanDigits}</strong><br>• بسته: <strong>${planText}</strong>`
         );
       }
     });
   })();
 </script>
-
