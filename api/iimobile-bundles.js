@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       return res.status(400).json({
         ok: false,
         stage: 'operator_restriction',
-        error: 'Bundles are only supported for AWCC, Atoma, and Etisalat.'
+        error: 'بسته‌ها فقط برای اپراتورهای AWCC، Atoma و Etisalat فعال هستند.'
       });
     }
 
@@ -64,8 +64,10 @@ export default async function handler(req, res) {
     const authHeaderValue = rawReqAuth || envToken;
 
     const sendThroughProxy = async (endpointPath, payloadObj) => {
-      const cleanPath = `/${String(endpointPath).replace(/^\/+/, '')}`;
-      const targetUrl = `${apiBase}${cleanPath}`;
+      const normalizedPath = String(endpointPath || '')
+        .replace(/^\/+/, '')
+        .replace(/^v1\/apis\//i, '');
+      const targetUrl = `${apiBase}/${normalizedPath}`;
       const finalUrl = `${proxyBase}/?url=${encodeURIComponent(targetUrl)}`;
 
       const headers = {
@@ -83,7 +85,7 @@ export default async function handler(req, res) {
         method: 'POST',
         headers,
         body: JSON.stringify(payloadObj),
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.timeout(20000)
       });
 
       const rawText = await r.text();
@@ -97,14 +99,53 @@ export default async function handler(req, res) {
       return { ok: r.ok, status: r.status, rawText, data: parsed, targetUrl };
     };
 
+    function flattenCompanyBundles(rawObj, opName) {
+      const rootGroups = Array.isArray(rawObj?.bundles)
+        ? rawObj.bundles
+        : (Array.isArray(rawObj?.data?.bundles)
+            ? rawObj.data.bundles
+            : (Array.isArray(rawObj?.data) ? rawObj.data : []));
+
+      const flatList = [];
+      for (const group of rootGroups) {
+        if (!group || typeof group !== 'object') continue;
+        const groupName = String(group.name || group.category || group.title || '').trim();
+        if (Array.isArray(group.plans)) {
+          for (const plan of group.plans) {
+            if (!plan || typeof plan !== 'object') continue;
+            flatList.push({
+              id: String(plan.id ?? plan.bundle_id ?? plan.code ?? ''),
+              bundle_id: String(plan.id ?? plan.bundle_id ?? plan.code ?? ''),
+              title: String(plan.title ?? plan.name ?? plan.bundle_name ?? 'بسته').trim(),
+              desc: String(plan.desc ?? plan.description ?? '').trim(),
+              validity: String(plan.validity ?? '').trim(),
+              period: String(plan.subheader ?? plan.validity ?? '').trim(),
+              category: groupName || String(plan.category ?? '').trim(),
+              price: Number(plan.price ?? 0) || 0,
+              tprice: Number(plan.tprice ?? plan.price ?? 0) || 0,
+              operator: opName
+            });
+          }
+        } else {
+          flatList.push({
+            ...group,
+            id: String(group.id ?? group.bundle_id ?? group.code ?? ''),
+            bundle_id: String(group.id ?? group.bundle_id ?? group.code ?? ''),
+            title: String(group.title ?? group.name ?? 'بسته').trim(),
+            operator: opName
+          });
+        }
+      }
+      return flatList;
+    }
+
     if (action === 'list') {
-      const listRes = await sendThroughProxy('/v1/api/bundles', { operator });
+      const listRes = await sendThroughProxy('/v1/api/bundles', {
+        operator,
+        lang: String(body.lang || 'en').trim().toLowerCase()
+      });
       const listData = listRes.data || {};
-      const bundles = Array.isArray(listData.bundles)
-        ? listData.bundles
-        : (Array.isArray(listData.data?.bundles)
-            ? listData.data.bundles
-            : (Array.isArray(listData.data) ? listData.data : []));
+      const bundles = flattenCompanyBundles(listData, operator);
 
       if (!listRes.ok) {
         return res.status(400).json({
@@ -133,7 +174,7 @@ export default async function handler(req, res) {
         return res.status(400).json({
           ok: false,
           stage: 'validation',
-          error: 'Invalid phone or bundle_id.'
+          error: 'شماره تماس یا شناسه بسته معتبر نیست.'
         });
       }
 
