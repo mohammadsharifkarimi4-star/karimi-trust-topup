@@ -6728,7 +6728,10 @@
     box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08);
     direction: rtl;
     box-sizing: border-box;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
+
+  #afgBundlesCardRow:active { transform: scale(0.99); }
 
   #afgBundlesCardRow * {
     box-sizing: border-box;
@@ -6797,28 +6800,39 @@
     align-items: center;
     justify-content: center;
     padding: 10px;
-    background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(7px);
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(8px);
     direction: rtl;
     text-align: right;
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
 
-  #afg-bundles-modal.is-open { display: flex; }
+  #afg-bundles-modal.is-open {
+    display: flex;
+    opacity: 1;
+  }
 
   #afg-bundles-card {
     width: 100%;
-    max-width: 450px;
-    height: 92vh;
-    max-height: 92vh;
+    max-width: 456px;
+    min-height: 78vh;
+    max-height: 94vh;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
     padding: 14px;
-    border-radius: 22px;
-    background: #f8fafc;
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
-    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    background: rgba(248, 250, 252, 0.98);
+    box-shadow: 0 24px 52px rgba(15, 23, 42, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     color: #0f172a;
+    transform: translateY(10px) scale(0.985);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #afg-bundles-modal.is-open #afg-bundles-card {
+    transform: translateY(0) scale(1);
   }
 
   #afg-bundles-card * {
@@ -6847,10 +6861,24 @@
   }
 
   .afg-subtitle {
-    margin: 2px 0 0 0;
+    margin: 3px 0 0 0;
     font-size: 0.69rem;
     font-weight: 700;
     color: #64748b;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .afg-wallet-pill {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 0.69rem;
+    font-weight: 900;
   }
 
   .afg-close-btn {
@@ -6887,13 +6915,19 @@
   .afg-field select {
     width: 100%;
     padding: 8px 10px;
-    border-radius: 11px;
+    border-radius: 12px;
     border: 1.5px solid #cbd5e1;
     background: #ffffff;
     color: #0f172a;
     font-size: 0.82rem;
     font-weight: 800;
     outline: none;
+    transition: border-color 0.16s ease;
+  }
+
+  .afg-field input:focus,
+  .afg-field select:focus {
+    border-color: #059669;
   }
 
   .afg-net-badge {
@@ -6924,7 +6958,7 @@
   .afg-filters-row select {
     width: 100%;
     padding: 7px 8px;
-    border-radius: 10px;
+    border-radius: 11px;
     border: 1.5px solid #cbd5e1;
     background: #ffffff;
     color: #0f172a;
@@ -6936,6 +6970,8 @@
     flex: 1;
     min-height: 185px;
     overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -6946,15 +6982,17 @@
   .afg-bundle-item {
     background: #ffffff;
     border: 1.5px solid #e2e8f0;
-    border-radius: 13px;
+    border-radius: 14px;
     padding: 9px 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
   }
+
+  .afg-bundle-item:active { transform: scale(0.99); }
 
   .afg-bundle-item:hover {
     border-color: #34d399;
@@ -6964,7 +7002,7 @@
   .afg-bundle-item.active {
     border-color: #059669;
     background: #ecfdf5;
-    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.14);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
   }
 
   .afg-bundle-info { min-width: 0; flex: 1; }
@@ -7009,8 +7047,10 @@
     cursor: pointer;
     line-height: 1.4;
     white-space: nowrap;
+    transition: transform 0.14s ease, opacity 0.14s ease;
   }
 
+  .afg-submit-btn:active { transform: scale(0.99); }
   .afg-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
   .afg-msg {
@@ -7038,8 +7078,9 @@
     border-radius: 16px;
     padding: 12px;
     margin-bottom: 10px;
-    max-height: 55vh;
+    max-height: 62vh;
     overflow-y: auto;
+    scroll-behavior: smooth;
     flex-shrink: 0;
   }
 
@@ -7103,21 +7144,49 @@
     white-space: nowrap;
   }
 
+  .afg-admin-search-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .afg-admin-search-row input,
+  .afg-admin-search-row select {
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: #f8fafc;
+  }
+
+  .afg-admin-search-row input { flex: 1; }
+
+  .afg-admin-bundles-scroll {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 4px 6px;
+  }
+
   .afg-admin-bundle-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 6px 8px;
+    padding: 7px 6px;
     border-bottom: 1px dashed #e2e8f0;
     font-size: 0.73rem;
     font-weight: 800;
   }
 
+  .afg-admin-bundle-row:last-child { border-bottom: none; }
+
   .afg-admin-bundle-row label {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     margin: 0;
     cursor: pointer;
     flex: 1;
@@ -7129,7 +7198,10 @@
     <div class="afg-top-bar">
       <div>
         <h2 class="afg-title" id="afg-secret-admin-trigger">بسته‌های اینترنت و تماس افغانستان</h2>
-        <p class="afg-subtitle">مبلغ مستقیم از کیف پول کردیت کسر می‌شود</p>
+        <p class="afg-subtitle">
+          <span>مبلغ از کیف پول کردیت کسر می‌شود</span>
+          <span class="afg-wallet-pill" id="afg-wallet-balance-badge">موجودی: —</span>
+        </p>
       </div>
       <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
     </div>
@@ -7138,7 +7210,7 @@
     <div id="afg-owner-login-box">
       <div class="afg-admin-head">
         <span>ورود مدیریت مالک</span>
-        <button type="button" id="afg-owner-login-close" class="afg-close-btn">بستن</button>
+        <button type="button" id="afg-owner-login-close" class="afg-close-btn">بازگشت</button>
       </div>
       <div class="afg-login-field">
         <label for="afg-owner-email">ایمیل مالک</label>
@@ -7155,15 +7227,24 @@
     <div id="afg-admin-drawer">
       <div class="afg-admin-head">
         <span>مدیریت نرخ و مخفی‌سازی بسته‌ها</span>
-        <button type="button" id="afg-admin-close-btn" class="afg-close-btn">خروج از مدیریت</button>
+        <button type="button" id="afg-admin-close-btn" class="afg-close-btn">بازگشت</button>
       </div>
       <label style="display:block;font-size:0.7rem;font-weight:800;margin-bottom:4px;">نرخ تبدیل بسته (Bundles_afn_to_iqd_rate):</label>
       <div class="afg-admin-rate-row">
         <input type="text" id="afg-admin-rate-input" inputmode="decimal" dir="ltr" placeholder="مثلاً 24.5" />
         <button type="button" id="afg-admin-save-rate" class="afg-admin-save-btn">ذخیره نرخ</button>
       </div>
-      <div style="font-size:0.7rem;font-weight:800;color:#475569;margin-bottom:4px;">تیک زدن = پنهان شدن بسته برای کاربر:</div>
-      <div id="afg-admin-bundles-list"></div>
+
+      <div style="font-size:0.7rem;font-weight:800;color:#475569;margin-bottom:4px;">جستجو و انتخاب بسته‌ها (تیک = پنهان شدن برای کاربر):</div>
+      <div class="afg-admin-search-row">
+        <input type="text" id="afg-admin-search-input" placeholder="جستجوی نام بسته..." />
+        <select id="afg-admin-filter-state">
+          <option value="all">همه</option>
+          <option value="hidden">فقط پنهان‌شده‌ها</option>
+          <option value="visible">فقط فعال‌ها</option>
+        </select>
+      </div>
+      <div id="afg-admin-bundles-list" class="afg-admin-bundles-scroll"></div>
     </div>
 
     <form id="afg-bundle-form">
@@ -7235,6 +7316,7 @@
     const BUNDLES_ENDPOINT = "/api/iimobile-bundles";
     const CONFIG_ENDPOINT = "/api/config";
     const HIDDEN_BUNDLES_STORAGE_KEY = "karimi_hidden_afg_bundles_v1";
+    const HISTORY_STATE_KEY = "karimiAfgBundlesStep";
 
     let bundleRateIqd = 0;
     let currentBundles = [];
@@ -7244,6 +7326,7 @@
     let secretTapCount = 0;
     let secretTapTimer = null;
     let cachedSupabaseConfig = null;
+    let pushedHistoryStep = false;
 
     const modalEl = document.getElementById("afg-bundles-modal");
     const closeBtn = document.getElementById("afg-close-modal");
@@ -7256,6 +7339,7 @@
     const listEl = document.getElementById("afg-bundle-list");
     const statusBox = document.getElementById("afg-status-box");
     const submitBtn = document.getElementById("afg-submit-btn");
+    const walletBadgeEl = document.getElementById("afg-wallet-balance-badge");
 
     const secretTriggerEl = document.getElementById("afg-secret-admin-trigger");
     const ownerLoginBoxEl = document.getElementById("afg-owner-login-box");
@@ -7268,6 +7352,8 @@
     const adminCloseBtn = document.getElementById("afg-admin-close-btn");
     const adminRateInput = document.getElementById("afg-admin-rate-input");
     const adminSaveRateBtn = document.getElementById("afg-admin-save-rate");
+    const adminSearchInput = document.getElementById("afg-admin-search-input");
+    const adminFilterStateEl = document.getElementById("afg-admin-filter-state");
     const adminBundlesListEl = document.getElementById("afg-admin-bundles-list");
 
     function parseNum(val) {
@@ -7276,6 +7362,39 @@
       const num = parseFloat(clean.replace(/,/g, ""));
       return Number.isFinite(num) ? num : NaN;
     }
+
+    function pushStepToHistory() {
+      try {
+        if (!pushedHistoryStep && window.history && typeof window.history.pushState === "function") {
+          window.history.pushState({ [HISTORY_STATE_KEY]: true }, "");
+          pushedHistoryStep = true;
+        }
+      } catch (_) {}
+    }
+
+    // مدیریت دکمه بازگشت گوشی تا مستقیم خارج نشود و مرحله قبلی برگردد
+    window.addEventListener("popstate", function () {
+      pushedHistoryStep = false;
+      if (adminDrawerEl && adminDrawerEl.classList.contains("open")) {
+        adminDrawerEl.classList.remove("open");
+        pushStepToHistory();
+        return;
+      }
+      if (ownerLoginBoxEl && ownerLoginBoxEl.classList.contains("open")) {
+        ownerLoginBoxEl.classList.remove("open");
+        pushStepToHistory();
+        return;
+      }
+      if (selectedBundleData) {
+        selectedBundleData = null;
+        listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
+        pushStepToHistory();
+        return;
+      }
+      if (modalEl && modalEl.classList.contains("is-open")) {
+        closeModal(false);
+      }
+    });
 
     async function getSupabaseCredentials() {
       if (cachedSupabaseConfig && cachedSupabaseConfig.url && cachedSupabaseConfig.key) {
@@ -7359,29 +7478,74 @@
     }
 
     async function saveBundlesRateToDb(newRate) {
+      let savedViaClient = false;
+      let clientErr = null;
+
       if (typeof supabaseClient !== "undefined" && supabaseClient) {
-        const { error } = await supabaseClient
-          .from("app_settings")
-          .update({ Bundles_afn_to_iqd_rate: newRate })
-          .not("id", "is", null);
-        if (!error) return;
+        try {
+          const { data: firstRow } = await supabaseClient
+            .from("app_settings")
+            .select("id")
+            .limit(1)
+            .maybeSingle();
+
+          const query = supabaseClient
+            .from("app_settings")
+            .update({ Bundles_afn_to_iqd_rate: newRate });
+
+          const res = (firstRow && firstRow.id !== undefined && firstRow.id !== null)
+            ? await query.eq("id", firstRow.id).select()
+            : await query.not("id", "is", null).select();
+
+          if (!res.error && Array.isArray(res.data) && res.data.length > 0) {
+            savedViaClient = true;
+          } else {
+            clientErr = res.error;
+          }
+        } catch (e) {
+          clientErr = e;
+        }
       }
 
-      const creds = await getSupabaseCredentials();
-      if (!creds) throw new Error("تنظیمات اتصال دیتابیس یافت نشد.");
+      if (savedViaClient) return;
 
-      const url = `${creds.url}/rest/v1/app_settings?id=not.is.null`;
-      const resp = await fetch(url, {
+      const creds = await getSupabaseCredentials();
+      if (!creds) {
+        throw new Error(clientErr?.message || "تنظیمات اتصال دیتابیس یافت نشد.");
+      }
+
+      const getResp = await fetch(`${creds.url}/rest/v1/app_settings?select=id&limit=1`, {
+        headers: {
+          apikey: creds.key,
+          Authorization: `Bearer ${creds.key}`
+        }
+      });
+      const existingRows = getResp.ok ? await getResp.json() : [];
+      const targetId = Array.isArray(existingRows) && existingRows.length > 0 ? existingRows[0].id : null;
+
+      const patchUrl = targetId !== null
+        ? `${creds.url}/rest/v1/app_settings?id=eq.${encodeURIComponent(targetId)}`
+        : `${creds.url}/rest/v1/app_settings?Bundles_afn_to_iqd_rate=not.is.null`;
+
+      const patchResp = await fetch(patchUrl, {
         method: "PATCH",
         headers: {
           apikey: creds.key,
           Authorization: `Bearer ${creds.key}`,
           "Content-Type": "application/json",
-          Prefer: "return=minimal"
+          Prefer: "return=representation"
         },
         body: JSON.stringify({ Bundles_afn_to_iqd_rate: newRate })
       });
-      if (!resp.ok) throw new Error("خطا در ذخیره نرخ در دیتابیس.");
+
+      if (!patchResp.ok) {
+        const errText = await patchResp.text();
+        throw new Error(errText || clientErr?.message || "خطا در ذخیره نرخ در دیتابیس.");
+      }
+      const updated = await patchResp.json();
+      if (!Array.isArray(updated) || updated.length === 0) {
+        throw new Error("هیچ ردیفی در app_settings به‌روزرسانی نشد.");
+      }
     }
 
     function readStrictBundlesRateFromState() {
@@ -7396,6 +7560,12 @@
         if (Number.isFinite(n) && n > 0) return n;
       }
       return 0;
+    }
+
+    function updateWalletBalanceBadge() {
+      if (!walletBadgeEl) return;
+      const { walletBalance } = getActiveAccountInfo();
+      walletBadgeEl.textContent = `موجودی: ${formatDinar(walletBalance)}`;
     }
 
     async function syncBundleRateAndWallet() {
@@ -7424,6 +7594,8 @@
       try {
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(false);
       } catch (_) {}
+
+      updateWalletBalanceBadge();
     }
 
     function getHiddenBundleKeys() {
@@ -7470,11 +7642,16 @@
       }
       await syncBundleRateAndWallet();
       if (modalEl) modalEl.classList.add("is-open");
+      pushStepToHistory();
       if (operatorEl.value && currentBundles.length > 0) renderBundleCards();
     }
 
-    function closeModal() {
+    function closeModal(cleanupHistory) {
       if (modalEl) modalEl.classList.remove("is-open");
+      if (cleanupHistory && pushedHistoryStep && window.history && typeof window.history.back === "function") {
+        pushedHistoryStep = false;
+        window.history.back();
+      }
     }
 
     if (closeBtn) {
@@ -7483,7 +7660,7 @@
         window.__pendingBundlePurchaseCtx = null;
         if (ownerLoginBoxEl) ownerLoginBoxEl.classList.remove("open");
         if (adminDrawerEl) adminDrawerEl.classList.remove("open");
-        closeModal();
+        closeModal(true);
       });
     }
 
@@ -7494,7 +7671,7 @@
           window.__pendingBundlePurchaseCtx = null;
           if (ownerLoginBoxEl) ownerLoginBoxEl.classList.remove("open");
           if (adminDrawerEl) adminDrawerEl.classList.remove("open");
-          closeModal();
+          closeModal(true);
         }
       });
     }
@@ -7515,6 +7692,7 @@
             if (ownerEmailInput) ownerEmailInput.value = "";
             if (ownerPinInput) ownerPinInput.value = "";
             ownerLoginBoxEl.classList.add("open");
+            pushStepToHistory();
             if (ownerEmailInput) ownerEmailInput.focus();
           }
         }
@@ -7551,6 +7729,7 @@
 
           if (ownerLoginBoxEl) ownerLoginBoxEl.classList.remove("open");
           if (adminDrawerEl) adminDrawerEl.classList.add("open");
+          pushStepToHistory();
           await syncBundleRateAndWallet();
           renderAdminDrawerContent();
           showStatus("success", "وارد بخش مدیریت شدید.");
@@ -7577,28 +7756,50 @@
         return;
       }
 
+      const q = String(adminSearchInput ? adminSearchInput.value : "").trim().toLowerCase();
+      const filterMode = adminFilterStateEl ? adminFilterStateEl.value : "all";
+
+      const items = currentBundles
+        .map((b, idx) => ({
+          key: String(b.id || b.code || b.bundle_id || b.bundleId || idx),
+          title: translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته")
+        }))
+        .filter((item) => {
+          const isHidden = hiddenSet.has(item.key);
+          if (filterMode === "hidden" && !isHidden) return false;
+          if (filterMode === "visible" && isHidden) return false;
+          if (q && !item.title.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      if (items.length === 0) {
+        adminBundlesListEl.innerHTML = '<div style="color:#64748b;font-size:0.72rem;padding:8px 0;">بسته‌ای با این جستجو پیدا نشد.</div>';
+        return;
+      }
+
       adminBundlesListEl.innerHTML = "";
-      currentBundles.forEach((b, idx) => {
-        const key = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
-        const title = translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته");
+      items.forEach((item) => {
         const row = document.createElement("div");
         row.className = "afg-admin-bundle-row";
         const chk = document.createElement("input");
         chk.type = "checkbox";
-        chk.checked = hiddenSet.has(key);
+        chk.checked = hiddenSet.has(item.key);
         chk.addEventListener("change", function () {
-          setBundleHidden(key, chk.checked);
+          setBundleHidden(item.key, chk.checked);
           renderBundleCards();
         });
         const lbl = document.createElement("label");
         lbl.appendChild(chk);
         const span = document.createElement("span");
-        span.textContent = title;
+        span.textContent = item.title;
         lbl.appendChild(span);
         row.appendChild(lbl);
         adminBundlesListEl.appendChild(row);
       });
     }
+
+    if (adminSearchInput) adminSearchInput.addEventListener("input", renderAdminDrawerContent);
+    if (adminFilterStateEl) adminFilterStateEl.addEventListener("change", renderAdminDrawerContent);
 
     if (adminSaveRateBtn) {
       adminSaveRateBtn.addEventListener("click", async function () {
@@ -7830,6 +8031,7 @@
           listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
           card.classList.add("active");
           selectedBundleData = { bundleId: id, bundleTitle: faTitle, afnPrice, iqdPrice: dinarPrice };
+          pushStepToHistory();
           if (statusBox) {
             statusBox.className = "afg-msg";
             statusBox.innerHTML = "";
@@ -8001,8 +8203,9 @@
         if (typeof hideRealLoading === "function") hideRealLoading();
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
         if (typeof processDashboard === "function" && ctx.accId) processDashboard(ctx.accId, false);
+        updateWalletBalanceBadge();
 
-        closeModal();
+        closeModal(false);
 
         if (typeof showReceiptForTransactionData === "function") {
           showReceiptForTransactionData({
@@ -8096,7 +8299,7 @@
           }
           window.__pendingBundlePurchaseCtx = purchaseContext;
           reopenIfAuthCanceled = true;
-          closeModal();
+          closeModal(false);
           openOperationAuthModal(
             "تایید خرید بسته با رمز حساب",
             `خرید بسته <b>${purchaseContext.bundleTitle}</b> به شماره <span class="eng-num">${phone}</span> — مبلغ: <b class="eng-num">${formatDinar(purchaseContext.iqdPrice)}</b>`,
