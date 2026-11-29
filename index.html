@@ -6894,6 +6894,18 @@
     outline: none;
   }
 
+  .afg-iqd-preview {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #047857;
+    display: none;
+  }
+
   .afg-submit-btn {
     width: 100%;
     margin-top: 6px;
@@ -6929,7 +6941,7 @@
     <div class="afg-top-bar">
       <div>
         <h2 class="afg-title">فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</h2>
-        <p class="afg-subtitle">فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان</p>
+        <p class="afg-subtitle">انتخاب اپراتور، نوع بسته و مدت زمان با نمایش نرخ دینار</p>
       </div>
       <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
     </div>
@@ -6939,11 +6951,9 @@
         <label for="afg-operator">اپراتور افغانستان</label>
         <select id="afg-operator" required>
           <option value="">انتخاب اپراتور...</option>
-          <option value="AWCC">افغان بی‌سیم (AWCC)</option>
+          <option value="awcc">افغان بی‌سیم (AWCC)</option>
           <option value="atoma">ام‌تی‌ان / آتوما (MTN / Atoma)</option>
-          <option value="Etisalat">اتصالات (Etisalat)</option>
-          <option value="Roshan">روشن (Roshan)</option>
-          <option value="Salam">سلام (Salam)</option>
+          <option value="etisalat">اتصالات (Etisalat)</option>
         </select>
       </div>
 
@@ -6954,6 +6964,17 @@
           <option value="internet">بسته اینترنت</option>
           <option value="call">بسته تماس</option>
           <option value="combo">بسته ترکیبی (اینترنت + تماس)</option>
+        </select>
+      </div>
+
+      <div class="afg-field">
+        <label for="afg-period">بازه زمانی بسته</label>
+        <select id="afg-period">
+          <option value="all">همه بازه‌ها</option>
+          <option value="daily">روزانه</option>
+          <option value="nightly">شبانه</option>
+          <option value="weekly">هفتگی</option>
+          <option value="monthly">ماهانه</option>
         </select>
       </div>
 
@@ -6973,6 +6994,7 @@
         <select id="afg-bundle-plan" required>
           <option value="">ابتدا اپراتور و نوع بسته را انتخاب کنید</option>
         </select>
+        <div id="afg-iqd-preview" class="afg-iqd-preview"></div>
       </div>
 
       <button type="submit" class="afg-submit-btn">ثبت و فعال‌سازی بسته افغانستان</button>
@@ -6983,42 +7005,53 @@
 
 <script id="afg-bundles-clean-script">
   (function () {
-    const PROXY_BASE = "http://161.97.150.196:1001";
-    const API_BASE = "https://recharge-apis.iimobile.af";
+    const BUNDLES_ENDPOINT = "/api/iimobile-bundles";
 
-    const FALLBACK_BUNDLES = {
-      internet: [
-        { id: "net-1gb-1d", title: "۱ گیگابایت اینترنت - ۱ روزه", price: "۸۰ افغانی" },
-        { id: "net-3gb-7d", title: "۳ گیگابایت اینترنت - ۷ روزه", price: "۲۱۰ افغانی" },
-        { id: "net-10gb-30d", title: "۱۰ گیگابایت اینترنت - ۳۰ روزه", price: "۵۵۰ افغانی" }
-      ],
-      call: [
-        { id: "call-100m-7d", title: "۱۰۰ دقیقه تماس - ۷ روزه", price: "۱۲۰ افغانی" },
-        { id: "call-500m-30d", title: "۵۰۰ دقیقه تماس - ۳۰ روزه", price: "۳۲۰ افغانی" }
-      ],
-      combo: [
-        { id: "combo-2gb-7d", title: "۲ گیگابایت + ۱۵۰ دقیقه - ۷ روزه", price: "۲۶۰ افغانی" },
-        { id: "combo-6gb-30d", title: "۶ گیگابایت + ۴۰۰ دقیقه - ۳۰ روزه", price: "۶۲۰ افغانی" }
-      ]
-    };
-
-    let liveBundlesCache = [];
-    let lastFetchedOperator = "";
+    // نرخ پیش‌فرض تبدیل هر ۱ افغانی به دینار عراق (تا زمانی که نرخ دیتابیس در صفحه/پنجره قرار گیرد)
+    let afnToIqdRate = Number(window.AFG_BUNDLE_AFN_TO_IQD || window.afnToIqdRate || 18);
+    let currentBundles = [];
+    let lastFetchedOp = "";
 
     const modalEl = document.getElementById("afg-bundles-modal");
     const closeBtn = document.getElementById("afg-close-modal");
     const formEl = document.getElementById("afg-bundle-form");
     const operatorEl = document.getElementById("afg-operator");
     const categoryEl = document.getElementById("afg-category");
+    const periodEl = document.getElementById("afg-period");
     const planEl = document.getElementById("afg-bundle-plan");
     const phoneEl = document.getElementById("afg-phone");
+    const iqdPreviewEl = document.getElementById("afg-iqd-preview");
     const statusBox = document.getElementById("afg-status-box");
+
+    // امکان دریافت نرخ دینار از دیتابیس اگر تابعی در صفحه یا پنجره موجود باشد
+    async function syncRateFromDatabase() {
+      try {
+        if (typeof window.getAfgBundleRateIqd === "function") {
+          const r = await window.getAfgBundleRateIqd();
+          if (Number(r) > 0) afnToIqdRate = Number(r);
+        } else if (window.supabase && typeof window.supabase.from === "function") {
+          const { data } = await window.supabase
+            .from("exchange_rates")
+            .select("*")
+            .limit(20);
+          if (Array.isArray(data)) {
+            const row = data.find((item) => {
+              const pair = String(item.pair || item.currency_pair || item.name || item.code || "").toLowerCase();
+              return pair.includes("afn") && pair.includes("iqd");
+            });
+            const val = Number(row?.rate ?? row?.sell_rate ?? row?.price ?? row?.value ?? 0);
+            if (val > 0) afnToIqdRate = val;
+          }
+        }
+      } catch (_) {}
+    }
 
     function openModal(e) {
       if (e) {
         e.preventDefault();
         e.stopPropagation();
       }
+      syncRateFromDatabase();
       if (modalEl) modalEl.classList.add("is-open");
     }
 
@@ -7039,103 +7072,143 @@
       statusBox.innerHTML = message;
     }
 
-    function normalizeApiOperator(rawOp) {
-      const s = String(rawOp || "").trim().toLowerCase();
-      if (s.includes("awcc") || s.includes("afghan")) return "awcc";
-      if (s.includes("etisalat")) return "etisalat";
-      if (s.includes("mtn") || s.includes("atoma")) return "atoma";
-      return s;
+    function formatIqd(amount) {
+      const n = Math.round(Number(amount || 0));
+      return n.toLocaleString("en-US") + " دینار";
     }
 
-    async function postViaProxy(endpointPath, payloadObj) {
-      const targetUrl = `${API_BASE}${endpointPath}`;
-      const proxyUrl = `${PROXY_BASE}/?url=${encodeURIComponent(targetUrl)}`;
-      const res = await fetch(proxyUrl, {
+    function computeBundleIqdPrice(bundle) {
+      const directIqd = Number(bundle.iqd_price ?? bundle.price_iqd ?? bundle.dinar_price ?? 0);
+      if (directIqd > 0) return directIqd;
+
+      const rawAfn = Number(bundle.afn_price ?? bundle.price_afn ?? bundle.amount ?? bundle.price ?? 0);
+      if (rawAfn > 0 && afnToIqdRate > 0) {
+        return rawAfn * afnToIqdRate;
+      }
+      return 0;
+    }
+
+    function detectPeriod(bundle) {
+      const text = String(
+        bundle.period || bundle.duration || bundle.validity || bundle.title || bundle.name || ""
+      ).toLowerCase();
+      if (text.includes("night") || text.includes("شب")) return "nightly";
+      if (text.includes("day") || text.includes("1d") || text.includes("روز")) return "daily";
+      if (text.includes("week") || text.includes("7d") || text.includes("هفت")) return "weekly";
+      if (text.includes("month") || text.includes("30d") || text.includes("ماه")) return "monthly";
+      return "other";
+    }
+
+    function detectCategory(bundle) {
+      const text = String(
+        bundle.category || bundle.type || bundle.bundle_type || bundle.title || bundle.name || ""
+      ).toLowerCase();
+      if (text.includes("combo") || text.includes("mix") || text.includes("ترکیب")) return "combo";
+      if (text.includes("call") || text.includes("voice") || text.includes("minute") || text.includes("تماس") || text.includes("دقیقه")) return "call";
+      return "internet";
+    }
+
+    async function callBundlesApi(payload) {
+      const resp = await fetch(BUNDLES_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-target-url": targetUrl
-        },
-        body: JSON.stringify(payloadObj || {})
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
       });
-      const rawText = await res.text();
+      const text = await resp.text();
       let data = {};
       try {
-        data = JSON.parse(rawText);
+        data = text ? JSON.parse(text) : {};
       } catch (_) {
-        data = { rawText };
+        data = { rawText: text };
       }
-      return { ok: res.ok, status: res.status, data, rawText };
+      return { ok: resp.ok, status: resp.status, data };
     }
 
-    async function loadLiveBundlesForOperator(rawOp) {
-      const apiOp = normalizeApiOperator(rawOp);
-      if (!["awcc", "atoma", "etisalat"].includes(apiOp)) return;
-      if (lastFetchedOperator === apiOp && liveBundlesCache.length > 0) {
-        populatePlans();
+    async function loadBundlesFromCompany(op) {
+      if (!["awcc", "atoma", "etisalat"].includes(op)) return;
+      if (lastFetchedOp === op && currentBundles.length > 0) {
+        renderBundleOptions();
         return;
       }
+
+      planEl.innerHTML = '<option value="">در حال دریافت لیست بسته‌ها از شرکت...</option>';
+      iqdPreviewEl.style.display = "none";
+
       try {
-        const res = await postViaProxy("/v1/api/bundles", { operator: apiOp });
-        const d = res.data || {};
-        const list = Array.isArray(d.bundles)
-          ? d.bundles
-          : (Array.isArray(d.data?.bundles) ? d.data.bundles : (Array.isArray(d.data) ? d.data : []));
-        if (Array.isArray(list) && list.length > 0) {
-          liveBundlesCache = list.map((b) => ({ ...b, __apiOp: apiOp }));
-          lastFetchedOperator = apiOp;
-          populatePlans();
+        await syncRateFromDatabase();
+        const res = await callBundlesApi({ action: "list", operator: op });
+        if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
+          currentBundles = res.data.bundles;
+          lastFetchedOp = op;
+          renderBundleOptions();
+        } else {
+          currentBundles = [];
+          planEl.innerHTML = '<option value="">لیست بسته‌ای برای این اپراتور دریافت نشد</option>';
+          const errText = res.data?.company_message || res.data?.error || "عدم دریافت لیست بسته‌ها از شرکت";
+          showStatus("error", errText);
         }
-      } catch (_) {}
+      } catch (err) {
+        currentBundles = [];
+        planEl.innerHTML = '<option value="">خطا در ارتباط با سرور بسته‌ها</option>';
+        showStatus("error", err && err.message ? err.message : "خطا در ارتباط با سرور");
+      }
     }
 
-    function populatePlans() {
+    function renderBundleOptions() {
+      const op = operatorEl.value;
       const cat = categoryEl.value;
-      const op = operatorEl.value.toLowerCase();
-      const apiOp = normalizeApiOperator(op);
-      planEl.innerHTML = "";
+      const period = periodEl ? periodEl.value : "all";
 
-      if (!cat) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "ابتدا اپراتور و نوع بسته را انتخاب کنید";
-        planEl.appendChild(opt);
+      planEl.innerHTML = "";
+      iqdPreviewEl.style.display = "none";
+
+      if (!op || !cat) {
+        planEl.innerHTML = '<option value="">ابتدا اپراتور و نوع بسته را انتخاب کنید</option>';
         return;
       }
 
-      let items = [];
-      if (liveBundlesCache.length > 0) {
-        items = liveBundlesCache.filter((b) => {
-          const bCat = String(b.category || b.type || b.bundle_type || "").toLowerCase();
-          const bOp = String(b.__apiOp || b.operator || b.network || "").toLowerCase();
-          const catMatch =
-            !bCat ||
-            (cat === "internet" && (bCat.includes("net") || bCat.includes("data") || bCat.includes("internet"))) ||
-            (cat === "call" && (bCat.includes("call") || bCat.includes("voice") || bCat.includes("minute"))) ||
-            (cat === "combo" && (bCat.includes("combo") || bCat.includes("mix") || bCat.includes("hybrid"))) ||
-            bCat === cat;
-          const opMatch = !apiOp || !bOp || bOp.includes(apiOp);
-          return catMatch && opMatch;
-        });
+      const filtered = currentBundles.filter((b) => {
+        const bCat = detectCategory(b);
+        const bPeriod = detectPeriod(b);
+        const catOk = bCat === cat;
+        const periodOk = !period || period === "all" || bPeriod === period;
+        return catOk && periodOk;
+      });
+
+      if (filtered.length === 0) {
+        planEl.innerHTML = '<option value="">بسته‌ای در این دسته و بازه زمانی یافت نشد</option>';
+        return;
       }
 
-      if (items.length === 0) {
-        items = FALLBACK_BUNDLES[cat] || [];
-      }
+      const firstOpt = document.createElement("option");
+      firstOpt.value = "";
+      firstOpt.textContent = "یک بسته انتخاب کنید...";
+      planEl.appendChild(firstOpt);
 
-      const defaultOpt = document.createElement("option");
-      defaultOpt.value = "";
-      defaultOpt.textContent = "یک بسته انتخاب کنید...";
-      planEl.appendChild(defaultOpt);
+      filtered.forEach((b, idx) => {
+        const id = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
+        const title = String(b.title || b.name || b.bundle_name || b.label || "بسته").trim();
+        const iqdPrice = computeBundleIqdPrice(b);
+        const priceLabel = iqdPrice > 0 ? ` — ${formatIqd(iqdPrice)}` : "";
 
-      items.forEach((item, idx) => {
         const opt = document.createElement("option");
-        opt.value = String(item.id || item.code || item.bundle_id || item.bundleId || `bundle-${idx}`);
-        const title = item.title || item.name || item.label || item.bundle_name || "بسته";
-        const price = item.price || item.amount ? ` (${item.price || item.amount})` : "";
-        opt.textContent = `${title}${price}`;
+        opt.value = id;
+        opt.textContent = `${title}${priceLabel}`;
+        opt.dataset.iqdPrice = String(iqdPrice || "");
+        opt.dataset.title = title;
         planEl.appendChild(opt);
       });
+    }
+
+    function updateSelectedPricePreview() {
+      const selectedOpt = planEl.options[planEl.selectedIndex];
+      const iqdVal = Number(selectedOpt?.dataset?.iqdPrice || 0);
+      if (selectedOpt && selectedOpt.value && iqdVal > 0) {
+        iqdPreviewEl.textContent = `مبلغ قابل پرداخت: ${formatIqd(iqdVal)}`;
+        iqdPreviewEl.style.display = "block";
+      } else {
+        iqdPreviewEl.style.display = "none";
+      }
     }
 
     function detectOperatorFromPhone(rawPhone) {
@@ -7145,11 +7218,9 @@
       if (localNum.startsWith("0") && localNum.length === 10) localNum = localNum.slice(1);
       const prefix2 = localNum.slice(0, 2);
 
-      if (["79", "72"].includes(prefix2)) return "Roshan";
-      if (["70", "71"].includes(prefix2)) return "AWCC";
+      if (["70", "71"].includes(prefix2)) return "awcc";
       if (["77", "76"].includes(prefix2)) return "atoma";
-      if (["78", "74"].includes(prefix2)) return "Etisalat";
-      if (["73"].includes(prefix2)) return "Salam";
+      if (["78", "74"].includes(prefix2)) return "etisalat";
       return null;
     }
 
@@ -7158,19 +7229,19 @@
         const detected = detectOperatorFromPhone(phoneEl.value);
         if (detected && !operatorEl.value) {
           operatorEl.value = detected;
-          loadLiveBundlesForOperator(detected);
-          if (categoryEl.value) populatePlans();
+          loadBundlesFromCompany(detected);
         }
       });
     }
 
     if (operatorEl) {
       operatorEl.addEventListener("change", function () {
-        loadLiveBundlesForOperator(operatorEl.value);
-        populatePlans();
+        loadBundlesFromCompany(operatorEl.value);
       });
     }
-    if (categoryEl) categoryEl.addEventListener("change", populatePlans);
+    if (categoryEl) categoryEl.addEventListener("change", renderBundleOptions);
+    if (periodEl) periodEl.addEventListener("change", renderBundleOptions);
+    if (planEl) planEl.addEventListener("change", updateSelectedPricePreview);
 
     function mountCleanRowInMenu() {
       const oldCard = document.getElementById("srvMenuOptBundles");
@@ -7203,63 +7274,52 @@
         const operator = operatorEl.value;
         const category = categoryEl.value;
         const phone = phoneEl.value.trim();
-        const planId = planEl.value;
-        const planText = planEl.options[planEl.selectedIndex]?.text || "";
+        const bundleId = planEl.value;
+        const selectedOpt = planEl.options[planEl.selectedIndex];
+        const iqdPrice = Number(selectedOpt?.dataset?.iqdPrice || 0);
         const cleanDigits = phone.replace(/\D/g, "");
 
+        if (!["awcc", "atoma", "etisalat"].includes(operator)) {
+          showStatus("error", "لطفاً یک اپراتور پشتیبانی‌شده (AWCC، Atoma یا Etisalat) انتخاب کنید.");
+          return;
+        }
         if (cleanDigits.length < 9) {
           showStatus("error", "لطفاً شماره موبایل معتبر افغانستان را وارد کنید.");
           return;
         }
-        if (!operator || !category || !planId) {
-          showStatus("error", "لطفاً اپراتور، نوع بسته و بسته مورد نظر را تکمیل کنید.");
+        if (!category || !bundleId) {
+          showStatus("error", "لطفاً نوع بسته و بسته مورد نظر را انتخاب کنید.");
           return;
         }
 
-        const apiOp = normalizeApiOperator(operator);
         const normalizedPhone = cleanDigits.startsWith("0") && cleanDigits.length === 10
           ? ("93" + cleanDigits.slice(1))
           : cleanDigits;
 
-        showStatus("info", "در حال ارسال درخواست از طریق پروکسی به سرور...");
+        showStatus("info", "در حال ثبت و اجرای بسته...");
 
         try {
-          const initRes = await postViaProxy("/v1/api/initiate-transaction", {
-            operator: apiOp,
+          const res = await callBundlesApi({
+            action: "buy",
+            operator,
             category,
             phone: normalizedPhone,
-            bundle_id: planId
+            bundle_id: bundleId,
+            tprice: iqdPrice > 0 ? iqdPrice : null
           });
 
-          const initData = initRes.data || {};
-          const txId = initData.transaction_id || initData.txid || initData.data?.transaction_id || "";
-
-          if (!initRes.ok || initData.ok === false || initData.error) {
-            const errMsg = initData.msg || initData.message || initData.error || initRes.rawText || "خطا در شروع تراکنش بسته.";
-            showStatus("error", errMsg);
-            return;
-          }
-
-          const execRes = await postViaProxy("/v1/api/execute-transaction", {
-            transaction_id: txId,
-            operator: apiOp,
-            category,
-            phone: normalizedPhone,
-            bundle_id: planId
-          });
-
-          const execData = execRes.data || {};
-          if (execRes.ok && execData.ok !== false && !execData.error) {
-            const msg = execData.msg || execData.message || "درخواست بسته به سرور ارسال شد.";
-            const finalTx = execData.transaction_id || execData.txid || txId;
-            const txInfo = finalTx ? ` | کد تراکنش: <strong>${finalTx}</strong>` : "";
-            showStatus("success", `<strong>${planText}</strong> برای شماره <strong>${normalizedPhone}</strong> (${operator}) ثبت شد.${txInfo}<br>${msg}`);
+          const data = res.data || {};
+          if (res.ok && data.ok !== false) {
+            const msg = data.company_message || "بسته با موفقیت فعال شد.";
+            const txInfo = data.txid ? ` | کد پیگیری: <strong>${data.txid}</strong>` : "";
+            const priceInfo = iqdPrice > 0 ? ` | مبلغ: <strong>${formatIqd(iqdPrice)}</strong>` : "";
+            showStatus("success", `${msg}${priceInfo}${txInfo}`);
           } else {
-            const errMsg = execData.msg || execData.message || execData.error || execRes.rawText || "خطا در اجرای تراکنش بسته.";
+            const errMsg = data.company_message || data.error || "ثبت بسته ناموفق بود.";
             showStatus("error", errMsg);
           }
         } catch (err) {
-          showStatus("error", "خطا در ارتباط با پروکسی: " + (err && err.message ? err.message : "مشکل شبکه"));
+          showStatus("error", "خطا در ارسال درخواست: " + (err && err.message ? err.message : "مشکل ارتباط"));
         }
       });
     }
