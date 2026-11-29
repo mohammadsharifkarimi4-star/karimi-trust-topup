@@ -1,10 +1,12 @@
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   if (req.method !== 'POST') {
     return res.status(405).json({
       ok: false,
-      error: 'Method not allowed. Use POST.'
+      stage: 'validation',
+      error: 'متد درخواست مجاز نیست (فقط POST پشتیبانی می‌شود).'
     });
   }
 
@@ -25,51 +27,63 @@ export default async function handler(req, res) {
       });
     }
 
-    const proxyBaseUrl = (
+    const proxyBase = String(
+      process.env.PROXY_BASE_URL ||
       process.env.IIMOBILE_PROXY_URL ||
       process.env.PROXY_URL ||
+      'http://161.97.150.196:1001'
+    )
+      .trim()
+      .replace(/\/+$/, '');
+
+    const rawApiBase = String(
+      process.env.IIMOBILE_API_BASE ||
       process.env.IIMOBILE_API_BASE_URL ||
       process.env.PROVIDER_API_BASE_URL ||
-      ''
-    ).trim().replace(/\/+$/, '');
+      'https://recharge-apis.iimobile.af/v1/apis'
+    )
+      .trim()
+      .replace(/\/+$/, '');
 
-    const providerToken = (
+    const apiBase = rawApiBase.endsWith('/v1/apis') ? rawApiBase : `${rawApiBase}/v1/apis`;
+
+    const envToken = String(
+      process.env.IIMOBILE_JWT_TOKEN ||
+      process.env.IIMOBILE_TOKEN ||
+      process.env.IIMOBILE_API_KEY ||
       process.env.IIMOBILE_API_TOKEN ||
       process.env.PROVIDER_API_TOKEN ||
       ''
-    ).trim();
+    )
+      .trim()
+      .replace(/^Bearer\s+/i, '')
+      .trim();
 
-    if (!proxyBaseUrl) {
-      return res.status(500).json({
-        ok: false,
-        stage: 'proxy_config',
-        error: 'Proxy / provider URL is not configured in Vercel environment variables.'
-      });
-    }
+    const reqAuth = String(req.headers?.authorization || '').trim();
+    const rawReqAuth = reqAuth.replace(/^Bearer\s+/i, '').trim();
+    const authHeaderValue = rawReqAuth || envToken;
 
-    const sendThroughProxy = async (suffix, payloadObj) => {
-      const hasV1Apis = /\/v1\/apis$/i.test(proxyBaseUrl);
-      const targetUrl = hasV1Apis
-        ? `${proxyBaseUrl}${suffix}`
-        : `${proxyBaseUrl}/v1/apis${suffix}`;
-
-      const finalUrl = `${proxyBaseUrl}/?url=${encodeURIComponent(targetUrl)}`;
+    const sendThroughProxy = async (endpointPath, payloadObj) => {
+      const cleanPath = `/${String(endpointPath).replace(/^\/+/, '')}`;
+      const targetUrl = `${apiBase}${cleanPath}`;
+      const finalUrl = `${proxyBase}/?url=${encodeURIComponent(targetUrl)}`;
 
       const headers = {
         'Content-Type': 'application/json',
         'x-target-url': targetUrl
       };
 
-      if (providerToken) {
-        headers['Authorization'] = providerToken.startsWith('Bearer ')
-          ? providerToken
-          : `Bearer ${providerToken}`;
+      if (authHeaderValue) {
+        headers['Authorization'] = authHeaderValue.startsWith('Bearer ')
+          ? authHeaderValue
+          : `Bearer ${authHeaderValue}`;
       }
 
       const r = await fetch(finalUrl, {
         method: 'POST',
         headers,
-        body: JSON.stringify(payloadObj)
+        body: JSON.stringify(payloadObj),
+        signal: AbortSignal.timeout(15000)
       });
 
       const rawText = await r.text();
@@ -80,7 +94,7 @@ export default async function handler(req, res) {
         parsed = { rawText };
       }
 
-      return { ok: r.ok, status: r.status, rawText, data: parsed };
+      return { ok: r.ok, status: r.status, rawText, data: parsed, targetUrl };
     };
 
     if (action === 'list') {
@@ -97,6 +111,7 @@ export default async function handler(req, res) {
           ok: false,
           stage: 'bundles_list',
           company_message: listData.msg || listData.message || listData.error || listRes.rawText || 'Failed to load bundles',
+          targetUrl: listRes.targetUrl,
           raw: listData
         });
       }
@@ -105,6 +120,7 @@ export default async function handler(req, res) {
         ok: true,
         operator,
         bundles,
+        targetUrl: listRes.targetUrl,
         raw: listData
       });
     }
@@ -149,7 +165,9 @@ export default async function handler(req, res) {
 
       const execPayload = { operator };
       if (txId) {
-        execPayload.txnid = Number.isNaN(Number(txId)) ? txId : Number(txId);
+        execPayload.txnid = /^\d+$/.test(txId) && Number(txId) <= Number.MAX_SAFE_INTEGER
+          ? Number(txId)
+          : txId;
       }
 
       const execRes = await sendThroughProxy('/v1/api/execute-transaction', execPayload);
@@ -189,10 +207,15 @@ export default async function handler(req, res) {
       error: 'Unsupported action. Use list or buy.'
     });
   } catch (err) {
-    return res.status(500).json({
+    const isTimeout = err && (err.name === 'TimeoutError' || err.name === 'AbortError');
+    const msg = isTimeout
+      ? 'پاسخ‌گویی پروکسی یا سرویس مقصد زمان‌بر شد (تایم‌اوت).'
+      : (err && err.message ? err.message : 'Unexpected server error');
+
+    return res.status(isTimeout ? 504 : 500).json({
       ok: false,
-      stage: 'server_exception',
-      error: err && err.message ? err.message : 'Unexpected server error'
+      stage: isTimeout ? 'transport' : 'server_exception',
+      error: msg
     });
   }
 }
