@@ -6934,7 +6934,7 @@
 
   .afg-bundle-list {
     flex: 1;
-    min-height: 170px;
+    min-height: 185px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -6999,15 +6999,16 @@
 
   .afg-submit-btn {
     width: 100%;
-    padding: 11px 12px;
+    padding: 11px 14px;
     border: none;
     border-radius: 12px;
     background: linear-gradient(135deg, #059669 0%, #047857 100%);
     color: #ffffff;
-    font-size: 0.8rem;
+    font-size: 0.86rem;
     font-weight: 900;
     cursor: pointer;
-    line-height: 1.45;
+    line-height: 1.4;
+    white-space: nowrap;
   }
 
   .afg-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -7037,7 +7038,7 @@
     border-radius: 16px;
     padding: 12px;
     margin-bottom: 10px;
-    max-height: 60vh;
+    max-height: 55vh;
     overflow-y: auto;
     flex-shrink: 0;
   }
@@ -7055,9 +7056,7 @@
     color: #0f172a;
   }
 
-  .afg-login-field {
-    margin-bottom: 8px;
-  }
+  .afg-login-field { margin-bottom: 8px; }
 
   .afg-login-field label {
     display: block;
@@ -7224,7 +7223,7 @@
       </div>
 
       <div class="afg-footer-box">
-        <button type="submit" id="afg-submit-btn" class="afg-submit-btn">ارسال فعال‌سازی بسته‌های اینترنت و تماس برای شبکه‌های افغانستان</button>
+        <button type="submit" id="afg-submit-btn" class="afg-submit-btn">ارسال و فعال‌سازی بسته</button>
         <div id="afg-status-box" class="afg-msg" role="status"></div>
       </div>
     </form>
@@ -7234,6 +7233,7 @@
 <script id="afg-bundles-clean-script">
   (function () {
     const BUNDLES_ENDPOINT = "/api/iimobile-bundles";
+    const CONFIG_ENDPOINT = "/api/config";
     const HIDDEN_BUNDLES_STORAGE_KEY = "karimi_hidden_afg_bundles_v1";
 
     let bundleRateIqd = 0;
@@ -7243,6 +7243,7 @@
     let reopenIfAuthCanceled = false;
     let secretTapCount = 0;
     let secretTapTimer = null;
+    let cachedSupabaseConfig = null;
 
     const modalEl = document.getElementById("afg-bundles-modal");
     const closeBtn = document.getElementById("afg-close-modal");
@@ -7276,6 +7277,113 @@
       return Number.isFinite(num) ? num : NaN;
     }
 
+    async function getSupabaseCredentials() {
+      if (cachedSupabaseConfig && cachedSupabaseConfig.url && cachedSupabaseConfig.key) {
+        return cachedSupabaseConfig;
+      }
+      if (window.SUPABASE_URL && window.SUPABASE_ANON_KEY) {
+        cachedSupabaseConfig = { url: window.SUPABASE_URL, key: window.SUPABASE_ANON_KEY };
+        return cachedSupabaseConfig;
+      }
+      try {
+        const resp = await fetch(CONFIG_ENDPOINT, { cache: "no-store" });
+        if (resp.ok) {
+          const cfg = await resp.json();
+          if (cfg && cfg.supabaseUrl && cfg.supabaseKey) {
+            cachedSupabaseConfig = {
+              url: String(cfg.supabaseUrl).replace(/\/+$/, ""),
+              key: String(cfg.supabaseKey)
+            };
+            return cachedSupabaseConfig;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchMasterOwnerFromDb() {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from("owner_settings")
+          .select("id, email, pin")
+          .eq("id", "master_owner")
+          .maybeSingle();
+        if (error) throw error;
+        if (data) return data;
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) throw new Error("تنظیمات اتصال دیتابیس یافت نشد.");
+
+      const url = `${creds.url}/rest/v1/owner_settings?id=eq.master_owner&select=id,email,pin&limit=1`;
+      const resp = await fetch(url, {
+        headers: {
+          apikey: creds.key,
+          Authorization: `Bearer ${creds.key}`
+        }
+      });
+      if (!resp.ok) throw new Error("خطا در خواندن اطلاعات مالک از دیتابیس.");
+      const rows = await resp.json();
+      return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+    }
+
+    async function fetchBundlesRateFromDb() {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from("app_settings")
+          .select("*")
+          .limit(1)
+          .maybeSingle();
+        if (!error && data) {
+          const r = parseNum(data.Bundles_afn_to_iqd_rate ?? data.bundles_afn_to_iqd_rate);
+          if (Number.isFinite(r) && r > 0) return r;
+        }
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return 0;
+
+      const url = `${creds.url}/rest/v1/app_settings?select=*&limit=1`;
+      const resp = await fetch(url, {
+        headers: {
+          apikey: creds.key,
+          Authorization: `Bearer ${creds.key}`
+        }
+      });
+      if (!resp.ok) return 0;
+      const rows = await resp.json();
+      const row = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+      if (!row) return 0;
+      const r = parseNum(row.Bundles_afn_to_iqd_rate ?? row.bundles_afn_to_iqd_rate);
+      return (Number.isFinite(r) && r > 0) ? r : 0;
+    }
+
+    async function saveBundlesRateToDb(newRate) {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        const { error } = await supabaseClient
+          .from("app_settings")
+          .update({ Bundles_afn_to_iqd_rate: newRate })
+          .not("id", "is", null);
+        if (!error) return;
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) throw new Error("تنظیمات اتصال دیتابیس یافت نشد.");
+
+      const url = `${creds.url}/rest/v1/app_settings?id=not.is.null`;
+      const resp = await fetch(url, {
+        method: "PATCH",
+        headers: {
+          apikey: creds.key,
+          Authorization: `Bearer ${creds.key}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ Bundles_afn_to_iqd_rate: newRate })
+      });
+      if (!resp.ok) throw new Error("خطا در ذخیره نرخ در دیتابیس.");
+    }
+
     function readStrictBundlesRateFromState() {
       const st = (typeof appSettingsState !== "undefined" && appSettingsState) ? appSettingsState : {};
       const candidates = [
@@ -7295,7 +7403,20 @@
         if (typeof fetchAppSettingsFromSupabase === "function") await fetchAppSettingsFromSupabase();
       } catch (_) {}
 
-      bundleRateIqd = readStrictBundlesRateFromState();
+      let rate = readStrictBundlesRateFromState();
+      if (!rate) {
+        try {
+          rate = await fetchBundlesRateFromDb();
+        } catch (_) {}
+      }
+
+      if (rate > 0) {
+        bundleRateIqd = rate;
+        if (typeof appSettingsState === "object" && appSettingsState) {
+          appSettingsState.Bundles_afn_to_iqd_rate = rate;
+        }
+      }
+
       if (adminRateInput && bundleRateIqd > 0) {
         adminRateInput.value = String(bundleRateIqd);
       }
@@ -7378,7 +7499,6 @@
       });
     }
 
-    // باز کردن فرم ورود مالک با ۳ ضربه سریع روی عنوان
     if (secretTriggerEl) {
       secretTriggerEl.addEventListener("click", function () {
         secretTapCount += 1;
@@ -7407,7 +7527,6 @@
       });
     }
 
-    // بررسی ایمیل و رمز مالک مستقیماً از جدول public.owner_settings
     if (ownerLoginSubmitBtn) {
       ownerLoginSubmitBtn.addEventListener("click", async function () {
         const inputEmail = String(ownerEmailInput ? ownerEmailInput.value : "").trim().toLowerCase();
@@ -7419,20 +7538,8 @@
           return;
         }
 
-        if (typeof supabaseClient === "undefined" || !supabaseClient) {
-          showStatus("error", "اتصال دیتابیس برقرار نیست.");
-          return;
-        }
-
         try {
-          const { data, error } = await supabaseClient
-            .from("owner_settings")
-            .select("id, email, pin")
-            .eq("id", "master_owner")
-            .maybeSingle();
-
-          if (error) throw error;
-
+          const data = await fetchMasterOwnerFromDb();
           const dbEmail = String(data?.email || "").trim().toLowerCase();
           const rawDbPin = String(data?.pin || "").trim();
           const dbPin = typeof toEnglishDigits === "function" ? toEnglishDigits(rawDbPin) : rawDbPin;
@@ -7501,13 +7608,7 @@
           return;
         }
         try {
-          if (typeof supabaseClient !== "undefined" && supabaseClient) {
-            const { error } = await supabaseClient
-              .from("app_settings")
-              .update({ Bundles_afn_to_iqd_rate: newRate })
-              .neq("id", 0);
-            if (error) throw error;
-          }
+          await saveBundlesRateToDb(newRate);
           if (typeof appSettingsState === "object" && appSettingsState) {
             appSettingsState.Bundles_afn_to_iqd_rate = newRate;
             appSettingsState.bundles_afn_to_iqd_rate = newRate;
@@ -7569,7 +7670,6 @@
       return s.replace(/\s{2,}/g, " ").trim() || "بسته";
     }
 
-    // استخراج قیمت افغانی فقط برای محاسبه داخلی در پس‌زمینه
     function extractBundleAfnPrice(bundle) {
       if (!bundle || typeof bundle !== "object") return 0;
       const candidates = [
@@ -7868,7 +7968,6 @@
           if (!balUpd || !balUpd.ok) throw new Error(balUpd?.error || "خطا در کسر موجودی از کیف پول کردیت.");
         }
 
-        // شرح رسمی کاملاً فارسی و بدون ذکر مبلغ یا نرخ افغانی
         const officialDesc =
           `رسید رسمی خرید بسته (${ctx.bundleTitle}) از کیف پول کردیت ${ctx.walletId} — ` +
           `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
