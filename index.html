@@ -6939,10 +6939,10 @@
         <label for="afg-operator">اپراتور افغانستان</label>
         <select id="afg-operator" required>
           <option value="">انتخاب اپراتور...</option>
-          <option value="Roshan">روشن (Roshan)</option>
           <option value="AWCC">افغان بی‌سیم (AWCC)</option>
           <option value="atoma">ام‌تی‌ان / آتوما (MTN / Atoma)</option>
           <option value="Etisalat">اتصالات (Etisalat)</option>
+          <option value="Roshan">روشن (Roshan)</option>
           <option value="Salam">سلام (Salam)</option>
         </select>
       </div>
@@ -6962,7 +6962,7 @@
         <input
           type="tel"
           id="afg-phone"
-          placeholder="0799123456 یا 93799123456+"
+          placeholder="0774249188 یا 93774249188+"
           dir="ltr"
           required
         />
@@ -6983,6 +6983,9 @@
 
 <script id="afg-bundles-clean-script">
   (function () {
+    const PROXY_BASE = "http://161.97.150.196:1001";
+    const API_BASE = "https://recharge-apis.iimobile.af";
+
     const FALLBACK_BUNDLES = {
       internet: [
         { id: "net-1gb-1d", title: "۱ گیگابایت اینترنت - ۱ روزه", price: "۸۰ افغانی" },
@@ -7016,15 +7019,11 @@
         e.preventDefault();
         e.stopPropagation();
       }
-      if (modalEl) {
-        modalEl.classList.add("is-open");
-      }
+      if (modalEl) modalEl.classList.add("is-open");
     }
 
     function closeModal() {
-      if (modalEl) {
-        modalEl.classList.remove("is-open");
-      }
+      if (modalEl) modalEl.classList.remove("is-open");
     }
 
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
@@ -7048,6 +7047,27 @@
       return s;
     }
 
+    async function postViaProxy(endpointPath, payloadObj) {
+      const targetUrl = `${API_BASE}${endpointPath}`;
+      const proxyUrl = `${PROXY_BASE}/?url=${encodeURIComponent(targetUrl)}`;
+      const res = await fetch(proxyUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-target-url": targetUrl
+        },
+        body: JSON.stringify(payloadObj || {})
+      });
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch (_) {
+        data = { rawText };
+      }
+      return { ok: res.ok, status: res.status, data, rawText };
+    }
+
     async function loadLiveBundlesForOperator(rawOp) {
       const apiOp = normalizeApiOperator(rawOp);
       if (!["awcc", "atoma", "etisalat"].includes(apiOp)) return;
@@ -7056,16 +7076,11 @@
         return;
       }
       try {
-        const res = await fetch("/api/iimobile-bundles", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "list", operator: apiOp })
-        });
-        if (!res.ok) return;
-        const data = await res.json().catch(() => ({}));
-        const list = Array.isArray(data.bundles)
-          ? data.bundles
-          : (Array.isArray(data.data?.bundles) ? data.data.bundles : (Array.isArray(data.data) ? data.data : []));
+        const res = await postViaProxy("/v1/api/bundles", { operator: apiOp });
+        const d = res.data || {};
+        const list = Array.isArray(d.bundles)
+          ? d.bundles
+          : (Array.isArray(d.data?.bundles) ? d.data.bundles : (Array.isArray(d.data) ? d.data : []));
         if (Array.isArray(list) && list.length > 0) {
           liveBundlesCache = list.map((b) => ({ ...b, __apiOp: apiOp }));
           lastFetchedOperator = apiOp;
@@ -7206,32 +7221,45 @@
           ? ("93" + cleanDigits.slice(1))
           : cleanDigits;
 
-        showStatus("info", "در حال ثبت و ارسال درخواست فعال‌سازی بسته...");
+        showStatus("info", "در حال ارسال درخواست از طریق پروکسی به سرور...");
 
         try {
-          const res = await fetch("/api/iimobile-bundles", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "buy",
-              operator: apiOp,
-              category,
-              phone: normalizedPhone,
-              bundle_id: planId,
-              bundle_title: planText
-            })
+          const initRes = await postViaProxy("/v1/api/initiate-transaction", {
+            operator: apiOp,
+            category,
+            phone: normalizedPhone,
+            bundle_id: planId
           });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok && data && data.ok !== false) {
-            const msg = data.company_message || data.message || "بسته با موفقیت ثبت و فعال شد.";
-            const txInfo = data.txid ? ` | کد تراکنش: <strong>${data.txid}</strong>` : "";
-            showStatus("success", `<strong>${planText}</strong> برای شماره <strong>${normalizedPhone}</strong> (${operator}) انجام شد.${txInfo}<br>${msg}`);
+
+          const initData = initRes.data || {};
+          const txId = initData.transaction_id || initData.txid || initData.data?.transaction_id || "";
+
+          if (!initRes.ok || initData.ok === false || initData.error) {
+            const errMsg = initData.msg || initData.message || initData.error || initRes.rawText || "خطا در شروع تراکنش بسته.";
+            showStatus("error", errMsg);
+            return;
+          }
+
+          const execRes = await postViaProxy("/v1/api/execute-transaction", {
+            transaction_id: txId,
+            operator: apiOp,
+            category,
+            phone: normalizedPhone,
+            bundle_id: planId
+          });
+
+          const execData = execRes.data || {};
+          if (execRes.ok && execData.ok !== false && !execData.error) {
+            const msg = execData.msg || execData.message || "درخواست بسته به سرور ارسال شد.";
+            const finalTx = execData.transaction_id || execData.txid || txId;
+            const txInfo = finalTx ? ` | کد تراکنش: <strong>${finalTx}</strong>` : "";
+            showStatus("success", `<strong>${planText}</strong> برای شماره <strong>${normalizedPhone}</strong> (${operator}) ثبت شد.${txInfo}<br>${msg}`);
           } else {
-            const errMsg = data.company_message || data.error || data.message || "پاسخ ناموفق از سرور یا شرکت دریافت شد.";
+            const errMsg = execData.msg || execData.message || execData.error || execRes.rawText || "خطا در اجرای تراکنش بسته.";
             showStatus("error", errMsg);
           }
         } catch (err) {
-          showStatus("error", "خطا در ارتباط با سرور: " + (err && err.message ? err.message : "مشکل شبکه"));
+          showStatus("error", "خطا در ارتباط با پروکسی: " + (err && err.message ? err.message : "مشکل شبکه"));
         }
       });
     }
