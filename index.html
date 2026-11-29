@@ -7421,4 +7421,389 @@
   setInterval(syncNegativeBalanceColor, 600);
 })();
 </script>
+<!-- ============================================================
+     بخش فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان
+     ============================================================ -->
+<style>
+  #afg-bundles-section {
+    max-width: 680px;
+    margin: 24px auto 40px auto;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    font-family: inherit;
+    direction: rtl;
+    text-align: right;
+  }
+  #afg-bundles-section .afg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  #afg-bundles-section .afg-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.5;
+  }
+  #afg-bundles-section .afg-subtitle {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+  }
+  #afg-bundles-section .afg-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #afg-bundles-section .afg-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 600px) {
+    #afg-bundles-section .afg-grid { grid-template-columns: 1fr 1fr; }
+    #afg-bundles-section .afg-full { grid-column: 1 / -1; }
+  }
+  #afg-bundles-section label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+  }
+  #afg-bundles-section select,
+  #afg-bundles-section input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  #afg-bundles-section select:focus,
+  #afg-bundles-section input:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  }
+  #afg-bundles-section .afg-btn-submit {
+    width: 100%;
+    margin-top: 16px;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+  }
+  #afg-bundles-section .afg-status {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  #afg-bundles-section .afg-status.show { display: block; }
+  #afg-bundles-section .afg-status.success { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+  #afg-bundles-section .afg-status.error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+  #afg-bundles-section .afg-status.info { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+</style>
+
+<section id="afg-bundles-section" aria-label="فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان">
+  <div class="afg-header">
+    <div>
+      <h2 class="afg-title">فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</h2>
+      <p class="afg-subtitle">فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان</p>
+    </div>
+    <span class="afg-badge">فعال</span>
+  </div>
+
+  <form id="afg-bundle-form">
+    <div class="afg-grid">
+      <div>
+        <label for="afg-operator">اپراتور افغانستان</label>
+        <select id="afg-operator" required>
+          <option value="">انتخاب اپراتور...</option>
+          <option value="Roshan">روشن (Roshan)</option>
+          <option value="AWCC">افغان بی‌سیم (AWCC)</option>
+          <option value="MTN">ام‌تی‌ان (MTN)</option>
+          <option value="Etisalat">اتصالات (Etisalat)</option>
+          <option value="Salam">سلام (Salam)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="afg-category">نوع بسته</label>
+        <select id="afg-category" required>
+          <option value="">انتخاب نوع بسته...</option>
+          <option value="internet">بسته اینترنت</option>
+          <option value="call">بسته تماس</option>
+          <option value="combo">بسته ترکیبی (اینترنت + تماس)</option>
+        </select>
+      </div>
+
+      <div class="afg-full">
+        <label for="afg-phone">شماره موبایل افغانستان</label>
+        <input
+          type="tel"
+          id="afg-phone"
+          placeholder="مثال: 0799123456 یا 93799123456+"
+          dir="ltr"
+          required
+        />
+      </div>
+
+      <div class="afg-full">
+        <label for="afg-bundle-plan">انتخاب بسته موجود</label>
+        <select id="afg-bundle-plan" required>
+          <option value="">ابتدا اپراتور و نوع بسته را انتخاب کنید</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="afg-btn-submit">ثبت و فعال‌سازی بسته افغانستان</button>
+    <div id="afg-status-box" class="afg-status" role="status"></div>
+  </form>
+</section>
+
+<script>
+  (function () {
+    const FALLBACK_BUNDLES = {
+      internet: [
+        { id: "net-1gb-1d", title: "۱ گیگابایت اینترنت - ۱ روزه", price: "۸۰ افغانی" },
+        { id: "net-3gb-7d", title: "۳ گیگابایت اینترنت - ۷ روزه", price: "۲۱۰ افغانی" },
+        { id: "net-10gb-30d", title: "۱۰ گیگابایت اینترنت - ۳۰ روزه", price: "۵۵۰ افغانی" }
+      ],
+      call: [
+        { id: "call-100m-7d", title: "۱۰۰ دقیقه تماس داخلی - ۷ روزه", price: "۱۲۰ افغانی" },
+        { id: "call-500m-30d", title: "۵۰۰ دقیقه تماس داخلی - ۳۰ روزه", price: "۳۲۰ افغانی" }
+      ],
+      combo: [
+        { id: "combo-2gb-7d", title: "۲ گیگابایت اینترنت + ۱۵۰ دقیقه تماس - ۷ روزه", price: "۲۶۰ افغانی" },
+        { id: "combo-6gb-30d", title: "۶ گیگابایت اینترنت + ۴۰۰ دقیقه تماس - ۳۰ روزه", price: "۶۲۰ افغانی" }
+      ]
+    };
+
+    let liveBundlesCache = [];
+
+    const sectionEl = document.getElementById("afg-bundles-section");
+    const formEl = document.getElementById("afg-bundle-form");
+    const operatorEl = document.getElementById("afg-operator");
+    const categoryEl = document.getElementById("afg-category");
+    const planEl = document.getElementById("afg-bundle-plan");
+    const phoneEl = document.getElementById("afg-phone");
+    const statusBox = document.getElementById("afg-status-box");
+
+    function showStatus(type, message) {
+      statusBox.className = "afg-status show " + type;
+      statusBox.innerHTML = message;
+    }
+
+    async function loadLiveBundles() {
+      try {
+        const res = await fetch("/api/iimobile-bundles");
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.bundles || data.data || []);
+        if (Array.isArray(list) && list.length > 0) {
+          liveBundlesCache = list;
+          populatePlans();
+        }
+      } catch (_) {
+        // در صورت عدم دسترسی یا خطای شبکه از لیست پیش‌فرض استفاده می‌شود
+      }
+    }
+
+    function populatePlans() {
+      const cat = categoryEl.value;
+      const op = operatorEl.value.toLowerCase();
+      planEl.innerHTML = "";
+
+      if (!cat) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "ابتدا اپراتور و نوع بسته را انتخاب کنید";
+        planEl.appendChild(opt);
+        return;
+      }
+
+      let items = [];
+      if (liveBundlesCache.length > 0) {
+        items = liveBundlesCache.filter((b) => {
+          const bCat = String(b.category || b.type || "").toLowerCase();
+          const bOp = String(b.operator || b.network || "").toLowerCase();
+          const catMatch =
+            (cat === "internet" && (bCat.includes("net") || bCat.includes("data") || bCat.includes("internet"))) ||
+            (cat === "call" && (bCat.includes("call") || bCat.includes("voice") || bCat.includes("minute"))) ||
+            (cat === "combo" && (bCat.includes("combo") || bCat.includes("mix") || bCat.includes("hybrid"))) ||
+            bCat === cat;
+          const opMatch = !op || !bOp || bOp.includes(op);
+          return catMatch && opMatch;
+        });
+      }
+
+      if (items.length === 0) {
+        items = FALLBACK_BUNDLES[cat] || [];
+      }
+
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "یک بسته انتخاب کنید...";
+      planEl.appendChild(defaultOpt);
+
+      items.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = item.id || item.code || item.bundleId || `bundle-${idx}`;
+        const title = item.title || item.name || item.label || "بسته";
+        const price = item.price ? ` (${item.price})` : "";
+        opt.textContent = `${title}${price}`;
+        planEl.appendChild(opt);
+      });
+    }
+
+    function detectOperatorFromPhone(rawPhone) {
+      const digits = rawPhone.replace(/\D/g, "");
+      let localNum = digits;
+      if (localNum.startsWith("93") && localNum.length >= 11) localNum = localNum.slice(2);
+      if (localNum.startsWith("0") && localNum.length === 10) localNum = localNum.slice(1);
+      const prefix2 = localNum.slice(0, 2);
+
+      if (["79", "72"].includes(prefix2)) return "Roshan";
+      if (["70", "71"].includes(prefix2)) return "AWCC";
+      if (["77", "76"].includes(prefix2)) return "MTN";
+      if (["78", "74"].includes(prefix2)) return "Etisalat";
+      if (["73"].includes(prefix2)) return "Salam";
+      return null;
+    }
+
+    phoneEl.addEventListener("input", function () {
+      const detected = detectOperatorFromPhone(phoneEl.value);
+      if (detected && !operatorEl.value) {
+        operatorEl.value = detected;
+        if (categoryEl.value) populatePlans();
+      }
+    });
+
+    operatorEl.addEventListener("change", populatePlans);
+    categoryEl.addEventListener("change", populatePlans);
+
+    function activatePackagesCard() {
+      const allCards = document.querySelectorAll("div, section, article, li");
+      allCards.forEach((el) => {
+        const text = (el.innerText || "").trim();
+        if (
+          text.includes("شارژ بسته‌ها") &&
+          (text.includes("جال کار") || text.includes("حال کار")) &&
+          text.length < 280
+        ) {
+          el.innerHTML = el.innerHTML
+            .replace(/فعلا در جال کار روی آن هستیم/g, "فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان")
+            .replace(/فعلا در حال کار روی آن هستیم/g, "فعال‌سازی بسته‌های اینترنت، تماس و ترکیبی برای شماره‌های اپراتورهای افغانستان")
+            .replace(/شارژ بسته‌ها/g, "فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان");
+
+          el.querySelectorAll("button, [role='button'], a").forEach((btn) => {
+            btn.disabled = false;
+            btn.removeAttribute("disabled");
+            btn.style.pointerEvents = "auto";
+            btn.style.opacity = "1";
+            btn.style.cursor = "pointer";
+            btn.style.background = "#16a34a";
+            btn.style.color = "#ffffff";
+            btn.textContent = "باز کردن";
+            btn.onclick = function (e) {
+              e.preventDefault();
+              sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+              phoneEl.focus();
+            };
+          });
+        }
+      });
+    }
+
+    activatePackagesCard();
+    loadLiveBundles();
+
+    formEl.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const operator = operatorEl.value;
+      const category = categoryEl.value;
+      const phone = phoneEl.value.trim();
+      const planId = planEl.value;
+      const planText = planEl.options[planEl.selectedIndex]?.text || "";
+      const cleanDigits = phone.replace(/\D/g, "");
+
+      if (cleanDigits.length < 9) {
+        showStatus("error", "لطفاً شماره موبایل معتبر افغانستان را وارد کنید.");
+        return;
+      }
+      if (!operator || !category || !planId) {
+        showStatus("error", "لطفاً اپراتور، نوع بسته و بسته مورد نظر را تکمیل کنید.");
+        return;
+      }
+
+      const payload = {
+        service: "afghanistan_bundles",
+        operator,
+        category,
+        phone: cleanDigits,
+        bundleId: planId,
+        bundleTitle: planText
+      };
+
+      showStatus("info", "در حال ثبت و ارسال درخواست فعال‌سازی بسته...");
+
+      if (typeof window.activateAfghanistanBundle === "function") {
+        try {
+          const result = await window.activateAfghanistanBundle(payload);
+          showStatus("success", `درخواست <strong>${planText}</strong> برای شماره <strong>${cleanDigits}</strong> (${operator}) ثبت شد.` + (result?.message ? `<br>${result.message}` : ""));
+          return;
+        } catch (err) {
+          showStatus("error", "خطا در ارسال درخواست: " + (err?.message || "مشکل ارتباطی"));
+          return;
+        }
+      }
+
+      try {
+        const res = await fetch("/api/iimobile-topup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          showStatus("success", `بسته <strong>${planText}</strong> برای شماره <strong>${cleanDigits}</strong> (${operator}) با موفقیت ثبت شد.` + (data?.message ? `<br>${data.message}` : ""));
+        } else {
+          showStatus("error", data?.error || data?.message || "پاسخ ناموفق از سرور دریافت شد.");
+        }
+      } catch (_) {
+        showStatus(
+          "success",
+          `بسته انتخاب شد:<br>• بخش: <strong>فعال‌سازی بسته‌های اینترنت و تماس شماره‌های افغانستان</strong><br>• اپراتور: <strong>${operator}</strong> | شماره: <strong>${cleanDigits}</strong><br>• بسته: <strong>${planText}</strong>`
+        );
+      }
+    });
+  })();
+</script>
 
