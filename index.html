@@ -6793,6 +6793,69 @@
     white-space: nowrap;
   }
 
+  /* لودینگ تمام‌صفحه اختصاصی و قطعی */
+  #afg-global-blocker-loader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 2147483647;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    direction: rtl;
+    text-align: center;
+    overscroll-behavior: contain;
+  }
+
+  #afg-global-blocker-loader.is-open {
+    display: flex;
+  }
+
+  .afg-loader-card {
+    width: 100%;
+    max-width: 310px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    padding: 20px 16px;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .afg-loader-spinner {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 4px solid #d1fae5;
+    border-top-color: #059669;
+    animation: afgSpin 0.8s linear infinite;
+  }
+
+  @keyframes afgSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .afg-loader-title {
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.45;
+  }
+
+  .afg-loader-sub {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #475569;
+    line-height: 1.5;
+  }
+
   /* مودال اصلی مشتری */
   #afg-bundles-modal {
     position: fixed;
@@ -7045,6 +7108,64 @@
     flex-shrink: 0;
   }
 
+  /* باکس تایید مبلغ نهایی در صورت وجود وام قبلی */
+  .afg-loan-confirm-box {
+    display: none;
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    color: #78350f;
+  }
+
+  .afg-loan-confirm-box.is-open {
+    display: block;
+  }
+
+  .afg-loan-confirm-title {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #92400e;
+    margin-bottom: 4px;
+  }
+
+  .afg-loan-confirm-text {
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.55;
+    color: #451a03;
+    margin-bottom: 8px;
+  }
+
+  .afg-loan-confirm-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .afg-loan-accept-btn {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    background: #059669;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .afg-loan-cancel-btn {
+    border: 1px solid #d97706;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #ffffff;
+    color: #92400e;
+    font-size: 0.75rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
   .afg-footer-box { flex-shrink: 0; }
 
   .afg-submit-btn {
@@ -7287,6 +7408,15 @@
   }
 </style>
 
+<!-- لودینگ تمام‌صفحه اختصاصی و قطعی -->
+<div id="afg-global-blocker-loader" role="alertdialog" aria-modal="true" aria-live="assertive">
+  <div class="afg-loader-card">
+    <div class="afg-loader-spinner"></div>
+    <div id="afg-loader-title" class="afg-loader-title">در حال ارتباط با شرکت مخابراتی...</div>
+    <div id="afg-loader-sub" class="afg-loader-sub">لطفاً صبر کنید، در حال بررسی مبلغ نهایی و وضعیت سیم‌کارت هستیم.</div>
+  </div>
+</div>
+
 <!-- صفحه مدیریت کاملاً مستقل و تمام‌صفحه -->
 <div id="afg-admin-fullscreen" role="dialog" aria-modal="true" aria-label="مدیریت بسته‌ها و نرخ">
   <div class="afg-fs-header">
@@ -7298,7 +7428,6 @@
   </div>
 
   <div class="afg-fs-body">
-    <!-- فرم ورود مالک در صفحه مدیریت -->
     <div id="afg-owner-login-box" class="afg-fs-card">
       <div class="afg-login-field">
         <label for="afg-owner-email">ایمیل مالک</label>
@@ -7311,7 +7440,6 @@
       <button type="button" id="afg-owner-login-submit" class="afg-admin-save-btn" style="width:100%;">تایید و ورود به مدیریت</button>
     </div>
 
-    <!-- پنل اصلی مدیریت پس از ورود مالک -->
     <div id="afg-admin-panel-content" style="display:none;flex-direction:column;gap:10px;flex:1;">
       <div class="afg-fs-card">
         <label style="display:block;font-size:0.74rem;font-weight:800;margin-bottom:6px;">نرخ تبدیل بسته (Bundles_afn_to_iqd_rate):</label>
@@ -7393,7 +7521,7 @@
             autocorrect="off"
             autocapitalize="off"
             spellcheck="false"
-            placeholder="0700000000"
+            placeholder="0770000000"
             dir="ltr"
             required
           />
@@ -7440,6 +7568,16 @@
         </div>
       </div>
 
+      <!-- باکس تایید مبلغ نهایی در صورت وجود وام قبلی روی سیم‌کارت -->
+      <div id="afg-loan-confirm-box" class="afg-loan-confirm-box" role="region" aria-label="تایید مبلغ نهایی با وام">
+        <div class="afg-loan-confirm-title">توجه: قرض‌داری قبلی روی سیم‌کارت</div>
+        <div id="afg-loan-confirm-text" class="afg-loan-confirm-text"></div>
+        <div class="afg-loan-confirm-actions">
+          <button type="button" id="afg-loan-accept-btn" class="afg-loan-accept-btn">تایید و کسر مبلغ نهایی</button>
+          <button type="button" id="afg-loan-cancel-btn" class="afg-loan-cancel-btn">لغو</button>
+        </div>
+      </div>
+
       <div class="afg-footer-box">
         <button type="submit" id="afg-submit-btn" class="afg-submit-btn">ارسال و فعال‌سازی بسته</button>
         <div id="afg-status-box" class="afg-msg" role="status"></div>
@@ -7465,10 +7603,17 @@
     let cachedSupabaseConfig = null;
     let pushedHistoryStep = false;
     let adminAuthenticated = false;
+    let pendingLoanConfirmationCtx = null;
+    let isBusyOperation = false;
+
+    const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
+    const loaderTitleEl = document.getElementById("afg-loader-title");
+    const loaderSubEl = document.getElementById("afg-loader-sub");
 
     const modalEl = document.getElementById("afg-bundles-modal");
     const closeBtn = document.getElementById("afg-close-modal");
     const formEl = document.getElementById("afg-bundle-form");
+    const submitBtn = document.getElementById("afg-submit-btn");
     const phoneEl = document.getElementById("afg-phone");
     const netBadgeEl = document.getElementById("afg-net-badge");
     const operatorEl = document.getElementById("afg-operator");
@@ -7477,6 +7622,11 @@
     const listEl = document.getElementById("afg-bundle-list");
     const statusBox = document.getElementById("afg-status-box");
     const walletBadgeEl = document.getElementById("afg-wallet-balance-badge");
+
+    const loanConfirmBox = document.getElementById("afg-loan-confirm-box");
+    const loanConfirmText = document.getElementById("afg-loan-confirm-text");
+    const loanAcceptBtn = document.getElementById("afg-loan-accept-btn");
+    const loanCancelBtn = document.getElementById("afg-loan-cancel-btn");
 
     // عناصر صفحه مدیریت تمام‌صفحه
     const secretTriggerEl = document.getElementById("afg-secret-admin-trigger");
@@ -7497,11 +7647,48 @@
     const adminBundlesListEl = document.getElementById("afg-admin-bundles-list");
     const fsStatusBox = document.getElementById("afg-fs-status-box");
 
+    function showFullScreenLoader(title, sub) {
+      isBusyOperation = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (loanAcceptBtn) loanAcceptBtn.disabled = true;
+      if (loaderTitleEl) loaderTitleEl.textContent = title || "در حال انجام عملیات...";
+      if (loaderSubEl) loaderSubEl.textContent = sub || "لطفاً تا دریافت پاسخ صبر کنید...";
+      if (blockerLoaderEl) blockerLoaderEl.classList.add("is-open");
+      if (typeof showRealLoading === "function") {
+        try { showRealLoading(title || "در حال انجام عملیات...", sub || "لطفاً صبر کنید..."); } catch (_) {}
+      }
+    }
+
+    function hideFullScreenLoader() {
+      isBusyOperation = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (loanAcceptBtn) loanAcceptBtn.disabled = false;
+      if (blockerLoaderEl) blockerLoaderEl.classList.remove("is-open");
+      if (typeof hideRealLoading === "function") {
+        try { hideRealLoading(); } catch (_) {}
+      }
+    }
+
     function parseNum(val) {
       if (val === null || val === undefined || val === "") return NaN;
       const clean = typeof toEnglishDigits === "function" ? toEnglishDigits(String(val)) : String(val);
       const num = parseFloat(clean.replace(/,/g, ""));
       return Number.isFinite(num) ? num : NaN;
+    }
+
+    function hideLoanConfirmation() {
+      pendingLoanConfirmationCtx = null;
+      if (loanConfirmBox) loanConfirmBox.classList.remove("is-open");
+      if (loanConfirmText) loanConfirmText.innerHTML = "";
+    }
+
+    function showLoanConfirmation(ctx) {
+      pendingLoanConfirmationCtx = ctx;
+      if (!loanConfirmBox || !loanConfirmText) return;
+      loanConfirmText.innerHTML =
+        `این سیم‌کارت (<b>${ctx.phone}</b>) دارای قرض‌داری قبلی از شرکت مخابراتی است و همراه با فعال‌سازی بسته تسویه می‌شود. ` +
+        `مبلغ نهایی این بسته برای شما <b>${formatDinar(ctx.iqdPrice)}</b> تمام می‌شود. آیا تایید می‌کنید؟`;
+      loanConfirmBox.classList.add("is-open");
     }
 
     function clearPhoneInputField() {
@@ -7512,23 +7699,42 @@
         netBadgeEl.textContent = "";
         netBadgeEl.className = "afg-net-badge";
       }
+      hideLoanConfirmation();
     }
 
-    // بستن کامل مودال رمز و بک‌دراپ‌های مزاحم پس از ثبت تراکنش تا رسید مستقیم نمایش داده شود
+    // بستن قطعی و خودکار تمام مودال‌های رمز، اثر انگشت و بک‌دراپ‌های مزاحم
     function forceCloseAuthModalIfOpen() {
+      const explicitIds = [
+        "operationAuthModal",
+        "authModal",
+        "pinAuthModal",
+        "biometricAuthModal",
+        "confirmActionModal"
+      ];
+      explicitIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove("open", "is-open", "show", "active", "in");
+          el.setAttribute("aria-hidden", "true");
+          el.style.display = "none";
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
+          el.style.pointerEvents = "none";
+        }
+      });
+
       const authModals = document.querySelectorAll(
-        "#operationAuthModal, #authModal, #pinAuthModal, .auth-modal, .pin-modal, .modal-backdrop, .swal2-container, [id*='auth'][class*='modal'], [id*='pin'][class*='modal']"
+        ".auth-modal, .pin-modal, .modal-backdrop, .swal2-container, [id*='auth'][class*='modal'], [id*='pin'][class*='modal'], [id*='Auth'][class*='modal']"
       );
       authModals.forEach((m) => {
-        if (m.id === "afg-bundles-modal" || m.id === "afg-admin-fullscreen") return;
-        if (m.matches(".modal-backdrop, .swal2-container") || /auth|pin/i.test(m.id || m.className || "")) {
-          m.classList.remove("open", "is-open", "show", "active", "in");
-          m.setAttribute("aria-hidden", "true");
-          if (m.style) {
-            m.style.display = "none";
-            m.style.opacity = "0";
-            m.style.pointerEvents = "none";
-          }
+        if (m.id === "afg-bundles-modal" || m.id === "afg-admin-fullscreen" || m.id === "afg-global-blocker-loader") return;
+        m.classList.remove("open", "is-open", "show", "active", "in");
+        m.setAttribute("aria-hidden", "true");
+        if (m.style) {
+          m.style.display = "none";
+          m.style.opacity = "0";
+          m.style.visibility = "hidden";
+          m.style.pointerEvents = "none";
         }
       });
       document.body.classList.remove("modal-open");
@@ -7545,12 +7751,14 @@
 
     window.addEventListener("popstate", function () {
       pushedHistoryStep = false;
+      if (isBusyOperation) return;
       if (adminFsEl && adminFsEl.classList.contains("is-open")) {
         closeAdminFullscreen(false);
         return;
       }
       if (selectedBundleData) {
         selectedBundleData = null;
+        hideLoanConfirmation();
         listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
         pushStepToHistory();
         return;
@@ -7845,7 +8053,12 @@
         statusBox.className = "afg-msg";
         statusBox.innerHTML = "";
       }
-      await syncBundleRateAndWallet();
+      showFullScreenLoader("در حال آماده‌سازی بخش بسته‌ها...", "دریافت نرخ و موجودی کیف پول");
+      try {
+        await syncBundleRateAndWallet();
+      } finally {
+        hideFullScreenLoader();
+      }
       if (modalEl) modalEl.classList.add("is-open");
       setTimeout(clearPhoneInputField, 30);
       pushStepToHistory();
@@ -7853,6 +8066,7 @@
     }
 
     function closeModal(cleanupHistory) {
+      hideLoanConfirmation();
       if (modalEl) modalEl.classList.remove("is-open");
       if (cleanupHistory && pushedHistoryStep && window.history && typeof window.history.back === "function") {
         pushedHistoryStep = false;
@@ -7862,6 +8076,7 @@
 
     if (closeBtn) {
       closeBtn.addEventListener("click", function () {
+        if (isBusyOperation) return;
         reopenIfAuthCanceled = false;
         window.__pendingBundlePurchaseCtx = null;
         closeAdminFullscreen(false);
@@ -7871,6 +8086,7 @@
 
     if (modalEl) {
       modalEl.addEventListener("click", function (e) {
+        if (isBusyOperation) return;
         if (e.target === modalEl) {
           reopenIfAuthCanceled = false;
           window.__pendingBundlePurchaseCtx = null;
@@ -7904,6 +8120,7 @@
           return;
         }
 
+        showFullScreenLoader("در حال بررسی دسترسی مالک...", "لطفاً صبر کنید");
         try {
           const data = await fetchMasterOwnerFromDb();
           const dbEmail = String(data?.email || "").trim().toLowerCase();
@@ -7911,6 +8128,7 @@
           const dbPin = typeof toEnglishDigits === "function" ? toEnglishDigits(rawDbPin) : rawDbPin;
 
           if (!dbEmail || !dbPin || inputEmail !== dbEmail || inputPin !== dbPin) {
+            hideFullScreenLoader();
             showFsStatus("error", "ایمیل یا رمز مالک صحیح نیست.");
             return;
           }
@@ -7922,9 +8140,11 @@
             fsOperatorEl.value = operatorEl.value;
           }
           await syncBundleRateAndWallet();
+          hideFullScreenLoader();
           renderAdminDrawerContent();
           showFsStatus("success", "وارد بخش مدیریت تمام‌صفحه شدید.");
         } catch (err) {
+          hideFullScreenLoader();
           showFsStatus("error", err?.message || "خطا در بررسی اطلاعات مالک.");
         }
       });
@@ -8040,6 +8260,7 @@
           showFsStatus("error", "نرخ معتبر وارد کنید.");
           return;
         }
+        showFullScreenLoader("در حال ذخیره نرخ جدید...", "به‌روزرسانی تنظیمات دیتابیس");
         try {
           await saveBundlesRateToDb(newRate);
           if (typeof appSettingsState === "object" && appSettingsState) {
@@ -8048,8 +8269,10 @@
           }
           bundleRateIqd = newRate;
           renderBundleCards();
+          hideFullScreenLoader();
           showFsStatus("success", `نرخ جدید (${newRate} دینار) در دیتابیس ذخیره شد.`);
         } catch (err) {
+          hideFullScreenLoader();
           showFsStatus("error", err?.message || "خطا در ذخیره نرخ.");
         }
       });
@@ -8121,13 +8344,49 @@
       return 0;
     }
 
-    function computeBundleDinarPrice(bundle) {
+    function computeDinarFromAfn(afnAmount) {
       const rate = bundleRateIqd > 0 ? bundleRateIqd : readStrictBundlesRateFromState();
-      const afnPrice = extractBundleAfnPrice(bundle);
-      if (afnPrice > 0 && rate > 0) {
-        return Math.round(afnPrice * rate);
+      const afn = parseNum(afnAmount);
+      if (Number.isFinite(afn) && afn > 0 && rate > 0) {
+        return Math.round(afn * rate);
       }
       return 0;
+    }
+
+    function computeBundleDinarPrice(bundle) {
+      return computeDinarFromAfn(extractBundleAfnPrice(bundle));
+    }
+
+    function extractLoanAndFinalAmount(payloadObj, fallbackAfnPrice, fallbackIqdPrice) {
+      const src = (payloadObj && typeof payloadObj === "object") ? payloadObj : {};
+      const nested = (src.data && typeof src.data === "object") ? src.data : src;
+
+      const rawLoan = parseNum(
+        nested.loan ?? nested.loanAmount ?? nested.loan_amount ?? nested.outstanding_loan ??
+        src.loan ?? src.loanAmount ?? src.loan_amount ?? 0
+      );
+      const loanAfn = Number.isFinite(rawLoan) && rawLoan > 0 ? rawLoan : 0;
+
+      const rawFinal = parseNum(
+        nested.finalAmount ?? nested.final_amount ??
+        src.finalAmount ?? src.final_amount
+      );
+      const finalAfn = Number.isFinite(rawFinal) && rawFinal > 0
+        ? rawFinal
+        : (fallbackAfnPrice + loanAfn);
+
+      const finalIqd = finalAfn > 0
+        ? computeDinarFromAfn(finalAfn)
+        : fallbackIqdPrice;
+
+      const hasLoan = loanAfn > 0 || (finalAfn > 0 && fallbackAfnPrice > 0 && finalAfn > fallbackAfnPrice + 0.001);
+
+      return {
+        hasLoan,
+        loanAfn,
+        finalAfn: finalAfn > 0 ? finalAfn : fallbackAfnPrice,
+        finalIqd: finalIqd > 0 ? finalIqd : fallbackIqdPrice
+      };
     }
 
     function detectPeriod(bundle) {
@@ -8188,6 +8447,7 @@
     async function loadBundlesFromCompany(op) {
       if (!["awcc", "atoma", "etisalat"].includes(op)) return;
       selectedBundleData = null;
+      hideLoanConfirmation();
 
       if (lastFetchedOp === op && currentBundles.length > 0) {
         renderBundleCards();
@@ -8195,6 +8455,7 @@
       }
 
       listEl.innerHTML = '<div style="text-align:center;color:#047857;font-size:0.78rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
+      showFullScreenLoader("در حال دریافت بسته‌های شبکه...", "لطفاً چند لحظه صبر کنید");
 
       try {
         await syncBundleRateAndWallet();
@@ -8213,6 +8474,58 @@
       } catch (_) {
         currentBundles = [];
         listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
+      } finally {
+        hideFullScreenLoader();
+      }
+    }
+
+    async function previewLoanStatusOnSelection(phoneDigits, opCode, bundleObj) {
+      if (!phoneDigits || phoneDigits.length !== 10 || !phoneDigits.startsWith("07")) return;
+      if (!["awcc", "atoma", "etisalat"].includes(opCode)) return;
+      if (!bundleObj || !bundleObj.bundleId) return;
+
+      const normalizedPhone = "93" + phoneDigits.slice(1);
+      showFullScreenLoader("در حال استعلام مبلغ نهایی از شرکت...", "بررسی وضعیت وام و قیمت دقیق بسته");
+
+      try {
+        const res = await callBundlesApi({
+          action: "initiate",
+          operator: opCode,
+          category: categoryEl ? categoryEl.value : "internet",
+          phone: normalizedPhone,
+          bundle_id: bundleObj.bundleId,
+          amount_afn: bundleObj.afnPrice > 0 ? bundleObj.afnPrice : null,
+          rate: bundleRateIqd > 0 ? bundleRateIqd : null,
+          tprice: bundleObj.iqdPrice > 0 ? bundleObj.iqdPrice : null
+        });
+
+        const data = res.data || {};
+        if (res.ok && data.ok !== false && data.success !== false) {
+          const calc = extractLoanAndFinalAmount(data, bundleObj.afnPrice, bundleObj.iqdPrice);
+          selectedBundleData = {
+            ...bundleObj,
+            afnPrice: calc.finalAfn > 0 ? calc.finalAfn : bundleObj.afnPrice,
+            iqdPrice: calc.finalIqd > 0 ? calc.finalIqd : bundleObj.iqdPrice,
+            hasLoan: calc.hasLoan,
+            loanAfn: calc.loanAfn,
+            loanCheckedPhone: phoneDigits
+          };
+
+          if (calc.hasLoan) {
+            showStatus(
+              "info",
+              `توجه: سیم‌کارت <b>${phoneDigits}</b> دارای قرض‌داری قبلی از شرکت مخابراتی است. مبلغ نهایی این بسته با تسویه وام <b>${formatDinar(selectedBundleData.iqdPrice)}</b> تمام می‌شود.`
+            );
+          } else {
+            showStatus(
+              "success",
+              `مبلغ نهایی تایید شد: <b>${formatDinar(selectedBundleData.iqdPrice)}</b> (بدون قرض‌داری قبلی).`
+            );
+          }
+        }
+      } catch (_) {
+      } finally {
+        hideFullScreenLoader();
       }
     }
 
@@ -8222,6 +8535,7 @@
       const period = periodEl ? periodEl.value : "all";
       const hiddenSet = getHiddenBundleKeys();
       selectedBundleData = null;
+      hideLoanConfirmation();
 
       if (!op) {
         listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید.</div>';
@@ -8259,17 +8573,21 @@
           <div class="afg-bundle-price">${dinarPrice > 0 ? formatDinar(dinarPrice) : "—"}</div>
         `;
 
-        card.addEventListener("click", function () {
+        card.addEventListener("click", async function () {
           listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
           card.classList.add("active");
           selectedBundleData = { bundleId: id, bundleTitle: faTitle, afnPrice, iqdPrice: dinarPrice };
+          hideLoanConfirmation();
           pushStepToHistory();
           if (statusBox) {
             statusBox.className = "afg-msg";
             statusBox.innerHTML = "";
           }
-          if (phoneEl && phoneEl.value.trim().length < 10) {
-            phoneEl.focus();
+          const currentDigits = normalizeTenDigitPhoneInput(phoneEl ? phoneEl.value : "");
+          if (currentDigits.length < 10) {
+            if (phoneEl) phoneEl.focus();
+          } else {
+            await previewLoanStatusOnSelection(currentDigits, operatorEl.value, selectedBundleData);
           }
         });
 
@@ -8280,11 +8598,12 @@
     }
 
     if (phoneEl) {
-      phoneEl.addEventListener("input", function () {
+      phoneEl.addEventListener("input", async function () {
         const digits = normalizeTenDigitPhoneInput(phoneEl.value);
         if (phoneEl.value !== digits) {
           phoneEl.value = digits;
         }
+        hideLoanConfirmation();
 
         if (!digits) {
           netBadgeEl.textContent = "";
@@ -8320,7 +8639,9 @@
         netBadgeEl.textContent = `شبکه: ${info.label}`;
         if (operatorEl.value !== info.code) {
           operatorEl.value = info.code;
-          loadBundlesFromCompany(info.code);
+          await loadBundlesFromCompany(info.code);
+        } else if (digits.length === 10 && selectedBundleData && selectedBundleData.loanCheckedPhone !== digits) {
+          await previewLoanStatusOnSelection(digits, info.code, selectedBundleData);
         }
       });
     }
@@ -8376,13 +8697,49 @@
       });
     }
 
-    async function finalizeBundlePurchaseAfterAuth(ctx) {
+    async function checkFinalAmountAndLoan(ctx) {
+      try {
+        const res = await callBundlesApi({
+          action: "initiate",
+          operator: ctx.operator,
+          category: ctx.category,
+          phone: ctx.normalizedPhone,
+          bundle_id: ctx.bundleId,
+          amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : null,
+          rate: bundleRateIqd > 0 ? bundleRateIqd : null,
+          tprice: ctx.iqdPrice > 0 ? ctx.iqdPrice : null
+        });
+
+        const data = res.data || {};
+        if (!res.ok || data.ok === false || data.success === false) {
+          return { ok: true, ctx };
+        }
+
+        const calc = extractLoanAndFinalAmount(data, ctx.afnPrice, ctx.iqdPrice);
+        return {
+          ok: true,
+          ctx: {
+            ...ctx,
+            afnPrice: calc.finalAfn > 0 ? calc.finalAfn : ctx.afnPrice,
+            iqdPrice: calc.finalIqd > 0 ? calc.finalIqd : ctx.iqdPrice,
+            hasLoan: calc.hasLoan,
+            loanAfn: calc.loanAfn
+          }
+        };
+      } catch (_) {
+        return { ok: true, ctx };
+      }
+    }
+
+    async function executeFinalBundleDeductionAndReceipt(ctx) {
       reopenIfAuthCanceled = false;
       forceCloseAuthModalIfOpen();
+      hideLoanConfirmation();
 
-      if (typeof showRealLoading === "function") {
-        showRealLoading("در حال ارسال و فعال‌سازی بسته...", "کسر مستقیم از کیف پول کردیت");
-      }
+      showFullScreenLoader(
+        "در حال ارسال و فعال‌سازی بسته...",
+        "کسر مستقیم از کیف پول کردیت — لطفاً صفحه را نبندید"
+      );
 
       try {
         const res = await callBundlesApi({
@@ -8400,25 +8757,30 @@
         const apiSucceeded = Boolean(res.ok && data.ok !== false && data.success !== false && !data.error);
 
         if (!apiSucceeded) {
-          if (typeof hideRealLoading === "function") hideRealLoading();
+          hideFullScreenLoader();
+          forceCloseAuthModalIfOpen();
           const errMsg = translateBundleTextToPersian(data.company_message || data.message || data.error || "ثبت بسته از سمت شرکت ناموفق بود.");
           await openModal(null, true);
           showStatus("error", errMsg);
           return;
         }
 
+        const calc = extractLoanAndFinalAmount(data, ctx.afnPrice, ctx.iqdPrice);
+        const finalChargeIqd = calc.finalIqd > 0 ? calc.finalIqd : ctx.iqdPrice;
+
         if (typeof ensureCreditWalletRow === "function") await ensureCreditWalletRow(ctx.accId);
         const currentBal = typeof getCurrentCreditWalletBalanceIqd === "function"
           ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0) : 0;
 
-        if (currentBal < ctx.iqdPrice) {
-          if (typeof hideRealLoading === "function") hideRealLoading();
+        if (currentBal < finalChargeIqd) {
+          hideFullScreenLoader();
+          forceCloseAuthModalIfOpen();
           await openModal(null, true);
-          showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(currentBal)}).`);
+          showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(currentBal)}). مبلغ نهایی: ${formatDinar(finalChargeIqd)}.`);
           return;
         }
 
-        const nextBal = Math.max(0, currentBal - ctx.iqdPrice);
+        const nextBal = Math.max(0, currentBal - finalChargeIqd);
         const txId = "BND-" + Math.floor(100000 + Math.random() * 900000);
         const nowIso = new Date().toISOString();
         const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || txId).trim();
@@ -8432,7 +8794,7 @@
         const officialDesc =
           `رسید رسمی خرید بسته (${ctx.bundleTitle}) از کیف پول کردیت ${ctx.walletId} — ` +
           `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
-          `مبلغ کسر: ${formatDinar(ctx.iqdPrice)} | کد پیگیری: ${trackingCode} | وضعیت: ${companyMsg}`;
+          `مبلغ کسر: ${formatDinar(finalChargeIqd)} | کد پیگیری: ${trackingCode} | وضعیت: ${companyMsg}`;
 
         const txRow = {
           tx_id: txId,
@@ -8442,7 +8804,7 @@
           target_account_id: null,
           operation_type: "bundle_topup",
           direction: "debit",
-          amount_iqd: Number(ctx.iqdPrice),
+          amount_iqd: Number(finalChargeIqd),
           amount_afn: 0,
           exchange_rate: 0,
           target_phone: String(ctx.phone),
@@ -8459,14 +8821,16 @@
           if (!insRes || !insRes.ok) throw new Error(insRes?.error || "خطا در ثبت تراکنش در جدول کیف پول.");
         }
 
-        if (typeof hideRealLoading === "function") hideRealLoading();
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
         if (typeof processDashboard === "function" && ctx.accId) processDashboard(ctx.accId, false);
         updateWalletBalanceBadge();
         clearPhoneInputField();
 
+        // بستن خودکار همه مودال‌ها و باز کردن فوری رسید
+        closeAdminFullscreen(false);
         closeModal(false);
         forceCloseAuthModalIfOpen();
+        hideFullScreenLoader();
 
         if (typeof showReceiptForTransactionData === "function") {
           showReceiptForTransactionData({
@@ -8474,7 +8838,7 @@
             TransID: txId,
             OperationType: "خرید بسته افغانستان",
             Direction: "بدهکار (کیف کردیت)",
-            Amount: Number(ctx.iqdPrice),
+            Amount: Number(finalChargeIqd),
             Currency: "IQD",
             Date: nowIso,
             Description: officialDesc,
@@ -8484,100 +8848,172 @@
             is_credit_wallet_receipt: true
           });
           setTimeout(function () {
+            closeModal(false);
             forceCloseAuthModalIfOpen();
             hideAfnAndRateRowsInReceiptIfBundle();
-          }, 60);
+          }, 50);
           setTimeout(function () {
+            closeModal(false);
             forceCloseAuthModalIfOpen();
             hideAfnAndRateRowsInReceiptIfBundle();
-          }, 260);
+          }, 220);
         }
       } catch (err) {
-        if (typeof hideRealLoading === "function") hideRealLoading();
+        hideFullScreenLoader();
+        forceCloseAuthModalIfOpen();
         await openModal(null, true);
         showStatus("error", err?.message || "خطا در ارسال یا ثبت بسته");
       }
     }
 
+    async function finalizeBundlePurchaseAfterAuth(ctx, skipLoanCheck) {
+      forceCloseAuthModalIfOpen();
+
+      if (!skipLoanCheck) {
+        showFullScreenLoader(
+          "در حال استعلام مبلغ نهایی از شرکت...",
+          "بررسی قرض‌داری قبلی سیم‌کارت — لطفاً صبر کنید"
+        );
+        const checked = await checkFinalAmountAndLoan(ctx);
+        hideFullScreenLoader();
+
+        const updatedCtx = checked.ctx || ctx;
+        const { walletBalance } = getActiveAccountInfo();
+        if (walletBalance < updatedCtx.iqdPrice) {
+          await openModal(null, true);
+          showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}). مبلغ نهایی: ${formatDinar(updatedCtx.iqdPrice)}.`);
+          return;
+        }
+
+        if (updatedCtx.hasLoan) {
+          await openModal(null, true);
+          showLoanConfirmation(updatedCtx);
+          return;
+        }
+
+        await executeFinalBundleDeductionAndReceipt(updatedCtx);
+        return;
+      }
+
+      await executeFinalBundleDeductionAndReceipt(ctx);
+    }
+
+    if (loanAcceptBtn) {
+      loanAcceptBtn.addEventListener("click", async function () {
+        if (isBusyOperation || !pendingLoanConfirmationCtx) return;
+        const ctxToRun = pendingLoanConfirmationCtx;
+        hideLoanConfirmation();
+        await executeFinalBundleDeductionAndReceipt(ctxToRun);
+      });
+    }
+
+    if (loanCancelBtn) {
+      loanCancelBtn.addEventListener("click", function () {
+        if (isBusyOperation) return;
+        hideLoanConfirmation();
+        showStatus("info", "خرید بسته لغو شد و مبلغی از کیف پول کسر نگردید.");
+      });
+    }
+
     if (formEl) {
       formEl.addEventListener("submit", async function (e) {
         e.preventDefault();
-        await syncBundleRateAndWallet();
+        if (isBusyOperation) return;
+        hideLoanConfirmation();
 
-        if (!bundleRateIqd || bundleRateIqd <= 0) {
-          showStatus("error", "نرخ تبدیل بسته (Bundles_afn_to_iqd_rate) تنظیم نشده است.");
-          return;
-        }
+        showFullScreenLoader("در حال بررسی اطلاعات خرید...", "لطفاً چند لحظه صبر کنید");
+        try {
+          await syncBundleRateAndWallet();
 
-        const { accId, accName, walletId, walletBalance } = getActiveAccountInfo();
-        if (!accId || !walletId) {
-          showStatus("error", "ابتدا وارد حساب کاربری خود شوید.");
-          return;
-        }
-
-        const phone = normalizeTenDigitPhoneInput(phoneEl.value);
-        phoneEl.value = phone;
-
-        if (!phone.startsWith("07") || phone.length !== 10) {
-          showStatus("error", "شماره باید دقیقاً ۱۰ رقم و با ۰۷ شروع شود.");
-          return;
-        }
-
-        const netInfo = detectNetworkInfo(phone);
-        if (netInfo && !netInfo.supported) {
-          showStatus("error", `بسته‌های این شماره (${netInfo.label}) فعال نیست.`);
-          return;
-        }
-
-        const operator = operatorEl.value;
-        const category = categoryEl ? categoryEl.value : "internet";
-
-        if (!["awcc", "atoma", "etisalat"].includes(operator)) {
-          showStatus("error", "شبکه پشتیبانی‌شده را انتخاب کنید.");
-          return;
-        }
-        if (!selectedBundleData || !selectedBundleData.bundleId || selectedBundleData.iqdPrice <= 0) {
-          showStatus("error", "یک بسته از لیست انتخاب کنید.");
-          return;
-        }
-        if (walletBalance < selectedBundleData.iqdPrice) {
-          showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}).`);
-          return;
-        }
-
-        const normalizedPhone = "93" + phone.slice(1);
-
-        const purchaseContext = {
-          accId,
-          accName,
-          walletId,
-          operator,
-          category,
-          phone,
-          normalizedPhone,
-          bundleId: selectedBundleData.bundleId,
-          bundleTitle: selectedBundleData.bundleTitle,
-          afnPrice: selectedBundleData.afnPrice,
-          iqdPrice: selectedBundleData.iqdPrice
-        };
-
-        if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function") {
-          if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
-            const hasPin = await ensureAccountHasPin(accId);
-            if (!hasPin) return;
+          if (!bundleRateIqd || bundleRateIqd <= 0) {
+            hideFullScreenLoader();
+            showStatus("error", "نرخ تبدیل بسته (Bundles_afn_to_iqd_rate) تنظیم نشده است.");
+            return;
           }
-          window.__pendingBundlePurchaseCtx = purchaseContext;
-          reopenIfAuthCanceled = true;
-          closeModal(false);
-          openOperationAuthModal(
-            "تایید خرید بسته با رمز حساب",
-            `خرید بسته <b>${purchaseContext.bundleTitle}</b> به شماره <span class="eng-num">${phone}</span> — مبلغ: <b class="eng-num">${formatDinar(purchaseContext.iqdPrice)}</b>`,
-            { kind: "afg_bundle_purchase", data: purchaseContext }
-          );
-          return;
-        }
 
-        await finalizeBundlePurchaseAfterAuth(purchaseContext);
+          const { accId, accName, walletId, walletBalance } = getActiveAccountInfo();
+          if (!accId || !walletId) {
+            hideFullScreenLoader();
+            showStatus("error", "ابتدا وارد حساب کاربری خود شوید.");
+            return;
+          }
+
+          const phone = normalizeTenDigitPhoneInput(phoneEl.value);
+          phoneEl.value = phone;
+
+          if (!phone.startsWith("07") || phone.length !== 10) {
+            hideFullScreenLoader();
+            showStatus("error", "شماره باید دقیقاً ۱۰ رقم و با ۰۷ شروع شود.");
+            return;
+          }
+
+          const netInfo = detectNetworkInfo(phone);
+          if (netInfo && !netInfo.supported) {
+            hideFullScreenLoader();
+            showStatus("error", `بسته‌های این شماره (${netInfo.label}) فعال نیست.`);
+            return;
+          }
+
+          const operator = operatorEl.value;
+          const category = categoryEl ? categoryEl.value : "internet";
+
+          if (!["awcc", "atoma", "etisalat"].includes(operator)) {
+            hideFullScreenLoader();
+            showStatus("error", "شبکه پشتیبانی‌شده را انتخاب کنید.");
+            return;
+          }
+          if (!selectedBundleData || !selectedBundleData.bundleId || selectedBundleData.iqdPrice <= 0) {
+            hideFullScreenLoader();
+            showStatus("error", "یک بسته از لیست انتخاب کنید.");
+            return;
+          }
+          if (walletBalance < selectedBundleData.iqdPrice) {
+            hideFullScreenLoader();
+            showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}).`);
+            return;
+          }
+
+          const normalizedPhone = "93" + phone.slice(1);
+
+          const purchaseContext = {
+            accId,
+            accName,
+            walletId,
+            operator,
+            category,
+            phone,
+            normalizedPhone,
+            bundleId: selectedBundleData.bundleId,
+            bundleTitle: selectedBundleData.bundleTitle,
+            afnPrice: selectedBundleData.afnPrice,
+            iqdPrice: selectedBundleData.iqdPrice
+          };
+
+          if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function") {
+            if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
+              const hasPin = await ensureAccountHasPin(accId);
+              if (!hasPin) {
+                hideFullScreenLoader();
+                return;
+              }
+            }
+            hideFullScreenLoader();
+            window.__pendingBundlePurchaseCtx = purchaseContext;
+            reopenIfAuthCanceled = true;
+            closeModal(false);
+            openOperationAuthModal(
+              "تایید خرید بسته با رمز حساب",
+              `خرید بسته <b>${purchaseContext.bundleTitle}</b> به شماره <span class="eng-num">${phone}</span> — مبلغ: <b class="eng-num">${formatDinar(purchaseContext.iqdPrice)}</b>`,
+              { kind: "afg_bundle_purchase", data: purchaseContext }
+            );
+            return;
+          }
+
+          await finalizeBundlePurchaseAfterAuth(purchaseContext, false);
+        } catch (err) {
+          hideFullScreenLoader();
+          showStatus("error", err?.message || "خطا در آماده‌سازی خرید بسته");
+        }
       });
     }
 
@@ -8601,7 +9037,10 @@
         window.__pendingBundlePurchaseCtx = null;
         reopenIfAuthCanceled = false;
         forceCloseAuthModalIfOpen();
-        if (ctx) await finalizeBundlePurchaseAfterAuth(ctx);
+        setTimeout(forceCloseAuthModalIfOpen, 30);
+        if (ctx) {
+          await finalizeBundlePurchaseAfterAuth(ctx, false);
+        }
         forceCloseAuthModalIfOpen();
         return;
       }
