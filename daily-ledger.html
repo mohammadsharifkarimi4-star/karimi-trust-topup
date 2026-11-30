@@ -10,8 +10,8 @@
       --bg-light: #f4f7fb;
       --bg-grad-1: rgba(16, 185, 129, 0.13);
       --bg-grad-2: rgba(37, 99, 235, 0.13);
-      --glass-bg: rgba(255, 255, 255, 0.88);
-      --glass-card: rgba(255, 255, 255, 0.96);
+      --glass-bg: rgba(255, 255, 255, 0.90);
+      --glass-card: rgba(255, 255, 255, 0.97);
       --glass-border: rgba(15, 23, 42, 0.09);
       --text-main: #0f172a;
       --text-muted: #475569;
@@ -178,6 +178,56 @@
       padding: 6px 9px;
       font-size: 11px;
       border-radius: 9px;
+    }
+
+    .auth-gate {
+      padding: 18px 15px;
+      margin-bottom: 12px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: #f1f5f9;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: rgba(37, 99, 235, 0.28);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    }
+
+    .remember-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 150, 105, 0.08);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
     }
 
     .mode-tabs {
@@ -532,161 +582,216 @@
           <span id="connStatusBadge" class="badge badge-warning">در حال اتصال...</span>
         </div>
         <div class="user-chip">
-          <span>حساب فعال: <strong id="activeUserName">در حال بارگذاری...</strong></span>
+          <span>حساب فعال: <strong id="activeUserName">وارد نشده</strong></span>
           <span>•</span>
-          <span>کد حساب: <code id="activeMainAccountId">—</code></span>
+          <span>شناسه حساب: <code id="activeMainAccountId">—</code></span>
         </div>
       </div>
       <div style="display:flex; gap:5px; flex-wrap:wrap;">
         <button type="button" class="btn btn-success btn-sm" id="btnBackToKarimiTrust">↩️ امانتداری کریمی</button>
-        <button type="button" class="btn btn-sm" id="btnOpenApprovalsJump">
+        <button type="button" class="btn btn-sm" id="btnLogoutLedger" style="display:none;">🚪 خروج</button>
+        <button type="button" class="btn btn-sm" id="btnOpenApprovalsJump" style="display:none;">
           🔔 تاییدها <span id="pendingBadgeCount" class="badge badge-warning">0</span>
         </button>
         <button type="button" class="btn btn-sm" id="btnRefreshAll">🔄</button>
       </div>
     </header>
 
-    <nav class="glass-panel mode-tabs" aria-label="بخش‌های دفتر حساب">
-      <button type="button" class="mode-tab active" data-section="cashflow">درآمد و خرج</button>
-      <button type="button" class="mode-tab" data-section="debt_claim">بدهی و طلب</button>
-      <button type="button" class="mode-tab" data-section="self_list">حساب با خود</button>
-      <button type="button" class="mode-tab" data-section="saving">پس‌انداز</button>
-    </nav>
-
-    <section class="stats-grid" id="statsGrid">
-      <div class="stat-box">
-        <div class="stat-label" id="stat1Label">مجموع ورودی</div>
-        <div class="stat-val" id="stat1Val" style="color: var(--success);">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label" id="stat2Label">مجموع خروجی</div>
-        <div class="stat-val" id="stat2Val" style="color: var(--danger);">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label" id="stat3Label">مانده خالص</div>
-        <div class="stat-val" id="stat3Val" style="color: var(--accent);">0</div>
-      </div>
-    </section>
-
-    <section class="glass-card" style="padding:10px 12px; margin-bottom:10px;">
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px; font-weight:700;">
-        💱 مانده تفکیکی بر اساس واحد پول در این بخش:
-      </div>
-      <div id="currencyBreakdownBox" style="display:flex; gap:5px; flex-wrap:wrap;">
-        <span class="badge badge-info">در حال محاسبه...</span>
-      </div>
-    </section>
-
-    <section class="glass-panel panel">
+    <section class="glass-panel auth-gate" id="ledgerAuthSection">
       <div class="section-heading">
-        <span id="formTitle">ثبت تراکنش جدید</span>
-        <div style="display:flex; gap:5px; align-items:center;">
-          <span class="badge badge-info" id="sectionBadge">درآمد و خرج</span>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddBatchRow">+ افزودن تراکنش دیگر</button>
-        </div>
+        <span>🔐 ورود یا ساخت اکانت دفتر حساب روزانه</span>
+        <span class="badge badge-info">ذخیره خودکار اکانت آیدی و رمز</span>
       </div>
 
-      <form id="txForm">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginMode">ورود با اکانت آیدی و رمز</button>
+        <button type="button" class="auth-tab" id="tabRegisterMode">ساخت اکانت جدید</button>
+      </div>
+
+      <form id="ledgerAuthForm">
         <div class="form-grid">
-          <div class="field-group" id="counterpartyNameGroup">
-            <label class="field-label" for="counterpartyName">نام طرف حساب (اختیاری)</label>
-            <input type="text" id="counterpartyName" class="input" placeholder="مثلاً احمد کریمی" />
+          <div class="field-group" id="registerNameGroup" style="display:none;">
+            <label class="field-label" for="authFullName">نام کامل شما *</label>
+            <input type="text" id="authFullName" class="input" placeholder="مثلاً محمد شریف کریمی" />
           </div>
 
-          <div class="field-group" id="counterpartyWhatsappGroup">
-            <label class="field-label" for="counterpartyWhatsapp">شماره واتساپ طرف حساب</label>
-            <input type="text" id="counterpartyWhatsapp" class="input" placeholder="مثلاً 0790000000 یا 964..." />
+          <div class="field-group" id="registerWhatsappGroup" style="display:none;">
+            <label class="field-label" for="authWhatsapp">شماره واتساپ (اختیاری)</label>
+            <input type="text" id="authWhatsapp" class="input" placeholder="مثلاً 0790000000" />
           </div>
 
-          <div class="field-group form-full" id="peerAccountSelectGroup" style="display:none;">
-            <label class="field-label" for="counterpartyUserSelect">اتصال به کاربر عضو برنامه (برای تایید دوطرفه)</label>
-            <select id="counterpartyUserSelect" class="select">
-              <option value="">— انتخاب کاربر عضو برنامه —</option>
-            </select>
+          <div class="field-group">
+            <label class="field-label" for="authAccountId">اکانت آیدی (Account ID) *</label>
+            <input type="text" id="authAccountId" class="input" placeholder="مثلاً karimi-101 یا کد دلخواه شما" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="authPasscode">رمز عبور حساب *</label>
+            <input type="password" id="authPasscode" class="input" placeholder="رمز عبور خود را وارد کنید" required />
           </div>
         </div>
 
-        <div class="batch-items-wrap">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:800;">اقلام تراکنش برای ثبت (<span id="batchCountText">1</span> مورد)</span>
-            <button type="button" class="btn btn-sm" id="btnAddBatchRowSecondary">+ ردیف جدید</button>
-          </div>
-          <div id="batchRowsContainer"></div>
-        </div>
-
-        <div class="toggle-card" id="approvalToggleBox">
+        <div class="remember-box">
           <div>
-            <div class="toggle-title">🤝 ثبت توافقی / نیازمند تایید طرف مقابل</div>
-            <div class="toggle-desc">
-              اگر روشن باشد، تراکنش‌ها معلق می‌مانند، متن واتساپ می‌سازند و پس از تایید طرف مقابل نهایی و دارای رسید می‌شوند.
+            <div>💾 ذخیره اکانت آیدی و رمز عبور</div>
+            <div style="font-size:11px; font-weight:500; color:#047857;">
+              دفعه بعد نیازی به وارد کردن دوباره نیست و مستقیماً وارد حساب می‌شوید.
             </div>
           </div>
-          <input type="checkbox" id="requiresApprovalCheckbox" style="width:20px; height:20px; cursor:pointer;" />
+          <input type="checkbox" id="rememberCredsCheckbox" checked style="width:19px; height:19px; cursor:pointer;" />
         </div>
 
-        <div style="margin-top:10px; display:flex; gap:8px;">
-          <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSubmitTx">
-            💾 ثبت تراکنش‌ها
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;" id="btnAuthSubmit">
+            🔓 ورود به دفتر حساب
           </button>
         </div>
       </form>
     </section>
 
-    <section class="glass-panel panel" id="counterpartyExplorerSection">
-      <div class="section-heading">
-        <span>👥 حساب‌های تو در تو به تفکیک هر طرف حساب</span>
-        <span class="badge badge-info" id="cpCountBadge">0 شخص</span>
-      </div>
-      <div style="margin-bottom:9px;">
-        <input type="text" id="cpSearchInput" class="input" placeholder="جستجوی نام طرف حساب یا شماره واتساپ..." />
-      </div>
-      <div class="cp-grid" id="counterpartyListContainer">
-        <div class="empty-state">در حال دسته‌بندی حساب‌های طرف حساب...</div>
-      </div>
-    </section>
+    <div id="ledgerWorkspace" style="display:none;">
+      <nav class="glass-panel mode-tabs" aria-label="بخش‌های دفتر حساب">
+        <button type="button" class="mode-tab active" data-section="cashflow">درآمد و خرج</button>
+        <button type="button" class="mode-tab" data-section="debt_claim">بدهی و طلب</button>
+        <button type="button" class="mode-tab" data-section="self_list">حساب با خود</button>
+        <button type="button" class="mode-tab" data-section="saving">پس‌انداز</button>
+      </nav>
 
-    <section class="glass-panel panel" id="ledgerTableSection">
-      <div class="section-heading">
-        <span>📊 جدول کامل تراکنش‌های این بخش</span>
-        <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" id="btnViewTable">جدول</button>
-          <button type="button" class="btn btn-sm" id="btnViewCards">کارت</button>
-          <span id="txCountBadge" class="badge badge-info">0 مورد</span>
+      <section class="stats-grid" id="statsGrid">
+        <div class="stat-box">
+          <div class="stat-label" id="stat1Label">مجموع ورودی</div>
+          <div class="stat-val" id="stat1Val" style="color: var(--success);">0</div>
         </div>
-      </div>
+        <div class="stat-box">
+          <div class="stat-label" id="stat2Label">مجموع خروجی</div>
+          <div class="stat-val" id="stat2Val" style="color: var(--danger);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="stat3Label">مانده خالص</div>
+          <div class="stat-val" id="stat3Val" style="color: var(--accent);">0</div>
+        </div>
+      </section>
 
-      <div id="ledgerTableContainer" class="table-wrap">
-        <table class="ledger-table">
-          <thead>
-            <tr>
-              <th>تاریخ</th>
-              <th>نوع</th>
-              <th>طرف حساب</th>
-              <th>مبلغ</th>
-              <th>مانده</th>
-              <th>بابت / توضیح</th>
-              <th>وضعیت</th>
-              <th>عملیات</th>
-            </tr>
-          </thead>
-          <tbody id="ledgerTableBody">
-            <tr><td colspan="8" class="empty-state">در حال بارگذاری...</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <section class="glass-card" style="padding:10px 12px; margin-bottom:10px;">
+        <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px; font-weight:700;">
+          💱 مانده تفکیکی بر اساس واحد پول در این بخش:
+        </div>
+        <div id="currencyBreakdownBox" style="display:flex; gap:5px; flex-wrap:wrap;">
+          <span class="badge badge-info">در حال محاسبه...</span>
+        </div>
+      </section>
 
-      <div class="tx-list" id="txListContainer" style="display:none; margin-top:8px;"></div>
-    </section>
+      <section class="glass-panel panel">
+        <div class="section-heading">
+          <span id="formTitle">ثبت تراکنش جدید</span>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <span class="badge badge-info" id="sectionBadge">درآمد و خرج</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddBatchRow">+ افزودن تراکنش دیگر</button>
+          </div>
+        </div>
 
-    <section class="approvals-section" id="approvalsSection">
-      <div class="section-heading">
-        <span>⚖️ درخواست‌های تایید دوطرفه و رسیدها</span>
-        <span class="badge badge-warning">ثبت • ویرایش • حذف • تسویه</span>
-      </div>
-      <div id="approvalsListContainer">
-        <div class="empty-state">در حال بارگذاری درخواست‌ها...</div>
-      </div>
-    </section>
+        <form id="txForm">
+          <div class="form-grid">
+            <div class="field-group" id="counterpartyNameGroup">
+              <label class="field-label" for="counterpartyName">نام طرف حساب (اختیاری)</label>
+              <input type="text" id="counterpartyName" class="input" placeholder="مثلاً احمد کریمی" />
+            </div>
+
+            <div class="field-group" id="counterpartyWhatsappGroup">
+              <label class="field-label" for="counterpartyWhatsapp">شماره واتساپ طرف حساب</label>
+              <input type="text" id="counterpartyWhatsapp" class="input" placeholder="مثلاً 0790000000 یا 964..." />
+            </div>
+
+            <div class="field-group form-full" id="peerAccountSelectGroup" style="display:none;">
+              <label class="field-label" for="counterpartyUserSelect">اتصال به کاربر عضو برنامه (برای تایید دوطرفه)</label>
+              <select id="counterpartyUserSelect" class="select">
+                <option value="">— انتخاب کاربر عضو برنامه —</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="batch-items-wrap">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800;">اقلام تراکنش برای ثبت (<span id="batchCountText">1</span> مورد)</span>
+              <button type="button" class="btn btn-sm" id="btnAddBatchRowSecondary">+ ردیف جدید</button>
+            </div>
+            <div id="batchRowsContainer"></div>
+          </div>
+
+          <div class="toggle-card" id="approvalToggleBox">
+            <div>
+              <div class="toggle-title">🤝 ثبت توافقی / نیازمند تایید طرف مقابل</div>
+              <div class="toggle-desc">
+                اگر روشن باشد، تراکنش‌ها معلق می‌مانند، متن واتساپ می‌سازند و پس از تایید طرف مقابل نهایی و دارای رسید می‌شوند.
+              </div>
+            </div>
+            <input type="checkbox" id="requiresApprovalCheckbox" style="width:20px; height:20px; cursor:pointer;" />
+          </div>
+
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSubmitTx">
+              💾 ثبت تراکنش‌ها
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="glass-panel panel" id="counterpartyExplorerSection">
+        <div class="section-heading">
+          <span>👥 حساب‌های تو در تو به تفکیک هر طرف حساب</span>
+          <span class="badge badge-info" id="cpCountBadge">0 شخص</span>
+        </div>
+        <div style="margin-bottom:9px;">
+          <input type="text" id="cpSearchInput" class="input" placeholder="جستجوی نام طرف حساب یا شماره واتساپ..." />
+        </div>
+        <div class="cp-grid" id="counterpartyListContainer">
+          <div class="empty-state">در حال دسته‌بندی حساب‌های طرف حساب...</div>
+        </div>
+      </section>
+
+      <section class="glass-panel panel" id="ledgerTableSection">
+        <div class="section-heading">
+          <span>📊 جدول کامل تراکنش‌های این بخش</span>
+          <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnViewTable">جدول</button>
+            <button type="button" class="btn btn-sm" id="btnViewCards">کارت</button>
+            <span id="txCountBadge" class="badge badge-info">0 مورد</span>
+          </div>
+        </div>
+
+        <div id="ledgerTableContainer" class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>نوع</th>
+                <th>طرف حساب</th>
+                <th>مبلغ</th>
+                <th>مانده</th>
+                <th>بابت / توضیح</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody">
+              <tr><td colspan="8" class="empty-state">در حال بارگذاری...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tx-list" id="txListContainer" style="display:none; margin-top:8px;"></div>
+      </section>
+
+      <section class="approvals-section" id="approvalsSection">
+        <div class="section-heading">
+          <span>⚖️ درخواست‌های تایید دوطرفه و رسیدها</span>
+          <span class="badge badge-warning">ثبت • ویرایش • حذف • تسویه</span>
+        </div>
+        <div id="approvalsListContainer">
+          <div class="empty-state">در حال بارگذاری درخواست‌ها...</div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="actionModal">
@@ -702,6 +807,9 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
+    const SAVED_CREDS_KEY = 'karimi_daily_ledger_saved_creds_v1';
+    const SAVED_REASON_TAGS_KEY = 'karimi_daily_ledger_tags_v1';
+
     const LedgerDB = {
       client: null,
       configEndpoints: [
@@ -742,7 +850,7 @@
         }
 
         if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) {
-          throw new Error('پاسخ معتبر از /api/ledger-config دریافت نشد. مسیر پراکسی سرور را بررسی کنید.');
+          throw new Error('پاسخ معتبر از /api/ledger-config دریافت نشد.');
         }
 
         this.client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
@@ -863,28 +971,6 @@
         return data;
       },
 
-      async listReasonTags(ownerUserId) {
-        const db = this.ensureConnected();
-        const { data, error } = await db
-          .from('reason_tags')
-          .select('id, owner_user_id, title, section_hint, created_at')
-          .eq('owner_user_id', ownerUserId)
-          .order('created_at', { ascending: false });
-        if (error) throw error;
-        return data || [];
-      },
-
-      async upsertReasonTag(record) {
-        const db = this.ensureConnected();
-        const { data, error } = await db
-          .from('reason_tags')
-          .upsert(record, { onConflict: 'owner_user_id,title' })
-          .select()
-          .maybeSingle();
-        if (error) throw error;
-        return data;
-      },
-
       async listApprovalsForUser(userId) {
         const db = this.ensureConnected();
         const { data, error } = await db
@@ -921,11 +1007,12 @@
     };
 
     const STATE = {
+      authMode: 'login',
+      authenticated: false,
       currentSection: 'cashflow',
       viewMode: 'table',
       expandedCounterparties: new Set(),
       cpFilterQuery: '',
-      hostUser: null,
       ledgerAccount: null,
       peerAccounts: [],
       transactions: [],
@@ -1008,128 +1095,158 @@
       return `${fmtNum(tx.amount)}${cur}`;
     }
 
-    function extractUserFromObject(obj) {
-      if (!obj || typeof obj !== 'object') return null;
-      const nested = obj.user || obj.account || obj.profile || obj.currentUser || obj.data || obj;
-      if (!nested || typeof nested !== 'object') return null;
-
-      const idVal =
-        nested.account_id ||
-        nested.main_account_id ||
-        nested.user_id ||
-        nested.uid ||
-        nested.id ||
-        nested.code ||
-        nested.email ||
-        nested.phone ||
-        '';
-
-      const nameVal =
-        nested.full_name ||
-        nested.name ||
-        nested.displayName ||
-        nested.username ||
-        nested.title ||
-        '';
-
-      const phoneVal =
-        nested.whatsapp ||
-        nested.phone ||
-        nested.mobile ||
-        '';
-
-      if (!idVal && !nameVal) return null;
-      return {
-        main_account_id: String(idVal || nameVal).trim(),
-        full_name: String(nameVal || idVal).trim(),
-        whatsapp: String(phoneVal).trim()
-      };
+    function hashPasscode(rawPass) {
+      let h = 2166136261;
+      const str = String(rawPass || '');
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'PIN_' + (h >>> 0).toString(16);
     }
 
-    function resolveHostUser() {
-      const params = new URLSearchParams(window.location.search);
-      const hashStr = (window.location.hash || '').replace(/^#/, '');
-      const hashQuery = new URLSearchParams(hashStr.includes('?') ? hashStr.split('?')[1] : hashStr);
-
-      const qId = params.get('account_id') || params.get('user_id') || params.get('id') || hashQuery.get('account_id') || hashQuery.get('user_id') || '';
-      const qName = params.get('full_name') || params.get('name') || hashQuery.get('full_name') || hashQuery.get('name') || '';
-      const qPhone = params.get('whatsapp') || params.get('phone') || hashQuery.get('whatsapp') || hashQuery.get('phone') || '';
-
-      if (qId || qName) {
-        const userFromUrl = {
-          main_account_id: String(qId || qName).trim(),
-          full_name: String(qName || qId).trim(),
-          whatsapp: String(qPhone).trim()
-        };
-        try {
-          const payload = JSON.stringify({
-            account_id: userFromUrl.main_account_id,
-            full_name: userFromUrl.full_name,
-            whatsapp: userFromUrl.whatsapp
-          });
-          sessionStorage.setItem('karimi_main_user', payload);
-          localStorage.setItem('karimi_main_user', payload);
-        } catch (_) {}
-        return userFromUrl;
-      }
-
-      const candidates = [
-        window.KARIMI_MAIN_USER,
-        window.MAIN_APP_USER,
-        window.CURRENT_USER,
-        window.USER_SESSION
-      ];
+    function readSavedCreds() {
       try {
-        if (window.opener && !window.opener.closed) {
-          candidates.push(window.opener.KARIMI_MAIN_USER, window.opener.MAIN_APP_USER, window.opener.CURRENT_USER);
+        const raw = localStorage.getItem(SAVED_CREDS_KEY) || sessionStorage.getItem(SAVED_CREDS_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.accountId && parsed.passcode) {
+          return {
+            accountId: String(parsed.accountId).trim(),
+            passcode: String(parsed.passcode),
+            fullName: String(parsed.fullName || '').trim(),
+            whatsapp: String(parsed.whatsapp || '').trim()
+          };
         }
       } catch (_) {}
+      return null;
+    }
 
-      for (const c of candidates) {
-        const found = extractUserFromObject(c);
-        if (found) return found;
-      }
-
-      const priorityKeys = [
-        'karimi_main_user', 'active_user', 'current_user', 'user_session',
-        'user', 'auth_user', 'logged_in_user', 'profile', 'account'
-      ];
-
-      const storages = [];
-      try { storages.push(sessionStorage); } catch (_) {}
-      try { storages.push(localStorage); } catch (_) {}
-
-      for (const st of storages) {
-        for (const k of priorityKeys) {
-          try {
-            const raw = st.getItem(k);
-            if (!raw) continue;
-            const found = raw.trim().startsWith('{') ? extractUserFromObject(JSON.parse(raw)) : { main_account_id: raw.trim(), full_name: raw.trim(), whatsapp: '' };
-            if (found && found.main_account_id && found.main_account_id !== 'GUEST_MAIN_ACCOUNT') {
-              return found;
-            }
-          } catch (_) {}
+    function saveCredsToStorage({ accountId, passcode, fullName, whatsapp }, remember) {
+      const payload = JSON.stringify({
+        accountId: String(accountId).trim(),
+        passcode: String(passcode),
+        fullName: String(fullName || '').trim(),
+        whatsapp: String(whatsapp || '').trim()
+      });
+      try {
+        sessionStorage.setItem(SAVED_CREDS_KEY, payload);
+        if (remember) {
+          localStorage.setItem(SAVED_CREDS_KEY, payload);
+        } else {
+          localStorage.removeItem(SAVED_CREDS_KEY);
         }
+      } catch (_) {}
+    }
 
-        try {
-          for (let i = 0; i < st.length; i++) {
-            const keyName = st.key(i);
-            if (!keyName || keyName.startsWith('sb-')) continue;
-            const raw = st.getItem(keyName);
-            if (!raw || !raw.trim().startsWith('{')) continue;
-            const found = extractUserFromObject(JSON.parse(raw));
-            if (found && found.main_account_id && found.main_account_id !== 'GUEST_MAIN_ACCOUNT') {
-              return found;
-            }
+    function clearSavedCreds() {
+      try {
+        localStorage.removeItem(SAVED_CREDS_KEY);
+        sessionStorage.removeItem(SAVED_CREDS_KEY);
+      } catch (_) {}
+    }
+
+    function loadLocalReasonTags(accountKey) {
+      try {
+        const all = JSON.parse(localStorage.getItem(SAVED_REASON_TAGS_KEY) || '{}');
+        return Array.isArray(all[accountKey]) ? all[accountKey] : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalReasonTag(accountKey, tagItem) {
+      try {
+        const all = JSON.parse(localStorage.getItem(SAVED_REASON_TAGS_KEY) || '{}');
+        const list = Array.isArray(all[accountKey]) ? all[accountKey] : [];
+        const filtered = list.filter(x => x.title !== tagItem.title);
+        filtered.unshift(tagItem);
+        all[accountKey] = filtered.slice(0, 30);
+        localStorage.setItem(SAVED_REASON_TAGS_KEY, JSON.stringify(all));
+        return all[accountKey];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function setAuthMode(mode) {
+      STATE.authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('tabLoginMode').classList.toggle('active', !isReg);
+      document.getElementById('tabRegisterMode').classList.toggle('active', isReg);
+      document.getElementById('registerNameGroup').style.display = isReg ? '' : 'none';
+      document.getElementById('registerWhatsappGroup').style.display = isReg ? '' : 'none';
+      document.getElementById('btnAuthSubmit').textContent = isReg
+        ? '✨ ساخت اکانت و ورود'
+        : '🔓 ورود به دفتر حساب';
+    }
+
+    function syncWorkspaceVisibility() {
+      const loggedIn = Boolean(STATE.authenticated && STATE.ledgerAccount);
+      document.getElementById('ledgerAuthSection').style.display = loggedIn ? 'none' : '';
+      document.getElementById('ledgerWorkspace').style.display = loggedIn ? '' : 'none';
+      document.getElementById('btnLogoutLedger').style.display = loggedIn ? '' : 'none';
+      document.getElementById('btnOpenApprovalsJump').style.display = loggedIn ? '' : 'none';
+
+      if (loggedIn) {
+        document.getElementById('activeUserName').textContent = STATE.ledgerAccount.full_name;
+        document.getElementById('activeMainAccountId').textContent = STATE.ledgerAccount.main_account_id;
+      } else {
+        document.getElementById('activeUserName').textContent = 'وارد نشده';
+        document.getElementById('activeMainAccountId').textContent = '—';
+      }
+    }
+
+    async function authenticateLedgerAccount({ mode, accountId, passcode, fullName, whatsapp, remember }) {
+      const cleanId = String(accountId || '').trim();
+      const cleanPass = String(passcode || '');
+      if (!cleanId) throw new Error('اکانت آیدی را وارد کنید.');
+      if (!cleanPass || cleanPass.length < 2) throw new Error('رمز عبور را وارد کنید.');
+
+      const expectedPin = hashPasscode(cleanPass);
+      const existing = await LedgerDB.findAccountByMainId(cleanId);
+
+      if (mode === 'register') {
+        if (existing) {
+          throw new Error('این اکانت آیدی قبلاً ثبت شده است. از تب ورود با رمز خود وارد شوید.');
+        }
+        const safeName = String(fullName || '').trim() || cleanId;
+        const codeSafe = 'ACC-' + cleanId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12).toUpperCase() + '-' + Math.floor(100 + Math.random() * 900);
+        STATE.ledgerAccount = await LedgerDB.createAccount({
+          main_account_id: cleanId,
+          user_code: codeSafe,
+          full_name: safeName,
+          whatsapp: String(whatsapp || '').trim() || null,
+          currency_default: expectedPin,
+          is_active: true
+        });
+      } else {
+        if (!existing) {
+          throw new Error('این اکانت آیدی وجود ندارد. ابتدا از تب «ساخت اکانت جدید» اکانت بسازید.');
+        }
+        if (existing.currency_default && existing.currency_default.startsWith('PIN_')) {
+          if (existing.currency_default !== expectedPin) {
+            throw new Error('رمز عبور واردشده اشتباه است.');
           }
-        } catch (_) {}
+        } else {
+          await LedgerDB.updateAccount(existing.id, {
+            currency_default: expectedPin
+          });
+        }
+        STATE.ledgerAccount = existing;
       }
 
-      return {
-        main_account_id: 'GUEST_MAIN_ACCOUNT',
-        full_name: 'کاربر امانتداری کریمی',
-        whatsapp: ''
-      };
+      saveCredsToStorage({
+        accountId: cleanId,
+        passcode: cleanPass,
+        fullName: STATE.ledgerAccount.full_name,
+        whatsapp: STATE.ledgerAccount.whatsapp || ''
+      }, remember);
+
+      STATE.authenticated = true;
+      STATE.batchDrafts = [createEmptyDraft(STATE.currentSection)];
+      syncWorkspaceVisibility();
+      await loadAllData();
     }
 
     async function initLedgerDatabase() {
@@ -1146,52 +1263,19 @@
       }
     }
 
-    async function syncLedgerAccount() {
-      STATE.hostUser = resolveHostUser();
-      document.getElementById('activeUserName').textContent = STATE.hostUser.full_name;
-      document.getElementById('activeMainAccountId').textContent = STATE.hostUser.main_account_id;
-
-      const existing = await LedgerDB.findAccountByMainId(STATE.hostUser.main_account_id);
-      if (existing) {
-        const updates = {};
-        if (STATE.hostUser.full_name && STATE.hostUser.full_name !== 'کاربر امانتداری کریمی' && existing.full_name !== STATE.hostUser.full_name) {
-          updates.full_name = STATE.hostUser.full_name;
-        }
-        if (STATE.hostUser.whatsapp && existing.whatsapp !== STATE.hostUser.whatsapp) {
-          updates.whatsapp = STATE.hostUser.whatsapp;
-        }
-        STATE.ledgerAccount = Object.keys(updates).length
-          ? await LedgerDB.updateAccount(existing.id, updates)
-          : existing;
-      } else {
-        const codeSafe =
-          'USR-' + STATE.hostUser.main_account_id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 14) + '-' + Math.floor(100 + Math.random() * 900);
-        STATE.ledgerAccount = await LedgerDB.createAccount({
-          main_account_id: STATE.hostUser.main_account_id,
-          user_code: codeSafe,
-          full_name: STATE.hostUser.full_name,
-          whatsapp: STATE.hostUser.whatsapp || null,
-          is_active: true
-        });
-      }
-
-      document.getElementById('activeUserName').textContent = STATE.ledgerAccount.full_name;
-    }
-
     async function loadAllData() {
-      if (!STATE.ledgerAccount) return;
+      if (!STATE.authenticated || !STATE.ledgerAccount) return;
       const myId = STATE.ledgerAccount.id;
 
-      const [allAccounts, txRows, tagRows, apprRows] = await Promise.all([
+      const [allAccounts, txRows, apprRows] = await Promise.all([
         LedgerDB.listActiveAccounts(),
         LedgerDB.listTransactions(myId),
-        LedgerDB.listReasonTags(myId),
         LedgerDB.listApprovalsForUser(myId)
       ]);
 
       STATE.peerAccounts = allAccounts.filter(u => u.id !== myId);
       STATE.transactions = txRows;
-      STATE.reasonTags = tagRows;
+      STATE.reasonTags = loadLocalReasonTags(STATE.ledgerAccount.main_account_id || myId);
       STATE.approvals = apprRows;
 
       renderPeerSelect();
@@ -1210,7 +1294,7 @@
       STATE.peerAccounts.forEach(u => {
         const opt = document.createElement('option');
         opt.value = u.id;
-        opt.textContent = `${u.full_name} (${u.user_code || u.main_account_id})`;
+        opt.textContent = `${u.full_name} (${u.main_account_id})`;
         opt.dataset.name = u.full_name;
         opt.dataset.whatsapp = u.whatsapp || '';
         sel.appendChild(opt);
@@ -1302,25 +1386,20 @@
         });
 
         card.querySelectorAll('[data-save-tag]').forEach(btn => {
-          btn.addEventListener('click', async () => {
+          btn.addEventListener('click', () => {
             const i = Number(btn.dataset.saveTag);
             const title = (STATE.batchDrafts[i].reason || '').trim();
             if (!title) {
               showToast('ابتدا بابت را در همین ردیف بنویسید.');
               return;
             }
-            try {
-              await LedgerDB.upsertReasonTag({
-                owner_user_id: STATE.ledgerAccount.id,
-                title,
-                section_hint: STATE.currentSection
-              });
-              STATE.reasonTags = await LedgerDB.listReasonTags(STATE.ledgerAccount.id);
-              renderBatchRows();
-              showToast('بابت ذخیره شد.');
-            } catch (err) {
-              showToast('خطا در ذخیره بابت: ' + err.message);
-            }
+            const accKey = STATE.ledgerAccount.main_account_id || STATE.ledgerAccount.id;
+            STATE.reasonTags = saveLocalReasonTag(accKey, {
+              title,
+              section_hint: STATE.currentSection
+            });
+            renderBatchRows();
+            showToast('بابت ذخیره شد.');
           });
         });
 
@@ -2281,6 +2360,43 @@
     }
 
     function bindEvents() {
+      document.getElementById('tabLoginMode').addEventListener('click', () => setAuthMode('login'));
+      document.getElementById('tabRegisterMode').addEventListener('click', () => setAuthMode('register'));
+
+      document.getElementById('ledgerAuthForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const accountId = document.getElementById('authAccountId').value.trim();
+        const passcode = document.getElementById('authPasscode').value;
+        const fullName = document.getElementById('authFullName').value.trim();
+        const whatsapp = document.getElementById('authWhatsapp').value.trim();
+        const remember = document.getElementById('rememberCredsCheckbox').checked;
+
+        try {
+          await authenticateLedgerAccount({
+            mode: STATE.authMode,
+            accountId,
+            passcode,
+            fullName,
+            whatsapp,
+            remember
+          });
+          showToast(STATE.authMode === 'register' ? 'اکانت ساخته شد و وارد شدید.' : 'با موفقیت وارد شدید.');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      document.getElementById('btnLogoutLedger').addEventListener('click', () => {
+        STATE.authenticated = false;
+        STATE.ledgerAccount = null;
+        STATE.transactions = [];
+        STATE.approvals = [];
+        clearSavedCreds();
+        document.getElementById('authPasscode').value = '';
+        syncWorkspaceVisibility();
+        showToast('از اکانت خارج شدید.');
+      });
+
       document.querySelectorAll('.mode-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
@@ -2330,6 +2446,11 @@
 
       document.getElementById('txForm').addEventListener('submit', async e => {
         e.preventDefault();
+        if (!STATE.authenticated || !STATE.ledgerAccount) {
+          showToast('ابتدا وارد اکانت خود شوید.');
+          return;
+        }
+
         const hasCpSection = SECTION_CONFIG[STATE.currentSection].hasCounterparty;
         const cpName = hasCpSection ? (document.getElementById('counterpartyName').value.trim() || null) : null;
         const cpWhatsapp = hasCpSection ? (document.getElementById('counterpartyWhatsapp').value.trim() || null) : null;
@@ -2408,6 +2529,10 @@
       });
 
       document.getElementById('btnRefreshAll').addEventListener('click', async () => {
+        if (!STATE.authenticated) {
+          showToast('ابتدا وارد اکانت خود شوید.');
+          return;
+        }
         await loadAllData();
         showToast('بروزرسانی انجام شد.');
       });
@@ -2421,10 +2546,26 @@
 
     (async function boot() {
       bindEvents();
-      renderSectionUI();
+      syncWorkspaceVisibility();
       await initLedgerDatabase();
-      await syncLedgerAccount();
-      await loadAllData();
+
+      const saved = readSavedCreds();
+      if (saved) {
+        document.getElementById('authAccountId').value = saved.accountId;
+        document.getElementById('authPasscode').value = saved.passcode;
+        try {
+          await authenticateLedgerAccount({
+            mode: 'login',
+            accountId: saved.accountId,
+            passcode: saved.passcode,
+            fullName: saved.fullName,
+            whatsapp: saved.whatsapp,
+            remember: true
+          });
+        } catch (_) {
+          syncWorkspaceVisibility();
+        }
+      }
     })();
   </script>
 </body>
