@@ -7,14 +7,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-grad-1: rgba(37, 99, 235, 0.22);
-      --bg-grad-2: rgba(16, 185, 129, 0.14);
-      --glass-bg: rgba(17, 24, 39, 0.72);
-      --glass-card: rgba(24, 34, 54, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --text-main: #f3f6fb;
-      --text-muted: #9aa7bd;
+      --bg-dark: #070b14;
+      --bg-grad-1: rgba(16, 185, 129, 0.16);
+      --bg-grad-2: rgba(59, 130, 246, 0.18);
+      --glass-bg: rgba(15, 23, 42, 0.78);
+      --glass-card: rgba(23, 33, 56, 0.84);
+      --glass-elevated: rgba(30, 41, 68, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
       --accent: #3b82f6;
       --accent-soft: rgba(59, 130, 246, 0.16);
       --success: #10b981;
@@ -23,9 +24,9 @@
       --warning-soft: rgba(245, 158, 11, 0.16);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.16);
-      --radius-xl: 20px;
-      --radius-lg: 15px;
-      --radius-md: 11px;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
       --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -42,8 +43,8 @@
       overflow-x: hidden;
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 12% 8%, var(--bg-grad-1), transparent 45%),
-        radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 42%);
+        radial-gradient(circle at 15% 6%, var(--bg-grad-1), transparent 45%),
+        radial-gradient(circle at 88% 14%, var(--bg-grad-2), transparent 44%);
       color: var(--text-main);
       font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
       min-height: 100vh;
@@ -52,9 +53,9 @@
 
     .app-shell {
       width: 100%;
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 12px 12px 96px;
+      padding: 12px 12px 92px;
     }
 
     .glass-panel {
@@ -63,7 +64,7 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
     }
 
     .glass-card {
@@ -76,7 +77,7 @@
     }
 
     .glass-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-1px);
     }
 
@@ -93,7 +94,6 @@
     .brand-title {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.2px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -106,7 +106,7 @@
       gap: 6px;
       font-size: 12px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
 
@@ -122,10 +122,10 @@
       white-space: nowrap;
     }
 
-    .badge-info { background: var(--accent-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.3); }
-    .badge-success { background: var(--success-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
-    .badge-warning { background: var(--warning-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); }
-    .badge-danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+    .badge-info { background: var(--accent-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.32); }
+    .badge-success { background: var(--success-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.32); }
+    .badge-warning { background: var(--warning-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.34); }
+    .badge-danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.32); }
 
     .btn {
       border: 1px solid var(--glass-border);
@@ -162,13 +162,13 @@
 
     .btn-warning {
       background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.42);
       color: #fde68a;
     }
 
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.38);
+      border-color: rgba(239, 68, 68, 0.4);
       color: #fecaca;
     }
 
@@ -215,16 +215,16 @@
     }
 
     .stat-box {
-      padding: 11px;
+      padding: 12px;
       border-radius: var(--radius-lg);
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
     }
 
-    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
-    .stat-val { font-size: 14px; font-weight: 800; word-break: break-word; }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .stat-val { font-size: 14.5px; font-weight: 800; word-break: break-word; }
 
-    .form-panel {
+    .panel {
       padding: 15px;
       margin-bottom: 14px;
     }
@@ -251,10 +251,10 @@
     .field-group { display: flex; flex-direction: column; gap: 5px; }
     .field-label { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
 
-    .input, .select, .textarea {
+    .input, .select {
       width: 100%;
-      background: rgba(9, 14, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(8, 13, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       border-radius: var(--radius-md);
       padding: 9px 11px;
@@ -264,9 +264,35 @@
       transition: var(--transition);
     }
 
-    .input:focus, .select:focus, .textarea:focus {
+    .input:focus, .select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .batch-items-wrap {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(10, 16, 30, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .batch-item-card {
+      padding: 11px;
+      border-radius: var(--radius-md);
+      background: var(--glass-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .batch-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #93c5fd;
     }
 
     .tags-row {
@@ -309,8 +335,90 @@
     .toggle-title { font-size: 12.5px; font-weight: 800; }
     .toggle-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    .tx-list { display: flex; flex-direction: column; gap: 10px; }
+    .cp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
+    .cp-card {
+      padding: 13px 14px;
+    }
+
+    .cp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cp-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .cp-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cp-balances {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .nested-drawer {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+    }
+
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 12px;
+    }
+
+    table.ledger-table th {
+      background: rgba(15, 23, 42, 0.94);
+      color: #cbd5e1;
+      font-weight: 800;
+      text-align: right;
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    table.ledger-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+
+    table.ledger-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tx-list { display: flex; flex-direction: column; gap: 10px; }
     .tx-card { padding: 13px 14px; }
 
     .tx-top {
@@ -321,7 +429,7 @@
       margin-bottom: 7px;
     }
 
-    .tx-amount { font-size: 15px; font-weight: 800; }
+    .tx-amount { font-size: 14.5px; font-weight: 800; }
     .tx-meta { font-size: 11.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 
     .tx-actions {
@@ -361,7 +469,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.76);
+      background: rgba(3, 7, 18, 0.78);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -374,7 +482,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 16px;
@@ -391,8 +499,8 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
@@ -418,7 +526,7 @@
       font-size: 12.5px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .form-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stats-grid .stat-box:last-child { grid-column: 1 / -1; }
@@ -435,13 +543,13 @@
           <span id="connStatusBadge" class="badge badge-warning">در حال اتصال...</span>
         </div>
         <div class="user-chip">
-          <span>کاربر: <strong id="activeUserName">در حال بارگذاری...</strong></span>
+          <span>حساب فعال: <strong id="activeUserName">در حال بارگذاری...</strong></span>
           <span>•</span>
-          <span>شناسه حساب: <code id="activeMainAccountId">—</code></span>
+          <span>کد حساب: <code id="activeMainAccountId">—</code></span>
         </div>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="btnBackToMainApp">🏠 برنامه اصلی</button>
+        <button type="button" class="btn btn-success btn-sm" id="btnBackToKarimiTrust">↩️ امانتداری کریمی</button>
         <button type="button" class="btn btn-sm" id="btnOpenApprovalsJump">
           🔔 تاییدها <span id="pendingBadgeCount" class="badge badge-warning">0</span>
         </button>
@@ -471,46 +579,29 @@
       </div>
     </section>
 
-    <section class="glass-panel form-panel">
+    <section class="glass-card" style="padding:11px 14px; margin-bottom:12px;">
+      <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px; font-weight:700;">
+        💱 مانده تفکیکی بر اساس واحد پول در این بخش:
+      </div>
+      <div id="currencyBreakdownBox" style="display:flex; gap:6px; flex-wrap:wrap;">
+        <span class="badge badge-info">در حال محاسبه...</span>
+      </div>
+    </section>
+
+    <section class="glass-panel panel">
       <div class="section-heading">
         <span id="formTitle">ثبت تراکنش جدید</span>
-        <span class="badge badge-info" id="sectionBadge">درآمد و خرج</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="badge badge-info" id="sectionBadge">درآمد و خرج</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddBatchRow">+ افزودن تراکنش دیگر</button>
+        </div>
       </div>
 
       <form id="txForm">
         <div class="form-grid">
-          <div class="field-group">
-            <label class="field-label" for="txDirection">نوع حرکت</label>
-            <select id="txDirection" class="select"></select>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="txAmount">مبلغ *</label>
-            <input type="number" step="any" min="0.01" id="txAmount" class="input" placeholder="مثلاً 50000" required />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="txCurrency">واحد پول (اختیاری)</label>
-            <input type="text" id="txCurrency" class="input" placeholder="مثلاً USD / IQD / AFN" />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="txDate">تاریخ</label>
-            <input type="date" id="txDate" class="input" required />
-          </div>
-
-          <div class="field-group form-full">
-            <label class="field-label" for="txReason">بابت (اختیاری — می‌توانید بابت جدید اضافه کنید)</label>
-            <div style="display:flex; gap:7px;">
-              <input type="text" id="txReason" class="input" placeholder="بابت را بنویسید یا انتخاب کنید..." />
-              <button type="button" class="btn btn-sm" id="btnAddReasonTag">+ ذخیره بابت</button>
-            </div>
-            <div class="tags-row" id="reasonTagsContainer"></div>
-          </div>
-
           <div class="field-group" id="counterpartyNameGroup">
             <label class="field-label" for="counterpartyName">نام طرف حساب (اختیاری)</label>
-            <input type="text" id="counterpartyName" class="input" placeholder="نام شخص" />
+            <input type="text" id="counterpartyName" class="input" placeholder="مثلاً احمد کریمی" />
           </div>
 
           <div class="field-group" id="counterpartyWhatsappGroup">
@@ -519,23 +610,26 @@
           </div>
 
           <div class="field-group form-full" id="peerAccountSelectGroup" style="display:none;">
-            <label class="field-label" for="counterpartyUserSelect">اتصال به کاربر عضوِ برنامه (برای تایید دوطرفه)</label>
+            <label class="field-label" for="counterpartyUserSelect">اتصال به کاربر عضو برنامه (برای تایید دوطرفه)</label>
             <select id="counterpartyUserSelect" class="select">
               <option value="">— انتخاب کاربر عضو برنامه —</option>
             </select>
           </div>
+        </div>
 
-          <div class="field-group form-full">
-            <label class="field-label" for="txNote">توضیح یا یادداشت (اختیاری)</label>
-            <input type="text" id="txNote" class="input" placeholder="توضیح کوتاه..." />
+        <div class="batch-items-wrap">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:12px; font-weight:800;">اقلام تراکنش برای ثبت (<span id="batchCountText">1</span> مورد)</span>
+            <button type="button" class="btn btn-sm" id="btnAddBatchRowSecondary">+ ردیف جدید</button>
           </div>
+          <div id="batchRowsContainer"></div>
         </div>
 
         <div class="toggle-card" id="approvalToggleBox">
           <div>
-            <div class="toggle-title">🤝 ثبت توافقی / نیازمند تایید طرف مقابل (معامله، قرض و...)</div>
+            <div class="toggle-title">🤝 ثبت توافقی / نیازمند تایید طرف مقابل</div>
             <div class="toggle-desc">
-              اگر خاموش باشد: ثبت سریع با اسم و واتساپ انجام می‌شود. اگر روشن باشد: در حالت معلق می‌ماند، متن واتساپ می‌سازد و پس از تایید طرف مقابل نهایی و دارای رسید می‌شود.
+              اگر روشن باشد، تراکنش‌ها معلق می‌مانند، متن واتساپ می‌سازند و پس از تایید طرف مقابل نهایی و دارای رسید می‌شوند.
             </div>
           </div>
           <input type="checkbox" id="requiresApprovalCheckbox" style="width:20px; height:20px; cursor:pointer;" />
@@ -543,20 +637,56 @@
 
         <div style="margin-top:12px; display:flex; gap:8px;">
           <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSubmitTx">
-            💾 ثبت تراکنش
+            💾 ثبت تراکنش‌ها
           </button>
         </div>
       </form>
     </section>
 
-    <section>
+    <section class="glass-panel panel" id="counterpartyExplorerSection">
       <div class="section-heading">
-        <span>فهرست تراکنش‌های این بخش</span>
-        <span id="txCountBadge" class="badge badge-info">0 مورد</span>
+        <span>👥 حساب‌های تو در تو به تفکیک هر طرف حساب</span>
+        <span class="badge badge-info" id="cpCountBadge">0 شخص</span>
       </div>
-      <div class="tx-list" id="txListContainer">
-        <div class="empty-state">در حال بارگذاری تراکنش‌ها...</div>
+      <div style="margin-bottom:10px;">
+        <input type="text" id="cpSearchInput" class="input" placeholder="جستجوی نام طرف حساب یا شماره واتساپ..." />
       </div>
+      <div class="cp-grid" id="counterpartyListContainer">
+        <div class="empty-state">در حال دسته‌بندی حساب‌های طرف حساب...</div>
+      </div>
+    </section>
+
+    <section class="glass-panel panel" id="ledgerTableSection">
+      <div class="section-heading">
+        <span>📊 جدول کامل تراکنش‌های این بخش</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btnViewTable">جدول</button>
+          <button type="button" class="btn btn-sm" id="btnViewCards">کارت</button>
+          <span id="txCountBadge" class="badge badge-info">0 مورد</span>
+        </div>
+      </div>
+
+      <div id="ledgerTableContainer" class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>تاریخ</th>
+              <th>نوع</th>
+              <th>طرف حساب</th>
+              <th>مبلغ</th>
+              <th>مانده</th>
+              <th>بابت / توضیح</th>
+              <th>وضعیت</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTableBody">
+            <tr><td colspan="8" class="empty-state">در حال بارگذاری...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tx-list" id="txListContainer" style="display:none; margin-top:10px;"></div>
     </section>
 
     <section class="approvals-section" id="approvalsSection">
@@ -590,20 +720,18 @@
       async connect() {
         const res = await fetch(this.configEndpoint, { cache: 'no-store' });
         if (!res.ok) {
-          throw new Error('پاسخ نامعتبر از مسیر /api/ledger-config');
+          throw new Error('پاسخ نامعتبر از /api/ledger-config');
         }
         const cfg = await res.json();
         if (!cfg.supabaseUrl || !cfg.supabaseKey) {
-          throw new Error('متغیرهای LEDGER_SUPABASE_URL یا LEDGER_SUPABASE_ANON_KEY تنظیم نشده‌اند');
+          throw new Error('مقادیر supabaseUrl یا supabaseKey در /api/ledger-config خالی است');
         }
         this.client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
         return this.client;
       },
 
       ensureConnected() {
-        if (!this.client) {
-          throw new Error('اتصال به دیتابیس دوم برقرار نشده است');
-        }
+        if (!this.client) throw new Error('اتصال به دیتابیس برقرار نشده است');
         return this.client;
       },
 
@@ -611,7 +739,7 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('accounts')
-          .select('*')
+          .select('id, main_account_id, user_code, full_name, whatsapp, currency_default, is_active, created_at, updated_at')
           .eq('main_account_id', mainAccountId)
           .maybeSingle();
         if (error) throw error;
@@ -622,9 +750,9 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('accounts')
-          .update(updates)
+          .update({ ...updates, updated_at: new Date().toISOString() })
           .eq('id', accountId)
-          .select()
+          .select('id, main_account_id, user_code, full_name, whatsapp, currency_default, is_active, created_at, updated_at')
           .single();
         if (error) throw error;
         return data;
@@ -635,7 +763,7 @@
         const { data, error } = await db
           .from('accounts')
           .insert(record)
-          .select()
+          .select('id, main_account_id, user_code, full_name, whatsapp, currency_default, is_active, created_at, updated_at')
           .single();
         if (error) throw error;
         return data;
@@ -645,7 +773,7 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('accounts')
-          .select('id, full_name, user_code, whatsapp, main_account_id')
+          .select('id, full_name, user_code, whatsapp, currency_default, main_account_id')
           .eq('is_active', true);
         if (error) throw error;
         return data || [];
@@ -655,10 +783,20 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('transactions')
-          .select('*')
+          .select('id, owner_user_id, section_type, direction, amount, currency, settled_amount, remaining_amount, settlement_status, approval_state, requires_approval, parent_tx_id, reason, note, counterparty_name, counterparty_whatsapp, counterparty_user_id, tx_date, created_at, updated_at')
           .eq('owner_user_id', ownerUserId)
           .order('tx_date', { ascending: false })
           .order('created_at', { ascending: false });
+        if (error) throw error;
+        return data || [];
+      },
+
+      async insertTransactionsBatch(records) {
+        const db = this.ensureConnected();
+        const { data, error } = await db
+          .from('transactions')
+          .insert(records)
+          .select();
         if (error) throw error;
         return data || [];
       },
@@ -678,7 +816,7 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('transactions')
-          .update(updates)
+          .update({ ...updates, updated_at: new Date().toISOString() })
           .eq('id', txId)
           .select()
           .maybeSingle();
@@ -710,7 +848,7 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('reason_tags')
-          .select('*')
+          .select('id, owner_user_id, title, section_hint, created_at')
           .eq('owner_user_id', ownerUserId)
           .order('created_at', { ascending: false });
         if (error) throw error;
@@ -732,7 +870,7 @@
         const db = this.ensureConnected();
         const { data, error } = await db
           .from('peer_approvals')
-          .select('*')
+          .select('id, initiator_user_id, counterparty_user_id, target_tx_id, counterparty_tx_id, action_type, initiator_role, counterparty_role, proposed_payload, total_amount, remaining_amount, whatsapp_text, status, rejection_note, receipt_code, receipt_snapshot, created_at, responded_at')
           .or(`initiator_user_id.eq.${userId},counterparty_user_id.eq.${userId}`)
           .order('created_at', { ascending: false });
         if (error) throw error;
@@ -765,12 +903,16 @@
 
     const STATE = {
       currentSection: 'cashflow',
+      viewMode: 'table',
+      expandedCounterparties: new Set(),
+      cpFilterQuery: '',
       hostUser: null,
       ledgerAccount: null,
       peerAccounts: [],
       transactions: [],
       reasonTags: [],
-      approvals: []
+      approvals: [],
+      batchDrafts: []
     };
 
     const SECTION_CONFIG = {
@@ -816,6 +958,19 @@
       settle_partial: 'تسویه جزئی'
     };
 
+    function createEmptyDraft(sectionKey) {
+      const cfg = SECTION_CONFIG[sectionKey] || SECTION_CONFIG.cashflow;
+      return {
+        uid: 'row_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        direction: cfg.directions[0].value,
+        amount: '',
+        currency: STATE.ledgerAccount?.currency_default || '',
+        tx_date: new Date().toISOString().slice(0, 10),
+        reason: '',
+        note: ''
+      };
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toastBox');
       el.textContent = msg;
@@ -834,9 +989,6 @@
       return `${fmtNum(tx.amount)}${cur}`;
     }
 
-    /**
-     * دریافت اطلاعات حساب و نام کاربری منتقل‌شده از دکمه منوی پایین برنامه اصلی
-     */
     function resolveHostUser() {
       const params = new URLSearchParams(window.location.search);
       const hashQuery = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
@@ -857,22 +1009,11 @@
         }
       } catch (_) {}
 
-      let fromWindowName = null;
-      try {
-        if (window.name && window.name.startsWith('{')) {
-          const wParsed = JSON.parse(window.name);
-          if (wParsed && (wParsed.account_id || wParsed.full_name || wParsed.name)) {
-            fromWindowName = wParsed;
-          }
-        }
-      } catch (_) {}
-
       const accountId =
         params.get('account_id') ||
         hashQuery.get('account_id') ||
         (fromGlobal && (fromGlobal.account_id || fromGlobal.main_account_id || fromGlobal.code || fromGlobal.id)) ||
         (fromStorage && (fromStorage.account_id || fromStorage.main_account_id || fromStorage.code || fromStorage.id)) ||
-        (fromWindowName && (fromWindowName.account_id || fromWindowName.main_account_id || fromWindowName.code || fromWindowName.id)) ||
         'GUEST_MAIN_ACCOUNT';
 
       const fullName =
@@ -880,33 +1021,30 @@
         hashQuery.get('full_name') ||
         (fromGlobal && (fromGlobal.full_name || fromGlobal.name)) ||
         (fromStorage && (fromStorage.full_name || fromStorage.name)) ||
-        (fromWindowName && (fromWindowName.full_name || fromWindowName.name)) ||
-        'کاربر دفتر حساب';
+        'کاربر امانتداری کریمی';
 
       const whatsapp =
         params.get('whatsapp') ||
         hashQuery.get('whatsapp') ||
         (fromGlobal && (fromGlobal.whatsapp || fromGlobal.phone)) ||
         (fromStorage && (fromStorage.whatsapp || fromStorage.phone)) ||
-        (fromWindowName && (fromWindowName.whatsapp || fromWindowName.phone)) ||
         '';
 
       const normalized = {
         main_account_id: String(accountId).trim(),
         full_name: String(fullName).trim(),
-        whatsapp: String(whatsapp).trim(),
-        trigger_id: params.get('trigger') || 'karimi-bottom-ledger-item'
+        whatsapp: String(whatsapp).trim()
       };
 
       try {
         if (normalized.main_account_id && normalized.main_account_id !== 'GUEST_MAIN_ACCOUNT') {
-          const cachePayload = JSON.stringify({
+          const payload = JSON.stringify({
             account_id: normalized.main_account_id,
             full_name: normalized.full_name,
             whatsapp: normalized.whatsapp
           });
-          sessionStorage.setItem('karimi_main_user', cachePayload);
-          localStorage.setItem('karimi_main_user', cachePayload);
+          sessionStorage.setItem('karimi_main_user', payload);
+          localStorage.setItem('karimi_main_user', payload);
         }
       } catch (_) {}
 
@@ -917,7 +1055,7 @@
       const badge = document.getElementById('connStatusBadge');
       try {
         await LedgerDB.connect();
-        badge.textContent = 'متصل به دیتابیس دوم';
+        badge.textContent = 'متصل به دیتابیس';
         badge.className = 'badge badge-success';
       } catch (err) {
         badge.textContent = 'خطای اتصال';
@@ -933,7 +1071,6 @@
       document.getElementById('activeMainAccountId').textContent = STATE.hostUser.main_account_id;
 
       const existing = await LedgerDB.findAccountByMainId(STATE.hostUser.main_account_id);
-
       if (existing) {
         const updates = {};
         if (STATE.hostUser.full_name && existing.full_name !== STATE.hostUser.full_name) {
@@ -942,12 +1079,9 @@
         if (STATE.hostUser.whatsapp && existing.whatsapp !== STATE.hostUser.whatsapp) {
           updates.whatsapp = STATE.hostUser.whatsapp;
         }
-
-        if (Object.keys(updates).length > 0) {
-          STATE.ledgerAccount = await LedgerDB.updateAccount(existing.id, updates);
-        } else {
-          STATE.ledgerAccount = existing;
-        }
+        STATE.ledgerAccount = Object.keys(updates).length
+          ? await LedgerDB.updateAccount(existing.id, updates)
+          : existing;
       } else {
         const codeSafe =
           'USR-' + STATE.hostUser.main_account_id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 14) + '-' + Math.floor(100 + Math.random() * 900);
@@ -980,9 +1114,10 @@
       STATE.approvals = apprRows;
 
       renderPeerSelect();
-      renderReasonTags();
       renderSectionUI();
       renderStats();
+      renderCurrencyBreakdown();
+      renderCounterpartyExplorer();
       renderTransactions();
       renderApprovals();
     }
@@ -1002,27 +1137,121 @@
       if (prev) sel.value = prev;
     }
 
-    function renderReasonTags() {
-      const box = document.getElementById('reasonTagsContainer');
-      const currentVal = document.getElementById('txReason').value.trim();
-      const filtered = STATE.reasonTags.filter(t => !t.section_hint || t.section_hint === STATE.currentSection);
-
-      if (!filtered.length) {
-        box.innerHTML = '';
-        return;
+    function renderBatchRows() {
+      const container = document.getElementById('batchRowsContainer');
+      const cfg = SECTION_CONFIG[STATE.currentSection];
+      if (!STATE.batchDrafts.length) {
+        STATE.batchDrafts = [createEmptyDraft(STATE.currentSection)];
       }
 
-      box.innerHTML = '';
-      filtered.forEach(tag => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tag-pill' + (currentVal === tag.title ? ' active' : '');
-        btn.textContent = tag.title;
-        btn.onclick = () => {
-          document.getElementById('txReason').value = tag.title;
-          renderReasonTags();
-        };
-        box.appendChild(btn);
+      document.getElementById('batchCountText').textContent = String(STATE.batchDrafts.length);
+      container.innerHTML = '';
+
+      const sectionTags = STATE.reasonTags.filter(t => !t.section_hint || t.section_hint === STATE.currentSection);
+
+      STATE.batchDrafts.forEach((draft, idx) => {
+        const card = document.createElement('div');
+        card.className = 'batch-item-card';
+
+        const dirOptions = cfg.directions
+          .map(d => `<option value="${d.value}" ${draft.direction === d.value ? 'selected' : ''}>${d.label}</option>`)
+          .join('');
+
+        const tagsHtml = sectionTags.length
+          ? `<div class="tags-row">${sectionTags.map(t =>
+              `<button type="button" class="tag-pill ${draft.reason === t.title ? 'active' : ''}" data-draft-tag="${idx}" data-val="${t.title}">${t.title}</button>`
+            ).join('')}</div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="batch-item-head">
+            <span>تراکنش شماره ${idx + 1}</span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-sm" data-save-tag="${idx}">+ ذخیره بابت</button>
+              ${STATE.batchDrafts.length > 1
+                ? `<button type="button" class="btn btn-danger btn-sm" data-remove-draft="${idx}">حذف ردیف</button>`
+                : ''}
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">نوع حرکت</label>
+              <select class="select" data-draft-field="direction" data-idx="${idx}">${dirOptions}</select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">مبلغ *</label>
+              <input type="number" step="any" min="0.01" class="input" data-draft-field="amount" data-idx="${idx}" value="${draft.amount}" placeholder="مثلاً 25000" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">واحد پول (اختیاری)</label>
+              <input type="text" class="input" data-draft-field="currency" data-idx="${idx}" value="${draft.currency}" placeholder="USD / IQD / AFN" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">تاریخ</label>
+              <input type="date" class="input" data-draft-field="tx_date" data-idx="${idx}" value="${draft.tx_date}" />
+            </div>
+            <div class="field-group form-full">
+              <label class="field-label">بابت (اختیاری)</label>
+              <input type="text" class="input" data-draft-field="reason" data-idx="${idx}" value="${draft.reason}" placeholder="بابت تراکنش..." />
+              ${tagsHtml}
+            </div>
+            <div class="field-group form-full">
+              <label class="field-label">توضیح (اختیاری)</label>
+              <input type="text" class="input" data-draft-field="note" data-idx="${idx}" value="${draft.note}" placeholder="توضیح کوتاه..." />
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll('[data-draft-field]').forEach(el => {
+          const onChange = () => {
+            const i = Number(el.dataset.idx);
+            const f = el.dataset.draftField;
+            STATE.batchDrafts[i][f] = el.value;
+          };
+          el.addEventListener('input', onChange);
+          el.addEventListener('change', onChange);
+        });
+
+        card.querySelectorAll('[data-remove-draft]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.removeDraft);
+            STATE.batchDrafts.splice(i, 1);
+            renderBatchRows();
+          });
+        });
+
+        card.querySelectorAll('[data-save-tag]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.saveTag);
+            const title = (STATE.batchDrafts[i].reason || '').trim();
+            if (!title) {
+              showToast('ابتدا بابت را در همین ردیف بنویسید.');
+              return;
+            }
+            try {
+              await LedgerDB.upsertReasonTag({
+                owner_user_id: STATE.ledgerAccount.id,
+                title,
+                section_hint: STATE.currentSection
+              });
+              STATE.reasonTags = await LedgerDB.listReasonTags(STATE.ledgerAccount.id);
+              renderBatchRows();
+              showToast('بابت ذخیره شد.');
+            } catch (err) {
+              showToast('خطا در ذخیره بابت: ' + err.message);
+            }
+          });
+        });
+
+        card.querySelectorAll('[data-draft-tag]').forEach(tagBtn => {
+          tagBtn.addEventListener('click', () => {
+            const i = Number(tagBtn.dataset.draftTag);
+            STATE.batchDrafts[i].reason = tagBtn.dataset.val;
+            renderBatchRows();
+          });
+        });
+
+        container.appendChild(card);
       });
     }
 
@@ -1031,22 +1260,24 @@
       document.getElementById('sectionBadge').textContent = cfg.title;
       document.getElementById('formTitle').textContent = `ثبت در بخش «${cfg.title}»`;
 
-      const dirSel = document.getElementById('txDirection');
-      dirSel.innerHTML = '';
-      cfg.directions.forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d.value;
-        opt.textContent = d.label;
-        dirSel.appendChild(opt);
-      });
-
       const showCp = cfg.hasCounterparty;
       document.getElementById('counterpartyNameGroup').style.display = showCp ? '' : 'none';
       document.getElementById('counterpartyWhatsappGroup').style.display = showCp ? '' : 'none';
       document.getElementById('approvalToggleBox').style.display = showCp ? '' : 'none';
+      document.getElementById('counterpartyExplorerSection').style.display = showCp ? '' : 'none';
+
+      if (!STATE.batchDrafts.length) {
+        STATE.batchDrafts = [createEmptyDraft(STATE.currentSection)];
+      } else {
+        const validDirs = cfg.directions.map(d => d.value);
+        STATE.batchDrafts = STATE.batchDrafts.map(d => ({
+          ...d,
+          direction: validDirs.includes(d.direction) ? d.direction : cfg.directions[0].value
+        }));
+      }
 
       updateApprovalPeerVisibility();
-      renderReasonTags();
+      renderBatchRows();
     }
 
     function updateApprovalPeerVisibility() {
@@ -1087,6 +1318,182 @@
       document.getElementById('stat3Val').textContent = fmtNum(s3);
     }
 
+    function renderCurrencyBreakdown() {
+      const box = document.getElementById('currencyBreakdownBox');
+      const items = STATE.transactions.filter(t => t.section_type === STATE.currentSection && t.approval_state === 'final');
+      const map = new Map();
+
+      items.forEach(tx => {
+        const cur = (tx.currency || 'بدون واحد').trim();
+        if (!map.has(cur)) map.set(cur, { plus: 0, minus: 0, net: 0 });
+        const acc = map.get(cur);
+        const amt = Number(tx.amount || 0);
+        const rem = Number(tx.remaining_amount ?? tx.amount ?? 0);
+
+        if (STATE.currentSection === 'debt_claim') {
+          if (tx.direction === 'claim') { acc.plus += rem; acc.net += rem; }
+          if (tx.direction === 'debt') { acc.minus += rem; acc.net -= rem; }
+        } else if (STATE.currentSection === 'saving') {
+          if (tx.direction === 'save') { acc.plus += amt; acc.net += amt; }
+          if (tx.direction === 'withdraw_save') { acc.minus += amt; acc.net -= amt; }
+        } else {
+          if (tx.direction === 'in') { acc.plus += amt; acc.net += amt; }
+          if (tx.direction === 'out') { acc.minus += amt; acc.net -= amt; }
+        }
+      });
+
+      if (!map.size) {
+        box.innerHTML = '<span class="badge badge-info">تراکنش نهایی ثبت نشده است</span>';
+        return;
+      }
+
+      box.innerHTML = '';
+      map.forEach((v, cur) => {
+        const badge = document.createElement('span');
+        badge.className = `badge ${v.net >= 0 ? 'badge-success' : 'badge-danger'}`;
+        badge.textContent = `${cur}: ${fmtNum(v.net)}`;
+        box.appendChild(badge);
+      });
+    }
+
+    function getDirectionLabel(dir) {
+      return dir === 'in' ? 'درآمد / مثبت' :
+        dir === 'out' ? 'خرج / منفی' :
+        dir === 'claim' ? 'طلب' :
+        dir === 'debt' ? 'بدهی' :
+        dir === 'save' ? 'واریز پس‌انداز' :
+        dir === 'withdraw_save' ? 'برداشت پس‌انداز' : 'تسویه';
+    }
+
+    function renderCounterpartyExplorer() {
+      const container = document.getElementById('counterpartyListContainer');
+      if (!SECTION_CONFIG[STATE.currentSection].hasCounterparty) return;
+
+      const q = (STATE.cpFilterQuery || '').trim().toLowerCase();
+      const secTxs = STATE.transactions.filter(t => t.section_type === STATE.currentSection);
+      const groups = new Map();
+
+      secTxs.forEach(tx => {
+        const name = (tx.counterparty_name || '').trim() || 'طرف حساب نامشخص';
+        const phone = (tx.counterparty_whatsapp || '').trim();
+        const key = `${name}__${phone}`;
+        if (!groups.has(key)) {
+          groups.set(key, { key, name, phone, txs: [], netByCur: new Map() });
+        }
+        const g = groups.get(key);
+        g.txs.push(tx);
+
+        if (tx.approval_state === 'final') {
+          const cur = (tx.currency || 'بدون واحد').trim();
+          const curNet = g.netByCur.get(cur) || 0;
+          const amt = Number(tx.amount || 0);
+          const rem = Number(tx.remaining_amount ?? tx.amount ?? 0);
+          let delta = 0;
+          if (STATE.currentSection === 'debt_claim') {
+            if (tx.direction === 'claim') delta = rem;
+            if (tx.direction === 'debt') delta = -rem;
+          } else {
+            if (tx.direction === 'in') delta = amt;
+            if (tx.direction === 'out') delta = -amt;
+          }
+          g.netByCur.set(cur, curNet + delta);
+        }
+      });
+
+      const list = Array.from(groups.values()).filter(g => {
+        if (!q) return true;
+        return g.name.toLowerCase().includes(q) || g.phone.toLowerCase().includes(q);
+      });
+
+      document.getElementById('cpCountBadge').textContent = `${list.length} شخص`;
+
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state">هیچ طرف حسابی در این بخش ثبت نشده است.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      list.forEach(g => {
+        const isOpen = STATE.expandedCounterparties.has(g.key);
+        const card = document.createElement('div');
+        card.className = 'glass-card cp-card';
+
+        const balBadges = Array.from(g.netByCur.entries()).map(([cur, val]) =>
+          `<span class="badge ${val >= 0 ? 'badge-success' : 'badge-danger'}">${cur}: ${fmtNum(val)}</span>`
+        ).join('');
+
+        const nestedRowsHtml = g.txs.map(tx => `
+          <div style="padding:8px 10px; border-radius:9px; background:rgba(255,255,255,0.04); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:12px;">${getDirectionLabel(tx.direction)}: ${fmtTxAmount(tx)}</strong>
+              <div style="font-size:11px; color:var(--text-muted);">
+                📅 ${tx.tx_date || '—'} ${tx.reason ? `• بابت: ${tx.reason}` : ''} ${tx.note ? `• ${tx.note}` : ''}
+              </div>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span class="badge ${tx.approval_state === 'final' ? 'badge-success' : 'badge-warning'}">${tx.approval_state === 'final' ? 'نهایی' : 'معلق'}</span>
+              <button type="button" class="btn btn-sm" data-nested-edit="${tx.id}">✏️</button>
+              <button type="button" class="btn btn-danger btn-sm" data-nested-del="${tx.id}">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="cp-top">
+            <div>
+              <div class="cp-name">👤 ${g.name}</div>
+              <div class="cp-sub">
+                ${g.phone ? `<span>📱 واتساپ: ${g.phone}</span>` : ''}
+                <span>• ${g.txs.length} تراکنش</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-quick-multi="${encodeURIComponent(g.key)}">+ ثبت تراکنش برای این شخص</button>
+              <button type="button" class="btn btn-sm" data-toggle-cp="${encodeURIComponent(g.key)}">${isOpen ? 'بستن جزئیات ▲' : 'مشاهده جزئیات ▼'}</button>
+            </div>
+          </div>
+          <div class="cp-balances">
+            ${balBadges || '<span class="badge badge-info">مانده: 0</span>'}
+          </div>
+          ${isOpen ? `<div class="nested-drawer">${nestedRowsHtml}</div>` : ''}
+        `;
+
+        card.querySelector('[data-toggle-cp]').addEventListener('click', () => {
+          if (STATE.expandedCounterparties.has(g.key)) {
+            STATE.expandedCounterparties.delete(g.key);
+          } else {
+            STATE.expandedCounterparties.add(g.key);
+          }
+          renderCounterpartyExplorer();
+        });
+
+        card.querySelector('[data-quick-multi]').addEventListener('click', () => {
+          document.getElementById('counterpartyName').value = g.name === 'طرف حساب نامشخص' ? '' : g.name;
+          document.getElementById('counterpartyWhatsapp').value = g.phone;
+          STATE.batchDrafts.push(createEmptyDraft(STATE.currentSection));
+          renderBatchRows();
+          document.getElementById('txForm').scrollIntoView({ behavior: 'smooth' });
+          showToast(`نام ${g.name} تنظیم شد و ردیف جدید اضافه گردید.`);
+        });
+
+        card.querySelectorAll('[data-nested-edit]').forEach(b => {
+          b.addEventListener('click', () => {
+            const tx = STATE.transactions.find(t => t.id === b.dataset.nestedEdit);
+            if (tx) openEditTxModal(tx, Boolean(tx.requires_approval && tx.counterparty_user_id));
+          });
+        });
+
+        card.querySelectorAll('[data-nested-del]').forEach(b => {
+          b.addEventListener('click', () => {
+            const tx = STATE.transactions.find(t => t.id === b.dataset.nestedDel);
+            if (tx) handleTxActionClick('delete', tx.id);
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
     function buildWhatsappRequestText({ actionLabel, initiatorName, counterpartyName, directionLabel, amount, remaining, reason, note, receiptCode }) {
       const lines = [
         '📩 *درخواست تایید تراکنش — دفتر حساب*',
@@ -1095,10 +1502,10 @@
         counterpartyName ? `• طرف حساب: ${counterpartyName}` : null,
         directionLabel ? `• جهت: ${directionLabel}` : null,
         `• مبلغ: *${fmtNum(amount)}*`,
-        typeof remaining === 'number' ? `• مانده باقیمانده پس از این اقدام: *${fmtNum(remaining)}*` : null,
+        typeof remaining === 'number' ? `• مانده باقیمانده: *${fmtNum(remaining)}*` : null,
         reason ? `• بابت: ${reason}` : null,
         note ? `• توضیح: ${note}` : null,
-        receiptCode ? `• کد پیگیری/رسید: ${receiptCode}` : null,
+        receiptCode ? `• کد رسید: ${receiptCode}` : null,
         '',
         'لطفاً این تراکنش را با همین جزئیات در برنامه تایید یا رد کنید.'
       ].filter(Boolean);
@@ -1115,105 +1522,105 @@
     function renderTransactions() {
       const list = STATE.transactions.filter(t => t.section_type === STATE.currentSection);
       document.getElementById('txCountBadge').textContent = `${list.length} مورد`;
-      const container = document.getElementById('txListContainer');
+
+      const tableWrap = document.getElementById('ledgerTableContainer');
+      const cardsWrap = document.getElementById('txListContainer');
+      const tbody = document.getElementById('ledgerTableBody');
+
+      if (STATE.viewMode === 'table') {
+        tableWrap.style.display = '';
+        cardsWrap.style.display = 'none';
+      } else {
+        tableWrap.style.display = 'none';
+        cardsWrap.style.display = 'flex';
+      }
 
       if (!list.length) {
-        container.innerHTML = '<div class="empty-state">هنوز تراکنشی در این بخش ثبت نشده است.</div>';
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">هنوز تراکنشی در این بخش ثبت نشده است.</td></tr>';
+        cardsWrap.innerHTML = '<div class="empty-state">هنوز تراکنشی در این بخش ثبت نشده است.</div>';
         return;
       }
 
-      container.innerHTML = '';
+      tbody.innerHTML = '';
+      cardsWrap.innerHTML = '';
+
       list.forEach(tx => {
-        const card = document.createElement('div');
-        card.className = 'glass-card tx-card';
-
-        const dirLabel =
-          tx.direction === 'in' ? 'درآمد / مثبت' :
-          tx.direction === 'out' ? 'خرج / منفی' :
-          tx.direction === 'claim' ? 'طلب' :
-          tx.direction === 'debt' ? 'بدهی' :
-          tx.direction === 'save' ? 'واریز پس‌انداز' :
-          tx.direction === 'withdraw_save' ? 'برداشت پس‌انداز' : 'تسویه';
-
-        const approvalBadge =
-          tx.approval_state === 'final'
-            ? '<span class="badge badge-success">نهایی</span>'
-            : '<span class="badge badge-warning">معلق در انتظار تایید</span>';
-
+        const dirLabel = getDirectionLabel(tx.direction);
         const isSettleable =
           (tx.direction === 'claim' || tx.direction === 'debt') &&
           tx.approval_state === 'final' &&
           Number(tx.remaining_amount ?? tx.amount ?? 0) > 0;
 
-        const settleBadge =
-          (tx.direction === 'claim' || tx.direction === 'debt')
-            ? tx.settlement_status === 'settled' || Number(tx.remaining_amount ?? tx.amount) <= 0
-              ? '<span class="badge badge-success">تسویه کامل</span>'
-              : tx.settlement_status === 'partial'
-                ? `<span class="badge badge-warning">تسویه جزئی • مانده: ${fmtNum(tx.remaining_amount)}</span>`
-                : `<span class="badge badge-info">باز • مانده: ${fmtNum(tx.remaining_amount ?? tx.amount)}</span>`
-            : '';
+        const remText =
+          tx.direction === 'claim' || tx.direction === 'debt'
+            ? `${fmtNum(tx.remaining_amount ?? tx.amount ?? 0)}${tx.currency ? ` ${tx.currency}` : ''}`
+            : '—';
 
-        const cpInfo = tx.counterparty_name
-          ? `<span>👤 ${tx.counterparty_name}${tx.counterparty_whatsapp ? ` (${tx.counterparty_whatsapp})` : ''}</span>`
-          : '';
-        const reasonInfo = tx.reason ? `<span>🏷️ بابت: ${tx.reason}</span>` : '';
-        const noteInfo = tx.note ? `<span>📝 ${tx.note}</span>` : '';
+        const statusHtml = tx.approval_state === 'final'
+          ? '<span class="badge badge-success">نهایی</span>'
+          : '<span class="badge badge-warning">معلق</span>';
 
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${tx.tx_date || '—'}</td>
+          <td><strong>${dirLabel}</strong></td>
+          <td>${tx.counterparty_name || '—'}</td>
+          <td><strong>${fmtTxAmount(tx)}</strong></td>
+          <td>${remText}</td>
+          <td>${[tx.reason, tx.note].filter(Boolean).join(' — ') || '—'}</td>
+          <td>${statusHtml}</td>
+          <td>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              ${isSettleable ? `<button type="button" class="btn btn-success btn-sm" data-act="settle_full" data-id="${tx.id}">تسویه</button>` : ''}
+              ${isSettleable ? `<button type="button" class="btn btn-warning btn-sm" data-act="settle_partial" data-id="${tx.id}">جزئی</button>` : ''}
+              <button type="button" class="btn btn-sm" data-act="edit" data-id="${tx.id}">✏️</button>
+              <button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="${tx.id}">🗑️</button>
+            </div>
+          </td>
+        `;
+
+        tr.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.addEventListener('click', () => handleTxActionClick(btn.dataset.act, tx.id));
+        });
+        tbody.appendChild(tr);
+
+        const card = document.createElement('div');
+        card.className = 'glass-card tx-card';
         card.innerHTML = `
           <div class="tx-top">
             <div>
               <div class="tx-amount">${dirLabel}: ${fmtTxAmount(tx)}</div>
-              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">📅 تاریخ: ${tx.tx_date || ''}</div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">📅 ${tx.tx_date || ''}</div>
             </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
-              ${approvalBadge}
-              ${settleBadge}
-            </div>
+            ${statusHtml}
           </div>
           <div class="tx-meta">
-            ${cpInfo}
-            ${reasonInfo}
-            ${noteInfo}
+            ${tx.counterparty_name ? `<span>👤 ${tx.counterparty_name}</span>` : ''}
+            ${tx.reason ? `<span>🏷️ ${tx.reason}</span>` : ''}
+            ${tx.note ? `<span>📝 ${tx.note}</span>` : ''}
           </div>
           <div class="tx-actions">
             ${isSettleable ? `<button type="button" class="btn btn-success btn-sm" data-act="settle_full" data-id="${tx.id}">✅ تسویه</button>` : ''}
             ${isSettleable ? `<button type="button" class="btn btn-warning btn-sm" data-act="settle_partial" data-id="${tx.id}">➗ تسویه جزئی</button>` : ''}
             <button type="button" class="btn btn-sm" data-act="edit" data-id="${tx.id}">✏️ ویرایش</button>
             <button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="${tx.id}">🗑️ حذف</button>
-            ${tx.counterparty_whatsapp ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="${buildWhatsappLink(tx.counterparty_whatsapp, buildWhatsappRequestText({
-              actionLabel: 'اطلاع‌رسانی تراکنش',
-              initiatorName: STATE.ledgerAccount.full_name,
-              counterpartyName: tx.counterparty_name,
-              directionLabel: dirLabel,
-              amount: tx.amount,
-              remaining: tx.remaining_amount,
-              reason: tx.reason,
-              note: tx.note
-            }))}">💬 واتساپ</a>` : ''}
           </div>
         `;
-
         card.querySelectorAll('button[data-act]').forEach(btn => {
           btn.addEventListener('click', () => handleTxActionClick(btn.dataset.act, tx.id));
         });
-
-        container.appendChild(card);
+        cardsWrap.appendChild(card);
       });
     }
 
     async function handleTxActionClick(action, txId) {
       const tx = STATE.transactions.find(t => t.id === txId);
       if (!tx) return;
-
       const needsPeerApproval = Boolean(tx.requires_approval && tx.counterparty_user_id);
 
       if (action === 'settle_full') {
         const rem = Number(tx.remaining_amount ?? tx.amount ?? 0);
-        if (rem <= 0) {
-          showToast('این قلم قبلاً تسویه شده است.');
-          return;
-        }
+        if (rem <= 0) { showToast('این قلم قبلاً تسویه شده است.'); return; }
         if (needsPeerApproval) {
           await createPendingApproval({
             actionType: 'settle_full',
@@ -1295,10 +1702,10 @@
           settlement_status: nextStatus
         });
 
-        showToast(nextRem <= 0 ? 'تسویه کامل انجام شد و ردیف تسویه ثبت گردید.' : 'تسویه جزئی ثبت و مانده به‌روز شد.');
+        showToast(nextRem <= 0 ? 'تسویه کامل انجام شد.' : 'تسویه جزئی ثبت شد.');
         await loadAllData();
       } catch (err) {
-        showToast('خطا در ثبت تسویه: ' + err.message);
+        showToast('خطا در تسویه: ' + err.message);
       }
     }
 
@@ -1306,21 +1713,21 @@
       const rem = Number(tx.remaining_amount ?? tx.amount ?? 0);
       openModal('تسویه جزئی', `
         <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          مبلغ باقیمانده فعلی: <strong>${fmtNum(rem)}</strong> ${tx.currency || ''}
+          مانده فعلی: <strong>${fmtNum(rem)}</strong> ${tx.currency || ''}
         </p>
         <div class="field-group">
-          <label class="field-label" for="partialAmtInput">مبلغ بخش تسویه</label>
-          <input type="number" step="any" min="0.01" max="${rem}" id="partialAmtInput" class="input" placeholder="مبلغ را وارد کنید" />
+          <label class="field-label" for="partialAmtInput">مبلغ تسویه جزئی</label>
+          <input type="number" step="any" min="0.01" max="${rem}" id="partialAmtInput" class="input" />
         </div>
-        <div style="margin-top:12px; display:flex; gap:8px;">
-          <button type="button" class="btn btn-success" style="flex:1;" id="btnConfirmPartial">ثبت تسویه جزئی</button>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-success" style="width:100%;" id="btnConfirmPartial">ثبت تسویه جزئی</button>
         </div>
       `);
 
       document.getElementById('btnConfirmPartial').onclick = async () => {
         const val = Number(document.getElementById('partialAmtInput').value);
         if (!val || val <= 0 || val > rem) {
-          showToast('مبلغ واردشده باید بزرگ‌تر از صفر و حداکثر برابر مانده باشد.');
+          showToast('مبلغ نامعتبر است.');
           return;
         }
         closeModal();
@@ -1370,11 +1777,7 @@
         const newDate = document.getElementById('editDateInput').value;
         const newReason = document.getElementById('editReasonInput').value.trim();
         const newNote = document.getElementById('editNoteInput').value.trim();
-
-        if (!newAmt || newAmt <= 0) {
-          showToast('مبلغ معتبر وارد کنید.');
-          return;
-        }
+        if (!newAmt || newAmt <= 0) { showToast('مبلغ معتبر وارد کنید.'); return; }
         closeModal();
 
         if (needsPeerApproval) {
@@ -1396,10 +1799,9 @@
         } else {
           try {
             const settledSoFar = Number(tx.settled_amount || 0);
-            const nextRem =
-              tx.direction === 'claim' || tx.direction === 'debt'
-                ? Math.max(0, Number((newAmt - settledSoFar).toFixed(2)))
-                : 0;
+            const nextRem = (tx.direction === 'claim' || tx.direction === 'debt')
+              ? Math.max(0, Number((newAmt - settledSoFar).toFixed(2)))
+              : 0;
             await LedgerDB.updateTransaction(tx.id, {
               amount: newAmt,
               remaining_amount: nextRem,
@@ -1429,7 +1831,7 @@
         actionLabel: ACTION_LABELS[actionType] || actionType,
         initiatorName: STATE.ledgerAccount.full_name,
         counterpartyName: peerName,
-        directionLabel: direction === 'claim' ? 'طلب' : direction === 'debt' ? 'بدهی' : direction,
+        directionLabel: getDirectionLabel(direction),
         amount,
         remaining: remainingAfter,
         reason: payload.reason,
@@ -1478,10 +1880,10 @@
           status: 'pending'
         });
 
-        showToast(`درخواست «${ACTION_LABELS[actionType]}» در حالت معلق ثبت شد و متن واتساپ آماده گردید.`);
+        showToast('درخواست تایید ثبت شد.');
         await loadAllData();
       } catch (err) {
-        showToast('خطا در ایجاد درخواست تایید: ' + err.message);
+        showToast('خطا در ثبت درخواست: ' + err.message);
       }
     }
 
@@ -1603,10 +2005,10 @@
           responded_at: nowIso
         });
 
-        showToast('تایید شد و رسید تایید صادر گردید.');
+        showToast('تایید شد و رسید صادر گردید.');
         await loadAllData();
       } catch (err) {
-        showToast('خطا در ثبت تاییدیه: ' + err.message);
+        showToast('خطا در تایید: ' + err.message);
       }
     }
 
@@ -1645,10 +2047,10 @@
           responded_at: new Date().toISOString()
         });
 
-        showToast('درخواست معلق لغو شد.');
+        showToast('درخواست لغو شد.');
         await loadAllData();
       } catch (err) {
-        showToast('خطا در لغو درخواست: ' + err.message);
+        showToast('خطا در لغو: ' + err.message);
       }
     }
 
@@ -1712,11 +2114,9 @@
         if (appr.status === 'pending' && appr.whatsapp_text) {
           bodyHtml += `<div class="wa-box">${appr.whatsapp_text}</div>`;
         }
-
         if (appr.status === 'rejected' && appr.rejection_note) {
           bodyHtml += `<div style="font-size:12px; color:#fca5a5; margin:6px 0;">علت رد: ${appr.rejection_note}</div>`;
         }
-
         if (appr.status === 'approved' && appr.receipt_snapshot) {
           bodyHtml += `<div class="receipt-box">${formatReceiptText(appr.receipt_snapshot)}</div>`;
         }
@@ -1725,52 +2125,35 @@
         if (appr.status === 'pending') {
           if (appr.whatsapp_text) {
             const waLink = buildWhatsappLink(otherUser?.whatsapp || '', appr.whatsapp_text);
-            btns.push(`<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="${waLink}">📤 ارسال در واتساپ</a>`);
-            btns.push(`<button type="button" class="btn btn-sm" data-copy-wa="${appr.id}">📋 کپی متن</button>`);
+            btns.push(`<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="${waLink}">📤 واتساپ</a>`);
+            btns.push(`<button type="button" class="btn btn-sm" data-copy-wa="${appr.id}">📋 کپی</button>`);
           }
           if (isCounterparty) {
-            btns.push(`<button type="button" class="btn btn-success btn-sm" data-approve="${appr.id}">✔️ تایید می‌کنم</button>`);
-            btns.push(`<button type="button" class="btn btn-danger btn-sm" data-reject="${appr.id}">✖️ رد کردن</button>`);
+            btns.push(`<button type="button" class="btn btn-success btn-sm" data-approve="${appr.id}">✔️ تایید</button>`);
+            btns.push(`<button type="button" class="btn btn-danger btn-sm" data-reject="${appr.id}">✖️ رد</button>`);
           }
           if (isInitiator) {
-            btns.push(`<button type="button" class="btn btn-sm" data-cancel="${appr.id}">لغو درخواست</button>`);
+            btns.push(`<button type="button" class="btn btn-sm" data-cancel="${appr.id}">لغو</button>`);
           }
         } else if (appr.status === 'approved' && appr.receipt_snapshot) {
           btns.push(`<button type="button" class="btn btn-sm" data-copy-rcp="${appr.id}">📋 کپی رسید</button>`);
-          btns.push(`<a class="btn btn-sm" target="_blank" rel="noopener" href="${buildWhatsappLink(otherUser?.whatsapp || '', formatReceiptText(appr.receipt_snapshot))}">📤 ارسال رسید در واتساپ</a>`);
         }
 
-        if (btns.length) {
-          bodyHtml += `<div class="tx-actions">${btns.join('')}</div>`;
-        }
-
+        if (btns.length) bodyHtml += `<div class="tx-actions">${btns.join('')}</div>`;
         card.innerHTML = bodyHtml;
 
         card.querySelectorAll('[data-copy-wa]').forEach(b => {
-          b.onclick = () => {
-            navigator.clipboard?.writeText(appr.whatsapp_text || '');
-            showToast('متن آماده واتساپ کپی شد.');
-          };
+          b.onclick = () => { navigator.clipboard?.writeText(appr.whatsapp_text || ''); showToast('متن واتساپ کپی شد.'); };
         });
-
         card.querySelectorAll('[data-copy-rcp]').forEach(b => {
-          b.onclick = () => {
-            navigator.clipboard?.writeText(formatReceiptText(appr.receipt_snapshot));
-            showToast('رسید تایید کپی شد.');
-          };
+          b.onclick = () => { navigator.clipboard?.writeText(formatReceiptText(appr.receipt_snapshot)); showToast('رسید کپی شد.'); };
         });
-
         card.querySelectorAll('[data-approve]').forEach(b => {
           b.onclick = () => approvePeerRequest(appr);
         });
-
         card.querySelectorAll('[data-reject]').forEach(b => {
-          b.onclick = () => {
-            const note = prompt('دلیل رد کردن (اختیاری):') || '';
-            rejectPeerRequest(appr, note);
-          };
+          b.onclick = () => { const note = prompt('دلیل رد (اختیاری):') || ''; rejectPeerRequest(appr, note); };
         });
-
         card.querySelectorAll('[data-cancel]').forEach(b => {
           b.onclick = () => cancelPeerRequest(appr);
         });
@@ -1795,11 +2178,21 @@
           document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
           tab.classList.add('active');
           STATE.currentSection = tab.dataset.section;
+          STATE.batchDrafts = [createEmptyDraft(STATE.currentSection)];
           renderSectionUI();
           renderStats();
+          renderCurrencyBreakdown();
+          renderCounterpartyExplorer();
           renderTransactions();
         });
       });
+
+      const addRowFn = () => {
+        STATE.batchDrafts.push(createEmptyDraft(STATE.currentSection));
+        renderBatchRows();
+      };
+      document.getElementById('btnAddBatchRow').addEventListener('click', addRowFn);
+      document.getElementById('btnAddBatchRowSecondary').addEventListener('click', addRowFn);
 
       document.getElementById('requiresApprovalCheckbox').addEventListener('change', updateApprovalPeerVisibility);
 
@@ -1812,97 +2205,93 @@
         }
       });
 
-      document.getElementById('btnAddReasonTag').addEventListener('click', async () => {
-        const title = document.getElementById('txReason').value.trim();
-        if (!title) {
-          showToast('ابتدا عنوان بابت را بنویسید.');
-          return;
-        }
-        try {
-          await LedgerDB.upsertReasonTag({
-            owner_user_id: STATE.ledgerAccount.id,
-            title,
-            section_hint: STATE.currentSection
-          });
-          showToast('بابت ذخیره شد و در دسترس است.');
-          await loadAllData();
-        } catch (err) {
-          showToast('خطا در ذخیره بابت: ' + err.message);
-        }
+      document.getElementById('cpSearchInput').addEventListener('input', e => {
+        STATE.cpFilterQuery = e.target.value;
+        renderCounterpartyExplorer();
+      });
+
+      document.getElementById('btnViewTable').addEventListener('click', () => {
+        STATE.viewMode = 'table';
+        renderTransactions();
+      });
+
+      document.getElementById('btnViewCards').addEventListener('click', () => {
+        STATE.viewMode = 'cards';
+        renderTransactions();
       });
 
       document.getElementById('txForm').addEventListener('submit', async e => {
         e.preventDefault();
-        const direction = document.getElementById('txDirection').value;
-        const amount = Number(document.getElementById('txAmount').value);
-        const currency = document.getElementById('txCurrency').value.trim() || null;
-        const txDate = document.getElementById('txDate').value || new Date().toISOString().slice(0, 10);
-        const reason = document.getElementById('txReason').value.trim() || null;
-        const note = document.getElementById('txNote').value.trim() || null;
-
         const hasCpSection = SECTION_CONFIG[STATE.currentSection].hasCounterparty;
         const cpName = hasCpSection ? (document.getElementById('counterpartyName').value.trim() || null) : null;
         const cpWhatsapp = hasCpSection ? (document.getElementById('counterpartyWhatsapp').value.trim() || null) : null;
         const needsApproval = hasCpSection && document.getElementById('requiresApprovalCheckbox').checked;
         const peerUserId = needsApproval ? document.getElementById('counterpartyUserSelect').value : null;
 
-        if (!amount || amount <= 0) {
-          showToast('مبلغ معتبر وارد کنید.');
+        const validRows = STATE.batchDrafts.filter(r => Number(r.amount) > 0);
+        if (!validRows.length) {
+          showToast('حداقل برای یک تراکنش مبلغ معتبر بزرگ‌تر از صفر وارد کنید.');
           return;
         }
 
         if (needsApproval && !peerUserId) {
-          showToast('برای ثبت توافقی و تایید دوطرفه، کاربر عضو برنامه را انتخاب کنید.');
+          showToast('برای ثبت توافقی، کاربر عضو برنامه را انتخاب کنید.');
           return;
         }
 
-        if (needsApproval) {
-          await createPendingApproval({
-            actionType: 'create',
-            targetTx: null,
-            counterpartyUserId: peerUserId,
-            amount,
-            remainingAfter: amount,
-            payload: {
-              section_type: STATE.currentSection,
-              direction,
-              currency,
-              reason,
-              note,
-              tx_date: txDate
+        try {
+          if (needsApproval) {
+            for (const r of validRows) {
+              await createPendingApproval({
+                actionType: 'create',
+                targetTx: null,
+                counterpartyUserId: peerUserId,
+                amount: Number(r.amount),
+                remainingAfter: Number(r.amount),
+                payload: {
+                  section_type: STATE.currentSection,
+                  direction: r.direction,
+                  currency: (r.currency || '').trim() || null,
+                  reason: (r.reason || '').trim() || null,
+                  note: (r.note || '').trim() || null,
+                  tx_date: r.tx_date || new Date().toISOString().slice(0, 10)
+                }
+              });
             }
-          });
-        } else {
-          try {
+          } else {
             const isSettleable = STATE.currentSection === 'debt_claim';
-            await LedgerDB.insertTransaction({
-              owner_user_id: STATE.ledgerAccount.id,
-              section_type: STATE.currentSection,
-              direction,
-              amount,
-              currency,
-              settled_amount: 0,
-              remaining_amount: isSettleable ? amount : 0,
-              settlement_status: isSettleable ? 'open' : 'not_applicable',
-              approval_state: 'final',
-              requires_approval: false,
-              reason,
-              note,
-              counterparty_name: cpName,
-              counterparty_whatsapp: cpWhatsapp,
-              counterparty_user_id: null,
-              tx_date: txDate
+            const records = validRows.map(r => {
+              const amt = Number(r.amount);
+              return {
+                owner_user_id: STATE.ledgerAccount.id,
+                section_type: STATE.currentSection,
+                direction: r.direction,
+                amount: amt,
+                currency: (r.currency || '').trim() || null,
+                settled_amount: 0,
+                remaining_amount: isSettleable ? amt : 0,
+                settlement_status: isSettleable ? 'open' : 'not_applicable',
+                approval_state: 'final',
+                requires_approval: false,
+                reason: (r.reason || '').trim() || null,
+                note: (r.note || '').trim() || null,
+                counterparty_name: cpName,
+                counterparty_whatsapp: cpWhatsapp,
+                counterparty_user_id: null,
+                tx_date: r.tx_date || new Date().toISOString().slice(0, 10)
+              };
             });
-            showToast('تراکنش با موفقیت ثبت شد.');
-            await loadAllData();
-          } catch (err) {
-            showToast('خطا در ثبت تراکنش: ' + err.message);
-          }
-        }
 
-        document.getElementById('txAmount').value = '';
-        document.getElementById('txReason').value = '';
-        document.getElementById('txNote').value = '';
+            await LedgerDB.insertTransactionsBatch(records);
+            showToast(`${records.length} تراکنش با موفقیت ثبت شد.`);
+            await loadAllData();
+          }
+
+          STATE.batchDrafts = [createEmptyDraft(STATE.currentSection)];
+          renderBatchRows();
+        } catch (err) {
+          showToast('خطا در ثبت تراکنش‌ها: ' + err.message);
+        }
       });
 
       document.getElementById('btnCloseModal').addEventListener('click', closeModal);
@@ -1919,7 +2308,7 @@
         document.getElementById('approvalsSection').scrollIntoView({ behavior: 'smooth' });
       });
 
-      document.getElementById('btnBackToMainApp').addEventListener('click', () => {
+      document.getElementById('btnBackToKarimiTrust').addEventListener('click', () => {
         const ref = document.referrer;
         if (ref && ref.startsWith(window.location.origin) && !ref.includes('daily-ledger')) {
           window.location.href = ref;
@@ -1927,22 +2316,9 @@
           window.location.href = 'index.html';
         }
       });
-
-      window.addEventListener('message', async (ev) => {
-        if (!ev.data || typeof ev.data !== 'object') return;
-        if (ev.data.type === 'KARIMI_LEDGER_USER' && (ev.data.account_id || ev.data.full_name)) {
-          try {
-            sessionStorage.setItem('karimi_main_user', JSON.stringify(ev.data));
-            localStorage.setItem('karimi_main_user', JSON.stringify(ev.data));
-          } catch (_) {}
-          await syncLedgerAccount();
-          await loadAllData();
-        }
-      });
     }
 
     (async function boot() {
-      document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
       bindEvents();
       renderSectionUI();
       await initLedgerDatabase();
@@ -1952,4 +2328,3 @@
   </script>
 </body>
 </html>
-
