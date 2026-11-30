@@ -7,27 +7,26 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-grad-1: rgba(16, 185, 129, 0.16);
-      --bg-grad-2: rgba(59, 130, 246, 0.18);
-      --glass-bg: rgba(15, 23, 42, 0.78);
-      --glass-card: rgba(23, 33, 56, 0.84);
-      --glass-elevated: rgba(30, 41, 68, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.16);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.16);
+      --bg-light: #f4f7fb;
+      --bg-grad-1: rgba(16, 185, 129, 0.13);
+      --bg-grad-2: rgba(37, 99, 235, 0.13);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-card: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
       --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -41,10 +40,10 @@
       width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-light);
       background-image:
-        radial-gradient(circle at 15% 6%, var(--bg-grad-1), transparent 45%),
-        radial-gradient(circle at 88% 14%, var(--bg-grad-2), transparent 44%);
+        radial-gradient(circle at 12% 4%, var(--bg-grad-1), transparent 44%),
+        radial-gradient(circle at 88% 8%, var(--bg-grad-2), transparent 44%);
       color: var(--text-main);
       font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
       min-height: 100vh;
@@ -55,7 +54,7 @@
       width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding: 12px 12px 92px;
+      padding: 10px 10px 92px;
     }
 
     .glass-panel {
@@ -64,39 +63,40 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
     .glass-card {
       background: var(--glass-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
       transition: var(--transition);
     }
 
     .glass-card:hover {
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(37, 99, 235, 0.28);
       transform: translateY(-1px);
     }
 
     .top-header {
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -104,7 +104,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 4px;
       flex-wrap: wrap;
@@ -122,68 +122,70 @@
       white-space: nowrap;
     }
 
-    .badge-info { background: var(--accent-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.32); }
-    .badge-success { background: var(--success-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.32); }
-    .badge-warning { background: var(--warning-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.34); }
-    .badge-danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.32); }
+    .badge-info { background: var(--accent-soft); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.22); }
+    .badge-success { background: var(--success-soft); color: #047857; border-color: rgba(5, 150, 105, 0.24); }
+    .badge-warning { background: var(--warning-soft); color: #b45309; border-color: rgba(217, 119, 6, 0.28); }
+    .badge-danger { background: var(--danger-soft); color: #b91c1c; border-color: rgba(220, 38, 38, 0.24); }
 
     .btn {
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.13);
+      background: #ffffff;
       color: var(--text-main);
       border-radius: var(--radius-md);
-      padding: 9px 13px;
-      font-size: 12.5px;
+      padding: 8px 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: var(--transition);
       font-family: inherit;
       text-decoration: none;
     }
 
-    .btn:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-1px); }
+    .btn:hover { background: #f8fafc; border-color: rgba(15, 23, 42, 0.24); }
     .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: linear-gradient(135deg, #2563eb, #3b82f6);
-      border-color: rgba(96, 165, 250, 0.45);
-      color: #fff;
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
     }
 
     .btn-success {
       background: linear-gradient(135deg, #059669, #10b981);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #fff;
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
     }
 
     .btn-warning {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.42);
-      color: #fde68a;
+      background: rgba(217, 119, 6, 0.14);
+      border-color: rgba(217, 119, 6, 0.34);
+      color: #92400e;
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fecaca;
+      background: rgba(220, 38, 38, 0.12);
+      border-color: rgba(220, 38, 38, 0.28);
+      color: #991b1b;
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 6px 9px;
+      font-size: 11px;
       border-radius: 9px;
     }
 
     .mode-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      padding: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      padding: 6px;
+      margin-bottom: 10px;
     }
 
     .mode-tab {
@@ -191,8 +193,8 @@
       background: transparent;
       color: var(--text-muted);
       border-radius: var(--radius-md);
-      padding: 9px 6px;
-      font-size: 12px;
+      padding: 8px 4px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
@@ -201,38 +203,39 @@
     }
 
     .mode-tab.active {
-      background: var(--accent-soft);
-      color: #fff;
-      border-color: rgba(96, 165, 250, 0.45);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: rgba(37, 99, 235, 0.32);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .stat-box {
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: var(--radius-lg);
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
 
-    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
-    .stat-val { font-size: 14.5px; font-weight: 800; word-break: break-word; }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+    .stat-val { font-size: 14px; font-weight: 800; word-break: break-word; }
 
     .panel {
-      padding: 15px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
     .section-heading {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -243,22 +246,22 @@
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .form-full { grid-column: 1 / -1; }
 
-    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
     .field-label { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
 
     .input, .select {
       width: 100%;
-      background: rgba(8, 13, 24, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.15);
       color: var(--text-main);
       border-radius: var(--radius-md);
-      padding: 9px 11px;
-      font-size: 13px;
+      padding: 8px 10px;
+      font-size: 12.5px;
       font-family: inherit;
       outline: none;
       transition: var(--transition);
@@ -266,49 +269,51 @@
 
     .input:focus, .select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
     }
 
     .batch-items-wrap {
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 10px;
+      padding: 10px;
       border-radius: var(--radius-lg);
-      background: rgba(10, 16, 30, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(241, 245, 249, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     .batch-item-card {
-      padding: 11px;
+      padding: 10px;
       border-radius: var(--radius-md);
-      background: var(--glass-elevated);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      margin-bottom: 8px;
     }
+
+    .batch-item-card:last-child { margin-bottom: 0; }
 
     .batch-item-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 12px;
       font-weight: 800;
-      color: #93c5fd;
+      color: #1d4ed8;
     }
 
     .tags-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 5px;
+      margin-top: 5px;
     }
 
     .tag-pill {
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.1);
       color: var(--text-muted);
       cursor: pointer;
       transition: var(--transition);
@@ -316,53 +321,48 @@
 
     .tag-pill:hover, .tag-pill.active {
       background: var(--accent-soft);
-      color: #bfdbfe;
-      border-color: rgba(96, 165, 250, 0.45);
+      color: #1d4ed8;
+      border-color: rgba(37, 99, 235, 0.35);
     }
 
     .toggle-card {
       margin-top: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
-      background: rgba(59, 130, 246, 0.08);
-      border: 1px solid rgba(96, 165, 250, 0.25);
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px solid rgba(37, 99, 235, 0.2);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .toggle-title { font-size: 12.5px; font-weight: 800; }
+    .toggle-title { font-size: 12px; font-weight: 800; }
     .toggle-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
     .cp-grid {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .cp-card {
-      padding: 13px 14px;
-    }
+    .cp-card { padding: 11px 12px; }
 
     .cp-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .cp-name {
-      font-size: 14px;
-      font-weight: 800;
-    }
+    .cp-name { font-size: 13.5px; font-weight: 800; }
 
     .cp-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -370,17 +370,17 @@
 
     .cp-balances {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin-top: 9px;
+      margin-top: 7px;
     }
 
     .nested-drawer {
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 10px;
+      padding: 10px;
       border-radius: var(--radius-md);
-      background: rgba(7, 11, 20, 0.75);
-      border: 1px solid rgba(96, 165, 250, 0.25);
+      background: #f8fafc;
+      border: 1px solid rgba(37, 99, 235, 0.2);
     }
 
     .table-wrap {
@@ -388,93 +388,91 @@
       overflow-x: auto;
       border-radius: var(--radius-lg);
       border: 1px solid var(--glass-border);
-      background: var(--glass-card);
+      background: #ffffff;
     }
 
     table.ledger-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
+      min-width: 620px;
       font-size: 12px;
     }
 
     table.ledger-table th {
-      background: rgba(15, 23, 42, 0.94);
-      color: #cbd5e1;
+      background: #f1f5f9;
+      color: #1e293b;
       font-weight: 800;
       text-align: right;
-      padding: 10px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
       white-space: nowrap;
     }
 
     table.ledger-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
       vertical-align: middle;
     }
 
-    table.ledger-table tr:last-child td {
-      border-bottom: 0;
-    }
+    table.ledger-table tr:last-child td { border-bottom: 0; }
 
-    .tx-list { display: flex; flex-direction: column; gap: 10px; }
-    .tx-card { padding: 13px 14px; }
+    .tx-list { display: flex; flex-direction: column; gap: 8px; }
+    .tx-card { padding: 11px 12px; }
 
     .tx-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 7px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .tx-amount { font-size: 14.5px; font-weight: 800; }
-    .tx-meta { font-size: 11.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .tx-amount { font-size: 14px; font-weight: 800; }
+    .tx-meta { font-size: 11px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
 
     .tx-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 5px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
     }
 
-    .approvals-section { margin-top: 16px; }
-    .approval-card { padding: 13px 14px; margin-bottom: 10px; }
+    .approvals-section { margin-top: 14px; }
+    .approval-card { padding: 11px 12px; margin-bottom: 8px; }
 
     .wa-box {
-      background: rgba(16, 185, 129, 0.09);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(5, 150, 105, 0.08);
+      border: 1px solid rgba(5, 150, 105, 0.24);
       border-radius: var(--radius-md);
-      padding: 10px;
-      font-size: 12px;
+      padding: 9px;
+      font-size: 11.5px;
       white-space: pre-wrap;
-      margin: 8px 0;
-      color: #d1fae5;
+      margin: 7px 0;
+      color: #065f46;
     }
 
     .receipt-box {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px dashed rgba(147, 197, 253, 0.5);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px dashed rgba(37, 99, 235, 0.42);
       border-radius: var(--radius-md);
-      padding: 11px;
-      font-size: 12px;
+      padding: 10px;
+      font-size: 11.5px;
       white-space: pre-wrap;
-      margin: 8px 0;
-      color: #dbeafe;
+      margin: 7px 0;
+      color: #1e3a8a;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.46);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 999;
     }
 
@@ -482,29 +480,22 @@
 
     .modal-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 490px;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 16px;
-      animation: popIn 0.2s ease-out;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+      padding: 15px;
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 10px 16px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
@@ -521,16 +512,14 @@
 
     .empty-state {
       text-align: center;
-      padding: 24px 12px;
+      padding: 20px 10px;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     @media (max-width: 540px) {
       .form-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats-grid .stat-box:last-child { grid-column: 1 / -1; }
-      .mode-tab { font-size: 11px; padding: 8px 4px; }
+      .mode-tab { font-size: 11px; padding: 7px 3px; }
     }
   </style>
 </head>
@@ -548,7 +537,7 @@
           <span>کد حساب: <code id="activeMainAccountId">—</code></span>
         </div>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <div style="display:flex; gap:5px; flex-wrap:wrap;">
         <button type="button" class="btn btn-success btn-sm" id="btnBackToKarimiTrust">↩️ امانتداری کریمی</button>
         <button type="button" class="btn btn-sm" id="btnOpenApprovalsJump">
           🔔 تاییدها <span id="pendingBadgeCount" class="badge badge-warning">0</span>
@@ -575,15 +564,15 @@
       </div>
       <div class="stat-box">
         <div class="stat-label" id="stat3Label">مانده خالص</div>
-        <div class="stat-val" id="stat3Val" style="color: #93c5fd;">0</div>
+        <div class="stat-val" id="stat3Val" style="color: var(--accent);">0</div>
       </div>
     </section>
 
-    <section class="glass-card" style="padding:11px 14px; margin-bottom:12px;">
-      <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px; font-weight:700;">
+    <section class="glass-card" style="padding:10px 12px; margin-bottom:10px;">
+      <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px; font-weight:700;">
         💱 مانده تفکیکی بر اساس واحد پول در این بخش:
       </div>
-      <div id="currencyBreakdownBox" style="display:flex; gap:6px; flex-wrap:wrap;">
+      <div id="currencyBreakdownBox" style="display:flex; gap:5px; flex-wrap:wrap;">
         <span class="badge badge-info">در حال محاسبه...</span>
       </div>
     </section>
@@ -591,7 +580,7 @@
     <section class="glass-panel panel">
       <div class="section-heading">
         <span id="formTitle">ثبت تراکنش جدید</span>
-        <div style="display:flex; gap:6px; align-items:center;">
+        <div style="display:flex; gap:5px; align-items:center;">
           <span class="badge badge-info" id="sectionBadge">درآمد و خرج</span>
           <button type="button" class="btn btn-primary btn-sm" id="btnAddBatchRow">+ افزودن تراکنش دیگر</button>
         </div>
@@ -618,7 +607,7 @@
         </div>
 
         <div class="batch-items-wrap">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px; gap:8px; flex-wrap:wrap;">
             <span style="font-size:12px; font-weight:800;">اقلام تراکنش برای ثبت (<span id="batchCountText">1</span> مورد)</span>
             <button type="button" class="btn btn-sm" id="btnAddBatchRowSecondary">+ ردیف جدید</button>
           </div>
@@ -635,7 +624,7 @@
           <input type="checkbox" id="requiresApprovalCheckbox" style="width:20px; height:20px; cursor:pointer;" />
         </div>
 
-        <div style="margin-top:12px; display:flex; gap:8px;">
+        <div style="margin-top:10px; display:flex; gap:8px;">
           <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSubmitTx">
             💾 ثبت تراکنش‌ها
           </button>
@@ -648,7 +637,7 @@
         <span>👥 حساب‌های تو در تو به تفکیک هر طرف حساب</span>
         <span class="badge badge-info" id="cpCountBadge">0 شخص</span>
       </div>
-      <div style="margin-bottom:10px;">
+      <div style="margin-bottom:9px;">
         <input type="text" id="cpSearchInput" class="input" placeholder="جستجوی نام طرف حساب یا شماره واتساپ..." />
       </div>
       <div class="cp-grid" id="counterpartyListContainer">
@@ -659,7 +648,7 @@
     <section class="glass-panel panel" id="ledgerTableSection">
       <div class="section-heading">
         <span>📊 جدول کامل تراکنش‌های این بخش</span>
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="btnViewTable">جدول</button>
           <button type="button" class="btn btn-sm" id="btnViewCards">کارت</button>
           <span id="txCountBadge" class="badge badge-info">0 مورد</span>
@@ -686,7 +675,7 @@
         </table>
       </div>
 
-      <div class="tx-list" id="txListContainer" style="display:none; margin-top:10px;"></div>
+      <div class="tx-list" id="txListContainer" style="display:none; margin-top:8px;"></div>
     </section>
 
     <section class="approvals-section" id="approvalsSection">
@@ -715,17 +704,47 @@
   <script>
     const LedgerDB = {
       client: null,
-      configEndpoint: '/api/ledger-config',
+      configEndpoints: [
+        '/api/ledger-config',
+        '/api/config',
+        '/api/supabase-config',
+        '/api/env'
+      ],
 
       async connect() {
-        const res = await fetch(this.configEndpoint, { cache: 'no-store' });
-        if (!res.ok) {
-          throw new Error('پاسخ نامعتبر از /api/ledger-config');
+        let cfg = null;
+
+        for (const ep of this.configEndpoints) {
+          try {
+            const res = await fetch(ep, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const json = await res.json();
+            const url = json.supabaseUrl || json.url || json.LEDGER_SUPABASE_URL || json.SUPABASE_URL || '';
+            const key = json.supabaseKey || json.anonKey || json.key || json.LEDGER_SUPABASE_ANON_KEY || json.SUPABASE_ANON_KEY || '';
+            if (url && key) {
+              cfg = { supabaseUrl: url, supabaseKey: key };
+              break;
+            }
+          } catch (_) {}
         }
-        const cfg = await res.json();
-        if (!cfg.supabaseUrl || !cfg.supabaseKey) {
-          throw new Error('مقادیر supabaseUrl یا supabaseKey در /api/ledger-config خالی است');
+
+        if (!cfg) {
+          const g = window.KARIMI_LEDGER_CONFIG || window.SUPABASE_CONFIG || {};
+          let s = {};
+          try {
+            s = JSON.parse(sessionStorage.getItem('karimi_ledger_cfg') || localStorage.getItem('karimi_ledger_cfg') || '{}');
+          } catch (_) {}
+          const url = g.supabaseUrl || s.supabaseUrl || '';
+          const key = g.supabaseKey || s.supabaseKey || '';
+          if (url && key) {
+            cfg = { supabaseUrl: url, supabaseKey: key };
+          }
         }
+
+        if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) {
+          throw new Error('پاسخ معتبر از /api/ledger-config دریافت نشد. مسیر پراکسی سرور را بررسی کنید.');
+        }
+
         this.client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
         return this.client;
       },
@@ -976,7 +995,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function fmtNum(n) {
@@ -989,66 +1008,128 @@
       return `${fmtNum(tx.amount)}${cur}`;
     }
 
-    function resolveHostUser() {
-      const params = new URLSearchParams(window.location.search);
-      const hashQuery = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
-      const fromGlobal = window.KARIMI_MAIN_USER || window.MAIN_APP_USER || null;
+    function extractUserFromObject(obj) {
+      if (!obj || typeof obj !== 'object') return null;
+      const nested = obj.user || obj.account || obj.profile || obj.currentUser || obj.data || obj;
+      if (!nested || typeof nested !== 'object') return null;
 
-      let fromStorage = null;
-      try {
-        const keys = ['karimi_main_user', 'active_user', 'user_session', 'user'];
-        for (const k of keys) {
-          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              fromStorage = parsed;
-              break;
-            }
-          }
-        }
-      } catch (_) {}
-
-      const accountId =
-        params.get('account_id') ||
-        hashQuery.get('account_id') ||
-        (fromGlobal && (fromGlobal.account_id || fromGlobal.main_account_id || fromGlobal.code || fromGlobal.id)) ||
-        (fromStorage && (fromStorage.account_id || fromStorage.main_account_id || fromStorage.code || fromStorage.id)) ||
-        'GUEST_MAIN_ACCOUNT';
-
-      const fullName =
-        params.get('full_name') ||
-        hashQuery.get('full_name') ||
-        (fromGlobal && (fromGlobal.full_name || fromGlobal.name)) ||
-        (fromStorage && (fromStorage.full_name || fromStorage.name)) ||
-        'کاربر امانتداری کریمی';
-
-      const whatsapp =
-        params.get('whatsapp') ||
-        hashQuery.get('whatsapp') ||
-        (fromGlobal && (fromGlobal.whatsapp || fromGlobal.phone)) ||
-        (fromStorage && (fromStorage.whatsapp || fromStorage.phone)) ||
+      const idVal =
+        nested.account_id ||
+        nested.main_account_id ||
+        nested.user_id ||
+        nested.uid ||
+        nested.id ||
+        nested.code ||
+        nested.email ||
+        nested.phone ||
         '';
 
-      const normalized = {
-        main_account_id: String(accountId).trim(),
-        full_name: String(fullName).trim(),
-        whatsapp: String(whatsapp).trim()
-      };
+      const nameVal =
+        nested.full_name ||
+        nested.name ||
+        nested.displayName ||
+        nested.username ||
+        nested.title ||
+        '';
 
-      try {
-        if (normalized.main_account_id && normalized.main_account_id !== 'GUEST_MAIN_ACCOUNT') {
+      const phoneVal =
+        nested.whatsapp ||
+        nested.phone ||
+        nested.mobile ||
+        '';
+
+      if (!idVal && !nameVal) return null;
+      return {
+        main_account_id: String(idVal || nameVal).trim(),
+        full_name: String(nameVal || idVal).trim(),
+        whatsapp: String(phoneVal).trim()
+      };
+    }
+
+    function resolveHostUser() {
+      const params = new URLSearchParams(window.location.search);
+      const hashStr = (window.location.hash || '').replace(/^#/, '');
+      const hashQuery = new URLSearchParams(hashStr.includes('?') ? hashStr.split('?')[1] : hashStr);
+
+      const qId = params.get('account_id') || params.get('user_id') || params.get('id') || hashQuery.get('account_id') || hashQuery.get('user_id') || '';
+      const qName = params.get('full_name') || params.get('name') || hashQuery.get('full_name') || hashQuery.get('name') || '';
+      const qPhone = params.get('whatsapp') || params.get('phone') || hashQuery.get('whatsapp') || hashQuery.get('phone') || '';
+
+      if (qId || qName) {
+        const userFromUrl = {
+          main_account_id: String(qId || qName).trim(),
+          full_name: String(qName || qId).trim(),
+          whatsapp: String(qPhone).trim()
+        };
+        try {
           const payload = JSON.stringify({
-            account_id: normalized.main_account_id,
-            full_name: normalized.full_name,
-            whatsapp: normalized.whatsapp
+            account_id: userFromUrl.main_account_id,
+            full_name: userFromUrl.full_name,
+            whatsapp: userFromUrl.whatsapp
           });
           sessionStorage.setItem('karimi_main_user', payload);
           localStorage.setItem('karimi_main_user', payload);
+        } catch (_) {}
+        return userFromUrl;
+      }
+
+      const candidates = [
+        window.KARIMI_MAIN_USER,
+        window.MAIN_APP_USER,
+        window.CURRENT_USER,
+        window.USER_SESSION
+      ];
+      try {
+        if (window.opener && !window.opener.closed) {
+          candidates.push(window.opener.KARIMI_MAIN_USER, window.opener.MAIN_APP_USER, window.opener.CURRENT_USER);
         }
       } catch (_) {}
 
-      return normalized;
+      for (const c of candidates) {
+        const found = extractUserFromObject(c);
+        if (found) return found;
+      }
+
+      const priorityKeys = [
+        'karimi_main_user', 'active_user', 'current_user', 'user_session',
+        'user', 'auth_user', 'logged_in_user', 'profile', 'account'
+      ];
+
+      const storages = [];
+      try { storages.push(sessionStorage); } catch (_) {}
+      try { storages.push(localStorage); } catch (_) {}
+
+      for (const st of storages) {
+        for (const k of priorityKeys) {
+          try {
+            const raw = st.getItem(k);
+            if (!raw) continue;
+            const found = raw.trim().startsWith('{') ? extractUserFromObject(JSON.parse(raw)) : { main_account_id: raw.trim(), full_name: raw.trim(), whatsapp: '' };
+            if (found && found.main_account_id && found.main_account_id !== 'GUEST_MAIN_ACCOUNT') {
+              return found;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          for (let i = 0; i < st.length; i++) {
+            const keyName = st.key(i);
+            if (!keyName || keyName.startsWith('sb-')) continue;
+            const raw = st.getItem(keyName);
+            if (!raw || !raw.trim().startsWith('{')) continue;
+            const found = extractUserFromObject(JSON.parse(raw));
+            if (found && found.main_account_id && found.main_account_id !== 'GUEST_MAIN_ACCOUNT') {
+              return found;
+            }
+          }
+        } catch (_) {}
+      }
+
+      return {
+        main_account_id: 'GUEST_MAIN_ACCOUNT',
+        full_name: 'کاربر امانتداری کریمی',
+        whatsapp: ''
+      };
     }
 
     async function initLedgerDatabase() {
@@ -1060,7 +1141,7 @@
       } catch (err) {
         badge.textContent = 'خطای اتصال';
         badge.className = 'badge badge-danger';
-        showToast('خطا در اتصال به دیتابیس: ' + err.message);
+        showToast('اتصال برقرار نشد: ' + err.message);
         throw err;
       }
     }
@@ -1073,7 +1154,7 @@
       const existing = await LedgerDB.findAccountByMainId(STATE.hostUser.main_account_id);
       if (existing) {
         const updates = {};
-        if (STATE.hostUser.full_name && existing.full_name !== STATE.hostUser.full_name) {
+        if (STATE.hostUser.full_name && STATE.hostUser.full_name !== 'کاربر امانتداری کریمی' && existing.full_name !== STATE.hostUser.full_name) {
           updates.full_name = STATE.hostUser.full_name;
         }
         if (STATE.hostUser.whatsapp && existing.whatsapp !== STATE.hostUser.whatsapp) {
@@ -1423,7 +1504,7 @@
         ).join('');
 
         const nestedRowsHtml = g.txs.map(tx => `
-          <div style="padding:8px 10px; border-radius:9px; background:rgba(255,255,255,0.04); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="padding:8px 10px; border-radius:9px; background:#ffffff; border:1px solid rgba(15,23,42,0.08); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <div>
               <strong style="font-size:12px;">${getDirectionLabel(tx.direction)}: ${fmtTxAmount(tx)}</strong>
               <div style="font-size:11px; color:var(--text-muted);">
@@ -1447,7 +1528,7 @@
                 <span>• ${g.txs.length} تراکنش</span>
               </div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" data-quick-multi="${encodeURIComponent(g.key)}">+ ثبت تراکنش برای این شخص</button>
               <button type="button" class="btn btn-sm" data-toggle-cp="${encodeURIComponent(g.key)}">${isOpen ? 'بستن جزئیات ▲' : 'مشاهده جزئیات ▼'}</button>
             </div>
@@ -2115,7 +2196,7 @@
           bodyHtml += `<div class="wa-box">${appr.whatsapp_text}</div>`;
         }
         if (appr.status === 'rejected' && appr.rejection_note) {
-          bodyHtml += `<div style="font-size:12px; color:#fca5a5; margin:6px 0;">علت رد: ${appr.rejection_note}</div>`;
+          bodyHtml += `<div style="font-size:12px; color:#b91c1c; margin:6px 0;">علت رد: ${appr.rejection_note}</div>`;
         }
         if (appr.status === 'approved' && appr.receipt_snapshot) {
           bodyHtml += `<div class="receipt-box">${formatReceiptText(appr.receipt_snapshot)}</div>`;
@@ -2170,6 +2251,33 @@
 
     function closeModal() {
       document.getElementById('actionModal').classList.remove('open');
+    }
+
+    function goBackToKarimiTrust() {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'CLOSE_DAILY_LEDGER' }, '*');
+        }
+      } catch (_) {}
+
+      const ref = document.referrer;
+      if (ref && ref.startsWith(window.location.origin) && !ref.includes('daily-ledger')) {
+        window.location.assign(ref);
+        return;
+      }
+
+      if (window.history.length > 1) {
+        const beforeHref = window.location.href;
+        window.history.back();
+        setTimeout(() => {
+          if (window.location.href === beforeHref) {
+            window.location.assign('/');
+          }
+        }, 250);
+        return;
+      }
+
+      window.location.assign('/');
     }
 
     function bindEvents() {
@@ -2308,14 +2416,7 @@
         document.getElementById('approvalsSection').scrollIntoView({ behavior: 'smooth' });
       });
 
-      document.getElementById('btnBackToKarimiTrust').addEventListener('click', () => {
-        const ref = document.referrer;
-        if (ref && ref.startsWith(window.location.origin) && !ref.includes('daily-ledger')) {
-          window.location.href = ref;
-        } else {
-          window.location.href = 'index.html';
-        }
-      });
+      document.getElementById('btnBackToKarimiTrust').addEventListener('click', goBackToKarimiTrust);
     }
 
     (async function boot() {
