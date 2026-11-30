@@ -7191,6 +7191,18 @@
     cursor: pointer;
     flex: 1;
   }
+
+  .afg-admin-afn-tag {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 </style>
 
 <div id="afg-bundles-modal" role="dialog" aria-modal="true" aria-label="بسته‌های اینترنت و تماس شبکه‌های افغانستان">
@@ -7235,7 +7247,7 @@
         <button type="button" id="afg-admin-save-rate" class="afg-admin-save-btn">ذخیره نرخ</button>
       </div>
 
-      <div style="font-size:0.7rem;font-weight:800;color:#475569;margin-bottom:4px;">جستجو و انتخاب بسته‌ها (تیک = پنهان شدن برای کاربر):</div>
+      <div style="font-size:0.7rem;font-weight:800;color:#475569;margin-bottom:4px;">جستجو و انتخاب بسته‌ها (مبلغ واقعی افغانی شرکت — تیک = پنهان شدن):</div>
       <div class="afg-admin-search-row">
         <input type="text" id="afg-admin-search-input" placeholder="جستجوی نام بسته..." />
         <select id="afg-admin-filter-state">
@@ -7247,15 +7259,17 @@
       <div id="afg-admin-bundles-list" class="afg-admin-bundles-scroll"></div>
     </div>
 
-    <form id="afg-bundle-form">
+    <form id="afg-bundle-form" autocomplete="off">
       <div class="afg-compact-controls">
         <div class="afg-field">
           <label for="afg-phone">شماره موبایل (۱۰ رقم، شروع با ۰۷)</label>
           <input
             type="tel"
             id="afg-phone"
+            name="afg_phone_no_autofill"
             inputmode="numeric"
             maxlength="10"
+            autocomplete="off"
             placeholder="0774249188"
             dir="ltr"
             required
@@ -7363,6 +7377,28 @@
       return Number.isFinite(num) ? num : NaN;
     }
 
+    function clearPhoneInputField() {
+      if (!phoneEl) return;
+      phoneEl.value = "";
+      if (netBadgeEl) {
+        netBadgeEl.textContent = "";
+        netBadgeEl.className = "afg-net-badge";
+      }
+    }
+
+    // بستن مودال رمز بعد از اتمام عملیات تا روی رسید باقی نماند
+    function forceCloseAuthModalIfOpen() {
+      const authModals = document.querySelectorAll(
+        "#operationAuthModal, #authModal, #pinAuthModal, .auth-modal, .pin-modal, [id*='auth'][class*='modal'], [id*='pin'][class*='modal']"
+      );
+      authModals.forEach((m) => {
+        m.classList.remove("open", "is-open", "show", "active");
+        if (m.style) {
+          m.style.display = "none";
+        }
+      });
+    }
+
     function pushStepToHistory() {
       try {
         if (!pushedHistoryStep && window.history && typeof window.history.pushState === "function") {
@@ -7372,7 +7408,6 @@
       } catch (_) {}
     }
 
-    // مدیریت دکمه بازگشت گوشی تا مستقیم خارج نشود و مرحله قبلی برگردد
     window.addEventListener("popstate", function () {
       pushedHistoryStep = false;
       if (adminDrawerEl && adminDrawerEl.classList.contains("open")) {
@@ -7636,9 +7671,12 @@
     async function openModal(e, keepStatus) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
       reopenIfAuthCanceled = false;
-      if (!keepStatus && statusBox) {
-        statusBox.className = "afg-msg";
-        statusBox.innerHTML = "";
+      if (!keepStatus) {
+        clearPhoneInputField();
+        if (statusBox) {
+          statusBox.className = "afg-msg";
+          statusBox.innerHTML = "";
+        }
       }
       await syncBundleRateAndWallet();
       if (modalEl) modalEl.classList.add("is-open");
@@ -7745,6 +7783,13 @@
       });
     }
 
+    function formatAfnReal(amount) {
+      const n = Number(amount || 0);
+      if (!Number.isFinite(n) || n <= 0) return "—";
+      const formatted = Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2);
+      return `${formatted} AFN`;
+    }
+
     function renderAdminDrawerContent() {
       if (!adminBundlesListEl) return;
       if (adminRateInput) {
@@ -7762,13 +7807,15 @@
       const items = currentBundles
         .map((b, idx) => ({
           key: String(b.id || b.code || b.bundle_id || b.bundleId || idx),
-          title: translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته")
+          rawTitle: String(b.title || b.name || b.bundle_name || "بسته").trim(),
+          faTitle: translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته"),
+          afnReal: extractBundleAfnPrice(b)
         }))
         .filter((item) => {
           const isHidden = hiddenSet.has(item.key);
           if (filterMode === "hidden" && !isHidden) return false;
           if (filterMode === "visible" && isHidden) return false;
-          if (q && !item.title.toLowerCase().includes(q)) return false;
+          if (q && !item.faTitle.toLowerCase().includes(q) && !item.rawTitle.toLowerCase().includes(q)) return false;
           return true;
         });
 
@@ -7791,9 +7838,15 @@
         const lbl = document.createElement("label");
         lbl.appendChild(chk);
         const span = document.createElement("span");
-        span.textContent = item.title;
+        span.textContent = `${item.faTitle} (${item.rawTitle})`;
         lbl.appendChild(span);
+
+        const tag = document.createElement("span");
+        tag.className = "afg-admin-afn-tag";
+        tag.textContent = formatAfnReal(item.afnReal);
+
         row.appendChild(lbl);
+        row.appendChild(tag);
         adminBundlesListEl.appendChild(row);
       });
     }
@@ -8119,6 +8172,23 @@
     mountCleanRowInMenu();
     setInterval(mountCleanRowInMenu, 1500);
 
+    // پنهان کردن ردیف‌های مبلغ افغانی و نرخ تبدیل در جدول رسید زمانی که عملیات بسته باشد
+    function hideAfnAndRateRowsInReceiptIfBundle() {
+      const receiptRoot = document.querySelector("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']");
+      if (!receiptRoot) return;
+      const text = receiptRoot.innerText || "";
+      if (!/bundle_topup|خرید بسته افغانستان/i.test(text)) return;
+
+      const rows = receiptRoot.querySelectorAll("tr, .receipt-row, .detail-row, div, li");
+      rows.forEach((el) => {
+        if (el.children && el.children.length > 4) return;
+        const rowText = String(el.textContent || "");
+        if (/مبلغ کردیت\s*\(AFN\)|نرخ تبدیل/i.test(rowText) && rowText.length < 140) {
+          el.style.display = "none";
+        }
+      });
+    }
+
     async function finalizeBundlePurchaseAfterAuth(ctx) {
       reopenIfAuthCanceled = false;
       if (typeof showRealLoading === "function") {
@@ -8175,6 +8245,7 @@
           `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
           `مبلغ کسر: ${formatDinar(ctx.iqdPrice)} | کد پیگیری: ${trackingCode} | وضعیت: ${companyMsg}`;
 
+        // در تراکنش بسته، مبلغ افغانی و نرخ تبدیل ثبت نمی‌شود
         const txRow = {
           tx_id: txId,
           wallet_id: ctx.walletId,
@@ -8184,8 +8255,8 @@
           operation_type: "bundle_topup",
           direction: "debit",
           amount_iqd: Number(ctx.iqdPrice),
-          amount_afn: Number(ctx.afnPrice || 0),
-          exchange_rate: Number(bundleRateIqd || 0),
+          amount_afn: null,
+          exchange_rate: null,
           target_phone: String(ctx.phone),
           operator_code: String(ctx.operator),
           external_ref: String(trackingCode),
@@ -8204,8 +8275,10 @@
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
         if (typeof processDashboard === "function" && ctx.accId) processDashboard(ctx.accId, false);
         updateWalletBalanceBadge();
+        clearPhoneInputField();
 
         closeModal(false);
+        forceCloseAuthModalIfOpen();
 
         if (typeof showReceiptForTransactionData === "function") {
           showReceiptForTransactionData({
@@ -8222,6 +8295,8 @@
             balance_after_iqd: nextBal,
             is_credit_wallet_receipt: true
           });
+          setTimeout(hideAfnAndRateRowsInReceiptIfBundle, 80);
+          setTimeout(hideAfnAndRateRowsInReceiptIfBundle, 300);
         }
       } catch (err) {
         if (typeof hideRealLoading === "function") hideRealLoading();
@@ -8331,10 +8406,15 @@
         const ctx = actionObj.data || window.__pendingBundlePurchaseCtx;
         window.__pendingBundlePurchaseCtx = null;
         reopenIfAuthCanceled = false;
+        forceCloseAuthModalIfOpen();
         if (ctx) await finalizeBundlePurchaseAfterAuth(ctx);
         return;
       }
-      if (typeof prevExecuteConfirmed === "function") return await prevExecuteConfirmed(actionObj);
+      if (typeof prevExecuteConfirmed === "function") {
+        const result = await prevExecuteConfirmed(actionObj);
+        forceCloseAuthModalIfOpen();
+        return result;
+      }
     };
   })();
 </script>
