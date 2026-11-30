@@ -7570,7 +7570,7 @@
 
       <!-- باکس تایید مبلغ نهایی در صورت وجود وام قبلی روی سیم‌کارت -->
       <div id="afg-loan-confirm-box" class="afg-loan-confirm-box" role="region" aria-label="تایید مبلغ نهایی با وام">
-        <div class="afg-loan-confirm-title">توجه: قرض‌داری قبلی روی سیم‌کارت</div>
+        <div class="afg-loan-confirm-title">تایید مبلغ نهایی با قرض‌داری قبلی شرکت</div>
         <div id="afg-loan-confirm-text" class="afg-loan-confirm-text"></div>
         <div class="afg-loan-confirm-actions">
           <button type="button" id="afg-loan-accept-btn" class="afg-loan-accept-btn">تایید و کسر مبلغ نهایی</button>
@@ -7628,7 +7628,6 @@
     const loanAcceptBtn = document.getElementById("afg-loan-accept-btn");
     const loanCancelBtn = document.getElementById("afg-loan-cancel-btn");
 
-    // عناصر صفحه مدیریت تمام‌صفحه
     const secretTriggerEl = document.getElementById("afg-secret-admin-trigger");
     const adminFsEl = document.getElementById("afg-admin-fullscreen");
     const adminFsCloseBtn = document.getElementById("afg-fs-close-btn");
@@ -7685,9 +7684,17 @@
     function showLoanConfirmation(ctx) {
       pendingLoanConfirmationCtx = ctx;
       if (!loanConfirmBox || !loanConfirmText) return;
+      const loanPart = ctx.loanAfn > 0
+        ? `مبلغ بدهکاری قبلی ثبت‌شده از شرکت: <b>${ctx.loanAfn} AFN</b> (${formatDinar(computeDinarFromAfn(ctx.loanAfn))}). `
+        : "";
+      const companyNotePart = ctx.companyRawNote
+        ? `<br><span style="color:#92400e;">پاسخ شرکت: ${ctx.companyRawNote}</span>`
+        : "";
       loanConfirmText.innerHTML =
-        `این سیم‌کارت (<b>${ctx.phone}</b>) دارای قرض‌داری قبلی از شرکت مخابراتی است و همراه با فعال‌سازی بسته تسویه می‌شود. ` +
-        `مبلغ نهایی این بسته برای شما <b>${formatDinar(ctx.iqdPrice)}</b> تمام می‌شود. آیا تایید می‌کنید؟`;
+        `سیم‌کارت <b>${ctx.phone}</b> دارای قرض‌داری قبلی است و همراه با بسته تسویه می‌شود. ` +
+        loanPart +
+        `مبلغ نهایی قابل کسر از کیف پول: <b>${formatDinar(ctx.iqdPrice)}</b>.` +
+        companyNotePart;
       loanConfirmBox.classList.add("is-open");
     }
 
@@ -7702,7 +7709,6 @@
       hideLoanConfirmation();
     }
 
-    // بستن قطعی و خودکار تمام مودال‌های رمز، اثر انگشت و بک‌دراپ‌های مزاحم
     function forceCloseAuthModalIfOpen() {
       const explicitIds = [
         "operationAuthModal",
@@ -8357,35 +8363,121 @@
       return computeDinarFromAfn(extractBundleAfnPrice(bundle));
     }
 
-    function extractLoanAndFinalAmount(payloadObj, fallbackAfnPrice, fallbackIqdPrice) {
-      const src = (payloadObj && typeof payloadObj === "object") ? payloadObj : {};
-      const nested = (src.data && typeof src.data === "object") ? src.data : src;
+    // جستجوی عمیق در تمام سطوح پاسخ شرکت برای یافتن loan و finalAmount و متن شرکت
+    function collectObjectsForInspection(root) {
+      const list = [];
+      if (!root || typeof root !== "object") return list;
+      const queue = [root];
+      const seen = new Set();
+      while (queue.length > 0) {
+        const cur = queue.shift();
+        if (!cur || typeof cur !== "object" || seen.has(cur)) continue;
+        seen.add(cur);
+        list.push(cur);
+        for (const k of Object.keys(cur)) {
+          const val = cur[k];
+          if (val && typeof val === "object" && !Array.isArray(val)) {
+            queue.push(val);
+          }
+        }
+      }
+      return list;
+    }
 
-      const rawLoan = parseNum(
-        nested.loan ?? nested.loanAmount ?? nested.loan_amount ?? nested.outstanding_loan ??
-        src.loan ?? src.loanAmount ?? src.loan_amount ?? 0
-      );
-      const loanAfn = Number.isFinite(rawLoan) && rawLoan > 0 ? rawLoan : 0;
+    function extractCompanyTextNote(payloadObj) {
+      const objs = collectObjectsForInspection(payloadObj);
+      const notes = [];
+      const keys = ["company_message", "companyMessage", "message", "msg", "status_message", "details", "description", "rawText"];
+      for (const obj of objs) {
+        for (const k of keys) {
+          const v = obj[k];
+          if (typeof v === "string" && v.trim() && v.trim().length < 300) {
+            const cleaned = v.trim();
+            if (!notes.includes(cleaned)) notes.push(cleaned);
+          }
+        }
+      }
+      return notes.join(" | ");
+    }
 
-      const rawFinal = parseNum(
-        nested.finalAmount ?? nested.final_amount ??
-        src.finalAmount ?? src.final_amount
-      );
-      const finalAfn = Number.isFinite(rawFinal) && rawFinal > 0
-        ? rawFinal
-        : (fallbackAfnPrice + loanAfn);
+    function extractLoanAndFinalAmount(payloadObj, baseAfnPrice, baseIqdPrice) {
+      const objs = collectObjectsForInspection(payloadObj);
+
+      const loanKeys = [
+        "loan", "loanAmount", "loan_amount", "loanDue", "loan_due",
+        "outstanding_loan", "outstandingLoan", "due", "dueAmount", "due_amount",
+        "debt", "debtAmount", "debt_amount", "previous_loan", "previousLoan"
+      ];
+
+      const finalKeys = [
+        "finalAmount", "final_amount", "totalAmount", "total_amount",
+        "payableAmount", "payable_amount", "chargedAmount", "charged_amount",
+        "amount_to_pay", "amountToPay"
+      ];
+
+      let loanAfn = 0;
+      for (const obj of objs) {
+        for (const k of loanKeys) {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) {
+            const num = parseNum(obj[k]);
+            if (Number.isFinite(num) && num > loanAfn) {
+              loanAfn = num;
+            }
+          }
+        }
+      }
+
+      // اگر در فیلدهای مستقیم عددی نیامد ولی در متن پاسخ شرکت کلمه loan یا debt همراه عدد آمده بود
+      const companyNote = extractCompanyTextNote(payloadObj);
+      if (loanAfn <= 0 && companyNote) {
+        const match = companyNote.match(/(?:loan|debt|due|قرض|وام)[^\d\-]*(\d+(?:[.,]\d+)?)/i);
+        if (match && match[1]) {
+          const parsedFromText = parseNum(match[1]);
+          if (Number.isFinite(parsedFromText) && parsedFromText > 0) {
+            loanAfn = parsedFromText;
+          }
+        }
+      }
+
+      let explicitFinalAfn = 0;
+      for (const obj of objs) {
+        for (const k of finalKeys) {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) {
+            const num = parseNum(obj[k]);
+            if (Number.isFinite(num) && num > 0) {
+              explicitFinalAfn = num;
+              break;
+            }
+          }
+        }
+        if (explicitFinalAfn > 0) break;
+      }
+
+      const safeBaseAfn = baseAfnPrice > 0 ? baseAfnPrice : 0;
+      const finalAfn = explicitFinalAfn > 0
+        ? Math.max(explicitFinalAfn, safeBaseAfn + loanAfn)
+        : (safeBaseAfn + loanAfn);
+
+      const diffAfn = (finalAfn > 0 && safeBaseAfn > 0 && finalAfn > safeBaseAfn + 0.001)
+        ? Number((finalAfn - safeBaseAfn).toFixed(2))
+        : 0;
+
+      if (loanAfn <= 0 && diffAfn > 0) {
+        loanAfn = diffAfn;
+      }
 
       const finalIqd = finalAfn > 0
         ? computeDinarFromAfn(finalAfn)
-        : fallbackIqdPrice;
+        : baseIqdPrice;
 
-      const hasLoan = loanAfn > 0 || (finalAfn > 0 && fallbackAfnPrice > 0 && finalAfn > fallbackAfnPrice + 0.001);
+      const hasLoan = loanAfn > 0 || diffAfn > 0;
 
       return {
         hasLoan,
         loanAfn,
-        finalAfn: finalAfn > 0 ? finalAfn : fallbackAfnPrice,
-        finalIqd: finalIqd > 0 ? finalIqd : fallbackIqdPrice
+        finalAfn: finalAfn > 0 ? finalAfn : safeBaseAfn,
+        finalIqd: finalIqd > 0 ? finalIqd : baseIqdPrice,
+        companyRawNote: companyNote ? translateBundleTextToPersian(companyNote) : ""
       };
     }
 
@@ -8444,6 +8536,47 @@
       return { ok: resp.ok, status: resp.status, data };
     }
 
+    // استعلام واقعی از شرکت با امتحان اکشن‌های استعلام/آماده‌سازی در صورت نیاز
+    async function requestCompanyQuoteAndLoan(params) {
+      const actionsToTry = ["initiate", "check", "inquiry"];
+      let bestResult = null;
+
+      for (const act of actionsToTry) {
+        try {
+          const res = await callBundlesApi({
+            action: act,
+            operator: params.operator,
+            category: params.category || "internet",
+            phone: params.normalizedPhone,
+            bundle_id: params.bundleId,
+            amount_afn: params.baseAfnPrice > 0 ? params.baseAfnPrice : null,
+            rate: bundleRateIqd > 0 ? bundleRateIqd : null,
+            tprice: params.baseIqdPrice > 0 ? params.baseIqdPrice : null
+          });
+
+          const data = res.data || {};
+          if (!res.ok && act === "initiate") {
+            continue;
+          }
+
+          const calc = extractLoanAndFinalAmount(data, params.baseAfnPrice, params.baseIqdPrice);
+          bestResult = {
+            res,
+            data,
+            calc,
+            actionUsed: act
+          };
+
+          // اگر وام یا مبلغ نهایی یا پیام شرکت دریافت شد، همین نتیجه را برمی‌گردانیم
+          if (calc.hasLoan || calc.companyRawNote || (res.ok && data.ok !== false && data.success !== false)) {
+            return bestResult;
+          }
+        } catch (_) {}
+      }
+
+      return bestResult;
+    }
+
     async function loadBundlesFromCompany(op) {
       if (!["awcc", "atoma", "etisalat"].includes(op)) return;
       selectedBundleData = null;
@@ -8485,45 +8618,55 @@
       if (!bundleObj || !bundleObj.bundleId) return;
 
       const normalizedPhone = "93" + phoneDigits.slice(1);
-      showFullScreenLoader("در حال استعلام مبلغ نهایی از شرکت...", "بررسی وضعیت وام و قیمت دقیق بسته");
+      const baseAfn = bundleObj.baseAfnPrice > 0 ? bundleObj.baseAfnPrice : bundleObj.afnPrice;
+      const baseIqd = bundleObj.baseIqdPrice > 0 ? bundleObj.baseIqdPrice : bundleObj.iqdPrice;
+
+      showFullScreenLoader("در حال استعلام از شرکت مخابراتی...", "بررسی وضعیت وام و مبلغ دقیق بسته");
 
       try {
-        const res = await callBundlesApi({
-          action: "initiate",
+        const probe = await requestCompanyQuoteAndLoan({
           operator: opCode,
           category: categoryEl ? categoryEl.value : "internet",
-          phone: normalizedPhone,
-          bundle_id: bundleObj.bundleId,
-          amount_afn: bundleObj.afnPrice > 0 ? bundleObj.afnPrice : null,
-          rate: bundleRateIqd > 0 ? bundleRateIqd : null,
-          tprice: bundleObj.iqdPrice > 0 ? bundleObj.iqdPrice : null
+          normalizedPhone,
+          bundleId: bundleObj.bundleId,
+          baseAfnPrice: baseAfn,
+          baseIqdPrice: baseIqd
         });
 
-        const data = res.data || {};
-        if (res.ok && data.ok !== false && data.success !== false) {
-          const calc = extractLoanAndFinalAmount(data, bundleObj.afnPrice, bundleObj.iqdPrice);
-          selectedBundleData = {
-            ...bundleObj,
-            afnPrice: calc.finalAfn > 0 ? calc.finalAfn : bundleObj.afnPrice,
-            iqdPrice: calc.finalIqd > 0 ? calc.finalIqd : bundleObj.iqdPrice,
-            hasLoan: calc.hasLoan,
-            loanAfn: calc.loanAfn,
-            loanCheckedPhone: phoneDigits
-          };
+        if (!probe || !probe.calc) {
+          showStatus("info", "پاسخی برای استعلام اولیه دریافت نشد؛ مبلغ نهایی هنگام ارسال بررسی می‌شود.");
+          return;
+        }
 
-          if (calc.hasLoan) {
-            showStatus(
-              "info",
-              `توجه: سیم‌کارت <b>${phoneDigits}</b> دارای قرض‌داری قبلی از شرکت مخابراتی است. مبلغ نهایی این بسته با تسویه وام <b>${formatDinar(selectedBundleData.iqdPrice)}</b> تمام می‌شود.`
-            );
-          } else {
-            showStatus(
-              "success",
-              `مبلغ نهایی تایید شد: <b>${formatDinar(selectedBundleData.iqdPrice)}</b> (بدون قرض‌داری قبلی).`
-            );
-          }
+        const calc = probe.calc;
+        selectedBundleData = {
+          ...bundleObj,
+          baseAfnPrice: baseAfn,
+          baseIqdPrice: baseIqd,
+          afnPrice: calc.finalAfn > 0 ? calc.finalAfn : baseAfn,
+          iqdPrice: calc.finalIqd > 0 ? calc.finalIqd : baseIqd,
+          hasLoan: calc.hasLoan,
+          loanAfn: calc.loanAfn,
+          companyRawNote: calc.companyRawNote,
+          loanCheckedPhone: phoneDigits
+        };
+
+        if (calc.hasLoan) {
+          const loanText = calc.loanAfn > 0 ? `${calc.loanAfn} AFN (${formatDinar(computeDinarFromAfn(calc.loanAfn))})` : "ثبت‌شده از شرکت";
+          const noteSuffix = calc.companyRawNote ? ` — پاسخ شرکت: ${calc.companyRawNote}` : "";
+          showStatus(
+            "info",
+            `بدهکاری سیم‌کارت <b>${phoneDigits}</b> تشخیص داده شد: <b>${loanText}</b>. مبلغ نهایی: <b>${formatDinar(selectedBundleData.iqdPrice)}</b>${noteSuffix}`
+          );
+        } else {
+          const noteSuffix = calc.companyRawNote ? ` (${calc.companyRawNote})` : "";
+          showStatus(
+            "success",
+            `پاسخ شرکت برای <b>${phoneDigits}</b>: بدون بدهکاری قبلی${noteSuffix} — مبلغ نهایی: <b>${formatDinar(selectedBundleData.iqdPrice)}</b>`
+          );
         }
       } catch (_) {
+        showStatus("info", "در استعلام اولیه خطایی رخ داد؛ هنگام ارسال نهایی پاسخ شرکت بررسی می‌شود.");
       } finally {
         hideFullScreenLoader();
       }
@@ -8576,7 +8719,14 @@
         card.addEventListener("click", async function () {
           listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
           card.classList.add("active");
-          selectedBundleData = { bundleId: id, bundleTitle: faTitle, afnPrice, iqdPrice: dinarPrice };
+          selectedBundleData = {
+            bundleId: id,
+            bundleTitle: faTitle,
+            baseAfnPrice: afnPrice,
+            baseIqdPrice: dinarPrice,
+            afnPrice,
+            iqdPrice: dinarPrice
+          };
           hideLoanConfirmation();
           pushStepToHistory();
           if (statusBox) {
@@ -8698,37 +8848,36 @@
     }
 
     async function checkFinalAmountAndLoan(ctx) {
-      try {
-        const res = await callBundlesApi({
-          action: "initiate",
-          operator: ctx.operator,
-          category: ctx.category,
-          phone: ctx.normalizedPhone,
-          bundle_id: ctx.bundleId,
-          amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : null,
-          rate: bundleRateIqd > 0 ? bundleRateIqd : null,
-          tprice: ctx.iqdPrice > 0 ? ctx.iqdPrice : null
-        });
+      const baseAfn = ctx.baseAfnPrice > 0 ? ctx.baseAfnPrice : ctx.afnPrice;
+      const baseIqd = ctx.baseIqdPrice > 0 ? ctx.baseIqdPrice : ctx.iqdPrice;
 
-        const data = res.data || {};
-        if (!res.ok || data.ok === false || data.success === false) {
-          return { ok: true, ctx };
-        }
+      const probe = await requestCompanyQuoteAndLoan({
+        operator: ctx.operator,
+        category: ctx.category,
+        normalizedPhone: ctx.normalizedPhone,
+        bundleId: ctx.bundleId,
+        baseAfnPrice: baseAfn,
+        baseIqdPrice: baseIqd
+      });
 
-        const calc = extractLoanAndFinalAmount(data, ctx.afnPrice, ctx.iqdPrice);
-        return {
-          ok: true,
-          ctx: {
-            ...ctx,
-            afnPrice: calc.finalAfn > 0 ? calc.finalAfn : ctx.afnPrice,
-            iqdPrice: calc.finalIqd > 0 ? calc.finalIqd : ctx.iqdPrice,
-            hasLoan: calc.hasLoan,
-            loanAfn: calc.loanAfn
-          }
-        };
-      } catch (_) {
+      if (!probe || !probe.calc) {
         return { ok: true, ctx };
       }
+
+      const calc = probe.calc;
+      return {
+        ok: true,
+        ctx: {
+          ...ctx,
+          baseAfnPrice: baseAfn,
+          baseIqdPrice: baseIqd,
+          afnPrice: calc.finalAfn > 0 ? calc.finalAfn : baseAfn,
+          iqdPrice: calc.finalIqd > 0 ? calc.finalIqd : baseIqd,
+          hasLoan: calc.hasLoan,
+          loanAfn: calc.loanAfn,
+          companyRawNote: calc.companyRawNote
+        }
+      };
     }
 
     async function executeFinalBundleDeductionAndReceipt(ctx) {
@@ -8738,19 +8887,22 @@
 
       showFullScreenLoader(
         "در حال ارسال و فعال‌سازی بسته...",
-        "کسر مستقیم از کیف پول کردیت — لطفاً صفحه را نبندید"
+        "دریافت پاسخ نهایی از شرکت و کسر از کیف پول کردیت"
       );
 
       try {
+        const baseAfn = ctx.baseAfnPrice > 0 ? ctx.baseAfnPrice : ctx.afnPrice;
+        const baseIqd = ctx.baseIqdPrice > 0 ? ctx.baseIqdPrice : ctx.iqdPrice;
+
         const res = await callBundlesApi({
           action: "buy",
           operator: ctx.operator,
           category: ctx.category,
           phone: ctx.normalizedPhone,
           bundle_id: ctx.bundleId,
-          amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : null,
+          amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : (baseAfn > 0 ? baseAfn : null),
           rate: bundleRateIqd > 0 ? bundleRateIqd : null,
-          tprice: ctx.iqdPrice > 0 ? ctx.iqdPrice : null
+          tprice: ctx.iqdPrice > 0 ? ctx.iqdPrice : (baseIqd > 0 ? baseIqd : null)
         });
 
         const data = res.data || {};
@@ -8765,8 +8917,8 @@
           return;
         }
 
-        const calc = extractLoanAndFinalAmount(data, ctx.afnPrice, ctx.iqdPrice);
-        const finalChargeIqd = calc.finalIqd > 0 ? calc.finalIqd : ctx.iqdPrice;
+        const calc = extractLoanAndFinalAmount(data, baseAfn, baseIqd);
+        const finalChargeIqd = calc.finalIqd > 0 ? calc.finalIqd : (ctx.iqdPrice > 0 ? ctx.iqdPrice : baseIqd);
 
         if (typeof ensureCreditWalletRow === "function") await ensureCreditWalletRow(ctx.accId);
         const currentBal = typeof getCurrentCreditWalletBalanceIqd === "function"
@@ -8784,7 +8936,8 @@
         const txId = "BND-" + Math.floor(100000 + Math.random() * 900000);
         const nowIso = new Date().toISOString();
         const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || txId).trim();
-        const companyMsg = translateBundleTextToPersian(data.company_message || data.message || "بسته با موفقیت فعال شد.");
+        const companyMsg = calc.companyRawNote || translateBundleTextToPersian(data.company_message || data.message || "بسته با موفقیت فعال شد.");
+        const loanSummaryText = calc.hasLoan && calc.loanAfn > 0 ? ` | بدهکاری تسویه‌شده: ${calc.loanAfn} AFN` : "";
 
         if (typeof updateCreditWalletBalanceInDb === "function") {
           const balUpd = await updateCreditWalletBalanceInDb(ctx.walletId, ctx.accId, nextBal);
@@ -8794,7 +8947,7 @@
         const officialDesc =
           `رسید رسمی خرید بسته (${ctx.bundleTitle}) از کیف پول کردیت ${ctx.walletId} — ` +
           `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
-          `مبلغ کسر: ${formatDinar(finalChargeIqd)} | کد پیگیری: ${trackingCode} | وضعیت: ${companyMsg}`;
+          `مبلغ کسر: ${formatDinar(finalChargeIqd)}${loanSummaryText} | کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyMsg}`;
 
         const txRow = {
           tx_id: txId,
@@ -8826,7 +8979,6 @@
         updateWalletBalanceBadge();
         clearPhoneInputField();
 
-        // بستن خودکار همه مودال‌ها و باز کردن فوری رسید
         closeAdminFullscreen(false);
         closeModal(false);
         forceCloseAuthModalIfOpen();
@@ -8871,8 +9023,8 @@
 
       if (!skipLoanCheck) {
         showFullScreenLoader(
-          "در حال استعلام مبلغ نهایی از شرکت...",
-          "بررسی قرض‌داری قبلی سیم‌کارت — لطفاً صبر کنید"
+          "در حال استعلام از شرکت مخابراتی...",
+          "بررسی بدهکاری قبلی سیم‌کارت و مبلغ نهایی — لطفاً صبر کنید"
         );
         const checked = await checkFinalAmountAndLoan(ctx);
         hideFullScreenLoader();
@@ -8974,6 +9126,8 @@
           }
 
           const normalizedPhone = "93" + phone.slice(1);
+          const baseAfn = selectedBundleData.baseAfnPrice > 0 ? selectedBundleData.baseAfnPrice : selectedBundleData.afnPrice;
+          const baseIqd = selectedBundleData.baseIqdPrice > 0 ? selectedBundleData.baseIqdPrice : selectedBundleData.iqdPrice;
 
           const purchaseContext = {
             accId,
@@ -8985,6 +9139,8 @@
             normalizedPhone,
             bundleId: selectedBundleData.bundleId,
             bundleTitle: selectedBundleData.bundleTitle,
+            baseAfnPrice: baseAfn,
+            baseIqdPrice: baseIqd,
             afnPrice: selectedBundleData.afnPrice,
             iqdPrice: selectedBundleData.iqdPrice
           };
