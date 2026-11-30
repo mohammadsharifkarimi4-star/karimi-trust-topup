@@ -9210,165 +9210,105 @@
     };
   })();
 </script>
-  <!-- =====================================================================
-     الحاقی انتهای کد برنامه فعلی: دکمه و پل ارتباطی «دفتر حساب روزانه»
-     ===================================================================== -->
-<style id="karimi-daily-ledger-bridge-style">
+  <style>
   #karimi-ledger-dock-btn {
     position: fixed;
-    bottom: 74px;
+    bottom: 76px;
     left: 14px;
-    z-index: 980;
+    z-index: 99999;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 13px;
+    padding: 9px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(5, 150, 105, 0.35);
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #065f46;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-  }
-
-  #karimi-ledger-dock-btn:hover {
+    border: 1px solid rgba(5, 150, 105, 0.45);
     background: #059669;
     color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28);
-  }
-
-  #karimi-ledger-dock-btn:active {
-    transform: scale(0.97);
-  }
-
-  #karimi-ledger-dock-btn .kl-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #10b981;
-    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
   }
 </style>
 
-<script id="karimi-daily-ledger-bridge-script">
+<button type="button" id="karimi-ledger-dock-btn" aria-label="دفتر حساب روزانه">
+  <span>📒</span>
+  <span>دفتر حساب روزانه</span>
+</button>
+
+<script>
   (function () {
-    const LEDGER_TARGET_URL = 'daily-ledger.html';
-    const BUTTON_ID = 'karimi-ledger-dock-btn';
+    const TARGET_URL = 'daily-ledger.html';
 
-    function detectMainUser() {
-      const globalObj =
-        window.KARIMI_MAIN_USER ||
-        window.MAIN_APP_USER ||
-        window.currentUser ||
-        null;
-
-      let storedObj = null;
+    function getMainUserInfo() {
+      const g = window.KARIMI_MAIN_USER || window.MAIN_APP_USER || window.currentUser || null;
+      let s = null;
       try {
-        const keys = [
-          'karimi_main_user',
-          'active_user',
-          'user_session',
-          'user'
-        ];
-        for (const k of keys) {
-          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              storedObj = parsed;
-              break;
-            }
-          }
-        }
+        const raw =
+          sessionStorage.getItem('karimi_main_user') ||
+          localStorage.getItem('karimi_main_user') ||
+          sessionStorage.getItem('active_user') ||
+          localStorage.getItem('active_user');
+        if (raw) s = JSON.parse(raw);
       } catch (_) {}
 
       const bodyText = (document.body && document.body.innerText) || '';
       const accMatch = bodyText.match(/ACC-[A-Za-z0-9_-]+/);
       const admMatch = bodyText.match(/ADM-[A-Za-z0-9_-]+/);
-      const welcomeMatch = bodyText.match(/خوش آمدید\s+([^
-]+)/);
+      const nameMatch = bodyText.match(/خوش آمدید\s+([^\n]+)/);
 
-      const src = globalObj || storedObj || {};
-      const accountId = String(
-        src.account_id ||
-        src.main_account_id ||
-        src.code ||
-        src.id ||
-        (accMatch && accMatch[0]) ||
-        (admMatch && admMatch[0]) ||
-        ''
-      ).trim();
-
-      const fullName = String(
-        src.full_name ||
-        src.name ||
-        (welcomeMatch && welcomeMatch[1]) ||
-        ''
-      ).trim();
-
-      const whatsapp = String(src.whatsapp || src.phone || '').trim();
-
+      const src = g || s || {};
       return {
-        account_id: accountId,
-        full_name: fullName,
-        whatsapp: whatsapp
+        account_id: String(
+          src.account_id ||
+          src.main_account_id ||
+          src.code ||
+          src.id ||
+          (accMatch && accMatch[0]) ||
+          (admMatch && admMatch[0]) ||
+          ''
+        ).trim(),
+        full_name: String(
+          src.full_name ||
+          src.name ||
+          (nameMatch && nameMatch[1]) ||
+          ''
+        ).trim(),
+        whatsapp: String(src.whatsapp || src.phone || '').trim()
       };
     }
 
-    function navigateToDailyLedger() {
-      const user = detectMainUser();
+    function openLedgerPage() {
+      const user = getMainUserInfo();
       try {
         if (user.account_id || user.full_name) {
-          const serialized = JSON.stringify(user);
-          sessionStorage.setItem('karimi_main_user', serialized);
-          localStorage.setItem('karimi_main_user', serialized);
+          const dataStr = JSON.stringify(user);
+          sessionStorage.setItem('karimi_main_user', dataStr);
+          localStorage.setItem('karimi_main_user', dataStr);
         }
       } catch (_) {}
 
-      const targetUrl = new URL(LEDGER_TARGET_URL, window.location.href);
-      if (user.account_id) targetUrl.searchParams.set('account_id', user.account_id);
-      if (user.full_name) targetUrl.searchParams.set('full_name', user.full_name);
-      if (user.whatsapp) targetUrl.searchParams.set('whatsapp', user.whatsapp);
+      const url = new URL(TARGET_URL, window.location.href);
+      if (user.account_id) url.searchParams.set('account_id', user.account_id);
+      if (user.full_name) url.searchParams.set('full_name', user.full_name);
+      if (user.whatsapp) url.searchParams.set('whatsapp', user.whatsapp);
 
-      window.location.href = targetUrl.toString();
-    }
-
-    function mountLedgerButton() {
-      if (document.getElementById(BUTTON_ID)) return;
-      if (!document.body) return;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = BUTTON_ID;
-      btn.setAttribute('data-daily-ledger-trigger', 'true');
-      btn.setAttribute('aria-label', 'دفتر حساب روزانه');
-      btn.innerHTML = '<span class="kl-dot"></span><span>📒 دفتر حساب روزانه</span>';
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        navigateToDailyLedger();
-      });
-
-      document.body.appendChild(btn);
+      window.location.href = url.toString();
     }
 
     window.KarimiDailyLedgerBridge = {
-      open: navigateToDailyLedger,
-      getUser: detectMainUser,
-      buttonId: BUTTON_ID
+      open: openLedgerPage,
+      getUser: getMainUserInfo,
+      buttonId: 'karimi-ledger-dock-btn'
     };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', mountLedgerButton);
-    } else {
-      mountLedgerButton();
+    const btn = document.getElementById('karimi-ledger-dock-btn');
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openLedgerPage();
+      });
     }
   })();
 </script>
