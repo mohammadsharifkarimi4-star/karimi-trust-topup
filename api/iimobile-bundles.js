@@ -99,6 +99,31 @@ export default async function handler(req, res) {
       return { ok: r.ok, status: r.status, rawText, data: parsed, targetUrl };
     };
 
+    function parseFiniteNumber(val) {
+      if (val === null || val === undefined || val === '') return null;
+      const n = Number(String(val).replace(/,/g, '').trim());
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function extractPricingFields(obj) {
+      const root = (obj && typeof obj === 'object') ? obj : {};
+      const nested = (root.data && typeof root.data === 'object') ? root.data : root;
+
+      const loan = parseFiniteNumber(
+        nested.loan ?? nested.loanAmount ?? nested.loan_amount ?? nested.outstanding_loan ??
+        root.loan ?? root.loanAmount ?? root.loan_amount
+      );
+      const finalAmount = parseFiniteNumber(
+        nested.finalAmount ?? nested.final_amount ??
+        root.finalAmount ?? root.final_amount
+      );
+
+      return {
+        loan: loan !== null ? loan : 0,
+        finalAmount: finalAmount !== null && finalAmount > 0 ? finalAmount : null
+      };
+    }
+
     function flattenCompanyBundles(rawObj, opName) {
       const rootGroups = Array.isArray(rawObj?.bundles)
         ? rawObj.bundles
@@ -166,6 +191,57 @@ export default async function handler(req, res) {
       });
     }
 
+    if (action === 'initiate') {
+      const phone = String(body.phone || '').replace(/\D/g, '');
+      const bundleId = String(body.bundle_id || '').trim();
+
+      if (!phone || !bundleId) {
+        return res.status(400).json({
+          ok: false,
+          stage: 'validation',
+          error: 'شماره تماس یا شناسه بسته معتبر نیست.'
+        });
+      }
+
+      const initRes = await sendThroughProxy('/v1/api/initiate-transaction', {
+        operator,
+        phone,
+        bundle_id: bundleId
+      });
+
+      const initData = initRes.data || {};
+      const initStatus = String(initData.status ?? initData.data?.status ?? '');
+      const txId = String(
+        initData.txid ||
+        initData.txnid ||
+        initData.transaction_id ||
+        initData.data?.txid ||
+        initData.data?.txnid ||
+        ''
+      ).trim();
+
+      if (!initRes.ok || initStatus === '0') {
+        return res.status(400).json({
+          ok: false,
+          stage: 'initiate',
+          company_message: initData.msg || initData.message || initData.error || initRes.rawText || 'Initiate bundle failed',
+          initiate_raw: initData
+        });
+      }
+
+      const pricing = extractPricingFields(initData);
+
+      return res.status(200).json({
+        ok: true,
+        status: initStatus,
+        txid: txId,
+        loan: pricing.loan,
+        finalAmount: pricing.finalAmount,
+        company_message: initData.msg || initData.message || 'Initiate bundle succeeded',
+        initiate_raw: initData
+      });
+    }
+
     if (action === 'buy') {
       const phone = String(body.phone || '').replace(/\D/g, '');
       const bundleId = String(body.bundle_id || '').trim();
@@ -204,6 +280,8 @@ export default async function handler(req, res) {
         });
       }
 
+      const initPricing = extractPricingFields(initData);
+
       const execPayload = { operator };
       if (txId) {
         execPayload.txnid = /^\d+$/.test(txId) && Number(txId) <= Number.MAX_SAFE_INTEGER
@@ -222,12 +300,18 @@ export default async function handler(req, res) {
         ''
       ).trim();
 
+      const execPricing = extractPricingFields(execData);
+      const resolvedFinalAmount = execPricing.finalAmount ?? initPricing.finalAmount ?? null;
+      const resolvedLoan = execPricing.loan > 0 ? execPricing.loan : initPricing.loan;
+
       if (execRes.ok && (execStatus === '1' || execStatus === '2')) {
         return res.status(200).json({
           ok: true,
           status: execStatus,
           txid: finalTxId,
-          tprice: body.tprice ?? null,
+          loan: resolvedLoan,
+          finalAmount: resolvedFinalAmount,
+          tprice: resolvedFinalAmount ?? body.tprice ?? null,
           company_message: execData.msg || execData.message || 'Bundle executed successfully',
           execute_raw: execData
         });
@@ -237,6 +321,8 @@ export default async function handler(req, res) {
         ok: false,
         stage: 'execute',
         txid: finalTxId,
+        loan: resolvedLoan,
+        finalAmount: resolvedFinalAmount,
         company_message: execData.msg || execData.message || execData.error || execRes.rawText || 'Execute bundle failed',
         execute_raw: execData
       });
@@ -245,7 +331,7 @@ export default async function handler(req, res) {
     return res.status(400).json({
       ok: false,
       stage: 'action',
-      error: 'Unsupported action. Use list or buy.'
+      error: 'Unsupported action. Use list, initiate, or buy.'
     });
   } catch (err) {
     const isTimeout = err && (err.name === 'TimeoutError' || err.name === 'AbortError');
