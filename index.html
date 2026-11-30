@@ -7386,7 +7386,6 @@
       }
     }
 
-    // بستن مودال رمز بعد از اتمام عملیات تا روی رسید باقی نماند
     function forceCloseAuthModalIfOpen() {
       const authModals = document.querySelectorAll(
         "#operationAuthModal, #authModal, #pinAuthModal, .auth-modal, .pin-modal, [id*='auth'][class*='modal'], [id*='pin'][class*='modal']"
@@ -8172,7 +8171,6 @@
     mountCleanRowInMenu();
     setInterval(mountCleanRowInMenu, 1500);
 
-    // پنهان کردن ردیف‌های مبلغ افغانی و نرخ تبدیل در جدول رسید زمانی که عملیات بسته باشد
     function hideAfnAndRateRowsInReceiptIfBundle() {
       const receiptRoot = document.querySelector("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']");
       if (!receiptRoot) return;
@@ -8245,7 +8243,7 @@
           `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
           `مبلغ کسر: ${formatDinar(ctx.iqdPrice)} | کد پیگیری: ${trackingCode} | وضعیت: ${companyMsg}`;
 
-        // در تراکنش بسته، مبلغ افغانی و نرخ تبدیل ثبت نمی‌شود
+        // ستون amount_afn در دیتابیس NOT NULL است بنابراین 0 ارسال می‌شود تا خطای دیتابیس ندهد
         const txRow = {
           tx_id: txId,
           wallet_id: ctx.walletId,
@@ -8255,8 +8253,8 @@
           operation_type: "bundle_topup",
           direction: "debit",
           amount_iqd: Number(ctx.iqdPrice),
-          amount_afn: null,
-          exchange_rate: null,
+          amount_afn: 0,
+          exchange_rate: 0,
           target_phone: String(ctx.phone),
           operator_code: String(ctx.operator),
           external_ref: String(trackingCode),
