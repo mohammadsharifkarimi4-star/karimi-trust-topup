@@ -9212,3 +9212,830 @@
 </script>
 </body>
 </html>
+<!-- ============================================================
+     افزونه ورود و افتتاح حساب جدید — هماهنگ با اپ نصبی و بیومتریک گوشی
+     مخصوص قرارگیری در انتهای فایل بدون دستکاری کدهای اصلی
+     ============================================================ -->
+<style id="karimi-tail-auth-style">
+  #karimi-tail-auth-overlay,
+  #karimi-tail-auth-overlay * {
+    box-sizing: border-box;
+    max-width: 100%;
+    writing-mode: horizontal-tb !important;
+  }
+
+  #karimi-tail-auth-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 2147483000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 16px 12px 28px;
+    direction: rtl;
+    text-align: right;
+    background:
+      radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.30), transparent 46%),
+      radial-gradient(circle at 88% 20%, rgba(52, 211, 153, 0.18), transparent 44%),
+      linear-gradient(165deg, #05231a 0%, #093527 56%, #041913 100%);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #karimi-tail-auth-overlay.is-hidden {
+    display: none !important;
+  }
+
+  .kt-auth-box {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: auto 0;
+  }
+
+  .kt-brand-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.12));
+    border: 1px solid rgba(167, 243, 208, 0.34);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow:
+      0 16px 34px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    animation: ktSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .kt-brand-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .kt-brand-sub {
+    margin: 3px 0 0 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #a7f3d0;
+  }
+
+  .kt-brand-pill {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    color: #ecfdf5;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .kt-glass-panel {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(167, 243, 208, 0.38);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 18px 16px;
+    box-shadow:
+      0 22px 46px rgba(0, 0, 0, 0.42),
+      0 0 0 1px rgba(16, 185, 129, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    animation: ktSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .kt-heading {
+    margin: 0 0 6px 0;
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .kt-hint {
+    margin: 0 0 13px 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+
+  .kt-group {
+    margin-bottom: 13px;
+  }
+
+  .kt-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #d1fae5;
+    margin-bottom: 6px;
+  }
+
+  .kt-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 15px;
+    border: 1.5px solid rgba(110, 231, 183, 0.38);
+    background: rgba(4, 24, 18, 0.68);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 800;
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  }
+
+  .kt-input::placeholder {
+    color: rgba(203, 213, 225, 0.55);
+    font-weight: 700;
+  }
+
+  .kt-input:focus {
+    border-color: #10b981;
+    background: rgba(5, 34, 25, 0.88);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.26);
+  }
+
+  .kt-input[readonly] {
+    background: rgba(15, 118, 110, 0.22);
+    border-color: rgba(110, 231, 183, 0.45);
+    color: #a7f3d0;
+  }
+
+  .kt-btn-main {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 65%, #047857 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow:
+      0 12px 26px rgba(16, 185, 129, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease;
+    will-change: transform;
+  }
+
+  .kt-btn-main:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      0 15px 30px rgba(16, 185, 129, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .kt-btn-main:active {
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+
+  .kt-btn-sub {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 15px;
+    border: 1px solid rgba(167, 243, 208, 0.36);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f1f5f9;
+    font-size: 0.83rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    will-change: transform;
+  }
+
+  .kt-btn-sub:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(167, 243, 208, 0.58);
+  }
+
+  .kt-btn-sub:active {
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+
+  .kt-bio-compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(167, 243, 208, 0.26);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.14s ease;
+  }
+
+  .kt-bio-compact:hover {
+    background: rgba(16, 185, 129, 0.18);
+  }
+
+  .kt-bio-compact:active {
+    transform: scale(0.988);
+  }
+
+  .kt-bio-text {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #ecfdf5;
+  }
+
+  .kt-bio-tag {
+    background: rgba(16, 185, 129, 0.26);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    color: #a7f3d0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .kt-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .kt-phone-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(110, 231, 183, 0.36);
+    border-radius: 13px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #d1fae5;
+  }
+
+  .kt-change-btn {
+    background: none;
+    border: none;
+    color: #6ee7b7;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 2px 6px;
+    text-decoration: underline;
+  }
+
+  .kt-alert {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+    border-radius: 15px;
+    padding: 10px 12px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .kt-msg {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .kt-msg.show { display: block; }
+  .kt-msg.error {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(252, 165, 165, 0.5);
+    color: #fecaca;
+  }
+  .kt-msg.info {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    color: #d1fae5;
+  }
+
+  @keyframes ktSlideUp {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+</style>
+
+<div id="karimi-tail-auth-overlay" role="dialog" aria-modal="true" aria-label="ورود و افتتاح حساب">
+  <div class="kt-auth-box">
+
+    <div class="kt-brand-card">
+      <div>
+        <h1 class="kt-brand-title">امانت‌داری کریمی</h1>
+        <p id="kt-header-sub" class="kt-brand-sub">ورود به حساب کاربری</p>
+      </div>
+      <span id="kt-header-pill" class="kt-brand-pill">حساب مشتریان</span>
+    </div>
+
+    <!-- ورود به حساب: شماره -> بعدی -> رمز -->
+    <div id="kt-login-panel" class="kt-glass-panel">
+      <div id="kt-step-phone">
+        <h2 class="kt-heading">ورود به حساب</h2>
+        <div class="kt-group" style="margin-top: 10px;">
+          <input
+            type="tel"
+            id="kt-phone-input"
+            class="kt-input"
+            dir="ltr"
+            autocomplete="tel"
+            placeholder="شماره خود را اینجا وارد کنید"
+          />
+        </div>
+        <button type="button" id="kt-next-btn" class="kt-btn-main">بعدی</button>
+      </div>
+
+      <div id="kt-step-password" style="display: none;">
+        <div class="kt-phone-bar">
+          <span>شماره: <strong id="kt-shown-phone" dir="ltr"></strong></span>
+          <button type="button" id="kt-change-phone-btn" class="kt-change-btn">تغییر شماره</button>
+        </div>
+
+        <h2 class="kt-heading">رمز حساب خود را وارد کنید</h2>
+        <div class="kt-group" style="margin-top: 10px;">
+          <input
+            type="password"
+            id="kt-password-input"
+            class="kt-input"
+            dir="ltr"
+            autocomplete="current-password"
+            placeholder="رمز حساب خود را وارد کنید"
+          />
+        </div>
+        <button type="button" id="kt-enter-btn" class="kt-btn-main">ورود به برنامه</button>
+      </div>
+
+      <div id="kt-login-msg" class="kt-msg" role="status"></div>
+
+      <div class="kt-stack">
+        <div id="kt-bio-btn" class="kt-bio-compact" role="button" tabindex="0">
+          <span class="kt-bio-text">اثر انگشت / قفل گوشی</span>
+          <span class="kt-bio-tag">ورود سریع</span>
+        </div>
+
+        <button type="button" id="kt-to-register-btn" class="kt-btn-sub">
+          افتتاح حساب جدید
+        </button>
+      </div>
+    </div>
+
+    <!-- افتتاح حساب جدید -->
+    <div id="kt-register-panel" class="kt-glass-panel" style="display: none;">
+      <h2 class="kt-heading" style="font-size: 1.05rem;">افتتاح حساب جدید</h2>
+      <p class="kt-hint">حساب جدید خود را با اطلاعات کامل و دقیق ایجاد کنید.</p>
+
+      <div class="kt-alert">
+        رمز حداقل ۶ کاراکتر شامل حروف کوچک، بزرگ و عدد؛ شماره همراه با + و کد کشور.
+      </div>
+
+      <div class="kt-group">
+        <label for="kt-reg-acc" class="kt-label">شناسه حساب (Account ID)</label>
+        <input type="text" id="kt-reg-acc" class="kt-input" dir="ltr" readonly value="ACC-95628" />
+      </div>
+
+      <div class="kt-group">
+        <label for="kt-reg-name" class="kt-label">نام و نام خانوادگی</label>
+        <input type="text" id="kt-reg-name" class="kt-input" placeholder="نام و نام خانوادگی خود را بنویسید" />
+      </div>
+
+      <div class="kt-group">
+        <label for="kt-reg-phone" class="kt-label">شماره همراه (با + و کد کشور)</label>
+        <input type="tel" id="kt-reg-phone" class="kt-input" dir="ltr" placeholder="+93..." />
+      </div>
+
+      <div class="kt-group">
+        <label for="kt-reg-pass" class="kt-label">رمز ثابت / پین (حروف کوچک، بزرگ و عدد)</label>
+        <input type="password" id="kt-reg-pass" class="kt-input" dir="ltr" placeholder="رمز ثابت خود را وارد کنید" />
+      </div>
+
+      <div class="kt-group">
+        <label for="kt-reg-pass2" class="kt-label">تکرار رمز ثابت</label>
+        <input type="password" id="kt-reg-pass2" class="kt-input" dir="ltr" placeholder="رمز ثابت را دوباره وارد کنید" />
+      </div>
+
+      <div id="kt-reg-msg" class="kt-msg" role="status"></div>
+
+      <div class="kt-stack" style="margin-top: 14px;">
+        <button type="button" id="kt-submit-reg-btn" class="kt-btn-main">ثبت حساب</button>
+        <button type="button" id="kt-back-login-btn" class="kt-btn-sub">بازگشت</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script id="karimi-tail-auth-script">
+  (function () {
+    const SESSION_ACTIVE_KEY = "karimi_persistent_session_active_v1";
+    const SAVED_SESSION_PHONE_KEY = "karimi_persistent_session_phone_v1";
+    const BIO_CRED_ID_KEY = "karimi_bio_cred_id_v1";
+
+    const overlayEl = document.getElementById("karimi-tail-auth-overlay");
+    const loginPanel = document.getElementById("kt-login-panel");
+    const registerPanel = document.getElementById("kt-register-panel");
+    const headerSub = document.getElementById("kt-header-sub");
+    const headerPill = document.getElementById("kt-header-pill");
+
+    const stepPhone = document.getElementById("kt-step-phone");
+    const stepPass = document.getElementById("kt-step-password");
+    const phoneInput = document.getElementById("kt-phone-input");
+    const shownPhone = document.getElementById("kt-shown-phone");
+    const passInput = document.getElementById("kt-password-input");
+    const nextBtn = document.getElementById("kt-next-btn");
+    const changePhoneBtn = document.getElementById("kt-change-phone-btn");
+    const enterBtn = document.getElementById("kt-enter-btn");
+    const bioBtn = document.getElementById("kt-bio-btn");
+    const toRegBtn = document.getElementById("kt-to-register-btn");
+    const backLoginBtn = document.getElementById("kt-back-login-btn");
+    const submitRegBtn = document.getElementById("kt-submit-reg-btn");
+    const loginMsg = document.getElementById("kt-login-msg");
+    const regMsg = document.getElementById("kt-reg-msg");
+
+    function showMsg(el, kind, text) {
+      if (!el) return;
+      el.className = "kt-msg show " + kind;
+      el.textContent = text;
+    }
+
+    function hideMsg(el) {
+      if (!el) return;
+      el.className = "kt-msg";
+      el.textContent = "";
+    }
+
+    function markSessionLoggedIn(phoneVal) {
+      try {
+        localStorage.setItem(SESSION_ACTIVE_KEY, "1");
+        if (phoneVal) {
+          localStorage.setItem(SAVED_SESSION_PHONE_KEY, String(phoneVal).trim());
+        }
+      } catch (_) {}
+      if (overlayEl) overlayEl.classList.add("is-hidden");
+    }
+
+    function markSessionLoggedOut() {
+      try {
+        localStorage.removeItem(SESSION_ACTIVE_KEY);
+      } catch (_) {}
+      if (passInput) passInput.value = "";
+      if (stepPass) stepPass.style.display = "none";
+      if (stepPhone) stepPhone.style.display = "block";
+      if (overlayEl) overlayEl.classList.remove("is-hidden");
+    }
+
+    function hasActivePersistentSession() {
+      try {
+        if (localStorage.getItem(SESSION_ACTIVE_KEY) === "1") {
+          return true;
+        }
+      } catch (_) {}
+
+      if (window.currentFoundUser && (window.currentFoundUser.AccountID || window.currentFoundUser.accountid || window.currentFoundUser.id)) {
+        markSessionLoggedIn(window.currentFoundUser.Phone || window.currentFoundUser.phone || "");
+        return true;
+      }
+
+      const savedAcc = String(localStorage.getItem("karimi_accId") || "").trim();
+      if (savedAcc && document.body && document.body.classList.contains("logged-in")) {
+        markSessionLoggedIn("");
+        return true;
+      }
+
+      return false;
+    }
+
+    function syncOverlayVisibility() {
+      if (!overlayEl) return;
+      if (hasActivePersistentSession()) {
+        overlayEl.classList.add("is-hidden");
+      } else {
+        overlayEl.classList.remove("is-hidden");
+      }
+    }
+
+    // فقط وقتی دکمه خروج در برنامه زده شود، نشست بسته می‌شود
+    document.addEventListener("click", function (e) {
+      const target = e.target;
+      if (!target || target.closest("#karimi-tail-auth-overlay")) return;
+      const btnOrLink = target.closest("button, a, [role='button']");
+      if (!btnOrLink) return;
+      const idAndClass = String((btnOrLink.id || "") + " " + (btnOrLink.className || "")).toLowerCase();
+      const txt = String(btnOrLink.textContent || "").trim();
+      if (
+        idAndClass.includes("logout") ||
+        idAndClass.includes("signout") ||
+        idAndClass.includes("exit-account") ||
+        txt === "خروج" ||
+        txt === "خروج از حساب" ||
+        txt.includes("خروج از حساب")
+      ) {
+        setTimeout(markSessionLoggedOut, 80);
+      }
+    });
+
+    function openRegister() {
+      hideMsg(loginMsg);
+      hideMsg(regMsg);
+      if (loginPanel) loginPanel.style.display = "none";
+      if (registerPanel) registerPanel.style.display = "block";
+      if (headerSub) headerSub.textContent = "افتتاح حساب جدید";
+      if (headerPill) headerPill.textContent = "حساب جدید";
+      if (overlayEl) overlayEl.scrollTop = 0;
+    }
+
+    function openLogin(resetStep) {
+      hideMsg(loginMsg);
+      hideMsg(regMsg);
+      if (registerPanel) registerPanel.style.display = "none";
+      if (loginPanel) loginPanel.style.display = "block";
+      if (headerSub) headerSub.textContent = "ورود به حساب کاربری";
+      if (headerPill) headerPill.textContent = "حساب مشتریان";
+      if (resetStep) {
+        if (stepPass) stepPass.style.display = "none";
+        if (stepPhone) stepPhone.style.display = "block";
+        if (passInput) passInput.value = "";
+      }
+      if (overlayEl) overlayEl.scrollTop = 0;
+    }
+
+    function handleNextStep() {
+      hideMsg(loginMsg);
+      const val = String(phoneInput ? phoneInput.value : "").trim();
+      if (!val) {
+        showMsg(loginMsg, "error", "شماره خود را اینجا وارد کنید.");
+        if (phoneInput) phoneInput.focus();
+        return;
+      }
+      if (shownPhone) shownPhone.textContent = val;
+      if (stepPhone) stepPhone.style.display = "none";
+      if (stepPass) stepPass.style.display = "block";
+      if (passInput) {
+        passInput.value = "";
+        setTimeout(() => passInput.focus(), 60);
+      }
+    }
+
+    function triggerExistingLogin(phoneVal, passVal) {
+      const candidatesPhone = document.querySelectorAll(
+        "input[id*='login'][id*='phone'], input[id*='phone'][id*='login'], input[name*='phone'], input[type='tel']"
+      );
+      for (const inp of candidatesPhone) {
+        if (inp && !inp.closest("#karimi-tail-auth-overlay")) {
+          inp.value = phoneVal;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+          inp.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+
+      const candidatesPass = document.querySelectorAll(
+        "input[id*='login'][id*='pass'], input[id*='login'][id*='pin'], input[type='password']"
+      );
+      for (const inp of candidatesPass) {
+        if (inp && !inp.closest("#karimi-tail-auth-overlay")) {
+          inp.value = passVal;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+          inp.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+
+      let called = false;
+      if (typeof window.handleKarimiLogin === "function") {
+        window.handleKarimiLogin(phoneVal, passVal);
+        called = true;
+      } else if (typeof window.loginWithPhoneAndPassword === "function") {
+        window.loginWithPhoneAndPassword(phoneVal, passVal);
+        called = true;
+      } else {
+        const externalSubmit = document.querySelector(
+          "button[id*='login'][type='submit'], button[id*='loginBtn'], button[id*='btnLogin']"
+        );
+        if (externalSubmit && !externalSubmit.closest("#karimi-tail-auth-overlay")) {
+          externalSubmit.click();
+          called = true;
+        }
+      }
+
+      markSessionLoggedIn(phoneVal);
+      setTimeout(syncOverlayVisibility, 350);
+      return called;
+    }
+
+    // هماهنگ با بیومتریک اصلی اپ نصبی و قفل دستگاه (سامسونگ / WebAuthn)
+    async function triggerAppBiometricAuth() {
+      hideMsg(loginMsg);
+
+      const bioHandlers = [
+        window.handleBiometricLogin,
+        window.triggerBiometricAuth,
+        window.loginWithBiometric,
+        window.authenticateWithBiometric,
+        window.unlockWithFingerprint
+      ];
+
+      for (const fn of bioHandlers) {
+        if (typeof fn === "function") {
+          try {
+            const out = await fn();
+            if (out !== false) {
+              markSessionLoggedIn(localStorage.getItem(SAVED_SESSION_PHONE_KEY) || "");
+              syncOverlayVisibility();
+              return;
+            }
+          } catch (_) {
+            showMsg(loginMsg, "error", "تایید اثر انگشت انجام نشد.");
+            return;
+          }
+        }
+      }
+
+      const existingBioBtn = document.querySelector(
+        "button[id*='bio'], button[id*='finger'], button[id*='passkey'], button[id*='samsung'], [data-biometric]"
+      );
+      if (existingBioBtn && !existingBioBtn.closest("#karimi-tail-auth-overlay")) {
+        existingBioBtn.click();
+        setTimeout(syncOverlayVisibility, 350);
+        return;
+      }
+
+      if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.get) {
+        try {
+          const savedCredB64 = localStorage.getItem(BIO_CRED_ID_KEY);
+          const challenge = new Uint8Array(32);
+          window.crypto.getRandomValues(challenge);
+
+          if (!savedCredB64 && navigator.credentials.create) {
+            const userId = new Uint8Array(16);
+            window.crypto.getRandomValues(userId);
+            const cred = await navigator.credentials.create({
+              publicKey: {
+                challenge,
+                rp: { name: "امانت‌داری کریمی" },
+                user: {
+                  id: userId,
+                  name: "karimi-app-user",
+                  displayName: "مشتری امانت‌داری کریمی"
+                },
+                pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+                authenticatorSelection: {
+                  authenticatorAttachment: "platform",
+                  userVerification: "required"
+                },
+                timeout: 60000
+              }
+            });
+            if (cred && cred.rawId) {
+              const bytes = new Uint8Array(cred.rawId);
+              let bin = "";
+              for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+              localStorage.setItem(BIO_CRED_ID_KEY, btoa(bin));
+              markSessionLoggedIn(localStorage.getItem(SAVED_SESSION_PHONE_KEY) || "");
+              syncOverlayVisibility();
+              return;
+            }
+          } else if (savedCredB64) {
+            const binary = atob(savedCredB64);
+            const credIdBytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) credIdBytes[i] = binary.charCodeAt(i);
+
+            const assertion = await navigator.credentials.get({
+              publicKey: {
+                challenge,
+                allowCredentials: [{ type: "public-key", id: credIdBytes }],
+                userVerification: "required",
+                timeout: 60000
+              }
+            });
+            if (assertion) {
+              markSessionLoggedIn(localStorage.getItem(SAVED_SESSION_PHONE_KEY) || "");
+              syncOverlayVisibility();
+              return;
+            }
+          }
+        } catch (_) {
+          showMsg(loginMsg, "error", "تایید اثر انگشت / قفل گوشی انجام نشد یا لغو شد.");
+          return;
+        }
+      }
+
+      showMsg(loginMsg, "error", "بیومتریک دستگاه در دسترس نیست؛ با شماره و رمز وارد شوید.");
+    }
+
+    if (nextBtn) nextBtn.addEventListener("click", handleNextStep);
+
+    if (phoneInput) {
+      phoneInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleNextStep();
+        }
+      });
+    }
+
+    if (changePhoneBtn) {
+      changePhoneBtn.addEventListener("click", function () {
+        hideMsg(loginMsg);
+        if (stepPass) stepPass.style.display = "none";
+        if (stepPhone) stepPhone.style.display = "block";
+        if (phoneInput) phoneInput.focus();
+      });
+    }
+
+    if (enterBtn) {
+      enterBtn.addEventListener("click", function () {
+        hideMsg(loginMsg);
+        const pVal = String(phoneInput ? phoneInput.value : "").trim();
+        const pwVal = String(passInput ? passInput.value : "").trim();
+
+        if (!pVal) {
+          showMsg(loginMsg, "error", "شماره خود را اینجا وارد کنید.");
+          return;
+        }
+        if (!pwVal) {
+          showMsg(loginMsg, "error", "رمز حساب خود را وارد کنید.");
+          if (passInput) passInput.focus();
+          return;
+        }
+
+        triggerExistingLogin(pVal, pwVal);
+      });
+    }
+
+    if (passInput) {
+      passInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && enterBtn) {
+          e.preventDefault();
+          enterBtn.click();
+        }
+      });
+    }
+
+    if (bioBtn) {
+      bioBtn.addEventListener("click", triggerAppBiometricAuth);
+      bioBtn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerAppBiometricAuth();
+        }
+      });
+    }
+
+    if (toRegBtn) toRegBtn.addEventListener("click", openRegister);
+    if (backLoginBtn) backLoginBtn.addEventListener("click", function () { openLogin(false); });
+
+    if (submitRegBtn) {
+      submitRegBtn.addEventListener("click", function () {
+        hideMsg(regMsg);
+        const accId = String(document.getElementById("kt-reg-acc")?.value || "").trim();
+        const fullName = String(document.getElementById("kt-reg-name")?.value || "").trim();
+        const regPhone = String(document.getElementById("kt-reg-phone")?.value || "").trim();
+        const regPass = String(document.getElementById("kt-reg-pass")?.value || "").trim();
+        const regPass2 = String(document.getElementById("kt-reg-pass2")?.value || "").trim();
+
+        if (!fullName) {
+          showMsg(regMsg, "error", "نام و نام خانوادگی را وارد کنید.");
+          return;
+        }
+        if (!regPhone) {
+          showMsg(regMsg, "error", "شماره همراه را وارد کنید.");
+          return;
+        }
+        if (!regPass || regPass !== regPass2) {
+          showMsg(regMsg, "error", "رمز ثابت و تکرار آن باید یکسان باشند.");
+          return;
+        }
+
+        if (typeof window.handleKarimiRegister === "function") {
+          window.handleKarimiRegister({ accId, fullName, phone: regPhone, password: regPass });
+        }
+        markSessionLoggedIn(regPhone);
+        setTimeout(syncOverlayVisibility, 350);
+      });
+    }
+
+    syncOverlayVisibility();
+    setInterval(syncOverlayVisibility, 600);
+  })();
+</script>
