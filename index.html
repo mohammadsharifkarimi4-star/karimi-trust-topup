@@ -6819,10 +6819,12 @@
     direction: rtl;
     text-align: center;
     overscroll-behavior: contain;
+    pointer-events: none;
   }
 
   #afg-global-blocker-loader.is-open {
     display: flex;
+    pointer-events: auto;
   }
 
   .afg-loader-card {
@@ -6889,11 +6891,13 @@
     transition: opacity 0.18s ease;
     will-change: opacity;
     overscroll-behavior: contain;
+    pointer-events: none;
   }
 
   #afg-bundles-modal.is-open {
     display: flex;
     opacity: 1;
+    pointer-events: auto;
   }
 
   #afg-bundles-card {
@@ -7303,12 +7307,14 @@
     transform: translate3d(0, 14px, 0);
     transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity;
+    pointer-events: none;
   }
 
   #afg-admin-fullscreen.is-open {
     display: flex;
     opacity: 1;
     transform: translate3d(0, 0, 0);
+    pointer-events: auto;
   }
 
   #afg-admin-fullscreen * {
@@ -7774,12 +7780,64 @@
       }
     }
 
+    function ensurePageInteractiveState() {
+      if (document.body) {
+        document.body.classList.remove("modal-open", "overflow-hidden", "no-scroll");
+        document.body.style.removeProperty("pointer-events");
+        document.body.style.removeProperty("overflow");
+      }
+      if (document.documentElement) {
+        document.documentElement.style.removeProperty("pointer-events");
+        document.documentElement.style.removeProperty("overflow");
+      }
+    }
+
     function releasePostTxLocksForReceipt() {
       clearAuthDismissTimers();
       stopPostTxAuthWatch();
       isTxCompletedLock = false;
       authConfirmedLock = false;
       isBusyOperation = false;
+      if (blockerLoaderEl) {
+        blockerLoaderEl.classList.remove("is-open");
+        blockerLoaderEl.style.setProperty("display", "none", "important");
+        blockerLoaderEl.style.setProperty("pointer-events", "none", "important");
+      }
+      if (submitBtn) submitBtn.disabled = false;
+      if (loanAcceptBtn) loanAcceptBtn.disabled = false;
+      ensurePageInteractiveState();
+    }
+
+    function forceDismissReceiptIfStillOpen(clickedEl) {
+      releasePostTxLocksForReceipt();
+      let container = null;
+      if (clickedEl && clickedEl.closest) {
+        container = clickedEl.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt'], [role='dialog']");
+      }
+      if (!container) {
+        document.querySelectorAll("div, section, dialog").forEach((box) => {
+          if (container) return;
+          if (box.id === "afg-bundles-modal" || box.id === "afg-admin-fullscreen" || box.id === "afg-global-blocker-loader") return;
+          const txt = String(box.textContent || "");
+          if (/رسید تراکنش|تایید و بستن رسید|ارسال رسید در واتساپ/i.test(txt) && txt.length < 2500) {
+            const st = window.getComputedStyle ? window.getComputedStyle(box) : null;
+            if (st && (st.position === "fixed" || st.position === "absolute")) {
+              container = box;
+            }
+          }
+        });
+      }
+      if (container && container.id !== "afg-bundles-modal" && container.id !== "afg-admin-fullscreen" && container.id !== "afg-global-blocker-loader") {
+        container.classList.remove("open", "is-open", "show", "active");
+        container.setAttribute("aria-hidden", "true");
+        container.style.setProperty("display", "none", "important");
+        container.style.setProperty("pointer-events", "none", "important");
+      }
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.style.setProperty("display", "none", "important");
+        bd.style.setProperty("pointer-events", "none", "important");
+      });
+      ensurePageInteractiveState();
     }
 
     function startPostTxAuthWatch() {
@@ -7801,8 +7859,8 @@
 
       postTxWatchTimer = setTimeout(function () {
         forceCloseAuthModalIfOpen();
-        stopPostTxAuthWatch();
-      }, 1500);
+        releasePostTxLocksForReceipt();
+      }, 900);
     }
 
     function showFullScreenLoader(title, sub) {
@@ -7811,7 +7869,11 @@
       if (loanAcceptBtn) loanAcceptBtn.disabled = true;
       if (loaderTitleEl) loaderTitleEl.textContent = title || "در حال انجام عملیات...";
       if (loaderSubEl) loaderSubEl.textContent = sub || "لطفاً تا دریافت پاسخ صبر کنید...";
-      if (blockerLoaderEl) blockerLoaderEl.classList.add("is-open");
+      if (blockerLoaderEl) {
+        blockerLoaderEl.style.removeProperty("display");
+        blockerLoaderEl.style.removeProperty("pointer-events");
+        blockerLoaderEl.classList.add("is-open");
+      }
       if (typeof showRealLoading === "function") {
         try { showRealLoading(title || "در حال انجام عملیات...", sub || "لطفاً صبر کنید..."); } catch (_) {}
       }
@@ -7821,10 +7883,15 @@
       isBusyOperation = false;
       if (submitBtn) submitBtn.disabled = false;
       if (loanAcceptBtn) loanAcceptBtn.disabled = false;
-      if (blockerLoaderEl) blockerLoaderEl.classList.remove("is-open");
+      if (blockerLoaderEl) {
+        blockerLoaderEl.classList.remove("is-open");
+        blockerLoaderEl.style.setProperty("display", "none", "important");
+        blockerLoaderEl.style.setProperty("pointer-events", "none", "important");
+      }
       if (typeof hideRealLoading === "function") {
         try { hideRealLoading(); } catch (_) {}
       }
+      ensurePageInteractiveState();
     }
 
     function parseNum(val) {
@@ -8015,7 +8082,7 @@
     function scheduleAuthModalCloseBurst() {
       clearAuthDismissTimers();
       forceCloseAuthModalIfOpen();
-      const delays = [15, 50, 120, 240, 420, 750];
+      const delays = [15, 50, 120, 240, 420];
       delays.forEach((ms) => {
         const t = setTimeout(function () {
           forceCloseAuthModalIfOpen();
@@ -8024,13 +8091,16 @@
       });
     }
 
-    /* آزادسازی فوری قفل‌ها وقتی کاربر روی دکمه‌های رسید کلیک می‌کند */
+    /* آزادسازی فوری قفل‌ها و بستن رسید در صورت نیاز وقتی کاربر روی دکمه‌های رسید کلیک می‌کند */
     document.addEventListener("click", function (e) {
       const target = e.target;
       if (!target) return;
       const btnText = String(target.textContent || "").trim();
-      if (/تایید\s*و\s*بستن\s*رسید|تأیید\s*و\s*بستن\s*رسید|بازگشت/i.test(btnText) && target.closest?.("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) {
+      if (/تایید\s*و\s*بستن\s*رسید|تأیید\s*و\s*بستن\s*رسید|بازگشت/i.test(btnText)) {
         releasePostTxLocksForReceipt();
+        setTimeout(function () {
+          forceDismissReceiptIfStillOpen(target);
+        }, 120);
       }
     }, true);
 
@@ -8080,6 +8150,8 @@
         if (ownerEmailInput) ownerEmailInput.value = "";
         if (ownerPinInput) ownerPinInput.value = "";
       }
+      adminFsEl.style.removeProperty("display");
+      adminFsEl.style.removeProperty("pointer-events");
       adminFsEl.classList.add("is-open");
       if (!adminAuthenticated && ownerEmailInput) {
         setTimeout(() => ownerEmailInput.focus(), 60);
@@ -8087,7 +8159,12 @@
     }
 
     function closeAdminFullscreen() {
-      if (adminFsEl) adminFsEl.classList.remove("is-open");
+      if (adminFsEl) {
+        adminFsEl.classList.remove("is-open");
+        adminFsEl.style.setProperty("display", "none", "important");
+        adminFsEl.style.setProperty("pointer-events", "none", "important");
+      }
+      ensurePageInteractiveState();
     }
 
     if (adminFsCloseBtn) {
@@ -8385,14 +8462,23 @@
       } finally {
         hideFullScreenLoader();
       }
-      if (modalEl) modalEl.classList.add("is-open");
+      if (modalEl) {
+        modalEl.style.removeProperty("display");
+        modalEl.style.removeProperty("pointer-events");
+        modalEl.classList.add("is-open");
+      }
       setTimeout(clearPhoneInputField, 30);
       if (operatorEl.value && currentBundles.length > 0) renderBundleCards();
     }
 
     function closeModal() {
       hideLoanConfirmation();
-      if (modalEl) modalEl.classList.remove("is-open");
+      if (modalEl) {
+        modalEl.classList.remove("is-open");
+        modalEl.style.setProperty("display", "none", "important");
+        modalEl.style.setProperty("pointer-events", "none", "important");
+      }
+      ensurePageInteractiveState();
     }
 
     if (closeBtn) {
@@ -8620,93 +8706,93 @@
         .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
         .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
 
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\b/g, "$1 جی‌بی ");
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)\b/g, "$1 مگابایت ");
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)\b/g, "$1 ترابایت ");
-      s = s.replace(/\b(?:GB|Gb|gb)\b/gi, " جی‌بی ");
-      s = s.replace(/\b(?:MB|Mb|mb)\b/gi, " مگابایت ");
-      s = s.replace(/\b(?:TB|Tb|tb)\b/gi, " ترابایت ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)/g, "$1 جی‌بی ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)/g, "$1 مگابایت ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)/g, "$1 ترابایت ");
+      s = s.replace(/(?:GB|Gb|gb)/gi, " جی‌بی ");
+      s = s.replace(/(?:MB|Mb|mb)/gi, " مگابایت ");
+      s = s.replace(/(?:TB|Tb|tb)/gi, " ترابایت ");
 
       const phraseReplacements = [
-        [/\bdata\s*and\s*voice\b/gi, " اینترنت و تماس "],
-        [/\bvoice\s*and\s*data\b/gi, " تماس و اینترنت "],
-        [/\binternet\s*and\s*call\b/gi, " اینترنت و تماس "],
-        [/\bcall\s*and\s*internet\b/gi, " تماس و اینترنت "],
-        [/\bon-?net\s*(?:minutes?|mins?|call|voice|sms)?\b/gi, " تماس هم‌شبکه "],
-        [/\boff-?net\s*(?:minutes?|mins?|call|voice|sms)?\b/gi, " تماس سایر شبکه‌ها "],
-        [/\ball-?net\s*(?:minutes?|mins?|call|voice|sms)?\b/gi, " تماس همه شبکه‌ها "],
-        [/\bother\s*networks?\b/gi, " سایر شبکه‌ها "],
-        [/\bsame\s*network\b/gi, " هم‌شبکه "],
-        [/\bnight\s*(?:time|pack|bundle|data|internet)?\b/gi, " شبانه "],
-        [/\bnightly\b/gi, " شبانه "],
-        [/\bdaily\s*(?:pack|bundle|data|internet)?\b/gi, " روزانه "],
-        [/\bweekly\s*(?:pack|bundle|data|internet)?\b/gi, " هفتگی "],
-        [/\bmonthly\s*(?:pack|bundle|data|internet)?\b/gi, " ماهانه "],
-        [/\bhourly\b/gi, " ساعتی "],
-        [/\b3\s*days?\b/gi, " ۳ روزه "],
-        [/\b7\s*days?\b/gi, " ۷ روزه "],
-        [/\b10\s*days?\b/gi, " ۱۰ روزه "],
-        [/\b14\s*days?\b/gi, " ۱۴ روزه "],
-        [/\b15\s*days?\b/gi, " ۱۵ روزه "],
-        [/\b30\s*days?\b/gi, " ۳۰ روزه "],
-        [/\b1\s*day\b/gi, " ۱ روزه "],
-        [/\bdata\s*bundle\b/gi, " بسته اینترنت "],
-        [/\binternet\s*bundle\b/gi, " بسته اینترنت "],
-        [/\bvoice\s*bundle\b/gi, " بسته تماس "],
-        [/\bcall\s*bundle\b/gi, " بسته تماس "],
-        [/\bsms\s*bundle\b/gi, " بسته پیامک "],
-        [/\bcombo\s*(?:pack|bundle)?\b/gi, " بسته ترکیبی "],
-        [/\bsocial\s*(?:media|pack|bundle)?\b/gi, " شبکه‌های اجتماعی "],
-        [/\bwhatsapp\b/gi, " واتساپ "],
-        [/\bfacebook\b/gi, " فیسبوک "],
-        [/\byoutube\b/gi, " یوتیوب "],
-        [/\binstagram\b/gi, " اینستاگرام "],
-        [/\btiktok\b/gi, " تیک‌تاک "],
-        [/\broaming\b/gi, " رومینگ "],
-        [/\bunlimited\b/gi, " نامحدود "],
-        [/\bvalidity\b/gi, " اعتبار "],
-        [/\bduration\b/gi, " مدت "],
-        [/\bminutes?\b/gi, " دقیقه "],
-        [/\bmins?\b/gi, " دقیقه "],
-        [/\bseconds?\b/gi, " ثانیه "],
-        [/\bsecs?\b/gi, " ثانیه "],
-        [/\bsms\b/gi, " پیامک "],
-        [/\bvoice\b/gi, " تماس "],
-        [/\bcalls?\b/gi, " تماس "],
-        [/\bdata\b/gi, " اینترنت "],
-        [/\binternet\b/gi, " اینترنت "],
-        [/\bnet\b/gi, " اینترنت "],
-        [/\bcombo\b/gi, " ترکیبی "],
-        [/\bmix\b/gi, " ترکیبی "],
-        [/\bpack(?:s|age)?\b/gi, " بسته "],
-        [/\bbundle\b/gi, " بسته "],
-        [/\bdays?\b/gi, " روز "],
-        [/\bweeks?\b/gi, " هفته "],
-        [/\bmonths?\b/gi, " ماه "],
-        [/\bhours?\b/gi, " ساعت "],
-        [/\bhrs?\b/gi, " ساعت "],
-        [/\bfor\b/gi, " برای "],
-        [/\bto\b/gi, " به "],
-        [/\bplus\b/gi, " پلاس "],
-        [/\bpro\b/gi, " پرو "],
-        [/\bmax\b/gi, " مکس "],
-        [/\bsuper\b/gi, " سوپر "],
-        [/\bmini\b/gi, " مینی "],
-        [/\bsmart\b/gi, " هوشمند "],
-        [/\bfree\b/gi, " رایگان "],
-        [/\bbonus\b/gi, " هدیه "],
-        [/\bnight\b/gi, " شبانه "],
-        [/\bday\b/gi, " روزانه "],
-        [/\bweek\b/gi, " هفتگی "],
-        [/\bmonth\b/gi, " ماهانه "],
-        [/\bactive\b/gi, " فعال "],
-        [/\bsuccess(?:ful)?\b/gi, " موفق "],
-        [/\bfailed?\b/gi, " ناموفق "],
-        [/\berror\b/gi, " خطا "],
-        [/\bloan\b/gi, " وام/قرض "],
-        [/\bdebt\b/gi, " بدهی "],
-        [/\bdue\b/gi, " باقی‌مانده "],
-        [/\bbalance\b/gi, " موجودی "]
+        [/data\s*and\s*voice/gi, " اینترنت و تماس "],
+        [/voice\s*and\s*data/gi, " تماس و اینترنت "],
+        [/internet\s*and\s*call/gi, " اینترنت و تماس "],
+        [/call\s*and\s*internet/gi, " تماس و اینترنت "],
+        [/on-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس هم‌شبکه "],
+        [/off-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس سایر شبکه‌ها "],
+        [/all-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس همه شبکه‌ها "],
+        [/other\s*networks?/gi, " سایر شبکه‌ها "],
+        [/same\s*network/gi, " هم‌شبکه "],
+        [/night\s*(?:time|pack|bundle|data|internet)?/gi, " شبانه "],
+        [/nightly/gi, " شبانه "],
+        [/daily\s*(?:pack|bundle|data|internet)?/gi, " روزانه "],
+        [/weekly\s*(?:pack|bundle|data|internet)?/gi, " هفتگی "],
+        [/monthly\s*(?:pack|bundle|data|internet)?/gi, " ماهانه "],
+        [/hourly/gi, " ساعتی "],
+        [/3\s*days?/gi, " ۳ روزه "],
+        [/7\s*days?/gi, " ۷ روزه "],
+        [/10\s*days?/gi, " ۱۰ روزه "],
+        [/14\s*days?/gi, " ۱۴ روزه "],
+        [/15\s*days?/gi, " ۱۵ روزه "],
+        [/30\s*days?/gi, " ۳۰ روزه "],
+        [/1\s*day/gi, " ۱ روزه "],
+        [/data\s*bundle/gi, " بسته اینترنت "],
+        [/internet\s*bundle/gi, " بسته اینترنت "],
+        [/voice\s*bundle/gi, " بسته تماس "],
+        [/call\s*bundle/gi, " بسته تماس "],
+        [/sms\s*bundle/gi, " بسته پیامک "],
+        [/combo\s*(?:pack|bundle)?/gi, " بسته ترکیبی "],
+        [/social\s*(?:media|pack|bundle)?/gi, " شبکه‌های اجتماعی "],
+        [/whatsapp/gi, " واتساپ "],
+        [/facebook/gi, " فیسبوک "],
+        [/youtube/gi, " یوتیوب "],
+        [/instagram/gi, " اینستاگرام "],
+        [/tiktok/gi, " تیک‌تاک "],
+        [/roaming/gi, " رومینگ "],
+        [/unlimited/gi, " نامحدود "],
+        [/validity/gi, " اعتبار "],
+        [/duration/gi, " مدت "],
+        [/minutes?/gi, " دقیقه "],
+        [/mins?/gi, " دقیقه "],
+        [/seconds?/gi, " ثانیه "],
+        [/secs?/gi, " ثانیه "],
+        [/sms/gi, " پیامک "],
+        [/voice/gi, " تماس "],
+        [/calls?/gi, " تماس "],
+        [/data/gi, " اینترنت "],
+        [/internet/gi, " اینترنت "],
+        [/net/gi, " اینترنت "],
+        [/combo/gi, " ترکیبی "],
+        [/mix/gi, " ترکیبی "],
+        [/pack(?:s|age)?/gi, " بسته "],
+        [/bundle/gi, " بسته "],
+        [/days?/gi, " روز "],
+        [/weeks?/gi, " هفته "],
+        [/months?/gi, " ماه "],
+        [/hours?/gi, " ساعت "],
+        [/hrs?/gi, " ساعت "],
+        [/for/gi, " برای "],
+        [/to/gi, " به "],
+        [/plus/gi, " پلاس "],
+        [/pro/gi, " پرو "],
+        [/max/gi, " مکس "],
+        [/super/gi, " سوپر "],
+        [/mini/gi, " مینی "],
+        [/smart/gi, " هوشمند "],
+        [/free/gi, " رایگان "],
+        [/bonus/gi, " هدیه "],
+        [/night/gi, " شبانه "],
+        [/day/gi, " روزانه "],
+        [/week/gi, " هفتگی "],
+        [/month/gi, " ماهانه "],
+        [/active/gi, " فعال "],
+        [/success(?:ful)?/gi, " موفق "],
+        [/failed?/gi, " ناموفق "],
+        [/error/gi, " خطا "],
+        [/loan/gi, " وام/قرض "],
+        [/debt/gi, " بدهی "],
+        [/due/gi, " باقی‌مانده "],
+        [/balance/gi, " موجودی "]
       ];
 
       for (const [regex, fa] of phraseReplacements) {
@@ -9418,7 +9504,7 @@
             releasePostTxLocksForReceipt();
             forceCloseAuthModalIfOpen();
             hideAfnAndRateRowsInReceiptIfBundle();
-          }, 350);
+          }, 300);
         } else {
           releasePostTxLocksForReceipt();
         }
@@ -9647,5 +9733,6 @@
     };
   })();
 </script>
+
 </body>
 </html>
