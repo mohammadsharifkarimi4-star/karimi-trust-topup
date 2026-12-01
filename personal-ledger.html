@@ -7,8 +7,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-grad: linear-gradient(155deg, #e9fbf4 0%, #f4fdf9 48%, #ebf6ff 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
+      --bg-grad: linear-gradient(155deg, #e7faf3 0%, #f4fdf9 48%, #e8f5ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
       --card-border: rgba(16, 185, 129, 0.25);
 
       --emerald-950: #022c22;
@@ -239,7 +239,7 @@
       color: var(--emerald-950);
     }
 
-    /* کارت مانده تمیز و زیبا (فقط نمایش بدون دکمه ورود اضافی) */
+    /* کارت مانده فقط برای نمایش */
     .balance-box {
       background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
       border: 1.5px solid #34d399;
@@ -277,7 +277,7 @@
       color: var(--emerald-950);
     }
 
-    /* انتخاب ارز به‌صورت دکمه‌ای (بدون قفل شدن روی پیش‌فرض) */
+    /* انتخاب ارز به‌صورت دکمه‌ای بدون قفل پیش‌فرض */
     .curr-picker {
       margin-top: 12px;
       padding-top: 10px;
@@ -315,7 +315,7 @@
       margin-top: 2px;
     }
 
-    /* دکمه‌های عمودی در طول هم */
+    /* چیدمان عمودی دکمه‌ها در طول هم */
     .stack-buttons {
       display: flex;
       flex-direction: column;
@@ -420,7 +420,7 @@
       min-height: 18px;
     }
 
-    /* صفحه حساب کل و جزئیات */
+    /* صفحه حساب کل و جزئیات کامل */
     .full-detail-card {
       background: #ffffff;
       border: 1.5px solid #a7f3d0;
@@ -717,9 +717,9 @@
 
     <!-- ============================================================
          ۱. منوی اصلی (همان صفحه اصلی):
-         - مانده موجودی خرج و درآمد (بدون هیچ دکمه‌ای فقط برای نمایش)
-         - مانده طلب و بدهی (بدون هیچ دکمه‌ای فقط برای نمایش)
-         - پایین‌تر این دو تا دکمه «حساب کل» و «جزئیات» که وقتی روی آن زد وارد صفحه آن شود
+         - ابتدا مانده موجودی خرج و درآمد (فقط برای نمایش، بدون دکمه ورود اضافی)
+         - سپس مانده طلب و بدهی (فقط برای نمایش، بدون دکمه ورود اضافی)
+         - پایین‌تر این دو تا دکمه «حساب کل» و «جزئیات» که با زدن آن وارد صفحه آن شود
          ============================================================ -->
     <section class="screen active" id="screen-home">
       <div class="card">
@@ -1196,7 +1196,7 @@
         return { day, hm, ts, fullStamp: `${day} ${hm}` };
       }
 
-      /* تشخیص دقیق نوع تراکنش: فقط خرج و درآمد یا فقط طلب و بدهی */
+      /* جداسازی دقیق: فقط خرج و درآمد یا فقط طلب و بدهی */
       function isIncomeExpenseRow(row) {
         if (row.module_type === "income_expense") return true;
         if (row.tx_type === "درآمد" || row.tx_type === "خرج") return true;
@@ -1290,7 +1290,7 @@
         });
       }
 
-      function renderFormCurrencyButtons(containerId, currentVal, onPick) {
+      function mountFormCurrencyButtons(containerId, currentVal, setter) {
         const el = document.getElementById(containerId);
         if (!el) return;
         el.innerHTML = CURRENCIES.map((c) => `
@@ -1306,7 +1306,9 @@
           btn.addEventListener("click", () => {
             playSoftClick();
             const c = btn.getAttribute("data-form-curr");
-            if (c && typeof onPick === "function") onPick(c);
+            if (!c) return;
+            setter(c);
+            mountFormCurrencyButtons(containerId, c, setter);
           });
         });
       }
@@ -1316,7 +1318,7 @@
         const st = computeCurrencyStats(c);
         const currBtnsHtml = buildDisplayCurrencyButtons(chosenDisplayCurrency);
 
-        /* ۱. صفحه اصلی: مانده موجودی خرج و درآمد (بدون هیچ دکمه‌ای فقط برای نمایش) */
+        /* صفحه اصلی: مانده موجودی خرج و درآمد (فقط نمایش بدون دکمه اضافی) */
         document.getElementById("homeIeDisplay").innerHTML = `
           <div class="balance-box">
             <div class="bal-top-label">مانده موجودی خرج و درآمد — ${esc(st.curr)}</div>
@@ -1329,7 +1331,7 @@
           </div>
         `;
 
-        /* ۱. صفحه اصلی: مانده طلب و بدهی (بدون هیچ دکمه‌ای فقط برای نمایش) */
+        /* صفحه اصلی: مانده طلب و بدهی (فقط نمایش بدون دکمه اضافی) */
         document.getElementById("homeDcDisplay").innerHTML = `
           <div class="balance-box">
             <div class="bal-top-label">مانده طلب و بدهی — ${esc(st.curr)}</div>
@@ -1342,7 +1344,7 @@
           </div>
         `;
 
-        /* ۲. صفحه حساب کل */
+        /* صفحه حساب کل */
         document.getElementById("fullCalcViewBox").innerHTML = `
           <div class="balance-box">
             <div class="bal-top-label">حساب کل — ${esc(st.curr)}</div>
@@ -1355,7 +1357,7 @@
           </div>
         `;
 
-        /* ۳. صفحه جزئیات */
+        /* صفحه جزئیات */
         document.getElementById("detailsViewBox").innerHTML = `
           <div class="full-detail-card">
             <div class="bal-top-label">جزئیات کامل ارز: ${esc(st.curr)}</div>
@@ -1391,7 +1393,7 @@
           </div>
         `;
 
-        /* ۴. صفحه طلب‌ها و بدهی‌ها */
+        /* صفحه طلب‌ها و بدهی‌ها */
         document.getElementById("dcDisplayBox").innerHTML = `
           <div class="balance-box">
             <div class="bal-top-label">مانده طلب و بدهی — ${esc(st.curr)}</div>
@@ -1404,7 +1406,7 @@
           </div>
         `;
 
-        /* ۵. صفحه خرج و درآمد */
+        /* صفحه خرج و درآمد */
         document.getElementById("ieDisplayBox").innerHTML = `
           <div class="balance-box">
             <div class="bal-top-label">مانده موجودی خرج و درآمد — ${esc(st.curr)}</div>
@@ -1418,14 +1420,8 @@
         `;
 
         wireDisplayCurrencyButtons();
-        renderFormCurrencyButtons("dcFormCurrBtns", chosenDcFormCurrency, (val) => {
-          chosenDcFormCurrency = val;
-          renderFormCurrencyButtons("dcFormCurrBtns", chosenDcFormCurrency, arguments.callee);
-        });
-        renderFormCurrencyButtons("ieFormCurrBtns", chosenIeFormCurrency, (val) => {
-          chosenIeFormCurrency = val;
-          renderFormCurrencyButtons("ieFormCurrBtns", chosenIeFormCurrency, arguments.callee);
-        });
+        mountFormCurrencyButtons("dcFormCurrBtns", chosenDcFormCurrency, (v) => { chosenDcFormCurrency = v; });
+        mountFormCurrencyButtons("ieFormCurrBtns", chosenIeFormCurrency, (v) => { chosenIeFormCurrency = v; });
 
         renderSeparateTables();
         renderCounterparties();
@@ -1502,9 +1498,7 @@
         showView("ieTxTable", true);
       });
 
-      /* جدول‌های واقعی و شماره‌دار کاملاً مجزا:
-         - جدول طلب و بدهی فقط ردیف‌های طلب و بدهی را نشان می‌دهد
-         - جدول خرج و درآمد فقط ردیف‌های خرج و درآمد را نشان می‌دهد */
+      /* جدول‌های واقعی و شماره‌دار کاملاً مجزا */
       function renderLedgerTableHtml(rows, isDcTable) {
         if (!rows.length) {
           return `<div style="text-align:center; color:#64748b; padding:14px; font-weight:800;">تراکنشی در این بخش ثبت نشده است.</div>`;
