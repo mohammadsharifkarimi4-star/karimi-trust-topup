@@ -1,12 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>حساب و کتاب شخصی</title>
+  <title>حساب و کتاب شخصی — پیشرفته</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg-grad: linear-gradient(150deg, #ecfdf5 0%, #f0fdfa 50%, #f8fafc 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(16, 185, 129, 0.34);
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+      --teal-600: #0d9488;
+      --danger-700: #b91c1c;
+      --danger-bg: #fef2f2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
     * {
       box-sizing: border-box;
       font-family: Tahoma, sans-serif;
@@ -15,13 +28,13 @@
     body {
       margin: 0;
       padding: 14px;
-      background: linear-gradient(145deg, #ecfdf5 0%, #f0fdfa 55%, #ffffff 100%);
-      color: #06281e;
+      background: var(--bg-grad);
+      color: var(--text-main);
       min-height: 100vh;
     }
 
-    .pl-container {
-      max-width: 640px;
+    .pl-wrap {
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -29,16 +42,16 @@
     }
 
     .pl-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(16, 185, 129, 0.32);
-      border-radius: 18px;
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
       padding: 14px;
-      box-shadow: 0 10px 26px rgba(6, 78, 59, 0.08);
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
     }
 
-    .pl-header {
+    .pl-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -46,62 +59,168 @@
       flex-wrap: wrap;
     }
 
-    .pl-title {
+    .pl-brand h1 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 900;
-      color: #064e3b;
+      color: var(--emerald-900);
     }
 
-    .pl-actions {
+    .pl-owner-line {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--emerald-800);
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pl-pill {
+      background: #d1fae5;
+      color: var(--emerald-900);
+      border: 1px solid #6ee7b7;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .pl-pill-muted {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid #cbd5e1;
+    }
+
+    .pl-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
     .pl-btn {
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 8px 12px;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .pl-btn:active {
+      transform: scale(0.98);
     }
 
     .pl-btn-primary {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      background: linear-gradient(135deg, #059669 0%, var(--teal-600) 100%);
       color: #ffffff;
-      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
     }
 
-    .pl-btn-back {
+    .pl-btn-soft {
       background: #e2e8f0;
       color: #0f172a;
     }
 
-    .pl-acc-bar {
-      margin-top: 10px;
-      padding: 8px 11px;
-      border-radius: 12px;
+    .pl-btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-700);
+      border: 1px solid #fecaca;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+    }
+
+    .pl-btn-mini {
       background: #ecfdf5;
+      color: var(--emerald-800);
       border: 1px solid #a7f3d0;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #065f46;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+    }
+
+    /* کارت‌های خلاصه مانده بر اساس ارز */
+    .pl-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .pl-bal-box {
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 11px 12px;
+    }
+
+    .pl-bal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pl-curr-badge {
+      background: #059669;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .pl-net-val {
+      font-size: 0.96rem;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .pos {
+      color: #047857;
+    }
+
+    .neg {
+      color: #b91c1c;
+    }
+
+    .pl-bal-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      gap: 6px;
+    }
+
+    /* فرم ثبت تراکنش */
+    .pl-section-title {
+      margin: 0 0 10px 0;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--emerald-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .pl-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 680px) {
+      .pl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
       .pl-grid {
         grid-template-columns: 1fr;
       }
@@ -109,7 +228,7 @@
 
     .pl-field label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: #1e293b;
       margin-bottom: 4px;
@@ -120,10 +239,10 @@
     .pl-field textarea {
       width: 100%;
       padding: 9px 10px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
-      color: #0f172a;
+      color: var(--text-main);
       font-size: 0.82rem;
       font-weight: 700;
       outline: none;
@@ -135,8 +254,18 @@
       border-color: #059669;
     }
 
-    .pl-full {
+    .pl-span-2 {
+      grid-column: span 2;
+    }
+
+    .pl-span-all {
       grid-column: 1 / -1;
+    }
+
+    @media (max-width: 480px) {
+      .pl-span-2 {
+        grid-column: 1 / -1;
+      }
     }
 
     .pl-status {
@@ -146,92 +275,184 @@
       min-height: 20px;
     }
 
+    /* چیپس خلاصه طرف حساب‌ها */
+    .pl-cp-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .pl-cp-chip {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: var(--emerald-900);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pl-cp-chip.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    /* فیلتر و جدول */
+    .pl-filters {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .pl-filters {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     .pl-table-wrap {
       width: 100%;
       overflow-x: auto;
-      margin-top: 8px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
     }
 
     table.pl-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     table.pl-table th,
     table.pl-table td {
       border-bottom: 1px solid #e2e8f0;
-      padding: 8px 6px;
+      padding: 8px 7px;
       text-align: right;
       white-space: nowrap;
+      vertical-align: middle;
     }
 
     table.pl-table th {
       background: #f0fdf4;
-      color: #064e3b;
+      color: var(--emerald-900);
       font-weight: 900;
     }
 
-    .badge-طلب {
-      background: #d1fae5;
-      color: #065f46;
-      padding: 2px 7px;
+    .tag-type {
+      padding: 3px 8px;
       border-radius: 999px;
       font-weight: 800;
+      font-size: 0.7rem;
+      display: inline-block;
     }
 
-    .badge-بدهی {
+    .tag-طلب,
+    .tag-دریافت_طلب {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .tag-بدهی,
+    .tag-پرداخت_بدهی {
       background: #fee2e2;
       color: #991b1b;
+    }
+
+    .tag-status-باز {
+      background: #fef3c7;
+      color: #92400e;
       padding: 2px 7px;
       border-radius: 999px;
       font-weight: 800;
+      font-size: 0.69rem;
+    }
+
+    .tag-status-تسویه_شده {
+      background: #e0f2fe;
+      color: #075985;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.69rem;
     }
   </style>
 </head>
 <body>
-  <div class="pl-container">
-    <!-- هدر و اطلاعات اکانت فعال -->
+  <div class="pl-wrap">
+    <!-- هدر، نام صاحب حساب و وضعیت اتصال -->
     <div class="pl-card">
-      <div class="pl-header">
-        <h1 class="pl-title">حساب و کتاب شخصی</h1>
-        <div class="pl-actions">
-          <button type="button" class="pl-btn pl-btn-back" id="plRefreshBtn">به‌روزرسانی</button>
-          <button type="button" class="pl-btn pl-btn-back" id="plBackBtn">بازگشت</button>
+      <div class="pl-top">
+        <div class="pl-brand">
+          <h1>دفتر حساب و کتاب شخصی</h1>
+          <div class="pl-owner-line">
+            <span>صاحب حساب: <strong id="plOwnerNameText">در حال بارگذاری...</strong></span>
+            <span class="pl-pill" id="plAccountIdPill" dir="ltr">---</span>
+            <span class="pl-pill pl-pill-muted" id="plDbStatePill">اتصال...</span>
+          </div>
+        </div>
+
+        <div class="pl-btn-row">
+          <button type="button" class="pl-btn pl-btn-soft" id="plRefreshBtn">به‌روزرسانی</button>
+          <button type="button" class="pl-btn pl-btn-soft" id="plBackBtn">بازگشت</button>
         </div>
       </div>
 
-      <div class="pl-acc-bar">
-        <span>حساب متصل: <strong id="plAccountIdText" dir="ltr">---</strong></span>
-        <span id="plDbStateText">وضعیت اتصال: در حال بررسی...</span>
+      <!-- خلاصه مانده‌حساب‌ها بر اساس ارز -->
+      <div class="pl-summary-grid" id="plBalancesGrid">
+        <div class="pl-bal-box">
+          <div class="pl-bal-head">
+            <span class="pl-curr-badge">مانده</span>
+            <span class="pl-net-val" id="plSummaryHint">در حال محاسبه...</span>
+          </div>
+          <div class="pl-bal-sub">
+            <span>طلب و بدهی‌های باز</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- فرم اولیه ثبت طلب / بدهی -->
+    <!-- فرم ثبت تراکنش پیشرفته -->
     <div class="pl-card">
+      <div class="pl-section-title">
+        <span>ثبت تراکنش جدید</span>
+        <span style="font-size:0.72rem; color:#475569; font-weight:700;">طرف حساب اختیاری است</span>
+      </div>
+
       <form id="plTxForm">
         <div class="pl-grid">
           <div class="pl-field">
-            <label for="plTxType">نوع</label>
+            <label for="plTxType">نوع تراکنش</label>
             <select id="plTxType" required>
-              <option value="طلب">طلب</option>
-              <option value="بدهی">بدهی</option>
+              <option value="طلب">طلب (+)</option>
+              <option value="بدهی">بدهی (-)</option>
+              <option value="دریافت_طلب">دریافت طلب (تسویه طلب)</option>
+              <option value="پرداخت_بدهی">پرداخت بدهی (تسویه بدهی)</option>
             </select>
           </div>
 
           <div class="pl-field">
             <label for="plCurrency">ارز</label>
             <select id="plCurrency" required>
-              <option value="IQD">IQD</option>
-              <option value="AFN">AFN</option>
-              <option value="USD">USD</option>
-              <option value="IRT">IRT</option>
+              <option value="IQD">IQD (دینار)</option>
+              <option value="AFN">AFN (افغانی)</option>
+              <option value="USD">USD (دلار)</option>
+              <option value="IRT">IRT (تومان)</option>
             </select>
           </div>
 
           <div class="pl-field">
-            <label for="plCounterpartyName">طرف حساب</label>
-            <input type="text" id="plCounterpartyName" list="plCounterpartyList" placeholder="نام طرف حساب" required>
+            <label for="plAmount">مبلغ</label>
+            <input type="number" step="any" min="0.01" id="plAmount" dir="ltr" placeholder="0" required>
+          </div>
+
+          <div class="pl-field">
+            <label for="plCounterpartyName">طرف حساب (اختیاری)</label>
+            <input type="text" id="plCounterpartyName" list="plCounterpartyList" placeholder="نام فرد یا خالی (عمومی)">
             <datalist id="plCounterpartyList"></datalist>
           </div>
 
@@ -242,12 +463,7 @@
 
           <div class="pl-field">
             <label for="plPurposeTitle">بابت آن</label>
-            <input type="text" id="plPurposeTitle" placeholder="مثلاً خرید یا قرض" required>
-          </div>
-
-          <div class="pl-field">
-            <label for="plAmount">مبلغ</label>
-            <input type="number" step="any" min="0.01" id="plAmount" dir="ltr" placeholder="0" required>
+            <input type="text" id="plPurposeTitle" placeholder="مثلاً خرید، قرض، کرایه..." required>
           </div>
 
           <div class="pl-field">
@@ -263,24 +479,61 @@
             </select>
           </div>
 
-          <div class="pl-field pl-full">
-            <label for="plDescription">شرح</label>
-            <textarea id="plDescription" rows="2" placeholder="توضیحات و شرح تراکنش"></textarea>
+          <div class="pl-field pl-span-2">
+            <label for="plDescription">شرح و جزئیات</label>
+            <input type="text" id="plDescription" placeholder="توضیحات تکمیلی درباره این تراکنش">
           </div>
 
-          <div class="pl-field pl-full">
+          <div class="pl-field pl-span-all">
             <button type="submit" class="pl-btn pl-btn-primary" style="width:100%; padding:10px;">
-              ثبت تراکنش
+              ثبت در دفتر حساب و کتاب شخصی
             </button>
           </div>
         </div>
       </form>
+
       <div class="pl-status" id="plStatusMsg"></div>
+      <div class="pl-cp-chips" id="plCounterpartyChips"></div>
     </div>
 
-    <!-- جدول تراکنش‌های شخصی -->
+    <!-- فیلترها و جدول تراکنش‌ها -->
     <div class="pl-card">
-      <strong style="font-size:0.86rem; color:#064e3b;">جدول تراکنش‌ها</strong>
+      <div class="pl-section-title">
+        <span>جدول تراکنش‌ها</span>
+        <span id="plRowsCountText" style="font-size:0.74rem; color:#047857; font-weight:800;">0 مورد</span>
+      </div>
+
+      <div class="pl-filters">
+        <div class="pl-field" style="margin:0;">
+          <input type="text" id="plSearchInput" placeholder="جستجو در طرف حساب، بابت یا شرح...">
+        </div>
+        <div class="pl-field" style="margin:0;">
+          <select id="plFilterType">
+            <option value="ALL">همه انواع</option>
+            <option value="طلب">طلب</option>
+            <option value="بدهی">بدهی</option>
+            <option value="دریافت_طلب">دریافت طلب</option>
+            <option value="پرداخت_بدهی">پرداخت بدهی</option>
+          </select>
+        </div>
+        <div class="pl-field" style="margin:0;">
+          <select id="plFilterCurrency">
+            <option value="ALL">همه ارزها</option>
+            <option value="IQD">IQD</option>
+            <option value="AFN">AFN</option>
+            <option value="USD">USD</option>
+            <option value="IRT">IRT</option>
+          </select>
+        </div>
+        <div class="pl-field" style="margin:0;">
+          <select id="plFilterStatus">
+            <option value="ALL">همه وضعیت‌ها</option>
+            <option value="باز">باز</option>
+            <option value="تسویه_شده">تسویه_شده</option>
+          </select>
+        </div>
+      </div>
+
       <div class="pl-table-wrap">
         <table class="pl-table">
           <thead>
@@ -293,11 +546,12 @@
               <th>ارز</th>
               <th>وضعیت</th>
               <th>شرح</th>
+              <th>عملیات</th>
             </tr>
           </thead>
           <tbody id="plTxTableBody">
             <tr>
-              <td colspan="8" style="text-align:center; color:#64748b;">در حال بارگذاری...</td>
+              <td colspan="9" style="text-align:center; color:#64748b;">در حال بارگذاری...</td>
             </tr>
           </tbody>
         </table>
@@ -307,9 +561,11 @@
 
   <script>
     (function () {
-      const TABLE_NAME = "personal_ledger_transactions";
-      const params = new URLSearchParams(window.location.search);
+      const TX_TABLE = "personal_ledger_transactions";
+      const ACCOUNTS_TABLE = "accounts";
+      const DEFAULT_COUNTERPARTY = "عمومی";
 
+      const params = new URLSearchParams(window.location.search);
       const accountId = (
         params.get("accountId") ||
         localStorage.getItem("karimi_personal_ledger_account_id") ||
@@ -323,13 +579,23 @@
         } catch (e) {}
       }
 
-      const accTextEl = document.getElementById("plAccountIdText");
-      const dbStateEl = document.getElementById("plDbStateText");
+      const ownerNameEl = document.getElementById("plOwnerNameText");
+      const accPillEl = document.getElementById("plAccountIdPill");
+      const dbPillEl = document.getElementById("plDbStatePill");
+      const balancesGridEl = document.getElementById("plBalancesGrid");
       const statusMsgEl = document.getElementById("plStatusMsg");
       const formEl = document.getElementById("plTxForm");
       const tbodyEl = document.getElementById("plTxTableBody");
       const datalistEl = document.getElementById("plCounterpartyList");
+      const chipsEl = document.getElementById("plCounterpartyChips");
+      const rowsCountEl = document.getElementById("plRowsCountText");
       const dateEl = document.getElementById("plTxDate");
+
+      const searchInputEl = document.getElementById("plSearchInput");
+      const filterTypeEl = document.getElementById("plFilterType");
+      const filterCurrEl = document.getElementById("plFilterCurrency");
+      const filterStatusEl = document.getElementById("plFilterStatus");
+
       const refreshBtn = document.getElementById("plRefreshBtn");
       const backBtn = document.getElementById("plBackBtn");
 
@@ -337,9 +603,28 @@
         dateEl.value = new Date().toISOString().slice(0, 10);
       }
 
-      accTextEl.textContent = accountId || "مشخص نشده";
+      accPillEl.textContent = accountId || "بدون شناسه";
 
       let supabaseClient = null;
+      let allTransactions = [];
+      let selectedChipCounterparty = "";
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function setMsg(text, isError) {
+        statusMsgEl.style.color = isError ? "#b91c1c" : "#047857";
+        statusMsgEl.textContent = text || "";
+      }
+
+      function formatNum(n) {
+        return Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+      }
 
       async function initDatabaseFromApiConfig() {
         const res = await fetch("/api/config", { cache: "no-store" });
@@ -354,70 +639,286 @@
           throw new Error("کتابخانه Supabase بارگذاری نشد");
         }
         supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
-        dbStateEl.textContent = "وضعیت اتصال: متصل به دیتابیس";
+        dbPillEl.textContent = "متصل به دیتابیس";
+        dbPillEl.classList.remove("pl-pill-muted");
         return supabaseClient;
       }
 
-      function setMsg(text, isError) {
-        statusMsgEl.style.color = isError ? "#b91c1c" : "#047857";
-        statusMsgEl.textContent = text || "";
+      function extractOwnerName(row) {
+        if (!row || typeof row !== "object") return "";
+        const candidates = [
+          row.Name, row.name, row.full_name, row.fullname, row.FullName,
+          row.OwnerName, row.owner_name, row.Title, row.title, row.Username, row.username
+        ];
+        for (const v of candidates) {
+          if (typeof v === "string" && v.trim()) return v.trim();
+        }
+        return "";
       }
 
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      async function loadAccountOwnerName() {
+        if (!accountId) {
+          ownerNameEl.textContent = "نامشخص";
+          return;
+        }
+        try {
+          const db = supabaseClient || (await initDatabaseFromApiConfig());
+          const idColumns = ["AccountID", "accountid", "account_id", "id", "ID"];
+          for (const col of idColumns) {
+            const { data, error } = await db
+              .from(ACCOUNTS_TABLE)
+              .select("*")
+              .eq(col, accountId)
+              .limit(1);
+
+            if (!error && Array.isArray(data) && data.length > 0) {
+              const foundName = extractOwnerName(data[0]);
+              ownerNameEl.textContent = foundName || accountId;
+              return;
+            }
+          }
+          ownerNameEl.textContent = accountId;
+        } catch (e) {
+          ownerNameEl.textContent = accountId;
+        }
+      }
+
+      /* اثر هر نوع تراکنش بر مانده خالص (طلب و دریافت_طلب مثبت، بدهی و پرداخت_بدهی منفی) */
+      function signedDelta(row) {
+        const amt = Number(row.amount || 0);
+        if (!Number.isFinite(amt)) return 0;
+        if (row.tx_type === "طلب" || row.tx_type === "دریافت_طلب") return amt;
+        if (row.tx_type === "بدهی" || row.tx_type === "پرداخت_بدهی") return -amt;
+        return 0;
+      }
+
+      function renderBalancesSummary(rows) {
+        const openRows = rows.filter((r) => (r.status || "باز") === "باز");
+        const currencies = [...new Set(openRows.map((r) => (r.currency || "IQD").trim()))];
+
+        if (currencies.length === 0) {
+          balancesGridEl.innerHTML = `
+            <div class="pl-bal-box">
+              <div class="pl-bal-head">
+                <span class="pl-curr-badge">مانده خالص</span>
+                <span class="pl-net-val" dir="ltr">0</span>
+              </div>
+              <div class="pl-bal-sub">
+                <span>هیچ مورد باز ثبت نشده است</span>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        balancesGridEl.innerHTML = currencies
+          .map((curr) => {
+            const cRows = openRows.filter((r) => (r.currency || "IQD") === curr);
+            const plusSum = cRows
+              .filter((r) => r.tx_type === "طلب" || r.tx_type === "دریافت_طلب")
+              .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+            const minusSum = cRows
+              .filter((r) => r.tx_type === "بدهی" || r.tx_type === "پرداخت_بدهی")
+              .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+            const net = plusSum - minusSum;
+            const cls = net >= 0 ? "pos" : "neg";
+            const sign = net > 0 ? "+" : "";
+
+            return `
+              <div class="pl-bal-box">
+                <div class="pl-bal-head">
+                  <span class="pl-curr-badge">${escapeHtml(curr)}</span>
+                  <span class="pl-net-val ${cls}" dir="ltr">${sign}${formatNum(net)}</span>
+                </div>
+                <div class="pl-bal-sub">
+                  <span>مثبت: ${formatNum(plusSum)}</span>
+                  <span>منفی: ${formatNum(minusSum)}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCounterpartyHelpers(rows) {
+        const names = [...new Set(
+          rows
+            .map((r) => (r.counterparty_name || "").trim())
+            .filter(Boolean)
+        )];
+
+        datalistEl.innerHTML = names
+          .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+          .join("");
+
+        if (names.length === 0) {
+          chipsEl.innerHTML = "";
+          return;
+        }
+
+        chipsEl.innerHTML = names
+          .slice(0, 12)
+          .map((name) => {
+            const activeCls = selectedChipCounterparty === name ? "active" : "";
+            return `<button type="button" class="pl-cp-chip ${activeCls}" data-cp="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+          })
+          .join("");
+
+        chipsEl.querySelectorAll("[data-cp]").forEach((chip) => {
+          chip.addEventListener("click", function () {
+            const cpVal = chip.getAttribute("data-cp") || "";
+            if (selectedChipCounterparty === cpVal) {
+              selectedChipCounterparty = "";
+            } else {
+              selectedChipCounterparty = cpVal;
+              document.getElementById("plCounterpartyName").value = cpVal;
+            }
+            renderCounterpartyHelpers(allTransactions);
+            renderFilteredTable();
+          });
+        });
+      }
+
+      function renderFilteredTable() {
+        const q = (searchInputEl.value || "").trim().toLowerCase();
+        const fType = filterTypeEl.value;
+        const fCurr = filterCurrEl.value;
+        const fStatus = filterStatusEl.value;
+
+        const filtered = allTransactions.filter((row) => {
+          if (selectedChipCounterparty && (row.counterparty_name || "") !== selectedChipCounterparty) {
+            return false;
+          }
+          if (fType !== "ALL" && row.tx_type !== fType) return false;
+          if (fCurr !== "ALL" && (row.currency || "IQD") !== fCurr) return false;
+          if (fStatus !== "ALL" && (row.status || "باز") !== fStatus) return false;
+
+          if (q) {
+            const hay = [
+              row.counterparty_name,
+              row.counterparty_phone,
+              row.purpose_title,
+              row.description,
+              row.tx_type,
+              row.currency
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        rowsCountEl.textContent = `${filtered.length} مورد`;
+
+        if (filtered.length === 0) {
+          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b;">تراکنشی با این شرایط یافت نشد.</td></tr>`;
+          return;
+        }
+
+        tbodyEl.innerHTML = filtered
+          .map((row) => {
+            const typeKey = row.tx_type || "طلب";
+            const statusKey = row.status || "باز";
+            const nextStatus = statusKey === "باز" ? "تسویه_شده" : "باز";
+            const delta = signedDelta(row);
+            const amtColor = delta >= 0 ? "#047857" : "#b91c1c";
+
+            return `
+              <tr>
+                <td dir="ltr">${escapeHtml(row.tx_date || "")}</td>
+                <td><span class="tag-type tag-${escapeHtml(typeKey)}">${escapeHtml(typeKey.replace("_", " "))}</span></td>
+                <td>
+                  <div>${escapeHtml(row.counterparty_name || DEFAULT_COUNTERPARTY)}</div>
+                  ${row.counterparty_phone ? `<div style="font-size:0.66rem; color:#64748b;" dir="ltr">${escapeHtml(row.counterparty_phone)}</div>` : ""}
+                </td>
+                <td>${escapeHtml(row.purpose_title || "")}</td>
+                <td dir="ltr" style="font-weight:900; color:${amtColor};">${escapeHtml(formatNum(row.amount))}</td>
+                <td>${escapeHtml(row.currency || "IQD")}</td>
+                <td><span class="tag-status-${escapeHtml(statusKey)}">${escapeHtml(statusKey.replace("_", " "))}</span></td>
+                <td>${escapeHtml(row.description || "-")}</td>
+                <td>
+                  <div style="display:flex; gap:4px;">
+                    <button type="button" class="pl-btn pl-btn-mini" data-toggle-id="${escapeHtml(row.id)}" data-next-status="${escapeHtml(nextStatus)}">
+                      ${statusKey === "باز" ? "تسویه" : "باز کردن"}
+                    </button>
+                    <button type="button" class="pl-btn pl-btn-danger" data-del-id="${escapeHtml(row.id)}">حذف</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbodyEl.querySelectorAll("[data-toggle-id]").forEach((btn) => {
+          btn.addEventListener("click", async function () {
+            const id = btn.getAttribute("data-toggle-id");
+            const nextStatus = btn.getAttribute("data-next-status");
+            if (!id || !nextStatus) return;
+            try {
+              const db = supabaseClient || (await initDatabaseFromApiConfig());
+              const { error } = await db
+                .from(TX_TABLE)
+                .update({ status: nextStatus })
+                .eq("id", id)
+                .eq("account_id", accountId);
+              if (error) {
+                setMsg("خطا در تغییر وضعیت: " + error.message, true);
+                return;
+              }
+              await loadTransactions();
+            } catch (err) {
+              setMsg("خطا: " + (err && err.message ? err.message : err), true);
+            }
+          });
+        });
+
+        tbodyEl.querySelectorAll("[data-del-id]").forEach((btn) => {
+          btn.addEventListener("click", async function () {
+            const id = btn.getAttribute("data-del-id");
+            if (!id) return;
+            try {
+              const db = supabaseClient || (await initDatabaseFromApiConfig());
+              const { error } = await db
+                .from(TX_TABLE)
+                .delete()
+                .eq("id", id)
+                .eq("account_id", accountId);
+              if (error) {
+                setMsg("خطا در حذف: " + error.message, true);
+                return;
+              }
+              await loadTransactions();
+            } catch (err) {
+              setMsg("خطا: " + (err && err.message ? err.message : err), true);
+            }
+          });
+        });
       }
 
       async function loadTransactions() {
         if (!accountId) {
-          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#b91c1c;">شناسه اکانت (Account ID) یافت نشد.</td></tr>`;
+          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b91c1c;">شناسه اکانت یافت نشد.</td></tr>`;
           return;
         }
 
         const db = supabaseClient || (await initDatabaseFromApiConfig());
         const { data, error } = await db
-          .from(TABLE_NAME)
+          .from(TX_TABLE)
           .select("*")
           .eq("account_id", accountId)
           .order("tx_date", { ascending: false })
           .order("created_at", { ascending: false });
 
         if (error) {
-          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#b91c1c;">خطا در دریافت اطلاعات: ${escapeHtml(error.message)}</td></tr>`;
+          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b91c1c;">خطا در دریافت اطلاعات: ${escapeHtml(error.message)}</td></tr>`;
           return;
         }
 
-        const rows = Array.isArray(data) ? data : [];
-
-        const uniqueNames = [...new Set(rows.map((r) => (r.counterparty_name || "").trim()).filter(Boolean))];
-        datalistEl.innerHTML = uniqueNames.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
-
-        if (rows.length === 0) {
-          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b;">هنوز تراکنشی برای این حساب ثبت نشده است.</td></tr>`;
-          return;
-        }
-
-        tbodyEl.innerHTML = rows
-          .map((row) => {
-            const amtFormatted = Number(row.amount || 0).toLocaleString("en-US");
-            const badgeClass = row.tx_type === "طلب" ? "badge-طلب" : "badge-بدهی";
-            return `
-              <tr>
-                <td dir="ltr">${escapeHtml(row.tx_date || "")}</td>
-                <td><span class="${badgeClass}">${escapeHtml(row.tx_type || "")}</span></td>
-                <td>${escapeHtml(row.counterparty_name || "")}</td>
-                <td>${escapeHtml(row.purpose_title || "")}</td>
-                <td dir="ltr" style="font-weight:900;">${escapeHtml(amtFormatted)}</td>
-                <td>${escapeHtml(row.currency || "")}</td>
-                <td>${escapeHtml(row.status || "باز")}</td>
-                <td>${escapeHtml(row.description || "")}</td>
-              </tr>
-            `;
-          })
-          .join("");
+        allTransactions = Array.isArray(data) ? data : [];
+        renderBalancesSummary(allTransactions);
+        renderCounterpartyHelpers(allTransactions);
+        renderFilteredTable();
       }
 
       formEl.addEventListener("submit", async function (e) {
@@ -429,7 +930,8 @@
 
         const txType = document.getElementById("plTxType").value;
         const currency = document.getElementById("plCurrency").value;
-        const counterpartyName = document.getElementById("plCounterpartyName").value.trim();
+        const rawCounterparty = document.getElementById("plCounterpartyName").value.trim();
+        const counterpartyName = rawCounterparty || DEFAULT_COUNTERPARTY;
         const counterpartyPhone = document.getElementById("plCounterpartyPhone").value.trim();
         const purposeTitle = document.getElementById("plPurposeTitle").value.trim();
         const amount = parseFloat(document.getElementById("plAmount").value);
@@ -437,15 +939,15 @@
         const status = document.getElementById("plStatus").value || "باز";
         const description = document.getElementById("plDescription").value.trim();
 
-        if (!counterpartyName || !purposeTitle || !Number.isFinite(amount) || amount <= 0 || !txDate) {
-          setMsg("لطفاً فیلدهای ضروری (طرف حساب، بابت آن، مبلغ و تاریخ) را تکمیل کنید.", true);
+        if (!purposeTitle || !Number.isFinite(amount) || amount <= 0 || !txDate) {
+          setMsg("لطفاً «بابت آن»، «مبلغ» و «تاریخ» را وارد کنید.", true);
           return;
         }
 
         try {
-          setMsg("در حال ثبت...", false);
+          setMsg("در حال ثبت تراکنش...", false);
           const db = supabaseClient || (await initDatabaseFromApiConfig());
-          const { error } = await db.from(TABLE_NAME).insert([
+          const { error } = await db.from(TX_TABLE).insert([
             {
               account_id: accountId,
               tx_type: txType,
@@ -475,9 +977,15 @@
         }
       });
 
+      [searchInputEl, filterTypeEl, filterCurrEl, filterStatusEl].forEach((el) => {
+        el.addEventListener("input", renderFilteredTable);
+        el.addEventListener("change", renderFilteredTable);
+      });
+
       refreshBtn.addEventListener("click", async function () {
         try {
           setMsg("در حال به‌روزرسانی...", false);
+          await loadAccountOwnerName();
           await loadTransactions();
           setMsg("", false);
         } catch (err) {
@@ -499,11 +1007,12 @@
       (async function bootstrap() {
         try {
           await initDatabaseFromApiConfig();
+          await loadAccountOwnerName();
           await loadTransactions();
         } catch (err) {
-          dbStateEl.textContent = "وضعیت اتصال: خطا در اتصال";
+          dbPillEl.textContent = "خطا در اتصال";
           setMsg(err && err.message ? err.message : "خطا در راه‌اندازی صفحه", true);
-          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#b91c1c;">امکان خواندن تراکنش‌ها وجود ندارد.</td></tr>`;
+          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b91c1c;">امکان خواندن تراکنش‌ها وجود ندارد.</td></tr>`;
         }
       })();
     })();
