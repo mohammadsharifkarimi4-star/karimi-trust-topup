@@ -6709,14 +6709,16 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
-<!-- ============================================================
+  <!-- ============================================================
      بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (معیار دینار)
      ============================================================ -->
 <style id="afg-bundles-clean-style">
   #afgBundlesCardRow {
     width: 100%;
-    background: linear-gradient(135deg, rgba(236, 253, 245, 0.96) 0%, rgba(209, 250, 229, 0.92) 100%);
-    border: 1.5px solid #6ee7b7;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.24) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(52, 211, 153, 0.45);
     border-radius: 18px;
     padding: 12px 13px;
     display: flex;
@@ -6725,11 +6727,16 @@
     gap: 10px;
     cursor: pointer;
     text-align: right;
-    box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08);
+    box-shadow: 0 10px 24px rgba(6, 78, 59, 0.14);
     direction: rtl;
     box-sizing: border-box;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
     will-change: transform;
+  }
+
+  #afgBundlesCardRow:hover {
+    border-color: rgba(16, 185, 129, 0.75);
+    box-shadow: 0 14px 28px rgba(6, 78, 59, 0.2);
   }
 
   #afgBundlesCardRow:active { transform: translate3d(0, 0, 0) scale(0.985); }
@@ -6751,7 +6758,7 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -6759,6 +6766,7 @@
     font-size: 1.05rem;
     font-weight: 900;
     flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
   }
 
   .afg-row-texts { min-width: 0; flex: 1; }
@@ -6775,22 +6783,23 @@
     display: block;
     font-size: 0.69rem;
     font-weight: 700;
-    color: #475569;
+    color: #334155;
     line-height: 1.4;
     margin-top: 2px;
   }
 
   .afg-row-open-btn {
-    background: #059669;
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
     color: #ffffff;
-    border: none;
-    border-radius: 10px;
+    border: 1px solid rgba(167, 243, 208, 0.35);
+    border-radius: 11px;
     padding: 7px 12px;
     font-size: 0.72rem;
     font-weight: 900;
     cursor: pointer;
     flex-shrink: 0;
     white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(4, 120, 87, 0.24);
   }
 
   /* لودینگ تمام‌صفحه اختصاصی و قطعی */
@@ -6804,8 +6813,9 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(8px);
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     direction: rtl;
     text-align: center;
     overscroll-behavior: contain;
@@ -6818,11 +6828,13 @@
   .afg-loader-card {
     width: 100%;
     max-width: 310px;
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: linear-gradient(160deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.24);
     border-radius: 22px;
     padding: 20px 16px;
-    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+    box-shadow: 0 24px 50px rgba(2, 6, 23, 0.52);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6833,8 +6845,8 @@
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    border: 4px solid #d1fae5;
-    border-top-color: #059669;
+    border: 4px solid rgba(52, 211, 153, 0.22);
+    border-top-color: #10b981;
     animation: afgSpin 0.8s linear infinite;
   }
 
@@ -6845,14 +6857,14 @@
   .afg-loader-title {
     font-size: 0.88rem;
     font-weight: 900;
-    color: #0f172a;
+    color: #f8fafc;
     line-height: 1.45;
   }
 
   .afg-loader-sub {
     font-size: 0.73rem;
     font-weight: 700;
-    color: #475569;
+    color: #cbd5e1;
     line-height: 1.5;
   }
 
@@ -6867,8 +6879,9 @@
     align-items: center;
     justify-content: center;
     padding: 8px;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(8px);
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     direction: rtl;
     text-align: right;
     opacity: 0;
@@ -6893,10 +6906,12 @@
     box-sizing: border-box;
     padding: 13px;
     border-radius: 22px;
-    background: rgba(248, 250, 252, 0.98);
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    color: #0f172a;
+    background: linear-gradient(165deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 24px 54px rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #f8fafc;
     transform: translate3d(0, 12px, 0) scale(0.985);
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
@@ -6917,17 +6932,17 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     flex-shrink: 0;
   }
 
   .afg-title {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 900;
-    color: #0f172a;
+    color: #f8fafc;
     cursor: pointer;
     user-select: none;
   }
@@ -6936,7 +6951,7 @@
     margin: 3px 0 0 0;
     font-size: 0.69rem;
     font-weight: 700;
-    color: #64748b;
+    color: #94a3b8;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -6944,25 +6959,34 @@
   }
 
   .afg-wallet-pill {
-    background: #ecfdf5;
-    color: #047857;
-    border: 1px solid #a7f3d0;
-    border-radius: 8px;
-    padding: 2px 7px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 9px;
+    padding: 2px 8px;
     font-size: 0.69rem;
     font-weight: 900;
   }
 
   .afg-close-btn {
-    background: #ffffff;
-    color: #334155;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    background: rgba(51, 65, 85, 0.72);
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 11px;
     padding: 6px 11px;
     font-size: 0.73rem;
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 0.14s ease, transform 0.12s ease;
+  }
+
+  .afg-close-btn:hover {
+    background: rgba(71, 85, 105, 0.9);
+  }
+
+  .afg-close-btn:active {
+    transform: scale(0.97);
   }
 
   #afg-bundle-form {
@@ -6980,7 +7004,7 @@
     display: block;
     font-size: 0.72rem;
     font-weight: 800;
-    color: #1e293b;
+    color: #e2e8f0;
     margin-bottom: 3px;
   }
 
@@ -6989,29 +7013,30 @@
     width: 100%;
     padding: 8px 10px;
     border-radius: 12px;
-    border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
     font-size: 0.84rem;
     font-weight: 800;
     outline: none;
-    transition: border-color 0.14s ease;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
 
   .afg-field input:focus,
   .afg-field select:focus {
-    border-color: #059669;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
   }
 
   .afg-net-badge {
     margin-top: 3px;
     font-size: 0.7rem;
     font-weight: 800;
-    color: #047857;
+    color: #6ee7b7;
     min-height: 15px;
   }
 
-  .afg-net-badge.warn { color: #b91c1c; }
+  .afg-net-badge.warn { color: #fca5a5; }
 
   .afg-filters-row {
     display: grid;
@@ -7024,7 +7049,7 @@
     display: block;
     font-size: 0.68rem;
     font-weight: 800;
-    color: #334155;
+    color: #cbd5e1;
     margin-bottom: 3px;
   }
 
@@ -7032,11 +7057,16 @@
     width: 100%;
     padding: 7px 8px;
     border-radius: 11px;
-    border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
     font-size: 0.76rem;
     font-weight: 800;
+    outline: none;
+  }
+
+  .afg-filters-row select:focus {
+    border-color: #10b981;
   }
 
   .afg-bundle-list {
@@ -7053,9 +7083,22 @@
     margin-bottom: 8px;
   }
 
+  .afg-bundle-list::-webkit-scrollbar,
+  .afg-fs-body::-webkit-scrollbar,
+  .afg-admin-bundles-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .afg-bundle-list::-webkit-scrollbar-thumb,
+  .afg-fs-body::-webkit-scrollbar-thumb,
+  .afg-admin-bundles-scroll::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+  }
+
   .afg-bundle-item {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 14px;
     padding: 9px 11px;
     display: flex;
@@ -7063,21 +7106,21 @@
     justify-content: space-between;
     gap: 8px;
     cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     will-change: transform;
   }
 
   .afg-bundle-item:active { transform: translate3d(0, 0, 0) scale(0.988); }
 
   .afg-bundle-item:hover {
-    border-color: #34d399;
-    background: #f0fdf4;
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(16, 185, 129, 0.12);
   }
 
   .afg-bundle-item.active {
-    border-color: #059669;
-    background: #ecfdf5;
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.14);
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.2);
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.18);
   }
 
   .afg-bundle-info { min-width: 0; flex: 1; }
@@ -7085,21 +7128,21 @@
   .afg-bundle-name {
     font-size: 0.8rem;
     font-weight: 900;
-    color: #0f172a;
+    color: #f8fafc;
     line-height: 1.35;
   }
 
   .afg-bundle-meta {
     font-size: 0.67rem;
     font-weight: 700;
-    color: #64748b;
+    color: #94a3b8;
     margin-top: 2px;
   }
 
   .afg-bundle-price {
-    background: #ecfdf5;
-    color: #047857;
-    border: 1px solid #a7f3d0;
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.35);
     border-radius: 10px;
     padding: 5px 8px;
     font-size: 0.76rem;
@@ -7111,12 +7154,13 @@
   /* باکس تایید مبلغ نهایی در صورت وجود وام قبلی */
   .afg-loan-confirm-box {
     display: none;
-    background: #fffbeb;
-    border: 1.5px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.14);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(251, 191, 36, 0.45);
     border-radius: 14px;
     padding: 10px 12px;
     margin-bottom: 8px;
-    color: #78350f;
+    color: #fef3c7;
   }
 
   .afg-loan-confirm-box.is-open {
@@ -7126,7 +7170,7 @@
   .afg-loan-confirm-title {
     font-size: 0.78rem;
     font-weight: 900;
-    color: #92400e;
+    color: #fcd34d;
     margin-bottom: 4px;
   }
 
@@ -7134,7 +7178,7 @@
     font-size: 0.72rem;
     font-weight: 800;
     line-height: 1.55;
-    color: #451a03;
+    color: #fef9c3;
     margin-bottom: 8px;
   }
 
@@ -7148,7 +7192,7 @@
     border: none;
     border-radius: 10px;
     padding: 8px 10px;
-    background: #059669;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 900;
@@ -7156,11 +7200,11 @@
   }
 
   .afg-loan-cancel-btn {
-    border: 1px solid #d97706;
+    border: 1px solid rgba(251, 191, 36, 0.45);
     border-radius: 10px;
     padding: 8px 12px;
-    background: #ffffff;
-    color: #92400e;
+    background: rgba(15, 23, 42, 0.65);
+    color: #fde68a;
     font-size: 0.75rem;
     font-weight: 900;
     cursor: pointer;
@@ -7171,16 +7215,21 @@
   .afg-submit-btn {
     width: 100%;
     padding: 11px 14px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    border: 1px solid rgba(167, 243, 208, 0.25);
+    border-radius: 13px;
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     color: #ffffff;
     font-size: 0.86rem;
     font-weight: 900;
     cursor: pointer;
     line-height: 1.4;
     white-space: nowrap;
-    transition: transform 0.12s ease, opacity 0.12s ease;
+    box-shadow: 0 10px 22px rgba(4, 120, 87, 0.34);
+    transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .afg-submit-btn:hover {
+    box-shadow: 0 12px 26px rgba(16, 185, 129, 0.42);
   }
 
   .afg-submit-btn:active { transform: translate3d(0, 0, 0) scale(0.99); }
@@ -7198,9 +7247,9 @@
   }
 
   .afg-msg.show { display: block; }
-  .afg-msg.success { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
-  .afg-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
-  .afg-msg.info { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+  .afg-msg.success { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .afg-msg.error { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.38); }
+  .afg-msg.info { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.38); }
 
   /* صفحه مدیریت تمام‌صفحه و کاملاً جدا از صفحه مشتری */
   #afg-admin-fullscreen {
@@ -7211,8 +7260,8 @@
     z-index: 1000000;
     display: none;
     flex-direction: column;
-    background: #f1f5f9;
-    color: #0f172a;
+    background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 45%), #0b1120;
+    color: #f8fafc;
     direction: rtl;
     text-align: right;
     overflow: hidden;
@@ -7240,8 +7289,10 @@
     justify-content: space-between;
     gap: 10px;
     padding: 12px 14px;
-    background: #ffffff;
-    border-bottom: 1px solid #cbd5e1;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     flex-shrink: 0;
   }
 
@@ -7249,14 +7300,14 @@
     margin: 0;
     font-size: 0.94rem;
     font-weight: 900;
-    color: #0f172a;
+    color: #f8fafc;
   }
 
   .afg-fs-sub {
     margin: 2px 0 0 0;
     font-size: 0.7rem;
     font-weight: 700;
-    color: #64748b;
+    color: #94a3b8;
   }
 
   .afg-fs-body {
@@ -7272,11 +7323,13 @@
   }
 
   .afg-fs-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: rgba(30, 41, 59, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 16px;
     padding: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.32);
   }
 
   .afg-login-field { margin-bottom: 10px; }
@@ -7286,17 +7339,23 @@
     font-size: 0.74rem;
     font-weight: 800;
     margin-bottom: 4px;
-    color: #1e293b;
+    color: #e2e8f0;
   }
 
   .afg-login-field input {
     width: 100%;
     padding: 9px 11px;
     border-radius: 11px;
-    border: 1.5px solid #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.28);
     font-size: 0.84rem;
     font-weight: 800;
-    background: #f8fafc;
+    background: rgba(15, 23, 42, 0.75);
+    color: #f8fafc;
+    outline: none;
+  }
+
+  .afg-login-field input:focus {
+    border-color: #10b981;
   }
 
   .afg-admin-rate-row {
@@ -7309,22 +7368,29 @@
     flex: 1;
     padding: 8px 10px;
     border-radius: 11px;
-    border: 1.5px solid #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.28);
     font-size: 0.84rem;
     font-weight: 800;
-    background: #f8fafc;
+    background: rgba(15, 23, 42, 0.75);
+    color: #f8fafc;
+    outline: none;
+  }
+
+  .afg-admin-rate-row input:focus {
+    border-color: #10b981;
   }
 
   .afg-admin-save-btn {
-    background: #0f172a;
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     color: #ffffff;
-    border: none;
+    border: 1px solid rgba(167, 243, 208, 0.25);
     border-radius: 11px;
     padding: 9px 14px;
     font-size: 0.76rem;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
+    box-shadow: 0 8px 18px rgba(4, 120, 87, 0.28);
   }
 
   .afg-fs-filters-grid {
@@ -7338,10 +7404,12 @@
     width: 100%;
     padding: 7px 8px;
     border-radius: 10px;
-    border: 1.5px solid #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.28);
     font-size: 0.75rem;
     font-weight: 800;
-    background: #f8fafc;
+    background: rgba(15, 23, 42, 0.75);
+    color: #f8fafc;
+    outline: none;
   }
 
   .afg-admin-search-row {
@@ -7354,10 +7422,12 @@
   .afg-admin-search-row select {
     padding: 8px 10px;
     border-radius: 10px;
-    border: 1.5px solid #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.28);
     font-size: 0.76rem;
     font-weight: 800;
-    background: #f8fafc;
+    background: rgba(15, 23, 42, 0.75);
+    color: #f8fafc;
+    outline: none;
   }
 
   .afg-admin-search-row input { flex: 1; }
@@ -7367,10 +7437,10 @@
     min-height: 200px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 12px;
     padding: 4px 8px;
-    background: #f8fafc;
+    background: rgba(15, 23, 42, 0.65);
   }
 
   .afg-admin-bundle-row {
@@ -7379,9 +7449,10 @@
     justify-content: space-between;
     gap: 8px;
     padding: 8px 6px;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
     font-size: 0.74rem;
     font-weight: 800;
+    color: #e2e8f0;
   }
 
   .afg-admin-bundle-row:last-child { border-bottom: none; }
@@ -7396,9 +7467,9 @@
   }
 
   .afg-admin-afn-tag {
-    background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.3);
     border-radius: 8px;
     padding: 3px 8px;
     font-size: 0.71rem;
@@ -7450,7 +7521,7 @@
       </div>
 
       <div class="afg-fs-card" style="display:flex;flex-direction:column;flex:1;min-height:260px;">
-        <div style="font-size:0.74rem;font-weight:800;color:#334155;margin-bottom:6px;">فیلتر و انتخاب بسته‌ها (مبلغ واقعی افغانی شرکت — تیک = پنهان شدن):</div>
+        <div style="font-size:0.74rem;font-weight:800;color:#cbd5e1;margin-bottom:6px;">فیلتر و انتخاب بسته‌ها (مبلغ واقعی افغانی شرکت — تیک = پنهان شدن):</div>
 
         <div class="afg-fs-filters-grid">
           <select id="afg-fs-operator">
@@ -7563,7 +7634,7 @@
       </div>
 
       <div id="afg-bundle-list" class="afg-bundle-list">
-        <div style="text-align:center;color:#64748b;font-size:0.76rem;font-weight:700;padding:24px 8px;">
+        <div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:24px 8px;">
           شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.
         </div>
       </div>
@@ -7605,7 +7676,8 @@
     let adminAuthenticated = false;
     let pendingLoanConfirmationCtx = null;
     let isBusyOperation = false;
-    let isTxAlreadyCompleted = false;
+    let isTxCompletedLock = false;
+    let authDismissTimers = [];
 
     const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
     const loaderTitleEl = document.getElementById("afg-loader-title");
@@ -7646,6 +7718,12 @@
     const adminFilterStateEl = document.getElementById("afg-admin-filter-state");
     const adminBundlesListEl = document.getElementById("afg-admin-bundles-list");
     const fsStatusBox = document.getElementById("afg-fs-status-box");
+
+    function clearAuthDismissTimers() {
+      while (authDismissTimers.length > 0) {
+        clearTimeout(authDismissTimers.pop());
+      }
+    }
 
     function showFullScreenLoader(title, sub) {
       isBusyOperation = true;
@@ -7689,7 +7767,7 @@
         ? `مبلغ بدهکاری قبلی ثبت‌شده از شرکت: <b>${ctx.loanAfn} AFN</b> (${formatDinar(computeDinarFromAfn(ctx.loanAfn))}). `
         : "";
       const companyNotePart = ctx.companyRawNote
-        ? `<br><span style="color:#92400e;">پاسخ شرکت: ${ctx.companyRawNote}</span>`
+        ? `<br><span style="color:#fde68a;">پاسخ شرکت: ${ctx.companyRawNote}</span>`
         : "";
       loanConfirmText.innerHTML =
         `سیم‌کارت <b>${ctx.phone}</b> دارای قرض‌داری قبلی است و همراه با بسته تسویه می‌شود. ` +
@@ -7710,7 +7788,7 @@
       hideLoanConfirmation();
     }
 
-    function resetAllFormFieldsAfterTransaction() {
+    function resetFormFieldsCompletely() {
       clearPhoneInputField();
       selectedBundleData = null;
       pendingLoanConfirmationCtx = null;
@@ -7729,13 +7807,35 @@
       if (periodEl) periodEl.value = "all";
       if (listEl) {
         listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
-        listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
       }
       if (statusBox) {
         statusBox.className = "afg-msg";
         statusBox.innerHTML = "";
       }
       hideLoanConfirmation();
+    }
+
+    function hideSingleElementModal(el) {
+      if (!el) return;
+      el.querySelectorAll("input[type='password'], input[type='tel'], input[type='text'], input[type='number']").forEach((inp) => {
+        try { inp.value = ""; } catch (_) {}
+      });
+      el.classList.remove("open", "is-open", "show", "active", "in", "visible");
+      el.setAttribute("aria-hidden", "true");
+      el.style.setProperty("display", "none", "important");
+      el.style.setProperty("opacity", "0", "important");
+      el.style.setProperty("visibility", "hidden", "important");
+      el.style.setProperty("pointer-events", "none", "important");
+    }
+
+    function restoreSingleElementModal(el) {
+      if (!el) return;
+      el.style.removeProperty("display");
+      el.style.removeProperty("opacity");
+      el.style.removeProperty("visibility");
+      el.style.removeProperty("pointer-events");
+      el.removeAttribute("aria-hidden");
     }
 
     function forceCloseAuthModalIfOpen() {
@@ -7748,38 +7848,44 @@
         "authModal",
         "pinAuthModal",
         "biometricAuthModal",
-        "confirmActionModal"
+        "confirmActionModal",
+        "txAuthModal",
+        "securityPinModal"
       ];
       explicitIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.querySelectorAll("input[type='password'], input[type='tel'], input[type='text'], input[type='number']").forEach((inp) => {
-            try { inp.value = ""; } catch (_) {}
-          });
-          el.classList.remove("open", "is-open", "show", "active", "in");
-          el.setAttribute("aria-hidden", "true");
-          el.style.display = "none";
-          el.style.opacity = "0";
-          el.style.visibility = "hidden";
-          el.style.pointerEvents = "none";
-        }
+        hideSingleElementModal(document.getElementById(id));
       });
 
       const authModals = document.querySelectorAll(
-        ".auth-modal, .pin-modal, .modal-backdrop, .swal2-container, [id*='auth'][class*='modal'], [id*='pin'][class*='modal'], [id*='Auth'][class*='modal']"
+        ".auth-modal, .pin-modal, .modal-backdrop, .swal2-container, [id*='auth'][class*='modal'], [id*='pin'][class*='modal'], [id*='Auth'][class*='modal'], [id*='Pin'][class*='modal']"
       );
       authModals.forEach((m) => {
         if (m.id === "afg-bundles-modal" || m.id === "afg-admin-fullscreen" || m.id === "afg-global-blocker-loader") return;
-        m.classList.remove("open", "is-open", "show", "active", "in");
-        m.setAttribute("aria-hidden", "true");
-        if (m.style) {
-          m.style.display = "none";
-          m.style.opacity = "0";
-          m.style.visibility = "hidden";
-          m.style.pointerEvents = "none";
+        hideSingleElementModal(m);
+      });
+
+      document.querySelectorAll("[role='dialog']").forEach((dlg) => {
+        if (dlg.id === "afg-bundles-modal" || dlg.id === "afg-admin-fullscreen" || dlg.id === "afg-global-blocker-loader") return;
+        if (dlg.closest && dlg.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) return;
+        const txt = String(dlg.textContent || "");
+        if (/رمز|PIN|pin|تایید عملیات|تأیید عملیات|احراز هویت/i.test(txt)) {
+          hideSingleElementModal(dlg);
         }
       });
+
       document.body.classList.remove("modal-open");
+    }
+
+    function scheduleAuthModalCloseBurst() {
+      clearAuthDismissTimers();
+      forceCloseAuthModalIfOpen();
+      const delays = [25, 80, 180, 360, 650];
+      delays.forEach((ms) => {
+        const t = setTimeout(function () {
+          forceCloseAuthModalIfOpen();
+        }, ms);
+        authDismissTimers.push(t);
+      });
     }
 
     function pushStepToHistory() {
@@ -8089,7 +8195,7 @@
 
     async function openModal(e, keepStatus) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
-      isTxAlreadyCompleted = false;
+      isTxCompletedLock = false;
       reopenIfAuthCanceled = false;
       clearPhoneInputField();
       if (!keepStatus && statusBox) {
@@ -8214,12 +8320,12 @@
 
       const targetOp = (fsOperatorEl && fsOperatorEl.value) ? fsOperatorEl.value : (operatorEl ? operatorEl.value : "");
       if (!targetOp) {
-        adminBundlesListEl.innerHTML = '<div style="color:#64748b;font-size:0.74rem;padding:12px 4px;">شبکه مورد نظر را انتخاب کنید تا بسته‌ها بارگذاری شوند.</div>';
+        adminBundlesListEl.innerHTML = '<div style="color:#94a3b8;font-size:0.74rem;padding:12px 4px;">شبکه مورد نظر را انتخاب کنید تا بسته‌ها بارگذاری شوند.</div>';
         return;
       }
 
       if (lastFetchedOp !== targetOp || currentBundles.length === 0) {
-        adminBundlesListEl.innerHTML = '<div style="color:#047857;font-size:0.74rem;font-weight:800;padding:12px 4px;">در حال دریافت بسته‌های شبکه...</div>';
+        adminBundlesListEl.innerHTML = '<div style="color:#6ee7b7;font-size:0.74rem;font-weight:800;padding:12px 4px;">در حال دریافت بسته‌های شبکه...</div>';
         try {
           const res = await callBundlesApi({ action: "list", operator: targetOp, lang: "en" });
           if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
@@ -8259,7 +8365,7 @@
         });
 
       if (items.length === 0) {
-        adminBundlesListEl.innerHTML = '<div style="color:#64748b;font-size:0.74rem;padding:12px 4px;">بسته‌ای با این فیلتر یا جستجو پیدا نشد.</div>';
+        adminBundlesListEl.innerHTML = '<div style="color:#94a3b8;font-size:0.74rem;padding:12px 4px;">بسته‌ای با این فیلتر یا جستجو پیدا نشد.</div>';
         return;
       }
 
@@ -8333,33 +8439,33 @@
 
     function translateBundleTextToPersian(rawText) {
       let s = String(rawText || "بسته")
-        .replace(/\b\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)\b/gi, "")
+        .replace(/\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)/gi, "")
         .replace(/کسر\s*با\s*مالیات\s*:?/gi, "")
         .replace(/قیمت\s*پایه\s*:?/gi, "")
         .replace(/\|/g, " ")
         .replace(/@\s*$/g, "");
 
       const replacements = [
-        [/\bmonthly\b/gi, "ماهانه"],
-        [/\bweekly\b/gi, "هفتگی"],
-        [/\bdaily\b/gi, "روزانه"],
-        [/\bnightly\b/gi, "شبانه"],
-        [/\bnight\b/gi, "شبانه"],
-        [/\bhourly\b/gi, "ساعتی"],
-        [/\bhours?\b/gi, "ساعته"],
-        [/\bdata\s*bundle\b/gi, "بسته اینترنت"],
-        [/\bdata\b/gi, "اینترنت"],
-        [/\bcombo\b/gi, "ترکیبی"],
-        [/\bon-net\b/gi, "هم‌شبکه"],
-        [/\boff-net\b/gi, "سایر شبکه‌ها"],
-        [/\bmin(?:utes?)?\b/gi, "دقیقه"],
-        [/\bsms\b/gi, "پیامک"],
-        [/\bvoice\b/gi, "تماس"],
-        [/\bcall\b/gi, "تماس"],
-        [/\bunlimited\b/gi, "نامحدود"],
-        [/\bvalidity\b/gi, "اعتبار"],
-        [/\bday\b/gi, "روز"],
-        [/\bdays\b/gi, "روزه"]
+        [/monthly/gi, "ماهانه"],
+        [/weekly/gi, "هفتگی"],
+        [/daily/gi, "روزانه"],
+        [/nightly/gi, "شبانه"],
+        [/night/gi, "شبانه"],
+        [/hourly/gi, "ساعتی"],
+        [/hours?/gi, "ساعته"],
+        [/data\s*bundle/gi, "بسته اینترنت"],
+        [/data/gi, "اینترنت"],
+        [/combo/gi, "ترکیبی"],
+        [/on-net/gi, "هم‌شبکه"],
+        [/off-net/gi, "سایر شبکه‌ها"],
+        [/min(?:utes?)?/gi, "دقیقه"],
+        [/sms/gi, "پیامک"],
+        [/voice/gi, "تماس"],
+        [/call/gi, "تماس"],
+        [/unlimited/gi, "نامحدود"],
+        [/validity/gi, "اعتبار"],
+        [/day/gi, "روز"],
+        [/days/gi, "روزه"]
       ];
 
       for (const [regex, fa] of replacements) {
@@ -8620,7 +8726,7 @@
         return;
       }
 
-      listEl.innerHTML = '<div style="text-align:center;color:#047857;font-size:0.78rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
+      listEl.innerHTML = '<div style="text-align:center;color:#6ee7b7;font-size:0.78rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
       showFullScreenLoader("در حال دریافت بسته‌های شبکه...", "لطفاً چند لحظه صبر کنید");
 
       try {
@@ -8635,11 +8741,11 @@
           }
         } else {
           currentBundles = [];
-          listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">لیست بسته‌ای برای این شبکه دریافت نشد.</div>';
+          listEl.innerHTML = '<div style="text-align:center;color:#fca5a5;font-size:0.76rem;font-weight:800;padding:20px 8px;">لیست بسته‌ای برای این شبکه دریافت نشد.</div>';
         }
       } catch (_) {
         currentBundles = [];
-        listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#fca5a5;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
       } finally {
         hideFullScreenLoader();
       }
@@ -8714,7 +8820,7 @@
       hideLoanConfirmation();
 
       if (!op) {
-        listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید.</div>';
         return;
       }
 
@@ -8727,7 +8833,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.76rem;font-weight:700;padding:20px 8px;">بسته‌ای برای نمایش وجود ندارد.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:20px 8px;">بسته‌ای برای نمایش وجود ندارد.</div>';
         return;
       }
 
@@ -8814,7 +8920,7 @@
           selectedBundleData = null;
           netBadgeEl.className = "afg-net-badge warn";
           netBadgeEl.textContent = `بسته‌های این شماره (${info.label}) فعال نیست.`;
-          listEl.innerHTML = `<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">بسته‌های این شماره (${info.label}) فعال نیست.</div>`;
+          listEl.innerHTML = `<div style="text-align:center;color:#fca5a5;font-size:0.76rem;font-weight:800;padding:20px 8px;">بسته‌های این شماره (${info.label}) فعال نیست.</div>`;
           return;
         }
 
@@ -8914,13 +9020,13 @@
     }
 
     async function executeFinalBundleDeductionAndReceipt(ctx) {
-      if (isTxAlreadyCompleted) {
-        forceCloseAuthModalIfOpen();
+      if (isTxCompletedLock) {
+        scheduleAuthModalCloseBurst();
         return;
       }
 
       reopenIfAuthCanceled = false;
-      forceCloseAuthModalIfOpen();
+      scheduleAuthModalCloseBurst();
       hideLoanConfirmation();
 
       showFullScreenLoader(
@@ -8948,7 +9054,7 @@
 
         if (!apiSucceeded) {
           hideFullScreenLoader();
-          forceCloseAuthModalIfOpen();
+          scheduleAuthModalCloseBurst();
           const errMsg = translateBundleTextToPersian(data.company_message || data.message || data.error || "ثبت بسته از سمت شرکت ناموفق بود.");
           await openModal(null, true);
           showStatus("error", errMsg);
@@ -8964,7 +9070,7 @@
 
         if (currentBal < finalChargeIqd) {
           hideFullScreenLoader();
-          forceCloseAuthModalIfOpen();
+          scheduleAuthModalCloseBurst();
           await openModal(null, true);
           showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(currentBal)}). مبلغ نهایی: ${formatDinar(finalChargeIqd)}.`);
           return;
@@ -9012,16 +9118,16 @@
           if (!insRes || !insRes.ok) throw new Error(insRes?.error || "خطا در ثبت تراکنش در جدول کیف پول.");
         }
 
-        isTxAlreadyCompleted = true;
+        isTxCompletedLock = true;
 
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
         if (typeof processDashboard === "function" && ctx.accId) processDashboard(ctx.accId, false);
         updateWalletBalanceBadge();
-        resetAllFormFieldsAfterTransaction();
+        resetFormFieldsCompletely();
 
         closeAdminFullscreen(false);
         closeModal(false);
-        forceCloseAuthModalIfOpen();
+        scheduleAuthModalCloseBurst();
         hideFullScreenLoader();
 
         if (typeof showReceiptForTransactionData === "function") {
@@ -9041,26 +9147,26 @@
           });
           setTimeout(function () {
             closeModal(false);
-            forceCloseAuthModalIfOpen();
+            scheduleAuthModalCloseBurst();
             hideAfnAndRateRowsInReceiptIfBundle();
           }, 50);
           setTimeout(function () {
             closeModal(false);
-            forceCloseAuthModalIfOpen();
+            scheduleAuthModalCloseBurst();
             hideAfnAndRateRowsInReceiptIfBundle();
           }, 220);
         }
       } catch (err) {
         hideFullScreenLoader();
-        forceCloseAuthModalIfOpen();
+        scheduleAuthModalCloseBurst();
         await openModal(null, true);
         showStatus("error", err?.message || "خطا در ارسال یا ثبت بسته");
       }
     }
 
     async function finalizeBundlePurchaseAfterAuth(ctx, skipLoanCheck) {
-      forceCloseAuthModalIfOpen();
-      if (isTxAlreadyCompleted) return;
+      scheduleAuthModalCloseBurst();
+      if (isTxCompletedLock) return;
 
       if (!skipLoanCheck) {
         showFullScreenLoader(
@@ -9111,7 +9217,7 @@
     if (formEl) {
       formEl.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (isBusyOperation || isTxAlreadyCompleted) return;
+        if (isBusyOperation || isTxCompletedLock) return;
         hideLoanConfirmation();
 
         showFullScreenLoader("در حال بررسی اطلاعات خرید...", "لطفاً چند لحظه صبر کنید");
@@ -9198,6 +9304,9 @@
             window.__pendingBundlePurchaseCtx = purchaseContext;
             reopenIfAuthCanceled = true;
             closeModal(false);
+            restoreSingleElementModal(document.getElementById("operationAuthModal"));
+            restoreSingleElementModal(document.getElementById("authModal"));
+            restoreSingleElementModal(document.getElementById("pinAuthModal"));
             openOperationAuthModal(
               "تایید خرید بسته با رمز حساب",
               `خرید بسته <b>${purchaseContext.bundleTitle}</b> به شماره <span class="eng-num">${phone}</span> — مبلغ: <b class="eng-num">${formatDinar(purchaseContext.iqdPrice)}</b>`,
@@ -9230,26 +9339,23 @@
     const prevExecuteConfirmed = window.executeConfirmedAction;
     window.executeConfirmedAction = async function (actionObj) {
       if (actionObj && actionObj.kind === "afg_bundle_purchase") {
-        if (isTxAlreadyCompleted || isBusyOperation) {
-          forceCloseAuthModalIfOpen();
+        if (isTxCompletedLock || isBusyOperation) {
+          scheduleAuthModalCloseBurst();
           return;
         }
         const ctx = actionObj.data || window.__pendingBundlePurchaseCtx;
         window.__pendingBundlePurchaseCtx = null;
         reopenIfAuthCanceled = false;
-        forceCloseAuthModalIfOpen();
-        setTimeout(forceCloseAuthModalIfOpen, 30);
+        scheduleAuthModalCloseBurst();
         if (ctx) {
           await finalizeBundlePurchaseAfterAuth(ctx, false);
         }
-        forceCloseAuthModalIfOpen();
+        scheduleAuthModalCloseBurst();
         return;
       }
       if (typeof prevExecuteConfirmed === "function") {
         const result = await prevExecuteConfirmed(actionObj);
-        forceCloseAuthModalIfOpen();
-        setTimeout(forceCloseAuthModalIfOpen, 80);
-        setTimeout(forceCloseAuthModalIfOpen, 280);
+        scheduleAuthModalCloseBurst();
         return result;
       }
     };
