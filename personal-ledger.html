@@ -3,125 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حساب کتاب شخصی — امانت‌داری کریمی</title>
+  <title>حساب و کتاب شخصی — کریمی</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-grad: linear-gradient(155deg, #e7faf3 0%, #f4fdf9 48%, #e8f5ff 100%);
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --card-border: rgba(16, 185, 129, 0.25);
-
+      --bg-grad: linear-gradient(155deg, #ecfdf5 0%, #f0fdf4 45%, #e6fffa 100%);
+      --glass-bg: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(16, 185, 129, 0.34);
       --emerald-950: #022c22;
       --emerald-900: #064e3b;
       --emerald-800: #065f46;
       --emerald-700: #047857;
       --emerald-600: #059669;
+      --emerald-500: #10b981;
       --teal-600: #0d9488;
-      --indigo-600: #4f46e5;
-      --violet-600: #7c3aed;
-
       --amber-bg: #fef3c7;
       --amber-text: #92400e;
-      --rose-bg: #ffe4e6;
-      --rose-text: #be123c;
-
-      --ink: #0f172a;
-      --muted: #475569;
-      --shadow-card: 0 12px 30px rgba(6, 78, 59, 0.07);
-      --shadow-soft: 0 6px 16px rgba(6, 78, 59, 0.05);
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --blue-bg: #dbeafe;
+      --blue-text: #1e40af;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow-card: 0 10px 28px rgba(6, 78, 59, 0.08);
     }
 
     * {
       box-sizing: border-box;
       font-family: Tahoma, sans-serif;
       writing-mode: horizontal-tb !important;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      padding: 12px 12px 100px 12px;
+      padding: 12px;
       min-height: 100vh;
       background: var(--bg-grad);
-      color: var(--ink);
+      color: var(--text-main);
     }
 
-    .container {
-      max-width: 740px;
+    .app-shell {
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid var(--card-border);
-      border-radius: 22px;
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 20px;
       padding: 14px;
       box-shadow: var(--shadow-card);
     }
 
-    /* هدر بالا */
-    .header-row {
+    /* هدر منظم افقی بدون «متصل به دیتابیس» */
+    .top-bar-horizontal {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
     }
 
-    .header-brand {
+    .brand-horizontal {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
       flex: 1 1 auto;
     }
 
-    .main-title {
+    .brand-title {
       margin: 0;
       font-size: 0.96rem;
       font-weight: 900;
-      color: var(--emerald-950);
+      color: var(--emerald-900);
       white-space: nowrap;
     }
 
-    .owner-pill {
-      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-      color: var(--emerald-950);
-      border: 1px solid #34d399;
+    .owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #d1fae5;
+      color: var(--emerald-900);
+      border: 1px solid #6ee7b7;
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 190px;
+      max-width: 240px;
     }
 
-    /* دکمه‌ها */
+    .header-actions-horizontal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
     .btn {
       border: none;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      font-weight: 900;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
-      text-decoration: none;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn:active {
@@ -133,28 +135,27 @@
       cursor: not-allowed;
     }
 
-    .btn-emerald {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-600) 0%, var(--teal-600) 100%);
       color: #ffffff;
-      box-shadow: 0 7px 16px rgba(5, 150, 105, 0.22);
-    }
-
-    .btn-indigo {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
-    }
-
-    .btn-mint {
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      color: var(--emerald-900);
-      border: 1.5px solid #34d399;
-      box-shadow: var(--shadow-soft);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
     }
 
     .btn-soft {
       background: #e2e8f0;
       color: #0f172a;
+    }
+
+    .btn-outline-emerald {
+      background: #ecfdf5;
+      color: var(--emerald-800);
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid #fca5a5;
     }
 
     .btn-amber {
@@ -163,18 +164,19 @@
       border: 1px solid #fcd34d;
     }
 
-    .btn-rose {
-      background: var(--rose-bg);
-      color: var(--rose-text);
-      border: 1px solid #fda4af;
+    .btn-blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid #93c5fd;
     }
 
     .btn-wa {
       background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
       color: #ffffff;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.2);
+      text-decoration: none;
     }
 
+    /* چرخنده لودینگ واقعی */
     .spinner {
       width: 14px;
       height: 14px;
@@ -185,9 +187,7 @@
       animation: spin360 0.7s linear infinite;
     }
 
-    .btn-emerald .spinner,
-    .btn-indigo .spinner,
-    .btn-wa .spinner {
+    .btn-primary .spinner {
       border-color: rgba(255, 255, 255, 0.35);
       border-top-color: #ffffff;
     }
@@ -200,30 +200,173 @@
       to { transform: rotate(360deg); }
     }
 
-    /* صفحات */
-    .screen {
+    /* لایه‌های تو در تو (صفحه اصلی و زیرصفحه‌ها) */
+    .layer {
       display: none;
       flex-direction: column;
       gap: 12px;
-      animation: viewFade 0.2s ease;
     }
 
-    .screen.active {
+    .layer.active {
       display: flex;
     }
 
-    @keyframes viewFade {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    /* کارت‌های دکمه‌ای صفحه اصلی */
+    .home-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .home-menu-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    .sec-head {
+    .hub-tile {
+      width: 100%;
+      text-align: right;
+      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(6, 78, 59, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hub-tile:hover {
+      border-color: var(--emerald-600);
+    }
+
+    .hub-tile:active {
+      transform: scale(0.985);
+    }
+
+    .hub-tile-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--emerald-900);
+    }
+
+    .hub-tile-sub {
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hub-tile-arrow {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* نمایش بزرگ و سبز ارزها */
+    .big-green-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .big-green-card {
+      flex: 1 1 210px;
+      background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid #34d399;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .big-green-curr {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--emerald-800);
+    }
+
+    .big-green-val {
+      margin-top: 4px;
+      font-size: 1.52rem;
+      font-weight: 900;
+      color: var(--emerald-700);
+      direction: ltr;
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .big-green-sub {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ساختار مانده کل حساب‌های من: مانده واقعی + مانده احتمالی + حساب اصلی */
+    .main-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .calc-box {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: #f0fdf4;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .calc-row strong {
+      direction: ltr;
+      font-size: 0.92rem;
+    }
+
+    .calc-total-main {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .calc-total-main strong {
+      direction: ltr;
+      font-size: 1.08rem;
+    }
+
+    /* فرم‌ها */
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -232,136 +375,11 @@
       margin-bottom: 10px;
     }
 
-    .sec-title {
+    .section-title {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 900;
-      color: var(--emerald-950);
-    }
-
-    /* کارت مانده فقط برای نمایش */
-    .balance-box {
-      background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
-      border: 1.5px solid #34d399;
-      border-radius: 20px;
-      padding: 15px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .bal-top-label {
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: var(--emerald-800);
-    }
-
-    .bal-main-val {
-      margin-top: 6px;
-      font-size: 1.74rem;
-      font-weight: 900;
-      color: var(--emerald-700);
-      direction: ltr;
-      text-align: right;
-      line-height: 1.25;
-      word-break: break-word;
-    }
-
-    .bal-meta-row {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--emerald-950);
-    }
-
-    /* انتخاب ارز به‌صورت دکمه‌ای بدون قفل پیش‌فرض */
-    .curr-picker {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #6ee7b7;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .curr-btn {
-      border: 1.5px solid #10b981;
-      background: #ffffff;
-      color: var(--emerald-950);
-      border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .curr-btn.active {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
-    }
-
-    .curr-state-text {
-      width: 100%;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* چیدمان عمودی دکمه‌ها در طول هم (یکی بالا و یکی پایین) */
-    .stack-buttons {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .stack-buttons .btn {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 0.85rem;
-    }
-
-    /* فرم ثبت مستقل و جدا */
-    .tx-entry-screen {
-      display: none;
-    }
-
-    .tx-entry-screen.open {
-      display: block;
-      animation: viewFade 0.18s ease;
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mode-tab {
-      padding: 9px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
-      font-size: 0.8rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .mode-tab.active {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #ffffff;
-      border-color: transparent;
+      color: var(--emerald-900);
     }
 
     .form-grid {
@@ -381,17 +399,18 @@
       font-size: 0.75rem;
       font-weight: 800;
       color: #1e293b;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .field input,
+    .field select,
     .field textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 9px 10px;
       border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
-      color: var(--ink);
+      color: var(--text-main);
       font-size: 0.82rem;
       font-weight: 700;
       outline: none;
@@ -399,10 +418,11 @@
 
     .field textarea.resizable {
       resize: both;
-      min-height: 72px;
+      min-height: 70px;
     }
 
     .field input:focus,
+    .field select:focus,
     .field textarea:focus {
       border-color: var(--emerald-600);
     }
@@ -411,127 +431,116 @@
       grid-column: 1 / -1;
     }
 
-    .status-msg {
+    .feedback-msg {
       margin-top: 8px;
       font-size: 0.78rem;
       font-weight: 800;
       min-height: 18px;
     }
 
-    /* صفحه حساب کل و جزئیات کامل */
-    .full-detail-card {
-      background: #ffffff;
-      border: 1.5px solid #a7f3d0;
-      border-radius: 18px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .metric-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 12px;
-      background: #f8fafc;
-      font-size: 0.79rem;
-      font-weight: 800;
-    }
-
-    .metric-line strong {
-      direction: ltr;
-      font-size: 0.9rem;
-    }
-
-    .total-banner {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 900;
-    }
-
-    .total-banner strong {
-      direction: ltr;
-      font-size: 1.15rem;
-    }
-
-    /* جدول واقعی شماره‌دار برای تراکنش‌ها */
-    .table-scroll-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: 16px;
+    /* گروه‌بندی روزانه و ردیف‌های قابل کلیک در جدول تراکنش‌ها */
+    .day-group {
+      margin-bottom: 12px;
       border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      overflow: hidden;
       background: #ffffff;
     }
 
-    table.real-ledger-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 520px;
-      font-size: 0.76rem;
-    }
-
-    table.real-ledger-table thead th {
+    .day-group-header {
       background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      color: var(--emerald-950);
+      color: var(--emerald-900);
+      padding: 8px 12px;
+      font-size: 0.78rem;
       font-weight: 900;
-      padding: 9px 8px;
-      border-bottom: 1.5px solid #6ee7b7;
-      text-align: right;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #a7f3d0;
     }
 
-    table.real-ledger-table tbody td {
-      padding: 9px 8px;
+    .tx-row-item {
+      padding: 10px 12px;
       border-bottom: 1px solid #f1f5f9;
-      font-weight: 700;
-      vertical-align: middle;
-    }
-
-    table.real-ledger-table tbody tr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       transition: background 0.12s ease;
     }
 
-    table.real-ledger-table tbody tr:hover {
-      background: #f0fdf9;
-    }
-
-    table.real-ledger-table tbody tr:last-child td {
+    .tx-row-item:last-child {
       border-bottom: none;
     }
 
-    .row-num-cell {
-      font-weight: 900;
-      color: var(--emerald-800);
-      text-align: center !important;
-      width: 44px;
+    .tx-row-item:hover {
+      background: #f8fafc;
     }
 
-    .kind-badge {
-      display: inline-block;
+    .tx-row-main {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .tx-row-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .tx-row-meta {
+      margin-top: 3px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tx-row-amt {
+      text-align: left;
+      direction: ltr;
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .badge-kind {
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 900;
+      font-size: 0.7rem;
+      font-weight: 800;
     }
 
-    .kind-طلب { background: #d1fae5; color: #065f46; }
-    .kind-بدهی { background: #fee2e2; color: #991b1b; }
-    .kind-درآمد { background: #dcfce7; color: #166534; }
-    .kind-خرج { background: #ffe4e6; color: #9f1239; }
+    .badge-طلب {
+      background: #d1fae5;
+      color: #065f46;
+    }
 
-    /* جزئیات تراکنش */
-    .detail-card-box {
+    .badge-بدهی {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-درآمد {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-خرج {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    /* نمای جزئیات یک تراکنش انتخاب‌شده */
+    .detail-box {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
       border-radius: 16px;
@@ -543,7 +552,7 @@
       font-weight: 700;
     }
 
-    .detail-row {
+    .detail-line {
       display: flex;
       justify-content: space-between;
       gap: 8px;
@@ -551,127 +560,30 @@
       padding-bottom: 6px;
     }
 
-    .detail-row:last-child {
+    .detail-line:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    /* طرف حساب‌ها */
-    .cp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* کارت‌های طرف حساب‌ها و واتس‌اپ */
+    .cp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
     }
 
-    .cp-row {
+    .cp-card {
       background: #ffffff;
       border: 1.5px solid #a7f3d0;
-      border-radius: 15px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .cp-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .cp-index {
-      min-width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: #ecfdf5;
-      border: 1px solid #6ee7b7;
-      color: var(--emerald-950);
-      font-size: 0.75rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .cp-info {
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      gap: 8px;
     }
 
-    .cp-title {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: var(--emerald-950);
-    }
-
-    .cp-sub {
-      font-size: 0.71rem;
-      font-weight: 800;
-      color: var(--emerald-700);
-    }
-
-    /* منوی ثابت پایین صفحه */
-    .bottom-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1.5px solid rgba(16, 185, 129, 0.35);
-      padding: 7px 10px;
-      z-index: 950;
-      box-shadow: 0 -6px 22px rgba(6, 78, 59, 0.08);
-    }
-
-    .dock-grid {
-      max-width: 740px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 5px;
-    }
-
-    .dock-btn {
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 7px 4px;
-      font-size: 0.69rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      background: #f1f5f9;
-      color: #0f172a;
-      transition: all 0.14s ease;
-    }
-
-    .dock-btn.is-active {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.24);
-    }
-
-    .dock-back {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    /* مودال */
-    .modal-bg {
+    /* مودال تسویه جزئی و ویرایش */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.45);
@@ -679,314 +591,322 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 1200;
+      z-index: 1000;
     }
 
-    .modal-bg.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: #ffffff;
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 16px;
       border: 1.5px solid #34d399;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- هدر بالا -->
-    <header class="card" id="topAnchor">
-      <div class="header-row">
-        <div class="header-brand">
-          <h1 class="main-title">حساب کتاب شخصی</h1>
-          <span class="owner-pill" id="ownerPill">امانت‌داری کریمی</span>
+  <div class="app-shell">
+    <!-- هدر ثابت و مرتب افقی -->
+    <header class="glass-card">
+      <div class="top-bar-horizontal">
+        <div class="brand-horizontal">
+          <h1 class="brand-title">حساب کتاب شخصی</h1>
+          <span class="owner-chip" id="ownerDisplay">صاحب حساب: ---</span>
         </div>
-        <button type="button" class="btn btn-soft" id="refreshBtn">
-          <span class="spinner"></span>
-          <span>بروزرسانی</span>
-        </button>
+
+        <div class="header-actions-horizontal">
+          <button type="button" class="btn btn-soft" id="refreshBtn">
+            <span class="spinner" id="refreshSpinner"></span>
+            <span>بروزرسانی</span>
+          </button>
+          <button type="button" class="btn btn-outline-emerald" id="backBtn">
+            <span>بازگشت</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <!-- ============================================================
-         ۱. منوی اصلی (صفحه اصلی):
-         - فقط دو مانده: مانده خرج و درآمد، و مانده طلب و بدهی
-         - پایین‌تر دکمه سبز «مانده حساب کل» و «جزئیات» (مستقیم روی همان صفحه برود)
+         لایه ۱: صفحه اصلی تو در تو (خلاصه مانده‌ها و دکمه‌های ورود)
          ============================================================ -->
-    <section class="screen active" id="screen-home">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">مانده خرج و درآمد</h2>
-        </div>
-        <div id="homeIeDisplay"></div>
-      </div>
-
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">مانده طلب و بدهی</h2>
-        </div>
-        <div id="homeDcDisplay"></div>
-      </div>
-
-      <div class="card">
-        <div class="stack-buttons" style="margin-top:0;">
-          <button type="button" class="btn btn-emerald" id="goFullCalcBtn">
-            <span>مانده حساب کل</span>
-          </button>
-          <button type="button" class="btn btn-emerald" id="goDetailsBtn">
-            <span>جزئیات</span>
+    <section class="layer active" id="layer-home">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">مانده‌های کل حساب‌های من</h2>
+          <button type="button" class="btn btn-primary" id="openMainCalcBtn">
+            <span>جزئیات مانده کل حساب‌های من</span>
           </button>
         </div>
+
+        <div class="big-green-list" id="homeBigGreenBalances">
+          <div class="big-green-card">
+            <div class="big-green-curr">در حال بارگذاری...</div>
+            <div class="big-green-val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">بخش‌های برنامه</h2>
+        </div>
+
+        <div class="home-menu-grid">
+          <button type="button" class="hub-tile" data-go="debtCredit">
+            <div>
+              <div class="hub-tile-title">طلب و بدهی</div>
+              <div class="hub-tile-sub">ثبت طلب و بدهی + مبالغ بزرگ و سبز</div>
+            </div>
+            <span class="hub-tile-arrow">ورود</span>
+          </button>
+
+          <button type="button" class="hub-tile" data-go="incomeExpense">
+            <div>
+              <div class="hub-tile-title">ثبت خرج و درآمد</div>
+              <div class="hub-tile-sub">ثبت خرج و درآمد مستقل در صفحه جدا</div>
+            </div>
+            <span class="hub-tile-arrow">ورود</span>
+          </button>
+
+          <button type="button" class="hub-tile" data-go="txTable">
+            <div>
+              <div class="hub-tile-title">جدول تراکنش‌ها</div>
+              <div class="hub-tile-sub">تفکیک روزانه با ساعت و دقیقه + مدیریت هر تراکنش</div>
+            </div>
+            <span class="hub-tile-arrow">ورود</span>
+          </button>
+
+          <button type="button" class="hub-tile" data-go="counterparties">
+            <div>
+              <div class="hub-tile-title">طرف حساب‌ها و واتس‌اپ</div>
+              <div class="hub-tile-sub">مانده هر فرد و دکمه ارسال پیام در واتس‌اپ</div>
+            </div>
+            <span class="hub-tile-arrow">ورود</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         ۲. صفحه حساب کل
+         لایه ۲: جزئیات مانده کل حساب‌های من (واقعی + احتمالی + حساب اصلی)
          ============================================================ -->
-    <section class="screen" id="screen-fullCalc">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">مانده حساب کل</h2>
+    <section class="layer" id="layer-mainCalc">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">مانده کل حساب‌های من</h2>
+          <button type="button" class="btn btn-soft" data-go="home">صفحه اصلی</button>
         </div>
-        <div id="fullCalcViewBox"></div>
+
+        <div class="main-calc-grid" id="mainCalcCards">
+          <div class="calc-box">در حال محاسبه...</div>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         ۳. صفحه جزئیات
+         لایه ۳: ثبت طلب و بدهی (فقط طلب و بدهی، طرف حساب + واتس‌اپ، بابت اختیاری، شرح قابل تغییر اندازه)
          ============================================================ -->
-    <section class="screen" id="screen-details">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">جزئیات کامل</h2>
-        </div>
-        <div id="detailsViewBox"></div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ۴. صفحه طلب‌ها و بدهی‌ها (نمایش مانده + دکمه‌های عمودی ثبت و تراکنش‌ها)
-         ============================================================ -->
-    <section class="screen" id="screen-debtCredit">
-      <div class="card" id="dcOverviewCard">
-        <div class="sec-head">
-          <h2 class="sec-title">طلب‌ها و بدهی‌ها</h2>
+    <section class="layer" id="layer-debtCredit">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">طلب و بدهی</h2>
+          <button type="button" class="btn btn-outline-emerald" data-go="txTable">مشاهده جدول تراکنش‌ها</button>
         </div>
 
-        <div id="dcDisplayBox"></div>
-
-        <div class="stack-buttons">
-          <button type="button" class="btn btn-emerald" id="openDcEntryBtn">ثبت</button>
-          <button type="button" class="btn btn-mint" id="openDcTxTableBtn">تراکنش‌ها</button>
-        </div>
+        <div class="big-green-list" id="dcBigGreenList"></div>
       </div>
 
-      <!-- صفحه مستقل ثبت طلب و بدهی -->
-      <div class="card tx-entry-screen" id="dcEntryPage">
-        <div class="sec-head">
-          <h2 class="sec-title">ثبت طلب / بدهی</h2>
-          <button type="button" class="btn btn-soft" id="cancelDcEntryBtn">بستن</button>
-        </div>
-
-        <div class="mode-switch">
-          <button type="button" class="mode-tab active" id="dcModeTalab">ثبت طلب</button>
-          <button type="button" class="mode-tab" id="dcModeBedehi">ثبت بدهی</button>
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">ثبت طلب / بدهی</h2>
         </div>
 
         <form id="dcForm">
           <div class="form-grid">
-            <div class="field span-2">
-              <label>انتخاب ارز (دکمه‌ای، بدون پیش‌فرض) *</label>
-              <div class="curr-picker" style="margin-top:0; padding-top:0; border-top:none;" id="dcFormCurrBtns"></div>
+            <div class="field">
+              <label for="dcType">نوع</label>
+              <select id="dcType">
+                <option value="طلب">طلب</option>
+                <option value="بدهی">بدهی</option>
+              </select>
             </div>
 
             <div class="field">
-              <label id="dcAmtLbl" for="dcAmt">مبلغ طلب تو چقدر است؟ *</label>
-              <input type="number" step="any" min="0.01" id="dcAmt" dir="ltr" placeholder="0" required />
+              <label for="dcCurrency">ارز</label>
+              <select id="dcCurrency" required>
+                <option value="IQD">IQD</option>
+                <option value="AFN">AFN</option>
+                <option value="USD">USD</option>
+                <option value="IRT">IRT</option>
+              </select>
             </div>
 
             <div class="field">
-              <label id="dcCpLbl" for="dcCp">از چه کسی طلب داری؟ *</label>
-              <input type="text" id="dcCp" list="cpSuggestList" placeholder="نام طرف حساب" required />
+              <label for="dcCounterparty">طرف حساب *</label>
+              <input type="text" id="dcCounterparty" list="cpSuggestList" placeholder="نام طرف حساب" required />
               <datalist id="cpSuggestList"></datalist>
             </div>
 
             <div class="field">
-              <label for="dcWa">شماره واتس‌اپ طرف حساب *</label>
-              <input type="text" id="dcWa" dir="ltr" placeholder="مثلاً 9647800000000" required />
+              <label for="dcWhatsapp">شماره واتس‌اپ *</label>
+              <input type="text" id="dcWhatsapp" dir="ltr" placeholder="مثلاً 9647800000000" required />
             </div>
 
             <div class="field">
-              <label id="dcPurposeLbl" for="dcPurpose">بابت چه چیزی طلب داری؟ (اختیاری)</label>
+              <label for="dcAmount">مبلغ *</label>
+              <input type="number" step="any" min="0.01" id="dcAmount" dir="ltr" placeholder="0" required />
+            </div>
+
+            <div class="field">
+              <label for="dcPurpose">بابت آن (اختیاری)</label>
               <input type="text" id="dcPurpose" placeholder="اختیاری" />
             </div>
 
             <div class="field span-2">
-              <label id="dcDtLbl" for="dcDt">در چه تاریخی بوده؟</label>
-              <input type="datetime-local" id="dcDt" dir="ltr" required />
+              <label for="dcDateTime">تاریخ و ساعت</label>
+              <input type="datetime-local" id="dcDateTime" dir="ltr" required />
             </div>
 
             <div class="field span-2">
-              <label for="dcDesc">شرحت را اینجا بنویس</label>
+              <label for="dcDesc">شرح</label>
               <textarea id="dcDesc" class="resizable" placeholder="شرح تراکنش..."></textarea>
             </div>
 
             <div class="field span-2">
-              <button type="submit" class="btn btn-emerald" id="dcSaveBtn" style="width:100%; padding:11px;">
+              <button type="submit" class="btn btn-primary" id="dcSubmitBtn" style="width:100%; padding:10px;">
                 <span class="spinner"></span>
-                <span>ثبت و بستن صفحه</span>
+                <span>ثبت تراکنش</span>
               </button>
             </div>
           </div>
         </form>
-        <div class="status-msg" id="dcMsg"></div>
+        <div class="feedback-msg" id="dcFeedback"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         ۵. صفحه خرج و درآمد (نمایش مانده + دکمه‌های عمودی ثبت و تراکنش‌ها)
+         لایه ۴: صفحه جداگانه ثبت خرج و درآمد
          ============================================================ -->
-    <section class="screen" id="screen-incomeExpense">
-      <div class="card" id="ieOverviewCard">
-        <div class="sec-head">
-          <h2 class="sec-title">خرج و درآمد</h2>
-        </div>
-
-        <div id="ieDisplayBox"></div>
-
-        <div class="stack-buttons">
-          <button type="button" class="btn btn-emerald" id="openIeEntryBtn">ثبت</button>
-          <button type="button" class="btn btn-mint" id="openIeTxTableBtn">تراکنش‌ها</button>
-        </div>
-      </div>
-
-      <!-- صفحه مستقل ثبت خرج و درآمد -->
-      <div class="card tx-entry-screen" id="ieEntryPage">
-        <div class="sec-head">
-          <h2 class="sec-title">ثبت خرج / درآمد</h2>
-          <button type="button" class="btn btn-soft" id="cancelIeEntryBtn">بستن</button>
-        </div>
-
-        <div class="mode-switch">
-          <button type="button" class="mode-tab active" id="ieModeKharj">خرج کردم</button>
-          <button type="button" class="mode-tab" id="ieModeDaramad">درآمد کردم</button>
+    <section class="layer" id="layer-incomeExpense">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">ثبت خرج و درآمد</h2>
+          <button type="button" class="btn btn-outline-emerald" data-go="txTable">مشاهده جدول تراکنش‌ها</button>
         </div>
 
         <form id="ieForm">
           <div class="form-grid">
+            <div class="field">
+              <label for="ieType">نوع</label>
+              <select id="ieType" required>
+                <option value="خرج">خرج</option>
+                <option value="درآمد">درآمد</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ieCurrency">ارز</label>
+              <select id="ieCurrency" required>
+                <option value="IQD">IQD</option>
+                <option value="AFN">AFN</option>
+                <option value="USD">USD</option>
+                <option value="IRT">IRT</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ieAmount">مبلغ *</label>
+              <input type="number" step="any" min="0.01" id="ieAmount" dir="ltr" placeholder="0" required />
+            </div>
+
+            <div class="field">
+              <label for="ieDateTime">تاریخ و ساعت</label>
+              <input type="datetime-local" id="ieDateTime" dir="ltr" required />
+            </div>
+
             <div class="field span-2">
-              <label>انتخاب ارز (دکمه‌ای، بدون پیش‌فرض) *</label>
-              <div class="curr-picker" style="margin-top:0; padding-top:0; border-top:none;" id="ieFormCurrBtns"></div>
-            </div>
-
-            <div class="field">
-              <label id="ieAmtLbl" for="ieAmt">چه مبلغی خرج کردی؟ *</label>
-              <input type="number" step="any" min="0.01" id="ieAmt" dir="ltr" placeholder="0" required />
-            </div>
-
-            <div class="field">
-              <label id="iePurposeLbl" for="iePurpose">بابت چه چیزی خرج کردی؟ (اختیاری)</label>
+              <label for="iePurpose">بابت آن (اختیاری)</label>
               <input type="text" id="iePurpose" placeholder="اختیاری" />
             </div>
 
             <div class="field span-2">
-              <label for="ieDt">تاریخ و ساعت</label>
-              <input type="datetime-local" id="ieDt" dir="ltr" required />
-            </div>
-
-            <div class="field span-2">
               <label for="ieDesc">شرح</label>
-              <textarea id="ieDesc" class="resizable" placeholder="شرح تراکنش..."></textarea>
+              <textarea id="ieDesc" class="resizable" placeholder="شرح خرج یا درآمد..."></textarea>
             </div>
 
             <div class="field span-2">
-              <button type="submit" class="btn btn-emerald" id="ieSaveBtn" style="width:100%; padding:11px;">
+              <button type="submit" class="btn btn-primary" id="ieSubmitBtn" style="width:100%; padding:10px;">
                 <span class="spinner"></span>
-                <span>ثبت و بستن صفحه</span>
+                <span>ثبت خرج / درآمد</span>
               </button>
             </div>
           </div>
         </form>
-        <div class="status-msg" id="ieMsg"></div>
+        <div class="feedback-msg" id="ieFeedback"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         ۶. تراکنش‌های مخصوص «طلب و بدهی»
+         لایه ۵: جدول تراکنش‌ها (جداشده روز به روز با ساعت و دقیقه + کلیک روی هر تراکنش)
          ============================================================ -->
-    <section class="screen" id="screen-dcTxTable">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">تراکنش‌های طلب و بدهی</h2>
+    <section class="layer" id="layer-txTable">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">جدول تراکنش‌ها</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline-emerald" data-go="debtCredit">+ طلب/بدهی</button>
+            <button type="button" class="btn btn-outline-emerald" data-go="incomeExpense">+ خرج/درآمد</button>
+          </div>
         </div>
-        <div id="dcRealTableMount"></div>
+
+        <div id="dailyGroupedTxContainer">در حال بارگذاری...</div>
       </div>
     </section>
 
     <!-- ============================================================
-         ۷. تراکنش‌های مخصوص «خرج و درآمد»
+         لایه ۶: صفحه اختصاصی یک تراکنش (حذف، ویرایش، تسویه کلی، تسویه جزئی)
          ============================================================ -->
-    <section class="screen" id="screen-ieTxTable">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">تراکنش‌های خرج و درآمد</h2>
+    <section class="layer" id="layer-txDetail">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">جزئیات تراکنش</h2>
+          <button type="button" class="btn btn-soft" data-go="txTable">بازگشت به جدول تراکنش‌ها</button>
         </div>
-        <div id="ieRealTableMount"></div>
-      </div>
-    </section>
 
-    <!-- ============================================================
-         ۸. جزئیات تراکنش
-         ============================================================ -->
-    <section class="screen" id="screen-txDetail">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">جزئیات تراکنش</h2>
-        </div>
-        <div class="detail-card-box" id="txDetailCard"></div>
+        <div class="detail-box" id="txDetailCard"></div>
+
         <div id="txDetailActions" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         ۹. طرف حساب‌ها
+         لایه ۷: طرف حساب‌ها و ارسال پیام در واتس‌اپ
          ============================================================ -->
-    <section class="screen" id="screen-counterparties">
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">طرف حساب‌ها و واتس‌اپ</h2>
+    <section class="layer" id="layer-counterparties">
+      <div class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">طرف حساب‌ها و واتس‌اپ</h2>
         </div>
-        <div class="cp-list" id="cpListMount"></div>
+
+        <div class="cp-grid" id="cpCardsContainer">در حال بارگذاری...</div>
       </div>
     </section>
   </div>
 
-  <!-- منوی ثابت پایین -->
-  <nav class="bottom-dock" aria-label="منوی ثابت پایین">
-    <div class="dock-grid">
-      <button type="button" class="dock-btn dock-back" id="dockBackBtn">بازگشت</button>
-      <button type="button" class="dock-btn is-active" data-nav="home">منوی اصلی</button>
-      <button type="button" class="dock-btn" data-nav="debtCredit">طلب/بدهی</button>
-      <button type="button" class="dock-btn" data-nav="incomeExpense">خرج/درآمد</button>
-      <button type="button" class="dock-btn" data-nav="counterparties">طرف حساب</button>
-    </div>
-  </nav>
-
   <!-- مودال تسویه جزئی و ویرایش -->
-  <div class="modal-bg" id="modalBg">
-    <div class="modal-card" id="modalCard"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalBox"></div>
   </div>
 
   <script>
     (function () {
       const TX_TABLE = "personal_ledger_transactions";
       const ACCOUNTS_TABLE = "accounts";
-      const CURRENCIES = ["IQD", "USD", "AFN", "IRT"];
 
       const params = new URLSearchParams(window.location.search);
       const accountId = (
@@ -1002,201 +922,145 @@
         } catch (e) {}
       }
 
-      const ownerPill = document.getElementById("ownerPill");
+      const ownerDisplayEl = document.getElementById("ownerDisplay");
       const refreshBtn = document.getElementById("refreshBtn");
-      const dockBackBtn = document.getElementById("dockBackBtn");
-      const modalBg = document.getElementById("modalBg");
-      const modalCard = document.getElementById("modalCard");
+      const backBtn = document.getElementById("backBtn");
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalBox = document.getElementById("modalBox");
 
       let supabaseClient = null;
-      let allRows = [];
+      let allTransactions = [];
+      let selectedTxId = null;
 
-      let chosenDisplayCurrency = "";
-      let chosenDcFormCurrency = "";
-      let chosenIeFormCurrency = "";
-
-      let dcMode = "طلب";
-      let ieMode = "خرج";
-
-      const screenMap = {
-        home: "screen-home",
-        fullCalc: "screen-fullCalc",
-        details: "screen-details",
-        debtCredit: "screen-debtCredit",
-        incomeExpense: "screen-incomeExpense",
-        dcTxTable: "screen-dcTxTable",
-        ieTxTable: "screen-ieTxTable",
-        txDetail: "screen-txDetail",
-        counterparties: "screen-counterparties"
+      /* پشته ناوبری داخلی برای اینکه دکمه بازگشت صفحه و دکمه بازگشت گوشی مرحله‌به‌مرحله برگردند */
+      const navStack = ["home"];
+      const layerIds = {
+        home: "layer-home",
+        mainCalc: "layer-mainCalc",
+        debtCredit: "layer-debtCredit",
+        incomeExpense: "layer-incomeExpense",
+        txTable: "layer-txTable",
+        txDetail: "layer-txDetail",
+        counterparties: "layer-counterparties"
       };
 
-      const navHistory = ["home"];
-
-      function playSoftClick() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(620, ctx.currentTime);
-          gain.gain.setValueAtTime(0.025, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.045);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.05);
-        } catch (e) {}
-      }
-
-      function scrollSmoothTop() {
-        const el = document.getElementById("topAnchor");
-        if (el && typeof el.scrollIntoView === "function") {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }
-
-      function syncDockActive(viewName) {
-        document.querySelectorAll(".dock-btn[data-nav]").forEach((btn) => {
-          btn.classList.toggle("is-active", btn.getAttribute("data-nav") === viewName);
+      function showLayer(viewName, pushHistory = true) {
+        const targetId = layerIds[viewName] || layerIds.home;
+        Object.values(layerIds).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("active", id === targetId);
         });
-      }
 
-      function closeEntryPages() {
-        document.getElementById("dcEntryPage").classList.remove("open");
-        document.getElementById("dcOverviewCard").style.display = "";
-        document.getElementById("ieEntryPage").classList.remove("open");
-        document.getElementById("ieOverviewCard").style.display = "";
-      }
-
-      function showView(viewName, pushState = true) {
-        closeEntryPages();
-        const targetId = screenMap[viewName] || screenMap.home;
-        Object.values(screenMap).forEach((secId) => {
-          const sec = document.getElementById(secId);
-          if (sec) sec.classList.toggle("active", secId === targetId);
-        });
-        syncDockActive(viewName);
-
-        if (pushState) {
-          const last = navHistory[navHistory.length - 1];
-          if (last !== viewName) {
-            navHistory.push(viewName);
+        if (pushHistory) {
+          const topView = navStack[navStack.length - 1];
+          if (topView !== viewName) {
+            navStack.push(viewName);
             try {
-              history.pushState({ view: viewName, depth: navHistory.length }, "", window.location.href);
+              history.pushState({ plView: viewName }, "", window.location.href);
             } catch (e) {}
           }
         }
-        scrollSmoothTop();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function goKarimiTrustFirstScreen() {
-        const dest = accountId
-          ? `./?accountId=${encodeURIComponent(accountId)}`
-          : "./";
+      function exitToMainApp() {
         if (window.opener && !window.opener.closed) {
-          try {
-            window.opener.postMessage({ type: "KARIMI_RETURN_TO_FIRST_SCREEN", accountId }, "*");
-          } catch (e) {}
+          window.opener.postMessage({ type: "KARIMI_PERSONAL_LEDGER_RETURNED", accountId }, "*");
         }
-        if (window.parent && window.parent !== window && typeof window.parent.postMessage === "function") {
-          try {
-            window.parent.postMessage({ type: "KARIMI_RETURN_TO_FIRST_SCREEN", accountId }, "*");
-          } catch (e) {}
-        }
-        window.location.href = dest;
-      }
-
-      function handleBackAction() {
-        playSoftClick();
-        if (modalBg.classList.contains("open")) {
-          modalBg.classList.remove("open");
-          return;
-        }
-        if (document.getElementById("dcEntryPage").classList.contains("open") || document.getElementById("ieEntryPage").classList.contains("open")) {
-          closeEntryPages();
-          scrollSmoothTop();
-          return;
-        }
-        if (navHistory.length > 1) {
-          navHistory.pop();
-          const prev = navHistory[navHistory.length - 1] || "home";
-          showView(prev, false);
+        if (window.history.length > 1) {
+          window.history.back();
         } else {
-          goKarimiTrustFirstScreen();
+          window.location.href = "./";
         }
       }
 
+      function goBackStep() {
+        if (navStack.length > 1) {
+          navStack.pop();
+          const prevView = navStack[navStack.length - 1] || "home";
+          showLayer(prevView, false);
+        } else {
+          exitToMainApp();
+        }
+      }
+
+      /* همگام‌سازی با دکمه بازگشت گوشی / مرورگر بدون پنجره درخواست خروج */
       try {
-        history.replaceState({ view: "home", depth: 1 }, "", window.location.href);
+        history.replaceState({ plView: "home" }, "", window.location.href);
       } catch (e) {}
 
-      window.addEventListener("popstate", function () {
-        if (modalBg.classList.contains("open")) {
-          modalBg.classList.remove("open");
+      window.addEventListener("popstate", function (ev) {
+        if (modalBackdrop.classList.contains("open")) {
+          modalBackdrop.classList.remove("open");
           try {
-            history.pushState({ view: navHistory[navHistory.length - 1] || "home", depth: navHistory.length }, "", window.location.href);
+            history.pushState({ plView: navStack[navStack.length - 1] || "home" }, "", window.location.href);
           } catch (err) {}
           return;
         }
-        if (document.getElementById("dcEntryPage").classList.contains("open") || document.getElementById("ieEntryPage").classList.contains("open")) {
-          closeEntryPages();
-          try {
-            history.pushState({ view: navHistory[navHistory.length - 1] || "home", depth: navHistory.length }, "", window.location.href);
-          } catch (err) {}
-          return;
-        }
-        if (navHistory.length > 1) {
-          navHistory.pop();
-          const prev = navHistory[navHistory.length - 1] || "home";
-          showView(prev, false);
+        if (navStack.length > 1) {
+          navStack.pop();
+          const prevView = navStack[navStack.length - 1] || "home";
+          showLayer(prevView, false);
         } else {
-          goKarimiTrustFirstScreen();
+          exitToMainApp();
         }
       });
 
-      document.querySelectorAll(".dock-btn[data-nav]").forEach((btn) => {
+      document.querySelectorAll("[data-go]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          playSoftClick();
-          const view = btn.getAttribute("data-nav");
-          if (view) showView(view, true);
+          const dest = btn.getAttribute("data-go");
+          if (dest) showLayer(dest, true);
         });
       });
 
-      dockBackBtn.addEventListener("click", handleBackAction);
-
-      document.getElementById("goFullCalcBtn").addEventListener("click", () => {
-        playSoftClick();
-        showView("fullCalc", true);
+      document.getElementById("openMainCalcBtn").addEventListener("click", () => {
+        showLayer("mainCalc", true);
       });
 
-      document.getElementById("goDetailsBtn").addEventListener("click", () => {
-        playSoftClick();
-        showView("details", true);
-      });
+      backBtn.addEventListener("click", goBackStep);
 
-      function nowLocalDatetime() {
-        const d = new Date();
+      function toLocalDateTimeInputValue(d = new Date()) {
         const pad = (n) => String(n).padStart(2, "0");
         return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
       }
 
-      document.getElementById("dcDt").value = nowLocalDatetime();
-      document.getElementById("ieDt").value = nowLocalDatetime();
+      document.getElementById("dcDateTime").value = toLocalDateTimeInputValue();
+      document.getElementById("ieDateTime").value = toLocalDateTimeInputValue();
 
-      function esc(v) {
-        return String(v ?? "")
+      function escapeHtml(str) {
+        return String(str ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
 
-      function fmt(n) {
-        return Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+      function fmtNumber(val) {
+        return Number(val || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+      }
+
+      function parseDateTimeParts(row) {
+        const created = row.created_at ? new Date(row.created_at) : null;
+        let dateKey = (row.tx_date || "").slice(0, 10);
+        let timeStr = "--:--";
+
+        if (created && !Number.isNaN(created.getTime())) {
+          const pad = (n) => String(n).padStart(2, "0");
+          if (!dateKey) {
+            dateKey = `${created.getFullYear()}-${pad(created.getMonth() + 1)}-${pad(created.getDate())}`;
+          }
+          timeStr = `${pad(created.getHours())}:${pad(created.getMinutes())}`;
+        }
+
+        if (!dateKey) {
+          dateKey = new Date().toISOString().slice(0, 10);
+        }
+
+        const sortTs = created && !Number.isNaN(created.getTime())
+          ? created.getTime()
+          : new Date(dateKey + "T12:00:00").getTime();
+
+        return { dateKey, timeStr, sortTs };
       }
 
       function remainingOf(row) {
@@ -1206,620 +1070,427 @@
         return Math.max(0, amt - settled);
       }
 
-      function dateTimeParts(row) {
-        const dt = row.created_at ? new Date(row.created_at) : null;
-        let day = (row.tx_date || "").slice(0, 10);
-        let hm = "--:--";
-        if (dt && !Number.isNaN(dt.getTime())) {
-          const pad = (n) => String(n).padStart(2, "0");
-          if (!day) day = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
-          hm = `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-        }
-        if (!day) day = new Date().toISOString().slice(0, 10);
-        const ts = dt && !Number.isNaN(dt.getTime()) ? dt.getTime() : new Date(day + "T12:00:00").getTime();
-        return { day, hm, ts, fullStamp: `${day} ${hm}` };
-      }
-
-      function isIncomeExpenseRow(row) {
-        if (row.module_type === "income_expense") return true;
-        if (row.tx_type === "درآمد" || row.tx_type === "خرج") return true;
-        return false;
-      }
-
-      function isDebtCreditRow(row) {
-        if (row.module_type === "debt_credit") return true;
-        if (row.tx_type === "طلب" || row.tx_type === "بدهی") return true;
-        return false;
-      }
-
-      async function getDb() {
+      async function initDb() {
         if (supabaseClient) return supabaseClient;
         const res = await fetch("/api/config", { cache: "no-store" });
-        if (!res.ok) throw new Error("خطا در دریافت تنظیمات اتصال");
+        if (!res.ok) throw new Error("خطا در دریافت تنظیمات دیتابیس");
         const cfg = await res.json();
         if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) {
-          throw new Error("تنظیمات پایگاه داده ناقص است");
+          throw new Error("تنظیمات Supabase در /api/config یافت نشد");
         }
         supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
         return supabaseClient;
       }
 
-      async function fetchOwnerName() {
+      async function loadAccountOwner() {
         if (!accountId) {
-          ownerPill.textContent = "امانت‌داری کریمی";
+          ownerDisplayEl.textContent = "صاحب حساب: نامشخص";
           return;
         }
         try {
-          const db = await getDb();
+          const db = await initDb();
           for (const col of ["AccountID", "accountid", "account_id", "id", "ID"]) {
             const { data, error } = await db.from(ACCOUNTS_TABLE).select("*").eq(col, accountId).limit(1);
             if (!error && Array.isArray(data) && data.length > 0) {
               const r = data[0];
               const name = r.Name || r.name || r.full_name || r.FullName || r.OwnerName || r.owner_name;
               if (name && String(name).trim()) {
-                ownerPill.textContent = String(name).trim();
+                ownerDisplayEl.textContent = `${String(name).trim()} (${accountId})`;
                 return;
               }
             }
           }
-          ownerPill.textContent = accountId;
+          ownerDisplayEl.textContent = accountId;
         } catch (err) {
-          ownerPill.textContent = accountId;
+          ownerDisplayEl.textContent = accountId;
         }
       }
 
-      function computeCurrencyStats(curr) {
-        const ieRows = allRows.filter((r) => isIncomeExpenseRow(r) && (r.currency || "").trim() === curr);
-        const dcRows = allRows.filter((r) => isDebtCreditRow(r) && (r.currency || "").trim() === curr);
+      /* محاسبات مانده واقعی، مانده احتمالی و حساب اصلی برای هر ارز */
+      function computeCurrencyMetrics(curr) {
+        const ieRows = allTransactions.filter((r) => r.module_type === "income_expense" && (r.currency || "IQD") === curr);
+        const dcRows = allTransactions.filter((r) => (r.module_type || "debt_credit") === "debt_credit" && (r.currency || "IQD") === curr);
 
-        const income = ieRows.filter((r) => r.tx_type === "درآمد").reduce((s, r) => s + Number(r.amount || 0), 0);
-        const expense = ieRows.filter((r) => r.tx_type === "خرج").reduce((s, r) => s + Number(r.amount || 0), 0);
-        const ieBalance = income - expense;
+        const actualIncome = ieRows.filter((r) => r.tx_type === "درآمد").reduce((s, r) => s + Number(r.amount || 0), 0);
+        const actualExpense = ieRows.filter((r) => r.tx_type === "خرج").reduce((s, r) => s + Number(r.amount || 0), 0);
+        /* مانده واقعی: جمع درآمد/مجموع بدهی و خرج و مصرف */
+        const realBalance = actualIncome - actualExpense;
 
-        const talab = dcRows.filter((r) => r.tx_type === "طلب").reduce((s, r) => s + remainingOf(r), 0);
-        const bedehi = dcRows.filter((r) => r.tx_type === "بدهی").reduce((s, r) => s + remainingOf(r), 0);
-        const dcBalance = talab - bedehi;
+        const totalTalab = dcRows.filter((r) => r.tx_type === "طلب").reduce((s, r) => s + remainingOf(r), 0);
+        const totalBedehi = dcRows.filter((r) => r.tx_type === "بدهی").reduce((s, r) => s + remainingOf(r), 0);
+        /* مانده احتمالی: جمع طلب‌ها و بدهی‌ها */
+        const probableBalance = totalTalab - totalBedehi;
 
-        const totalBalance = ieBalance + dcBalance;
+        /* حساب اصلی: جمع مانده احتمالی با مانده واقعی */
+        const mainAccountTotal = realBalance + probableBalance;
 
-        return { curr, income, expense, ieBalance, talab, bedehi, dcBalance, totalBalance };
+        return {
+          curr,
+          actualIncome,
+          actualExpense,
+          realBalance,
+          totalTalab,
+          totalBedehi,
+          probableBalance,
+          mainAccountTotal
+        };
       }
 
-      function buildDisplayCurrencyButtons(selectedCurr) {
-        return `
-          <div class="curr-picker">
-            ${CURRENCIES.map((c) => `
-              <button type="button" class="curr-btn ${c === selectedCurr ? "active" : ""}" data-pick-display-curr="${esc(c)}">
-                ${esc(c)}
-              </button>
-            `).join("")}
-            <div class="curr-state-text">
-              ${selectedCurr ? `ارز انتخاب‌شده: ${esc(selectedCurr)}` : "یک دکمه ارز را انتخاب کنید (بدون قفل پیش‌فرض)"}
+      function renderHomeAndBalances() {
+        const currencies = [...new Set(allTransactions.map((r) => (r.currency || "IQD").trim()))];
+        const homeList = document.getElementById("homeBigGreenBalances");
+        const dcList = document.getElementById("dcBigGreenList");
+        const mainCalcContainer = document.getElementById("mainCalcCards");
+
+        if (currencies.length === 0) {
+          const emptyCard = `
+            <div class="big-green-card">
+              <div class="big-green-curr">حساب اصلی</div>
+              <div class="big-green-val">0</div>
             </div>
-          </div>
-        `;
-      }
-
-      function wireDisplayCurrencyButtons() {
-        document.querySelectorAll("[data-pick-display-curr]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            playSoftClick();
-            const c = btn.getAttribute("data-pick-display-curr");
-            if (!c) return;
-            chosenDisplayCurrency = c;
-            renderAll();
-            scrollSmoothTop();
-          });
-        });
-      }
-
-      function mountFormCurrencyButtons(containerId, currentVal, setter) {
-        const el = document.getElementById(containerId);
-        if (!el) return;
-        el.innerHTML = CURRENCIES.map((c) => `
-          <button type="button" class="curr-btn ${c === currentVal ? "active" : ""}" data-form-curr="${esc(c)}">
-            ${esc(c)}
-          </button>
-        `).join("") + `
-          <div class="curr-state-text">
-            ${currentVal ? `ارز انتخاب‌شده برای ثبت: ${esc(currentVal)}` : "لطفاً دکمه ارز را انتخاب کنید"}
-          </div>
-        `;
-        el.querySelectorAll("[data-form-curr]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            playSoftClick();
-            const c = btn.getAttribute("data-form-curr");
-            if (!c) return;
-            setter(c);
-            mountFormCurrencyButtons(containerId, c, setter);
-          });
-        });
-      }
-
-      function renderAll() {
-        const c = chosenDisplayCurrency || "IQD";
-        const st = computeCurrencyStats(c);
-        const currBtnsHtml = buildDisplayCurrencyButtons(chosenDisplayCurrency);
-
-        /* صفحه اصلی: مانده خرج و درآمد */
-        document.getElementById("homeIeDisplay").innerHTML = `
-          <div class="balance-box">
-            <div class="bal-top-label">مانده خرج و درآمد — ${esc(st.curr)}</div>
-            <div class="bal-main-val">${fmt(st.ieBalance)} ${esc(st.curr)}</div>
-            <div class="bal-meta-row">
-              <span>درآمد: ${fmt(st.income)}</span>
-              <span>خرج: ${fmt(st.expense)}</span>
-            </div>
-            ${currBtnsHtml}
-          </div>
-        `;
-
-        /* صفحه اصلی: مانده طلب و بدهی */
-        document.getElementById("homeDcDisplay").innerHTML = `
-          <div class="balance-box">
-            <div class="bal-top-label">مانده طلب و بدهی — ${esc(st.curr)}</div>
-            <div class="bal-main-val">${fmt(st.dcBalance)} ${esc(st.curr)}</div>
-            <div class="bal-meta-row">
-              <span>طلب: ${fmt(st.talab)}</span>
-              <span>بدهی: ${fmt(st.bedehi)}</span>
-            </div>
-            ${currBtnsHtml}
-          </div>
-        `;
-
-        /* صفحه حساب کل */
-        document.getElementById("fullCalcViewBox").innerHTML = `
-          <div class="balance-box">
-            <div class="bal-top-label">مانده حساب کل — ${esc(st.curr)}</div>
-            <div class="bal-main-val">${fmt(st.totalBalance)} ${esc(st.curr)}</div>
-            <div class="bal-meta-row">
-              <span>خرج و درآمد: ${fmt(st.ieBalance)}</span>
-              <span>طلب و بدهی: ${fmt(st.dcBalance)}</span>
-            </div>
-            ${currBtnsHtml}
-          </div>
-        `;
-
-        /* صفحه جزئیات */
-        document.getElementById("detailsViewBox").innerHTML = `
-          <div class="full-detail-card">
-            <div class="bal-top-label">جزئیات کامل ارز: ${esc(st.curr)}</div>
-            <div class="metric-line">
-              <span>جمع درآمد</span>
-              <strong style="color:#047857;">+${fmt(st.income)} ${esc(st.curr)}</strong>
-            </div>
-            <div class="metric-line">
-              <span>جمع خرج</span>
-              <strong style="color:#be123c;">-${fmt(st.expense)} ${esc(st.curr)}</strong>
-            </div>
-            <div class="metric-line">
-              <span>مانده خرج و درآمد</span>
-              <strong style="color:${st.ieBalance >= 0 ? "#047857" : "#be123c"};">${fmt(st.ieBalance)} ${esc(st.curr)}</strong>
-            </div>
-            <div class="metric-line">
-              <span>جمع طلب‌ها</span>
-              <strong style="color:#047857;">+${fmt(st.talab)} ${esc(st.curr)}</strong>
-            </div>
-            <div class="metric-line">
-              <span>جمع بدهی‌ها</span>
-              <strong style="color:#be123c;">-${fmt(st.bedehi)} ${esc(st.curr)}</strong>
-            </div>
-            <div class="metric-line">
-              <span>مانده طلب و بدهی</span>
-              <strong style="color:${st.dcBalance >= 0 ? "#047857" : "#be123c"};">${fmt(st.dcBalance)} ${esc(st.curr)}</strong>
-            </div>
-            <div class="total-banner">
-              <span>مانده حساب کل</span>
-              <strong>${fmt(st.totalBalance)} ${esc(st.curr)}</strong>
-            </div>
-            ${currBtnsHtml}
-          </div>
-        `;
-
-        /* صفحه طلب‌ها و بدهی‌ها */
-        document.getElementById("dcDisplayBox").innerHTML = `
-          <div class="balance-box">
-            <div class="bal-top-label">مانده طلب و بدهی — ${esc(st.curr)}</div>
-            <div class="bal-main-val">${fmt(st.dcBalance)} ${esc(st.curr)}</div>
-            <div class="bal-meta-row">
-              <span>طلب: ${fmt(st.talab)}</span>
-              <span>بدهی: ${fmt(st.bedehi)}</span>
-            </div>
-            ${currBtnsHtml}
-          </div>
-        `;
-
-        /* صفحه خرج و درآمد */
-        document.getElementById("ieDisplayBox").innerHTML = `
-          <div class="balance-box">
-            <div class="bal-top-label">مانده خرج و درآمد — ${esc(st.curr)}</div>
-            <div class="bal-main-val">${fmt(st.ieBalance)} ${esc(st.curr)}</div>
-            <div class="bal-meta-row">
-              <span>درآمد: ${fmt(st.income)}</span>
-              <span>خرج: ${fmt(st.expense)}</span>
-            </div>
-            ${currBtnsHtml}
-          </div>
-        `;
-
-        wireDisplayCurrencyButtons();
-        mountFormCurrencyButtons("dcFormCurrBtns", chosenDcFormCurrency, (v) => { chosenDcFormCurrency = v; });
-        mountFormCurrencyButtons("ieFormCurrBtns", chosenIeFormCurrency, (v) => { chosenIeFormCurrency = v; });
-
-        renderSeparateTables();
-        renderCounterparties();
-      }
-
-      /* باز و بسته کردن صفحه مستقل ثبت طلب / بدهی */
-      document.getElementById("openDcEntryBtn").addEventListener("click", () => {
-        playSoftClick();
-        document.getElementById("dcOverviewCard").style.display = "none";
-        document.getElementById("dcEntryPage").classList.add("open");
-        scrollSmoothTop();
-      });
-
-      document.getElementById("cancelDcEntryBtn").addEventListener("click", () => {
-        playSoftClick();
-        closeEntryPages();
-        scrollSmoothTop();
-      });
-
-      function refreshDcLabels() {
-        const isTalab = dcMode === "طلب";
-        document.getElementById("dcModeTalab").classList.toggle("active", isTalab);
-        document.getElementById("dcModeBedehi").classList.toggle("active", !isTalab);
-        document.getElementById("dcAmtLbl").textContent = isTalab ? "مبلغ طلب تو چقدر است؟ *" : "مبلغ بدهی تو چقدر است؟ *";
-        document.getElementById("dcCpLbl").textContent = isTalab ? "از چه کسی طلب داری؟ *" : "به چه کسی بدهکار هستی؟ *";
-        document.getElementById("dcPurposeLbl").textContent = isTalab ? "بابت چه چیزی طلب داری؟ (اختیاری)" : "بابت چه چیزی بدهکار هستی؟ (اختیاری)";
-        document.getElementById("dcDtLbl").textContent = isTalab ? "در چه تاریخی بوده؟" : "تاریخ ثبت بدهی";
-      }
-
-      document.getElementById("dcModeTalab").addEventListener("click", () => {
-        playSoftClick();
-        dcMode = "طلب";
-        refreshDcLabels();
-      });
-
-      document.getElementById("dcModeBedehi").addEventListener("click", () => {
-        playSoftClick();
-        dcMode = "بدهی";
-        refreshDcLabels();
-      });
-
-      refreshDcLabels();
-
-      /* باز و بسته کردن صفحه مستقل ثبت خرج / درآمد */
-      document.getElementById("openIeEntryBtn").addEventListener("click", () => {
-        playSoftClick();
-        document.getElementById("ieOverviewCard").style.display = "none";
-        document.getElementById("ieEntryPage").classList.add("open");
-        scrollSmoothTop();
-      });
-
-      document.getElementById("cancelIeEntryBtn").addEventListener("click", () => {
-        playSoftClick();
-        closeEntryPages();
-        scrollSmoothTop();
-      });
-
-      function refreshIeLabels() {
-        const isKharj = ieMode === "خرج";
-        document.getElementById("ieModeKharj").classList.toggle("active", isKharj);
-        document.getElementById("ieModeDaramad").classList.toggle("active", !isKharj);
-        document.getElementById("ieAmtLbl").textContent = isKharj ? "چه مبلغی خرج کردی؟ *" : "چه مبلغی درآمد داشتی؟ *";
-        document.getElementById("iePurposeLbl").textContent = isKharj ? "بابت چه چیزی خرج کردی؟ (اختیاری)" : "بابت چه چیزی درآمد داشتی؟ (اختیاری)";
-      }
-
-      document.getElementById("ieModeKharj").addEventListener("click", () => {
-        playSoftClick();
-        ieMode = "خرج";
-        refreshIeLabels();
-      });
-
-      document.getElementById("ieModeDaramad").addEventListener("click", () => {
-        playSoftClick();
-        ieMode = "درآمد";
-        refreshIeLabels();
-      });
-
-      refreshIeLabels();
-
-      /* دکمه‌های باز کردن تراکنش‌های مخصوص هر بخش */
-      document.getElementById("openDcTxTableBtn").addEventListener("click", () => {
-        playSoftClick();
-        showView("dcTxTable", true);
-      });
-
-      document.getElementById("openIeTxTableBtn").addEventListener("click", () => {
-        playSoftClick();
-        showView("ieTxTable", true);
-      });
-
-      /* جدول‌های واقعی و شماره‌دار کاملاً مجزا */
-      function renderLedgerTableHtml(rows, isDcTable) {
-        if (!rows.length) {
-          return `<div style="text-align:center; color:#64748b; padding:14px; font-weight:800;">تراکنشی در این بخش ثبت نشده است.</div>`;
+          `;
+          homeList.innerHTML = emptyCard;
+          dcList.innerHTML = emptyCard;
+          mainCalcContainer.innerHTML = `<div class="calc-box">هنوز تراکنشی ثبت نشده است.</div>`;
+          return;
         }
 
-        const sorted = rows
-          .map((r) => ({ ...r, _dt: dateTimeParts(r) }))
-          .sort((a, b) => b._dt.ts - a._dt.ts);
+        const metricsList = currencies.map(computeCurrencyMetrics);
 
-        return `
-          <div class="table-scroll-wrap">
-            <table class="real-ledger-table">
-              <thead>
-                <tr>
-                  <th style="text-align:center;">#</th>
-                  <th>نوع</th>
-                  ${isDcTable ? "<th>طرف حساب</th>" : ""}
-                  <th>بابت / شرح</th>
-                  <th>مبلغ</th>
-                  ${isDcTable ? "<th>مانده</th>" : ""}
-                  <th>تاریخ و ساعت</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${sorted.map((r, idx) => {
-                  const kind = r.tx_type || (isDcTable ? "طلب" : "خرج");
-                  const isNeg = kind === "بدهی" || kind === "خرج";
-                  const sign = isNeg ? "-" : "+";
-                  const amtColor = isNeg ? "#be123c" : "#047857";
-                  const titleText = r.purpose_title || r.description || "-";
-                  const rem = remainingOf(r);
-
-                  return `
-                    <tr data-tx-id="${esc(r.id)}">
-                      <td class="row-num-cell">${idx + 1}</td>
-                      <td><span class="kind-badge kind-${esc(kind)}">${esc(kind)}</span></td>
-                      ${isDcTable ? `<td>${esc(r.counterparty_name || "-")}</td>` : ""}
-                      <td>${esc(titleText)}</td>
-                      <td dir="ltr" style="color:${amtColor}; font-weight:900; white-space:nowrap;">
-                        ${sign}${fmt(r.amount)} ${esc(r.currency || "")}
-                      </td>
-                      ${isDcTable ? `<td dir="ltr" style="font-weight:900; white-space:nowrap;">${fmt(rem)}</td>` : ""}
-                      <td dir="ltr" style="color:#475569; white-space:nowrap;">${esc(r._dt.fullStamp)}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
+        homeList.innerHTML = metricsList.map((m) => `
+          <div class="big-green-card">
+            <div class="big-green-curr">حساب اصلی (${escapeHtml(m.curr)})</div>
+            <div class="big-green-val">${fmtNumber(m.mainAccountTotal)}</div>
+            <div class="big-green-sub">
+              <span>واقعی: ${fmtNumber(m.realBalance)}</span>
+              <span>احتمالی: ${fmtNumber(m.probableBalance)}</span>
+            </div>
           </div>
-        `;
+        `).join("");
+
+        dcList.innerHTML = metricsList.map((m) => `
+          <div class="big-green-card">
+            <div class="big-green-curr">مانده احتمالی (${escapeHtml(m.curr)})</div>
+            <div class="big-green-val">${fmtNumber(m.probableBalance)}</div>
+            <div class="big-green-sub">
+              <span>طلب: ${fmtNumber(m.totalTalab)}</span>
+              <span>بدهی: ${fmtNumber(m.totalBedehi)}</span>
+            </div>
+          </div>
+        `).join("");
+
+        mainCalcContainer.innerHTML = metricsList.map((m) => `
+          <div class="calc-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:900; color:#064e3b;">
+              <span>ارز ${escapeHtml(m.curr)}</span>
+              <span class="badge-kind badge-طلب">${escapeHtml(m.curr)}</span>
+            </div>
+            <div class="calc-row">
+              <span>مانده واقعی (درآمد - خرج/مصرف)</span>
+              <strong style="color:${m.realBalance >= 0 ? "#047857" : "#b91c1c"};">${fmtNumber(m.realBalance)}</strong>
+            </div>
+            <div class="calc-row">
+              <span>مانده احتمالی (طلب - بدهی)</span>
+              <strong style="color:${m.probableBalance >= 0 ? "#047857" : "#b91c1c"};">${fmtNumber(m.probableBalance)}</strong>
+            </div>
+            <div class="calc-total-main">
+              <span>حساب اصلی (واقعی + احتمالی)</span>
+              <strong>${fmtNumber(m.mainAccountTotal)}</strong>
+            </div>
+          </div>
+        `).join("");
       }
 
-      function renderSeparateTables() {
-        const cpNames = [...new Set(allRows.map((r) => (r.counterparty_name || "").trim()).filter(Boolean))];
-        document.getElementById("cpSuggestList").innerHTML = cpNames.map((n) => `<option value="${esc(n)}"></option>`).join("");
+      /* جدول تراکنش‌ها: تفکیک روز به روز با ساعت و دقیقه و کلیک روی هر تراکنش */
+      function renderDailyTransactions() {
+        const container = document.getElementById("dailyGroupedTxContainer");
+        const cpSuggest = document.getElementById("cpSuggestList");
 
-        const dcOnly = allRows.filter((r) => isDebtCreditRow(r));
-        const ieOnly = allRows.filter((r) => isIncomeExpenseRow(r));
+        const names = [...new Set(
+          allTransactions
+            .map((r) => (r.counterparty_name || "").trim())
+            .filter(Boolean)
+        )];
+        cpSuggest.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
 
-        document.getElementById("dcRealTableMount").innerHTML = renderLedgerTableHtml(dcOnly, true);
-        document.getElementById("ieRealTableMount").innerHTML = renderLedgerTableHtml(ieOnly, false);
+        if (allTransactions.length === 0) {
+          container.innerHTML = `<div style="text-align:center; color:#64748b; padding:14px;">تراکنشی ثبت نشده است.</div>`;
+          return;
+        }
 
-        document.querySelectorAll("tr[data-tx-id]").forEach((tr) => {
-          tr.addEventListener("click", () => {
-            playSoftClick();
-            const txId = tr.getAttribute("data-tx-id");
-            if (txId) openTxDetail(txId);
+        const enriched = allTransactions.map((r) => ({
+          ...r,
+          _dt: parseDateTimeParts(r)
+        })).sort((a, b) => b._dt.sortTs - a._dt.sortTs);
+
+        const groupsMap = new Map();
+        for (const item of enriched) {
+          const day = item._dt.dateKey;
+          if (!groupsMap.has(day)) groupsMap.set(day, []);
+          groupsMap.get(day).push(item);
+        }
+
+        container.innerHTML = Array.from(groupsMap.entries()).map(([day, items]) => `
+          <div class="day-group">
+            <div class="day-group-header">
+              <span dir="ltr">${escapeHtml(day)}</span>
+              <span>${items.length} تراکنش</span>
+            </div>
+            ${items.map((row) => {
+              const kind = row.tx_type || "طلب";
+              const kindCls = kind === "طلب" ? "badge-طلب" : (kind === "بدهی" ? "badge-بدهی" : (kind === "درآمد" ? "badge-درآمد" : "badge-خرج"));
+              const isMinus = kind === "بدهی" || kind === "خرج";
+              const amtColor = isMinus ? "#b91c1c" : "#047857";
+              const sign = isMinus ? "-" : "+";
+              const rem = remainingOf(row);
+
+              return `
+                <div class="tx-row-item" data-open-tx="${escapeHtml(row.id)}">
+                  <div class="tx-row-main">
+                    <div class="tx-row-top">
+                      <span class="badge-kind ${kindCls}">${escapeHtml(kind)}</span>
+                      <span>${escapeHtml(row.counterparty_name || row.purpose_title || "بدون عنوان")}</span>
+                      ${row.purpose_title && row.counterparty_name ? `<span style="font-size:0.74rem; color:#475569;">(${escapeHtml(row.purpose_title)})</span>` : ""}
+                    </div>
+                    <div class="tx-row-meta">
+                      <span dir="ltr">${escapeHtml(row._dt.dateKey)} — ${escapeHtml(row._dt.timeStr)}</span>
+                      ${(row.module_type || "debt_credit") === "debt_credit" ? `<span>باقی‌مانده: ${fmtNumber(rem)}</span>` : ""}
+                      ${row.description ? `<span>${escapeHtml(row.description)}</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="tx-row-amt" style="color:${amtColor};">
+                    ${sign}${fmtNumber(row.amount)} <span style="font-size:0.72rem;">${escapeHtml(row.currency || "IQD")}</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `).join("");
+
+        container.querySelectorAll("[data-open-tx]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-open-tx");
+            if (id) openTransactionDetail(id);
           });
         });
       }
 
-      /* جزئیات تراکنش */
-      function openTxDetail(id) {
-        const row = allRows.find((r) => String(r.id) === String(id));
+      /* صفحه اختصاصی هر تراکنش: حذف، ویرایش، تسویه کلی، تسویه جزئی */
+      function openTransactionDetail(txId) {
+        const row = allTransactions.find((r) => String(r.id) === String(txId));
         if (!row) return;
+        selectedTxId = row.id;
 
-        const dt = dateTimeParts(row);
+        const dt = parseDateTimeParts(row);
         const rem = remainingOf(row);
-        const isDc = isDebtCreditRow(row);
-        const canSettle = isDc && rem > 0 && (row.tx_type === "طلب" || row.tx_type === "بدهی");
+        const isDebtCredit = (row.module_type || "debt_credit") === "debt_credit";
+        const canSettle = isDebtCredit && rem > 0 && (row.tx_type === "طلب" || row.tx_type === "بدهی");
 
         document.getElementById("txDetailCard").innerHTML = `
-          <div class="detail-row"><span>نوع</span><strong>${esc(row.tx_type || "-")}</strong></div>
-          <div class="detail-row"><span>مبلغ</span><strong dir="ltr">${fmt(row.amount)} ${esc(row.currency || "")}</strong></div>
-          ${isDc ? `<div class="detail-row"><span>باقی‌مانده</span><strong dir="ltr" style="color:#047857;">${fmt(rem)} ${esc(row.currency || "")}</strong></div>` : ""}
-          ${row.counterparty_name ? `<div class="detail-row"><span>طرف حساب</span><strong>${esc(row.counterparty_name)}</strong></div>` : ""}
-          ${row.counterparty_phone ? `<div class="detail-row"><span>شماره واتس‌اپ</span><strong dir="ltr">${esc(row.counterparty_phone)}</strong></div>` : ""}
-          <div class="detail-row"><span>بابت آن</span><strong>${esc(row.purpose_title || "-")}</strong></div>
-          <div class="detail-row"><span>تاریخ و ساعت</span><strong dir="ltr">${esc(dt.fullStamp)}</strong></div>
-          <div class="detail-row"><span>شرح</span><strong>${esc(row.description || "-")}</strong></div>
+          <div class="detail-line"><span>نوع</span><strong>${escapeHtml(row.tx_type || "-")}</strong></div>
+          <div class="detail-line"><span>مبلغ کل</span><strong dir="ltr">${fmtNumber(row.amount)} ${escapeHtml(row.currency || "IQD")}</strong></div>
+          ${isDebtCredit ? `<div class="detail-line"><span>باقی‌مانده</span><strong dir="ltr" style="color:#047857;">${fmtNumber(rem)} ${escapeHtml(row.currency || "IQD")}</strong></div>` : ""}
+          ${row.counterparty_name ? `<div class="detail-line"><span>طرف حساب</span><strong>${escapeHtml(row.counterparty_name)}</strong></div>` : ""}
+          ${row.counterparty_phone ? `<div class="detail-line"><span>واتس‌اپ</span><strong dir="ltr">${escapeHtml(row.counterparty_phone)}</strong></div>` : ""}
+          <div class="detail-line"><span>بابت آن</span><strong>${escapeHtml(row.purpose_title || "-")}</strong></div>
+          <div class="detail-line"><span>تاریخ و ساعت</span><strong dir="ltr">${escapeHtml(dt.dateKey)} ${escapeHtml(dt.timeStr)}</strong></div>
+          <div class="detail-line"><span>وضعیت</span><strong>${escapeHtml(row.status || "-")}</strong></div>
+          <div class="detail-line"><span>شرح</span><strong>${escapeHtml(row.description || "-")}</strong></div>
         `;
 
-        document.getElementById("txDetailActions").innerHTML = `
-          ${canSettle ? `<button type="button" class="btn btn-amber" id="btnPartialSettle">تسویه جزئی</button>` : ""}
-          ${canSettle ? `<button type="button" class="btn btn-emerald" id="btnFullSettle">تسویه کلی</button>` : ""}
-          <button type="button" class="btn btn-indigo" id="btnEditTx">ویرایش</button>
-          <button type="button" class="btn btn-rose" id="btnDeleteTx">حذف</button>
+        const actionsEl = document.getElementById("txDetailActions");
+        actionsEl.innerHTML = `
+          ${canSettle ? `<button type="button" class="btn btn-amber" id="detailPartialBtn">تسویه جزئی</button>` : ""}
+          ${canSettle ? `<button type="button" class="btn btn-primary" id="detailFullBtn">تسویه کلی</button>` : ""}
+          <button type="button" class="btn btn-blue" id="detailEditBtn">ویرایش</button>
+          <button type="button" class="btn btn-danger" id="detailDelBtn">حذف</button>
         `;
 
         if (canSettle) {
-          document.getElementById("btnPartialSettle").addEventListener("click", () => {
-            playSoftClick();
-            openPartialSettleModal(row);
-          });
-          document.getElementById("btnFullSettle").addEventListener("click", () => {
-            playSoftClick();
-            doFullSettle(row);
-          });
+          document.getElementById("detailPartialBtn").addEventListener("click", () => openPartialSettlementModal(row));
+          document.getElementById("detailFullBtn").addEventListener("click", () => applyFullSettlement(row));
         }
-        document.getElementById("btnEditTx").addEventListener("click", () => {
-          playSoftClick();
-          openEditTxModal(row);
-        });
-        document.getElementById("btnDeleteTx").addEventListener("click", () => {
-          playSoftClick();
-          doDeleteTx(row);
-        });
 
-        showView("txDetail", true);
+        document.getElementById("detailEditBtn").addEventListener("click", () => openEditTransactionModal(row));
+        document.getElementById("detailDelBtn").addEventListener("click", () => deleteTransactionById(row.id));
+
+        showLayer("txDetail", true);
       }
 
-      function openPartialSettleModal(row) {
+      /* تسویه جزئی: کادر مقدار مبلغ و شرح */
+      function openPartialSettlementModal(row) {
         const rem = remainingOf(row);
-        modalCard.innerHTML = `
-          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">تسویه جزئی (${esc(row.counterparty_name || "")})</h3>
+        modalBox.innerHTML = `
+          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">تسویه جزئی (${escapeHtml(row.counterparty_name || row.tx_type || "")})</h3>
           <div style="font-size:0.78rem; color:#475569; margin-bottom:10px;">
-            باقی‌مانده: <strong style="color:#047857;">${fmt(rem)} ${esc(row.currency || "")}</strong>
+            باقی‌مانده فعلی: <strong style="color:#047857;">${fmtNumber(rem)} ${escapeHtml(row.currency || "IQD")}</strong>
           </div>
-          <form id="partForm">
+          <form id="partialForm">
             <div class="field" style="margin-bottom:10px;">
-              <label for="partAmt">مبلغ تسویه *</label>
-              <input type="number" step="any" min="0.01" max="${rem}" id="partAmt" dir="ltr" required />
+              <label for="partialAmtInput">مبلغ تسویه *</label>
+              <input type="number" step="any" min="0.01" max="${rem}" id="partialAmtInput" dir="ltr" required />
             </div>
             <div class="field" style="margin-bottom:12px;">
-              <label for="partDesc">شرح *</label>
-              <textarea id="partDesc" class="resizable" required placeholder="شرح تسویه جزئی..."></textarea>
+              <label for="partialDescInput">شرح *</label>
+              <textarea id="partialDescInput" class="resizable" required placeholder="شرح تسویه جزئی..."></textarea>
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
-              <button type="button" class="btn btn-soft" id="partCancel">انصراف</button>
-              <button type="submit" class="btn btn-emerald">ثبت تسویه جزئی</button>
+              <button type="button" class="btn btn-soft" id="cancelModalBtn">انصراف</button>
+              <button type="submit" class="btn btn-primary">ثبت تسویه جزئی</button>
             </div>
           </form>
         `;
-        modalBg.classList.add("open");
+        modalBackdrop.classList.add("open");
 
-        document.getElementById("partCancel").addEventListener("click", () => modalBg.classList.remove("open"));
-        document.getElementById("partForm").addEventListener("submit", async (e) => {
+        document.getElementById("cancelModalBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+        document.getElementById("partialForm").addEventListener("submit", async (e) => {
           e.preventDefault();
-          const amt = parseFloat(document.getElementById("partAmt").value);
-          const desc = document.getElementById("partDesc").value.trim();
-          if (!Number.isFinite(amt) || amt <= 0 || amt > rem) return;
+          const partAmt = parseFloat(document.getElementById("partialAmtInput").value);
+          const partDesc = document.getElementById("partialDescInput").value.trim();
+
+          if (!Number.isFinite(partAmt) || partAmt <= 0 || partAmt > rem) {
+            alert("مبلغ باید بزرگ‌تر از صفر و حداکثر برابر باقی‌مانده باشد.");
+            return;
+          }
 
           try {
-            const db = await getDb();
-            const nextSettled = Number(row.settled_amount || 0) + amt;
-            const nextStatus = nextSettled >= Number(row.amount || 0) ? "تسویه_شده" : "نیمه تسویه";
+            const db = await initDb();
+            const newSettled = Number(row.settled_amount || 0) + partAmt;
+            const nextStatus = newSettled >= Number(row.amount || 0) ? "تسویه_شده" : "نیمه تسویه";
 
-            const { error: uErr } = await db
+            const { error: upErr } = await db
               .from(TX_TABLE)
-              .update({ settled_amount: nextSettled, status: nextStatus })
+              .update({ settled_amount: newSettled, status: nextStatus })
               .eq("id", row.id)
               .eq("account_id", accountId);
-            if (uErr) throw uErr;
+            if (upErr) throw upErr;
 
-            const flow = row.tx_type === "طلب" ? "درآمد" : "خرج";
-            const title = `تسویه جزئی با ${row.counterparty_name || ""}`;
+            const flowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
+            const autoTitle = row.tx_type === "طلب"
+              ? `تسویه جزئی با ${row.counterparty_name || ""}`
+              : `تسویه جزئی با ${row.counterparty_name || ""}`;
 
-            const { error: iErr } = await db.from(TX_TABLE).insert([{
+            const { error: insErr } = await db.from(TX_TABLE).insert([{
               account_id: accountId,
               module_type: "income_expense",
-              tx_type: flow,
+              tx_type: flowType,
               flow_kind: "settled_from_probable",
               counterparty_name: row.counterparty_name || null,
               counterparty_phone: row.counterparty_phone || null,
-              purpose_title: title,
-              amount: amt,
-              currency: row.currency || null,
+              purpose_title: autoTitle,
+              amount: partAmt,
+              currency: row.currency || "IQD",
               tx_date: new Date().toISOString().slice(0, 10),
-              description: desc || title,
+              description: partDesc || autoTitle,
               status: "تسویه_شده",
-              settled_amount: amt,
+              settled_amount: partAmt,
               parent_tx_id: row.id
             }]);
-            if (iErr) throw iErr;
+            if (insErr) throw insErr;
 
-            modalBg.classList.remove("open");
-            await loadTransactions();
-            openTxDetail(row.id);
+            modalBackdrop.classList.remove("open");
+            await reloadAllData();
+            openTransactionDetail(row.id);
           } catch (err) {
             alert("خطا در تسویه جزئی: " + (err.message || err));
           }
         });
       }
 
-      async function doFullSettle(row) {
+      /* تسویه کل: ایجاد مستقیم تراکنش کل باقی‌مانده */
+      async function applyFullSettlement(row) {
         const rem = remainingOf(row);
         if (rem <= 0) return;
 
         try {
-          const db = await getDb();
-          const { error: uErr } = await db
+          const db = await initDb();
+          const { error: upErr } = await db
             .from(TX_TABLE)
             .update({ settled_amount: Number(row.amount || 0), status: "تسویه_شده" })
             .eq("id", row.id)
             .eq("account_id", accountId);
-          if (uErr) throw uErr;
+          if (upErr) throw upErr;
 
-          const flow = row.tx_type === "طلب" ? "درآمد" : "خرج";
-          const title = `تسویه حساب با ${row.counterparty_name || ""}`;
+          const flowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
+          const autoTitle = row.tx_type === "طلب"
+            ? `تسویه حساب با ${row.counterparty_name || ""}`
+            : `تسویه حساب با ${row.counterparty_name || ""}`;
 
-          const { error: iErr } = await db.from(TX_TABLE).insert([{
+          const { error: insErr } = await db.from(TX_TABLE).insert([{
             account_id: accountId,
             module_type: "income_expense",
-            tx_type: flow,
+            tx_type: flowType,
             flow_kind: "settled_from_probable",
             counterparty_name: row.counterparty_name || null,
             counterparty_phone: row.counterparty_phone || null,
-            purpose_title: title,
+            purpose_title: autoTitle,
             amount: rem,
-            currency: row.currency || null,
+            currency: row.currency || "IQD",
             tx_date: new Date().toISOString().slice(0, 10),
-            description: title,
+            description: autoTitle,
             status: "تسویه_شده",
             settled_amount: rem,
             parent_tx_id: row.id
           }]);
-          if (iErr) throw iErr;
+          if (insErr) throw insErr;
 
-          await loadTransactions();
-          openTxDetail(row.id);
+          await reloadAllData();
+          openTransactionDetail(row.id);
         } catch (err) {
-          alert("خطا در تسویه کلی: " + (err.message || err));
+          alert("خطا در تسویه کل: " + (err.message || err));
         }
       }
 
-      function openEditTxModal(row) {
-        const isDc = isDebtCreditRow(row);
-        modalCard.innerHTML = `
+      /* ویرایش تراکنش */
+      function openEditTransactionModal(row) {
+        const isDebtCredit = (row.module_type || "debt_credit") === "debt_credit";
+        modalBox.innerHTML = `
           <h3 style="margin:0 0 10px 0; font-size:0.95rem; color:#064e3b;">ویرایش تراکنش</h3>
-          <form id="editTxForm">
-            ${isDc ? `
+          <form id="editForm">
+            ${isDebtCredit ? `
               <div class="field" style="margin-bottom:8px;">
                 <label>طرف حساب *</label>
-                <input type="text" id="edCp" value="${esc(row.counterparty_name || "")}" required />
+                <input type="text" id="edCp" value="${escapeHtml(row.counterparty_name || "")}" required />
               </div>
               <div class="field" style="margin-bottom:8px;">
                 <label>شماره واتس‌اپ *</label>
-                <input type="text" id="edWa" dir="ltr" value="${esc(row.counterparty_phone || "")}" required />
+                <input type="text" id="edWa" dir="ltr" value="${escapeHtml(row.counterparty_phone || "")}" required />
               </div>
             ` : ""}
             <div class="field" style="margin-bottom:8px;">
               <label>مبلغ *</label>
-              <input type="number" step="any" min="0.01" id="edAmt" dir="ltr" value="${esc(row.amount)}" required />
+              <input type="number" step="any" min="0.01" id="edAmt" dir="ltr" value="${escapeHtml(row.amount)}" required />
             </div>
             <div class="field" style="margin-bottom:8px;">
               <label>بابت آن (اختیاری)</label>
-              <input type="text" id="edPurpose" value="${esc(row.purpose_title || "")}" />
+              <input type="text" id="edPurpose" value="${escapeHtml(row.purpose_title || "")}" />
             </div>
             <div class="field" style="margin-bottom:12px;">
               <label>شرح</label>
-              <textarea id="edDesc" class="resizable">${esc(row.description || "")}</textarea>
+              <textarea id="edDesc" class="resizable">${escapeHtml(row.description || "")}</textarea>
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
-              <button type="button" class="btn btn-soft" id="edCancel">انصراف</button>
-              <button type="submit" class="btn btn-emerald">ذخیره</button>
+              <button type="button" class="btn btn-soft" id="cancelEditBtn">انصراف</button>
+              <button type="submit" class="btn btn-primary">ذخیره</button>
             </div>
           </form>
         `;
-        modalBg.classList.add("open");
+        modalBackdrop.classList.add("open");
 
-        document.getElementById("edCancel").addEventListener("click", () => modalBg.classList.remove("open"));
-        document.getElementById("editTxForm").addEventListener("submit", async (e) => {
+        document.getElementById("cancelEditBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+        document.getElementById("editForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const amt = parseFloat(document.getElementById("edAmt").value);
           const purpose = document.getElementById("edPurpose").value.trim();
           const desc = document.getElementById("edDesc").value.trim();
-          const cp = isDc ? document.getElementById("edCp").value.trim() : row.counterparty_name;
-          const wa = isDc ? document.getElementById("edWa").value.trim() : row.counterparty_phone;
+          const cp = isDebtCredit ? document.getElementById("edCp").value.trim() : row.counterparty_name;
+          const wa = isDebtCredit ? document.getElementById("edWa").value.trim() : row.counterparty_phone;
 
           if (!Number.isFinite(amt) || amt <= 0) return;
-          if (isDc && (!cp || !wa)) return;
+          if (isDebtCredit && (!cp || !wa)) return;
 
           try {
-            const db = await getDb();
+            const db = await initDb();
             const { error } = await db
               .from(TX_TABLE)
               .update({
@@ -1833,32 +1504,30 @@
               .eq("account_id", accountId);
             if (error) throw error;
 
-            modalBg.classList.remove("open");
-            await loadTransactions();
-            openTxDetail(row.id);
+            modalBackdrop.classList.remove("open");
+            await reloadAllData();
+            openTransactionDetail(row.id);
           } catch (err) {
             alert("خطا در ویرایش: " + (err.message || err));
           }
         });
       }
 
-      async function doDeleteTx(row) {
-        const targetTableView = isDebtCreditRow(row) ? "dcTxTable" : "ieTxTable";
+      async function deleteTransactionById(id) {
         try {
-          const db = await getDb();
-          const { error } = await db.from(TX_TABLE).delete().eq("id", row.id).eq("account_id", accountId);
+          const db = await initDb();
+          const { error } = await db.from(TX_TABLE).delete().eq("id", id).eq("account_id", accountId);
           if (error) throw error;
-          await loadTransactions();
-          if (navHistory.length > 1) navHistory.pop();
-          showView(targetTableView, false);
+          await reloadAllData();
+          showLayer("txTable", false);
         } catch (err) {
           alert("خطا در حذف: " + (err.message || err));
         }
       }
 
-      /* طرف حساب‌ها */
+      /* طرف حساب‌ها با دکمه ارسال پیام در واتس‌اپ */
       function renderCounterparties() {
-        const dcRows = allRows.filter((r) => isDebtCreditRow(r) && (r.counterparty_name || "").trim());
+        const dcRows = allTransactions.filter((r) => (r.module_type || "debt_credit") === "debt_credit" && (r.counterparty_name || "").trim());
         const map = new Map();
 
         for (const r of dcRows) {
@@ -1866,197 +1535,186 @@
           if (!map.has(name)) {
             map.set(name, { name, phone: r.counterparty_phone || "", byCurr: {} });
           }
-          const item = map.get(name);
-          if (!item.phone && r.counterparty_phone) item.phone = r.counterparty_phone;
-          const c = r.currency || "IQD";
-          if (!item.byCurr[c]) item.byCurr[c] = { talab: 0, bedehi: 0 };
+          const entry = map.get(name);
+          if (!entry.phone && r.counterparty_phone) entry.phone = r.counterparty_phone;
+          const curr = r.currency || "IQD";
+          if (!entry.byCurr[curr]) entry.byCurr[curr] = { talab: 0, bedehi: 0 };
           const rem = remainingOf(r);
-          if (r.tx_type === "طلب") item.byCurr[c].talab += rem;
-          if (r.tx_type === "بدهی") item.byCurr[c].bedehi += rem;
+          if (r.tx_type === "طلب") entry.byCurr[curr].talab += rem;
+          if (r.tx_type === "بدهی") entry.byCurr[curr].bedehi += rem;
         }
 
-        const mount = document.getElementById("cpListMount");
-        const arr = Array.from(map.values());
-
-        if (!arr.length) {
-          mount.innerHTML = `<div style="text-align:center; color:#64748b; padding:12px;">طرف حسابی ثبت نشده است.</div>`;
+        const container = document.getElementById("cpCardsContainer");
+        if (map.size === 0) {
+          container.innerHTML = `<div class="cp-card">طرف حسابی ثبت نشده است.</div>`;
           return;
         }
 
-        mount.innerHTML = arr.map((cp, idx) => {
-          const parts = Object.entries(cp.byCurr).map(([c, v]) => `${c}: ${fmt(v.talab - v.bedehi)}`);
+        container.innerHTML = Array.from(map.values()).map((cp) => {
+          const lines = Object.entries(cp.byCurr).map(([c, v]) => {
+            const net = v.talab - v.bedehi;
+            return `${c}: ${fmtNumber(net)} (طلب ${fmtNumber(v.talab)} / بدهی ${fmtNumber(v.bedehi)})`;
+          });
           const digits = String(cp.phone || "").replace(/\D+/g, "");
-          const msg = encodeURIComponent(`سلام ${cp.name}، وضعیت حساب: ${parts.join(" | ") || "0"}`);
-          const waHref = digits ? `https://wa.me/${digits}?text=${msg}` : `https://wa.me/?text=${msg}`;
+          const msg = encodeURIComponent(`سلام ${cp.name}، وضعیت حساب: ${lines.join(" | ") || "0"}`);
+          const waLink = digits ? `https://wa.me/${digits}?text=${msg}` : `https://wa.me/?text=${msg}`;
 
           return `
-            <div class="cp-row">
-              <div class="cp-left">
-                <span class="cp-index">${idx + 1}</span>
-                <div class="cp-info">
-                  <span class="cp-title">${esc(cp.name)}</span>
-                  <span class="cp-sub">${esc(parts.join(" • ") || "مانده: 0")}</span>
-                </div>
+            <div class="cp-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:0.9rem; color:#064e3b;">${escapeHtml(cp.name)}</strong>
+                <span style="font-size:0.74rem; color:#475569;" dir="ltr">${escapeHtml(cp.phone || "")}</span>
               </div>
-              <a class="btn btn-wa" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">
-                <span>واتس‌اپ</span>
-              </a>
+              <div style="font-size:0.76rem; font-weight:800; color:#047857;">
+                ${lines.length ? lines.map((l) => `<div>${escapeHtml(l)}</div>`).join("") : "مانده: 0"}
+              </div>
+              <div>
+                <a class="btn btn-wa" href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer">
+                  ارسال پیام در واتس‌اپ
+                </a>
+              </div>
             </div>
           `;
         }).join("");
       }
 
-      /* ثبت طلب / بدهی و بستن خودکار صفحه ثبت */
+      /* ثبت فرم طلب و بدهی */
       document.getElementById("dcForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const msg = document.getElementById("dcMsg");
-        const btn = document.getElementById("dcSaveBtn");
-
+        const fb = document.getElementById("dcFeedback");
+        const btn = document.getElementById("dcSubmitBtn");
         if (!accountId) {
-          msg.style.color = "#be123c";
-          msg.textContent = "شناسه اکانت یافت نشد.";
-          return;
-        }
-        if (!chosenDcFormCurrency) {
-          msg.style.color = "#be123c";
-          msg.textContent = "لطفاً یک دکمه ارز انتخاب کنید.";
+          fb.style.color = "#b91c1c";
+          fb.textContent = "شناسه اکانت یافت نشد.";
           return;
         }
 
-        const amt = parseFloat(document.getElementById("dcAmt").value);
-        const cp = document.getElementById("dcCp").value.trim();
-        const wa = document.getElementById("dcWa").value.trim();
+        const txType = document.getElementById("dcType").value;
+        const currency = document.getElementById("dcCurrency").value;
+        const cp = document.getElementById("dcCounterparty").value.trim();
+        const wa = document.getElementById("dcWhatsapp").value.trim();
+        const amount = parseFloat(document.getElementById("dcAmount").value);
         const purpose = document.getElementById("dcPurpose").value.trim();
-        const dtVal = document.getElementById("dcDt").value;
+        const dtRaw = document.getElementById("dcDateTime").value;
         const desc = document.getElementById("dcDesc").value.trim();
 
-        if (!cp || !wa || !Number.isFinite(amt) || amt <= 0) {
-          msg.style.color = "#be123c";
-          msg.textContent = "طرف حساب، شماره واتس‌اپ و مبلغ الزامی هستند.";
+        if (!cp || !wa || !Number.isFinite(amount) || amount <= 0) {
+          fb.style.color = "#b91c1c";
+          fb.textContent = "طرف حساب، شماره واتس‌اپ و مبلغ الزامی هستند.";
           return;
         }
 
-        const dtObj = dtVal ? new Date(dtVal) : new Date();
-        const txDate = !Number.isNaN(dtObj.getTime()) ? dtObj.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
-        const createdIso = !Number.isNaN(dtObj.getTime()) ? dtObj.toISOString() : new Date().toISOString();
+        const dateObj = dtRaw ? new Date(dtRaw) : new Date();
+        const txDate = !Number.isNaN(dateObj.getTime()) ? dateObj.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+        const createdAtIso = !Number.isNaN(dateObj.getTime()) ? dateObj.toISOString() : new Date().toISOString();
 
         try {
-          playSoftClick();
           btn.disabled = true;
           btn.classList.add("is-loading");
-          msg.style.color = "#047857";
-          msg.textContent = "در حال ثبت...";
+          fb.style.color = "#047857";
+          fb.textContent = "در حال ثبت...";
 
-          const db = await getDb();
+          const db = await initDb();
           const { error } = await db.from(TX_TABLE).insert([{
             account_id: accountId,
             module_type: "debt_credit",
-            tx_type: dcMode,
-            flow_kind: dcMode === "طلب" ? "probable_income" : "probable_expense",
+            tx_type: txType,
+            flow_kind: txType === "طلب" ? "probable_income" : "probable_expense",
             counterparty_name: cp,
             counterparty_phone: wa,
             purpose_title: purpose || null,
-            amount: amt,
-            currency: chosenDcFormCurrency,
+            amount: amount,
+            currency: currency,
             tx_date: txDate,
-            created_at: createdIso,
+            created_at: createdAtIso,
             status: "باز",
             settled_amount: 0,
             description: desc || null
           }]);
           if (error) throw error;
 
-          document.getElementById("dcAmt").value = "";
+          document.getElementById("dcAmount").value = "";
           document.getElementById("dcPurpose").value = "";
           document.getElementById("dcDesc").value = "";
-          msg.textContent = "";
-          closeEntryPages();
-          await loadTransactions();
-          scrollSmoothTop();
+          fb.textContent = "ثبت شد.";
+          await reloadAllData();
         } catch (err) {
-          msg.style.color = "#be123c";
-          msg.textContent = "خطا: " + (err.message || err);
+          fb.style.color = "#b91c1c";
+          fb.textContent = "خطا: " + (err.message || err);
         } finally {
           btn.disabled = false;
           btn.classList.remove("is-loading");
         }
       });
 
-      /* ثبت خرج / درآمد و بستن خودکار صفحه ثبت */
+      /* ثبت فرم خرج و درآمد */
       document.getElementById("ieForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const msg = document.getElementById("ieMsg");
-        const btn = document.getElementById("ieSaveBtn");
-
+        const fb = document.getElementById("ieFeedback");
+        const btn = document.getElementById("ieSubmitBtn");
         if (!accountId) {
-          msg.style.color = "#be123c";
-          msg.textContent = "شناسه اکانت یافت نشد.";
-          return;
-        }
-        if (!chosenIeFormCurrency) {
-          msg.style.color = "#be123c";
-          msg.textContent = "لطفاً یک دکمه ارز انتخاب کنید.";
+          fb.style.color = "#b91c1c";
+          fb.textContent = "شناسه اکانت یافت نشد.";
           return;
         }
 
-        const amt = parseFloat(document.getElementById("ieAmt").value);
+        const flowType = document.getElementById("ieType").value;
+        const currency = document.getElementById("ieCurrency").value;
+        const amount = parseFloat(document.getElementById("ieAmount").value);
+        const dtRaw = document.getElementById("ieDateTime").value;
         const purpose = document.getElementById("iePurpose").value.trim();
-        const dtVal = document.getElementById("ieDt").value;
         const desc = document.getElementById("ieDesc").value.trim();
 
-        if (!Number.isFinite(amt) || amt <= 0) {
-          msg.style.color = "#be123c";
-          msg.textContent = "مبلغ معتبر وارد کنید.";
+        if (!Number.isFinite(amount) || amount <= 0) {
+          fb.style.color = "#b91c1c";
+          fb.textContent = "مبلغ معتبر وارد کنید.";
           return;
         }
 
-        const dtObj = dtVal ? new Date(dtVal) : new Date();
-        const txDate = !Number.isNaN(dtObj.getTime()) ? dtObj.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
-        const createdIso = !Number.isNaN(dtObj.getTime()) ? dtObj.toISOString() : new Date().toISOString();
+        const dateObj = dtRaw ? new Date(dtRaw) : new Date();
+        const txDate = !Number.isNaN(dateObj.getTime()) ? dateObj.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+        const createdAtIso = !Number.isNaN(dateObj.getTime()) ? dateObj.toISOString() : new Date().toISOString();
 
         try {
-          playSoftClick();
           btn.disabled = true;
           btn.classList.add("is-loading");
-          msg.style.color = "#047857";
-          msg.textContent = "در حال ثبت...";
+          fb.style.color = "#047857";
+          fb.textContent = "در حال ثبت...";
 
-          const db = await getDb();
+          const db = await initDb();
           const { error } = await db.from(TX_TABLE).insert([{
             account_id: accountId,
             module_type: "income_expense",
-            tx_type: ieMode,
-            flow_kind: ieMode === "درآمد" ? "actual_income" : "actual_expense",
+            tx_type: flowType,
+            flow_kind: flowType === "درآمد" ? "actual_income" : "actual_expense",
             purpose_title: purpose || null,
-            amount: amt,
-            currency: chosenIeFormCurrency,
+            amount: amount,
+            currency: currency,
             tx_date: txDate,
-            created_at: createdIso,
+            created_at: createdAtIso,
             status: "ثبت_شده",
-            settled_amount: amt,
+            settled_amount: amount,
             description: desc || null
           }]);
           if (error) throw error;
 
-          document.getElementById("ieAmt").value = "";
+          document.getElementById("ieAmount").value = "";
           document.getElementById("iePurpose").value = "";
           document.getElementById("ieDesc").value = "";
-          msg.textContent = "";
-          closeEntryPages();
-          await loadTransactions();
-          scrollSmoothTop();
+          fb.textContent = "ثبت شد.";
+          await reloadAllData();
         } catch (err) {
-          msg.style.color = "#be123c";
-          msg.textContent = "خطا: " + (err.message || err);
+          fb.style.color = "#b91c1c";
+          fb.textContent = "خطا: " + (err.message || err);
         } finally {
           btn.disabled = false;
           btn.classList.remove("is-loading");
         }
       });
 
-      async function loadTransactions() {
+      async function reloadAllData() {
         if (!accountId) return;
-        const db = await getDb();
+        const db = await initDb();
         const { data, error } = await db
           .from(TX_TABLE)
           .select("*")
@@ -2065,17 +1723,19 @@
           .order("created_at", { ascending: false });
         if (error) throw error;
 
-        allRows = Array.isArray(data) ? data : [];
-        renderAll();
+        allTransactions = Array.isArray(data) ? data : [];
+        renderHomeAndBalances();
+        renderDailyTransactions();
+        renderCounterparties();
       }
 
+      /* بروزرسانی با لودینگ واقعی */
       refreshBtn.addEventListener("click", async () => {
         try {
-          playSoftClick();
           refreshBtn.disabled = true;
           refreshBtn.classList.add("is-loading");
-          await fetchOwnerName();
-          await loadTransactions();
+          await loadAccountOwner();
+          await reloadAllData();
         } catch (err) {
           alert("خطا در بروزرسانی: " + (err.message || err));
         } finally {
@@ -2084,20 +1744,20 @@
         }
       });
 
-      modalBg.addEventListener("click", (e) => {
-        if (e.target === modalBg) modalBg.classList.remove("open");
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
       });
 
-      (async function init() {
+      (async function bootstrap() {
         try {
           refreshBtn.disabled = true;
           refreshBtn.classList.add("is-loading");
-          await getDb();
-          await fetchOwnerName();
-          await loadTransactions();
+          await initDb();
+          await loadAccountOwner();
+          await reloadAllData();
         } catch (err) {
-          document.getElementById("homeIeDisplay").innerHTML =
-            `<div style="color:#be123c; font-weight:800;">${esc(err.message || "خطا در راه‌اندازی")}</div>`;
+          document.getElementById("dailyGroupedTxContainer").innerHTML =
+            `<div style="color:#b91c1c; font-weight:800;">${escapeHtml(err.message || "خطا در اتصال")}</div>`;
         } finally {
           refreshBtn.disabled = false;
           refreshBtn.classList.remove("is-loading");
