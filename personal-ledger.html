@@ -1,1 +1,512 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حساب و کتاب شخصی</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: linear-gradient(145deg, #ecfdf5 0%, #f0fdfa 55%, #ffffff 100%);
+      color: #06281e;
+      min-height: 100vh;
+    }
+
+    .pl-container {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pl-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(16, 185, 129, 0.32);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(6, 78, 59, 0.08);
+    }
+
+    .pl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pl-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #064e3b;
+    }
+
+    .pl-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pl-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pl-btn-primary {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
+    }
+
+    .pl-btn-back {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .pl-acc-bar {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #065f46;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .pl-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pl-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .pl-field input,
+    .pl-field select,
+    .pl-field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .pl-field input:focus,
+    .pl-field select:focus,
+    .pl-field textarea:focus {
+      border-color: #059669;
+    }
+
+    .pl-full {
+      grid-column: 1 / -1;
+    }
+
+    .pl-status {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-height: 20px;
+    }
+
+    .pl-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table.pl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    table.pl-table th,
+    table.pl-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 6px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.pl-table th {
+      background: #f0fdf4;
+      color: #064e3b;
+      font-weight: 900;
+    }
+
+    .badge-طلب {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .badge-بدهی {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="pl-container">
+    <!-- هدر و اطلاعات اکانت فعال -->
+    <div class="pl-card">
+      <div class="pl-header">
+        <h1 class="pl-title">حساب و کتاب شخصی</h1>
+        <div class="pl-actions">
+          <button type="button" class="pl-btn pl-btn-back" id="plRefreshBtn">به‌روزرسانی</button>
+          <button type="button" class="pl-btn pl-btn-back" id="plBackBtn">بازگشت</button>
+        </div>
+      </div>
+
+      <div class="pl-acc-bar">
+        <span>حساب متصل: <strong id="plAccountIdText" dir="ltr">---</strong></span>
+        <span id="plDbStateText">وضعیت اتصال: در حال بررسی...</span>
+      </div>
+    </div>
+
+    <!-- فرم اولیه ثبت طلب / بدهی -->
+    <div class="pl-card">
+      <form id="plTxForm">
+        <div class="pl-grid">
+          <div class="pl-field">
+            <label for="plTxType">نوع</label>
+            <select id="plTxType" required>
+              <option value="طلب">طلب</option>
+              <option value="بدهی">بدهی</option>
+            </select>
+          </div>
+
+          <div class="pl-field">
+            <label for="plCurrency">ارز</label>
+            <select id="plCurrency" required>
+              <option value="IQD">IQD</option>
+              <option value="AFN">AFN</option>
+              <option value="USD">USD</option>
+              <option value="IRT">IRT</option>
+            </select>
+          </div>
+
+          <div class="pl-field">
+            <label for="plCounterpartyName">طرف حساب</label>
+            <input type="text" id="plCounterpartyName" list="plCounterpartyList" placeholder="نام طرف حساب" required>
+            <datalist id="plCounterpartyList"></datalist>
+          </div>
+
+          <div class="pl-field">
+            <label for="plCounterpartyPhone">شماره تماس (اختیاری)</label>
+            <input type="text" id="plCounterpartyPhone" dir="ltr" placeholder="شماره تماس">
+          </div>
+
+          <div class="pl-field">
+            <label for="plPurposeTitle">بابت آن</label>
+            <input type="text" id="plPurposeTitle" placeholder="مثلاً خرید یا قرض" required>
+          </div>
+
+          <div class="pl-field">
+            <label for="plAmount">مبلغ</label>
+            <input type="number" step="any" min="0.01" id="plAmount" dir="ltr" placeholder="0" required>
+          </div>
+
+          <div class="pl-field">
+            <label for="plTxDate">تاریخ</label>
+            <input type="date" id="plTxDate" dir="ltr" required>
+          </div>
+
+          <div class="pl-field">
+            <label for="plStatus">وضعیت</label>
+            <select id="plStatus">
+              <option value="باز">باز</option>
+              <option value="تسویه_شده">تسویه_شده</option>
+            </select>
+          </div>
+
+          <div class="pl-field pl-full">
+            <label for="plDescription">شرح</label>
+            <textarea id="plDescription" rows="2" placeholder="توضیحات و شرح تراکنش"></textarea>
+          </div>
+
+          <div class="pl-field pl-full">
+            <button type="submit" class="pl-btn pl-btn-primary" style="width:100%; padding:10px;">
+              ثبت تراکنش
+            </button>
+          </div>
+        </div>
+      </form>
+      <div class="pl-status" id="plStatusMsg"></div>
+    </div>
+
+    <!-- جدول تراکنش‌های شخصی -->
+    <div class="pl-card">
+      <strong style="font-size:0.86rem; color:#064e3b;">جدول تراکنش‌ها</strong>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <thead>
+            <tr>
+              <th>تاریخ</th>
+              <th>نوع</th>
+              <th>طرف حساب</th>
+              <th>بابت آن</th>
+              <th>مبلغ</th>
+              <th>ارز</th>
+              <th>وضعیت</th>
+              <th>شرح</th>
+            </tr>
+          </thead>
+          <tbody id="plTxTableBody">
+            <tr>
+              <td colspan="8" style="text-align:center; color:#64748b;">در حال بارگذاری...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TABLE_NAME = "personal_ledger_transactions";
+      const params = new URLSearchParams(window.location.search);
+
+      const accountId = (
+        params.get("accountId") ||
+        localStorage.getItem("karimi_personal_ledger_account_id") ||
+        localStorage.getItem("karimi_accId") ||
+        ""
+      ).trim();
+
+      if (accountId) {
+        try {
+          localStorage.setItem("karimi_personal_ledger_account_id", accountId);
+        } catch (e) {}
+      }
+
+      const accTextEl = document.getElementById("plAccountIdText");
+      const dbStateEl = document.getElementById("plDbStateText");
+      const statusMsgEl = document.getElementById("plStatusMsg");
+      const formEl = document.getElementById("plTxForm");
+      const tbodyEl = document.getElementById("plTxTableBody");
+      const datalistEl = document.getElementById("plCounterpartyList");
+      const dateEl = document.getElementById("plTxDate");
+      const refreshBtn = document.getElementById("plRefreshBtn");
+      const backBtn = document.getElementById("plBackBtn");
+
+      if (dateEl && !dateEl.value) {
+        dateEl.value = new Date().toISOString().slice(0, 10);
+      }
+
+      accTextEl.textContent = accountId || "مشخص نشده";
+
+      let supabaseClient = null;
+
+      async function initDatabaseFromApiConfig() {
+        const res = await fetch("/api/config", { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error("پاسخ نامعتبر از /api/config");
+        }
+        const cfg = await res.json();
+        if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) {
+          throw new Error("تنظیمات Supabase در /api/config یافت نشد");
+        }
+        if (!window.supabase || typeof window.supabase.createClient !== "function") {
+          throw new Error("کتابخانه Supabase بارگذاری نشد");
+        }
+        supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+        dbStateEl.textContent = "وضعیت اتصال: متصل به دیتابیس";
+        return supabaseClient;
+      }
+
+      function setMsg(text, isError) {
+        statusMsgEl.style.color = isError ? "#b91c1c" : "#047857";
+        statusMsgEl.textContent = text || "";
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function loadTransactions() {
+        if (!accountId) {
+          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#b91c1c;">شناسه اکانت (Account ID) یافت نشد.</td></tr>`;
+          return;
+        }
+
+        const db = supabaseClient || (await initDatabaseFromApiConfig());
+        const { data, error } = await db
+          .from(TABLE_NAME)
+          .select("*")
+          .eq("account_id", accountId)
+          .order("tx_date", { ascending: false })
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#b91c1c;">خطا در دریافت اطلاعات: ${escapeHtml(error.message)}</td></tr>`;
+          return;
+        }
+
+        const rows = Array.isArray(data) ? data : [];
+
+        const uniqueNames = [...new Set(rows.map((r) => (r.counterparty_name || "").trim()).filter(Boolean))];
+        datalistEl.innerHTML = uniqueNames.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+
+        if (rows.length === 0) {
+          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b;">هنوز تراکنشی برای این حساب ثبت نشده است.</td></tr>`;
+          return;
+        }
+
+        tbodyEl.innerHTML = rows
+          .map((row) => {
+            const amtFormatted = Number(row.amount || 0).toLocaleString("en-US");
+            const badgeClass = row.tx_type === "طلب" ? "badge-طلب" : "badge-بدهی";
+            return `
+              <tr>
+                <td dir="ltr">${escapeHtml(row.tx_date || "")}</td>
+                <td><span class="${badgeClass}">${escapeHtml(row.tx_type || "")}</span></td>
+                <td>${escapeHtml(row.counterparty_name || "")}</td>
+                <td>${escapeHtml(row.purpose_title || "")}</td>
+                <td dir="ltr" style="font-weight:900;">${escapeHtml(amtFormatted)}</td>
+                <td>${escapeHtml(row.currency || "")}</td>
+                <td>${escapeHtml(row.status || "باز")}</td>
+                <td>${escapeHtml(row.description || "")}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      formEl.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!accountId) {
+          setMsg("ابتدا وارد اکانت شوید تا شناسه حساب مشخص باشد.", true);
+          return;
+        }
+
+        const txType = document.getElementById("plTxType").value;
+        const currency = document.getElementById("plCurrency").value;
+        const counterpartyName = document.getElementById("plCounterpartyName").value.trim();
+        const counterpartyPhone = document.getElementById("plCounterpartyPhone").value.trim();
+        const purposeTitle = document.getElementById("plPurposeTitle").value.trim();
+        const amount = parseFloat(document.getElementById("plAmount").value);
+        const txDate = document.getElementById("plTxDate").value;
+        const status = document.getElementById("plStatus").value || "باز";
+        const description = document.getElementById("plDescription").value.trim();
+
+        if (!counterpartyName || !purposeTitle || !Number.isFinite(amount) || amount <= 0 || !txDate) {
+          setMsg("لطفاً فیلدهای ضروری (طرف حساب، بابت آن، مبلغ و تاریخ) را تکمیل کنید.", true);
+          return;
+        }
+
+        try {
+          setMsg("در حال ثبت...", false);
+          const db = supabaseClient || (await initDatabaseFromApiConfig());
+          const { error } = await db.from(TABLE_NAME).insert([
+            {
+              account_id: accountId,
+              tx_type: txType,
+              counterparty_name: counterpartyName,
+              counterparty_phone: counterpartyPhone || null,
+              purpose_title: purposeTitle,
+              amount: amount,
+              currency: currency,
+              tx_date: txDate,
+              description: description || null,
+              status: status
+            }
+          ]);
+
+          if (error) {
+            setMsg("خطا در ثبت: " + error.message, true);
+            return;
+          }
+
+          document.getElementById("plPurposeTitle").value = "";
+          document.getElementById("plAmount").value = "";
+          document.getElementById("plDescription").value = "";
+          setMsg("تراکنش با موفقیت ثبت شد.", false);
+          await loadTransactions();
+        } catch (err) {
+          setMsg("خطای اتصال: " + (err && err.message ? err.message : err), true);
+        }
+      });
+
+      refreshBtn.addEventListener("click", async function () {
+        try {
+          setMsg("در حال به‌روزرسانی...", false);
+          await loadTransactions();
+          setMsg("", false);
+        } catch (err) {
+          setMsg("خطا در به‌روزرسانی: " + (err && err.message ? err.message : err), true);
+        }
+      });
+
+      backBtn.addEventListener("click", function () {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage({ type: "KARIMI_PERSONAL_LEDGER_RETURNED", accountId }, "*");
+        }
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "./";
+        }
+      });
+
+      (async function bootstrap() {
+        try {
+          await initDatabaseFromApiConfig();
+          await loadTransactions();
+        } catch (err) {
+          dbStateEl.textContent = "وضعیت اتصال: خطا در اتصال";
+          setMsg(err && err.message ? err.message : "خطا در راه‌اندازی صفحه", true);
+          tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#b91c1c;">امکان خواندن تراکنش‌ها وجود ندارد.</td></tr>`;
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
