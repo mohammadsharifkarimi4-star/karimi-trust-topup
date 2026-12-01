@@ -6709,7 +6709,7 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
-  <!-- ============================================================
+<!-- ============================================================
      بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (معیار دینار)
      ============================================================ -->
 <style id="afg-bundles-clean-style">
@@ -7605,6 +7605,7 @@
     let adminAuthenticated = false;
     let pendingLoanConfirmationCtx = null;
     let isBusyOperation = false;
+    let isTxAlreadyCompleted = false;
 
     const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
     const loaderTitleEl = document.getElementById("afg-loader-title");
@@ -7709,7 +7710,39 @@
       hideLoanConfirmation();
     }
 
+    function resetAllFormFieldsAfterTransaction() {
+      clearPhoneInputField();
+      selectedBundleData = null;
+      pendingLoanConfirmationCtx = null;
+      window.__pendingBundlePurchaseCtx = null;
+      reopenIfAuthCanceled = false;
+
+      if (formEl && typeof formEl.reset === "function") {
+        try { formEl.reset(); } catch (_) {}
+      }
+      if (phoneEl) {
+        phoneEl.value = "";
+        phoneEl.removeAttribute("value");
+      }
+      if (operatorEl) operatorEl.value = "";
+      if (categoryEl) categoryEl.value = "all";
+      if (periodEl) periodEl.value = "all";
+      if (listEl) {
+        listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
+        listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
+      }
+      if (statusBox) {
+        statusBox.className = "afg-msg";
+        statusBox.innerHTML = "";
+      }
+      hideLoanConfirmation();
+    }
+
     function forceCloseAuthModalIfOpen() {
+      if (typeof closeOperationAuthModal === "function") {
+        try { closeOperationAuthModal(); } catch (_) {}
+      }
+
       const explicitIds = [
         "operationAuthModal",
         "authModal",
@@ -7720,6 +7753,9 @@
       explicitIds.forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
+          el.querySelectorAll("input[type='password'], input[type='tel'], input[type='text'], input[type='number']").forEach((inp) => {
+            try { inp.value = ""; } catch (_) {}
+          });
           el.classList.remove("open", "is-open", "show", "active", "in");
           el.setAttribute("aria-hidden", "true");
           el.style.display = "none";
@@ -8053,6 +8089,7 @@
 
     async function openModal(e, keepStatus) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
+      isTxAlreadyCompleted = false;
       reopenIfAuthCanceled = false;
       clearPhoneInputField();
       if (!keepStatus && statusBox) {
@@ -8363,7 +8400,6 @@
       return computeDinarFromAfn(extractBundleAfnPrice(bundle));
     }
 
-    // جستجوی عمیق در تمام سطوح پاسخ شرکت برای یافتن loan و finalAmount و متن شرکت
     function collectObjectsForInspection(root) {
       const list = [];
       if (!root || typeof root !== "object") return list;
@@ -8427,7 +8463,6 @@
         }
       }
 
-      // اگر در فیلدهای مستقیم عددی نیامد ولی در متن پاسخ شرکت کلمه loan یا debt همراه عدد آمده بود
       const companyNote = extractCompanyTextNote(payloadObj);
       if (loanAfn <= 0 && companyNote) {
         const match = companyNote.match(/(?:loan|debt|due|قرض|وام)[^\d\-]*(\d+(?:[.,]\d+)?)/i);
@@ -8536,7 +8571,6 @@
       return { ok: resp.ok, status: resp.status, data };
     }
 
-    // استعلام واقعی از شرکت با امتحان اکشن‌های استعلام/آماده‌سازی در صورت نیاز
     async function requestCompanyQuoteAndLoan(params) {
       const actionsToTry = ["initiate", "check", "inquiry"];
       let bestResult = null;
@@ -8567,7 +8601,6 @@
             actionUsed: act
           };
 
-          // اگر وام یا مبلغ نهایی یا پیام شرکت دریافت شد، همین نتیجه را برمی‌گردانیم
           if (calc.hasLoan || calc.companyRawNote || (res.ok && data.ok !== false && data.success !== false)) {
             return bestResult;
           }
@@ -8881,6 +8914,11 @@
     }
 
     async function executeFinalBundleDeductionAndReceipt(ctx) {
+      if (isTxAlreadyCompleted) {
+        forceCloseAuthModalIfOpen();
+        return;
+      }
+
       reopenIfAuthCanceled = false;
       forceCloseAuthModalIfOpen();
       hideLoanConfirmation();
@@ -8974,10 +9012,12 @@
           if (!insRes || !insRes.ok) throw new Error(insRes?.error || "خطا در ثبت تراکنش در جدول کیف پول.");
         }
 
+        isTxAlreadyCompleted = true;
+
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
         if (typeof processDashboard === "function" && ctx.accId) processDashboard(ctx.accId, false);
         updateWalletBalanceBadge();
-        clearPhoneInputField();
+        resetAllFormFieldsAfterTransaction();
 
         closeAdminFullscreen(false);
         closeModal(false);
@@ -9020,6 +9060,7 @@
 
     async function finalizeBundlePurchaseAfterAuth(ctx, skipLoanCheck) {
       forceCloseAuthModalIfOpen();
+      if (isTxAlreadyCompleted) return;
 
       if (!skipLoanCheck) {
         showFullScreenLoader(
@@ -9070,7 +9111,7 @@
     if (formEl) {
       formEl.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (isBusyOperation) return;
+        if (isBusyOperation || isTxAlreadyCompleted) return;
         hideLoanConfirmation();
 
         showFullScreenLoader("در حال بررسی اطلاعات خرید...", "لطفاً چند لحظه صبر کنید");
@@ -9189,6 +9230,10 @@
     const prevExecuteConfirmed = window.executeConfirmedAction;
     window.executeConfirmedAction = async function (actionObj) {
       if (actionObj && actionObj.kind === "afg_bundle_purchase") {
+        if (isTxAlreadyCompleted || isBusyOperation) {
+          forceCloseAuthModalIfOpen();
+          return;
+        }
         const ctx = actionObj.data || window.__pendingBundlePurchaseCtx;
         window.__pendingBundlePurchaseCtx = null;
         reopenIfAuthCanceled = false;
