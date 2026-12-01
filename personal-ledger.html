@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>حساب و کتاب شخصی — پیشرفته</title>
+  <title>حساب و کتاب شخصی — کریمی</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-grad: linear-gradient(150deg, #ecfdf5 0%, #f0fdfa 50%, #f8fafc 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(16, 185, 129, 0.34);
-      --emerald-700: #047857;
-      --emerald-800: #065f46;
+      --bg-grad: linear-gradient(145deg, #ecfdf5 0%, #f0fdf4 48%, #f0f9ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-border: rgba(16, 185, 129, 0.30);
       --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
       --teal-600: #0d9488;
-      --danger-700: #b91c1c;
-      --danger-bg: #fef2f2;
+      --amber-700: #b45309;
+      --amber-bg: #fef3c7;
+      --red-700: #b91c1c;
+      --red-bg: #fee2e2;
+      --blue-700: #1d4ed8;
+      --blue-bg: #dbeafe;
       --text-main: #0f172a;
       --text-muted: #475569;
+      --shadow-soft: 0 10px 28px rgba(6, 78, 59, 0.08);
     }
 
     * {
@@ -33,8 +39,8 @@
       min-height: 100vh;
     }
 
-    .pl-wrap {
-      max-width: 780px;
+    .pl-container {
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -48,56 +54,49 @@
       border: 1.5px solid var(--card-border);
       border-radius: 20px;
       padding: 14px;
-      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+      box-shadow: var(--shadow-soft);
     }
 
-    .pl-top {
+    .pl-header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .pl-brand h1 {
+    .pl-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 900;
       color: var(--emerald-900);
     }
 
-    .pl-owner-line {
-      margin-top: 5px;
+    .pl-owner-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 0.84rem;
       font-weight: 900;
       color: var(--emerald-800);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .pl-pill {
+    .pl-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
       background: #d1fae5;
       color: var(--emerald-900);
       border: 1px solid #6ee7b7;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.74rem;
-      font-weight: 800;
     }
 
-    .pl-pill-muted {
+    .pl-badge-muted {
       background: #f1f5f9;
       color: var(--text-muted);
-      border: 1px solid #cbd5e1;
-    }
-
-    .pl-btn-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
+      border-color: #cbd5e1;
     }
 
     .pl-btn {
@@ -115,7 +114,7 @@
     }
 
     .pl-btn-primary {
-      background: linear-gradient(135deg, #059669 0%, var(--teal-600) 100%);
+      background: linear-gradient(135deg, var(--emerald-600) 0%, var(--teal-600) 100%);
       color: #ffffff;
       box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
     }
@@ -125,85 +124,183 @@
       color: #0f172a;
     }
 
-    .pl-btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger-700);
-      border: 1px solid #fecaca;
+    .pl-btn-settle-full {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
       padding: 5px 8px;
       font-size: 0.7rem;
     }
 
-    .pl-btn-mini {
-      background: #ecfdf5;
-      color: var(--emerald-800);
-      border: 1px solid #a7f3d0;
+    .pl-btn-settle-part {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
       padding: 5px 8px;
       font-size: 0.7rem;
     }
 
-    /* کارت‌های خلاصه مانده بر اساس ارز */
-    .pl-summary-grid {
+    .pl-btn-edit {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+    }
+
+    .pl-btn-del {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+    }
+
+    .pl-btn-wa {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    /* تب‌های اصلی سیستم */
+    .pl-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .pl-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pl-tab-btn {
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(16, 185, 129, 0.28);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .pl-tab-btn.active {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
+    }
+
+    .pl-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pl-view.active {
+      display: flex;
+    }
+
+    /* نمایش بزرگ و سبز ارزها در طلب و بدهی (بدون داشبورد پیچیده) */
+    .pl-big-green-strip {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
     }
 
-    .pl-bal-box {
-      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
-      border: 1.5px solid #bbf7d0;
-      border-radius: 16px;
-      padding: 11px 12px;
+    .pl-big-green-item {
+      flex: 1 1 210px;
+      background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid #34d399;
+      border-radius: 18px;
+      padding: 12px 14px;
     }
 
-    .pl-bal-head {
+    .pl-big-green-curr {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #065f46;
+    }
+
+    .pl-big-green-amount {
+      margin-top: 4px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #047857;
+      direction: ltr;
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .pl-big-green-meta {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #064e3b;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* کارت‌های مانده دوحالته خرج و مصرف («بدون احتمالی» و «با احتمالی») */
+    .pl-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .pl-dual-card {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .pl-dual-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .pl-curr-badge {
-      background: #059669;
-      color: #ffffff;
-      font-size: 0.72rem;
       font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 8px;
+      color: var(--emerald-900);
+      margin-bottom: 8px;
     }
 
-    .pl-net-val {
-      font-size: 0.96rem;
-      font-weight: 900;
-      direction: ltr;
-    }
-
-    .pos {
-      color: #047857;
-    }
-
-    .neg {
-      color: #b91c1c;
-    }
-
-    .pl-bal-sub {
+    .pl-dual-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      gap: 6px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
-    /* فرم ثبت تراکنش */
+    .pl-dual-line strong {
+      direction: ltr;
+      font-size: 0.9rem;
+    }
+
+    /* فرم‌ها */
     .pl-section-title {
       margin: 0 0 10px 0;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: var(--emerald-900);
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -228,7 +325,7 @@
 
     .pl-field label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 800;
       color: #1e293b;
       margin-bottom: 4px;
@@ -248,10 +345,15 @@
       outline: none;
     }
 
+    .pl-field textarea.resizable {
+      resize: vertical;
+      min-height: 68px;
+    }
+
     .pl-field input:focus,
     .pl-field select:focus,
     .pl-field textarea:focus {
-      border-color: #059669;
+      border-color: var(--emerald-600);
     }
 
     .pl-span-2 {
@@ -268,52 +370,14 @@
       }
     }
 
-    .pl-status {
+    .pl-msg {
       margin-top: 8px;
       font-size: 0.78rem;
       font-weight: 800;
-      min-height: 20px;
+      min-height: 18px;
     }
 
-    /* چیپس خلاصه طرف حساب‌ها */
-    .pl-cp-chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .pl-cp-chip {
-      border: 1px solid #a7f3d0;
-      background: #ecfdf5;
-      color: var(--emerald-900);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pl-cp-chip.active {
-      background: #059669;
-      color: #ffffff;
-      border-color: #059669;
-    }
-
-    /* فیلتر و جدول */
-    .pl-filters {
-      display: grid;
-      grid-template-columns: 2fr repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .pl-filters {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
+    /* جداول */
     .pl-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -343,227 +407,386 @@
       font-weight: 900;
     }
 
-    .tag-type {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.7rem;
-      display: inline-block;
-    }
-
-    .tag-طلب,
-    .tag-دریافت_طلب {
+    .pill-type-طلب {
       background: #d1fae5;
       color: #065f46;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
     }
 
-    .tag-بدهی,
-    .tag-پرداخت_بدهی {
+    .pill-type-بدهی {
       background: #fee2e2;
       color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
     }
 
-    .tag-status-باز {
+    .pill-type-درآمد {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .pill-type-خرج {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .pill-flow-prob {
       background: #fef3c7;
       color: #92400e;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.69rem;
     }
 
-    .tag-status-تسویه_شده {
-      background: #e0f2fe;
-      color: #075985;
-      padding: 2px 7px;
+    .pill-flow-real {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.69rem;
+    }
+
+    /* پنجره تسویه جزئی و ویرایش */
+    .pl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+
+    .pl-modal-backdrop.open {
+      display: flex;
+    }
+
+    .pl-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1.5px solid #34d399;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .cp-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .cp-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="pl-wrap">
-    <!-- هدر، نام صاحب حساب و وضعیت اتصال -->
+  <div class="pl-container">
+    <!-- هدر اصلی و تب‌ها -->
     <div class="pl-card">
-      <div class="pl-top">
-        <div class="pl-brand">
-          <h1>دفتر حساب و کتاب شخصی</h1>
-          <div class="pl-owner-line">
-            <span>صاحب حساب: <strong id="plOwnerNameText">در حال بارگذاری...</strong></span>
-            <span class="pl-pill" id="plAccountIdPill" dir="ltr">---</span>
-            <span class="pl-pill pl-pill-muted" id="plDbStatePill">اتصال...</span>
+      <div class="pl-header-top">
+        <div>
+          <h1 class="pl-title">حساب و کتاب شخصی</h1>
+          <div class="pl-owner-row">
+            <span>صاحب حساب: <strong id="plOwnerName">در حال بارگذاری...</strong></span>
+            <span class="pl-badge" id="plAccountIdBadge" dir="ltr">---</span>
+            <span class="pl-badge pl-badge-muted" id="plDbBadge">اتصال...</span>
           </div>
         </div>
 
-        <div class="pl-btn-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="pl-btn pl-btn-soft" id="plRefreshBtn">به‌روزرسانی</button>
           <button type="button" class="pl-btn pl-btn-soft" id="plBackBtn">بازگشت</button>
         </div>
       </div>
 
-      <!-- خلاصه مانده‌حساب‌ها بر اساس ارز -->
-      <div class="pl-summary-grid" id="plBalancesGrid">
-        <div class="pl-bal-box">
-          <div class="pl-bal-head">
-            <span class="pl-curr-badge">مانده</span>
-            <span class="pl-net-val" id="plSummaryHint">در حال محاسبه...</span>
+      <div class="pl-tabs">
+        <button type="button" class="pl-tab-btn active" data-tab="debtCredit">طلب و بدهی</button>
+        <button type="button" class="pl-tab-btn" data-tab="incomeExpense">خرج و درآمد (حساب‌های من)</button>
+        <button type="button" class="pl-tab-btn" data-tab="counterparties">طرف حساب‌ها و واتس‌اپ</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         بخش ۱: طلب و بدهی
+         ============================================================ -->
+    <div class="pl-view active" id="view-debtCredit">
+      <!-- نمایش بزرگ و سبز ارزها -->
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>مانده باز طلب و بدهی (مبالغ بزرگ و سبز)</span>
+        </div>
+        <div class="pl-big-green-strip" id="dcBigGreenBalances">
+          <div class="pl-big-green-item">
+            <div class="pl-big-green-curr">در حال محاسبه...</div>
+            <div class="pl-big-green-amount">0</div>
           </div>
-          <div class="pl-bal-sub">
-            <span>طلب و بدهی‌های باز</span>
+        </div>
+      </div>
+
+      <!-- فرم ثبت طلب / بدهی -->
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>ثبت طلب / بدهی جدید</span>
+          <span style="font-size:0.72rem; color:#047857; font-weight:800;">طرف حساب + واتس‌اپ اجباری | بابت و وضعیت اختیاری</span>
+        </div>
+
+        <form id="dcForm">
+          <div class="pl-grid">
+            <div class="pl-field">
+              <label for="dcTxType">نوع (اختیاری / پیش‌فرض: طلب)</label>
+              <select id="dcTxType">
+                <option value="طلب">طلب (درآمد احتمالی)</option>
+                <option value="بدهی">بدهی (خرج احتمالی)</option>
+                <option value="">بدون نوع مشخص</option>
+              </select>
+            </div>
+
+            <div class="pl-field">
+              <label for="dcCurrency">ارز</label>
+              <select id="dcCurrency" required>
+                <option value="IQD">IQD (دینار)</option>
+                <option value="AFN">AFN (افغانی)</option>
+                <option value="USD">USD (دلار)</option>
+                <option value="IRT">IRT (تومان)</option>
+              </select>
+            </div>
+
+            <div class="pl-field">
+              <label for="dcAmount">مبلغ *</label>
+              <input type="number" step="any" min="0.01" id="dcAmount" dir="ltr" placeholder="0" required>
+            </div>
+
+            <div class="pl-field">
+              <label for="dcCounterparty">طرف حساب *</label>
+              <input type="text" id="dcCounterparty" list="dcCpDatalist" placeholder="نام طرف حساب (اجباری)" required>
+              <datalist id="dcCpDatalist"></datalist>
+            </div>
+
+            <div class="pl-field">
+              <label for="dcWhatsapp">شماره واتس‌اپ *</label>
+              <input type="text" id="dcWhatsapp" dir="ltr" placeholder="مثلاً 9647800000000" required>
+            </div>
+
+            <div class="pl-field">
+              <label for="dcPurpose">بابت آن (اختیاری)</label>
+              <input type="text" id="dcPurpose" placeholder="اختیاری">
+            </div>
+
+            <div class="pl-field">
+              <label for="dcDate">تاریخ</label>
+              <input type="date" id="dcDate" dir="ltr" required>
+            </div>
+
+            <div class="pl-field pl-span-2">
+              <label for="dcStatus">وضعیت (اختیاری)</label>
+              <input type="text" id="dcStatus" list="dcStatusList" placeholder="مثلاً پرداخت نشده، نیمه تسویه یا خالی">
+              <datalist id="dcStatusList">
+                <option value="پرداخت نشده"></option>
+                <option value="نیمه تسویه"></option>
+                <option value="باز"></option>
+                <option value="تسویه_شده"></option>
+              </datalist>
+            </div>
+
+            <div class="pl-field pl-span-all">
+              <label for="dcDesc">شرح (کادر قابل تغییر اندازه)</label>
+              <textarea id="dcDesc" class="resizable" placeholder="توضیحات و شرح تراکنش..."></textarea>
+            </div>
+
+            <div class="pl-field pl-span-all">
+              <button type="submit" class="pl-btn pl-btn-primary" style="width:100%; padding:10px;">
+                ثبت طلب / بدهی
+              </button>
+            </div>
           </div>
+        </form>
+        <div class="pl-msg" id="dcMsg"></div>
+      </div>
+
+      <!-- جدول تراکنش‌های طلب و بدهی با ویرایش، حذف، تسویه جزئی و تسویه کل -->
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>جدول تراکنش‌های طلب و بدهی</span>
+          <span id="dcCountText" style="font-size:0.74rem; color:#047857; font-weight:800;">0 مورد</span>
+        </div>
+
+        <div class="pl-table-wrap">
+          <table class="pl-table">
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>نوع</th>
+                <th>طرف حساب / واتس‌اپ</th>
+                <th>بابت</th>
+                <th>مبلغ کل</th>
+                <th>باقی‌مانده</th>
+                <th>ارز</th>
+                <th>وضعیت</th>
+                <th>شرح</th>
+                <th>عملیات (تسویه / ویرایش / حذف)</th>
+              </tr>
+            </thead>
+            <tbody id="dcTableBody">
+              <tr>
+                <td colspan="10" style="text-align:center; color:#64748b;">در حال بارگذاری...</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
 
-    <!-- فرم ثبت تراکنش پیشرفته -->
-    <div class="pl-card">
-      <div class="pl-section-title">
-        <span>ثبت تراکنش جدید</span>
-        <span style="font-size:0.72rem; color:#475569; font-weight:700;">طرف حساب اختیاری است</span>
-      </div>
-
-      <form id="plTxForm">
-        <div class="pl-grid">
-          <div class="pl-field">
-            <label for="plTxType">نوع تراکنش</label>
-            <select id="plTxType" required>
-              <option value="طلب">طلب (+)</option>
-              <option value="بدهی">بدهی (-)</option>
-              <option value="دریافت_طلب">دریافت طلب (تسویه طلب)</option>
-              <option value="پرداخت_بدهی">پرداخت بدهی (تسویه بدهی)</option>
-            </select>
-          </div>
-
-          <div class="pl-field">
-            <label for="plCurrency">ارز</label>
-            <select id="plCurrency" required>
-              <option value="IQD">IQD (دینار)</option>
-              <option value="AFN">AFN (افغانی)</option>
-              <option value="USD">USD (دلار)</option>
-              <option value="IRT">IRT (تومان)</option>
-            </select>
-          </div>
-
-          <div class="pl-field">
-            <label for="plAmount">مبلغ</label>
-            <input type="number" step="any" min="0.01" id="plAmount" dir="ltr" placeholder="0" required>
-          </div>
-
-          <div class="pl-field">
-            <label for="plCounterpartyName">طرف حساب (اختیاری)</label>
-            <input type="text" id="plCounterpartyName" list="plCounterpartyList" placeholder="نام فرد یا خالی (عمومی)">
-            <datalist id="plCounterpartyList"></datalist>
-          </div>
-
-          <div class="pl-field">
-            <label for="plCounterpartyPhone">شماره تماس (اختیاری)</label>
-            <input type="text" id="plCounterpartyPhone" dir="ltr" placeholder="شماره تماس">
-          </div>
-
-          <div class="pl-field">
-            <label for="plPurposeTitle">بابت آن</label>
-            <input type="text" id="plPurposeTitle" placeholder="مثلاً خرید، قرض، کرایه..." required>
-          </div>
-
-          <div class="pl-field">
-            <label for="plTxDate">تاریخ</label>
-            <input type="date" id="plTxDate" dir="ltr" required>
-          </div>
-
-          <div class="pl-field">
-            <label for="plStatus">وضعیت</label>
-            <select id="plStatus">
-              <option value="باز">باز</option>
-              <option value="تسویه_شده">تسویه_شده</option>
-            </select>
-          </div>
-
-          <div class="pl-field pl-span-2">
-            <label for="plDescription">شرح و جزئیات</label>
-            <input type="text" id="plDescription" placeholder="توضیحات تکمیلی درباره این تراکنش">
-          </div>
-
-          <div class="pl-field pl-span-all">
-            <button type="submit" class="pl-btn pl-btn-primary" style="width:100%; padding:10px;">
-              ثبت در دفتر حساب و کتاب شخصی
-            </button>
-          </div>
+    <!-- ============================================================
+         بخش ۲: خرج و درآمد (کل حساب‌های من + بدون/با احتمالی)
+         ============================================================ -->
+    <div class="pl-view" id="view-incomeExpense">
+      <!-- مانده دوحالته: بدون احتمالی و با احتمالی -->
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>مانده کل حساب‌های من (بدون احتمالی در برابر با احتمالی)</span>
         </div>
-      </form>
-
-      <div class="pl-status" id="plStatusMsg"></div>
-      <div class="pl-cp-chips" id="plCounterpartyChips"></div>
-    </div>
-
-    <!-- فیلترها و جدول تراکنش‌ها -->
-    <div class="pl-card">
-      <div class="pl-section-title">
-        <span>جدول تراکنش‌ها</span>
-        <span id="plRowsCountText" style="font-size:0.74rem; color:#047857; font-weight:800;">0 مورد</span>
-      </div>
-
-      <div class="pl-filters">
-        <div class="pl-field" style="margin:0;">
-          <input type="text" id="plSearchInput" placeholder="جستجو در طرف حساب، بابت یا شرح...">
-        </div>
-        <div class="pl-field" style="margin:0;">
-          <select id="plFilterType">
-            <option value="ALL">همه انواع</option>
-            <option value="طلب">طلب</option>
-            <option value="بدهی">بدهی</option>
-            <option value="دریافت_طلب">دریافت طلب</option>
-            <option value="پرداخت_بدهی">پرداخت بدهی</option>
-          </select>
-        </div>
-        <div class="pl-field" style="margin:0;">
-          <select id="plFilterCurrency">
-            <option value="ALL">همه ارزها</option>
-            <option value="IQD">IQD</option>
-            <option value="AFN">AFN</option>
-            <option value="USD">USD</option>
-            <option value="IRT">IRT</option>
-          </select>
-        </div>
-        <div class="pl-field" style="margin:0;">
-          <select id="plFilterStatus">
-            <option value="ALL">همه وضعیت‌ها</option>
-            <option value="باز">باز</option>
-            <option value="تسویه_شده">تسویه_شده</option>
-          </select>
+        <div class="pl-dual-grid" id="ieDualBalances">
+          <div class="pl-dual-card">در حال محاسبه...</div>
         </div>
       </div>
 
-      <div class="pl-table-wrap">
-        <table class="pl-table">
-          <thead>
-            <tr>
-              <th>تاریخ</th>
-              <th>نوع</th>
-              <th>طرف حساب</th>
-              <th>بابت آن</th>
-              <th>مبلغ</th>
-              <th>ارز</th>
-              <th>وضعیت</th>
-              <th>شرح</th>
-              <th>عملیات</th>
-            </tr>
-          </thead>
-          <tbody id="plTxTableBody">
-            <tr>
-              <td colspan="9" style="text-align:center; color:#64748b;">در حال بارگذاری...</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- فرم ثبت خرج / درآمد -->
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>ثبت خرج و درآمد واقعی</span>
+        </div>
+
+        <form id="ieForm">
+          <div class="pl-grid">
+            <div class="pl-field">
+              <label for="ieFlowType">نوع</label>
+              <select id="ieFlowType" required>
+                <option value="درآمد">درآمد</option>
+                <option value="خرج">خرج</option>
+              </select>
+            </div>
+
+            <div class="pl-field">
+              <label for="ieCurrency">ارز</label>
+              <select id="ieCurrency" required>
+                <option value="IQD">IQD (دینار)</option>
+                <option value="AFN">AFN (افغانی)</option>
+                <option value="USD">USD (دلار)</option>
+                <option value="IRT">IRT (تومان)</option>
+              </select>
+            </div>
+
+            <div class="pl-field">
+              <label for="ieAmount">مبلغ *</label>
+              <input type="number" step="any" min="0.01" id="ieAmount" dir="ltr" placeholder="0" required>
+            </div>
+
+            <div class="pl-field">
+              <label for="iePurpose">بابت آن (اختیاری)</label>
+              <input type="text" id="iePurpose" placeholder="مثلاً فروش، خرید، حقوق...">
+            </div>
+
+            <div class="pl-field">
+              <label for="ieCounterparty">طرف حساب / منبع (اختیاری)</label>
+              <input type="text" id="ieCounterparty" placeholder="اختیاری">
+            </div>
+
+            <div class="pl-field">
+              <label for="ieDate">تاریخ</label>
+              <input type="date" id="ieDate" dir="ltr" required>
+            </div>
+
+            <div class="pl-field pl-span-all">
+              <label for="ieDesc">شرح (کادر قابل تغییر اندازه)</label>
+              <textarea id="ieDesc" class="resizable" placeholder="توضیحات خرج یا درآمد..."></textarea>
+            </div>
+
+            <div class="pl-field pl-span-all">
+              <button type="submit" class="pl-btn pl-btn-primary" style="width:100%; padding:10px;">
+                ثبت خرج / درآمد
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="pl-msg" id="ieMsg"></div>
+      </div>
+
+      <!-- جدول تراکنش‌های خرج و درآمد (واقعی + احتمالی‌های ناشی از طلب و بدهی) -->
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>جدول خرج و درآمد (واقعی و احتمالی)</span>
+          <span id="ieCountText" style="font-size:0.74rem; color:#047857; font-weight:800;">0 مورد</span>
+        </div>
+
+        <div class="pl-table-wrap">
+          <table class="pl-table">
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>بخش / حالت</th>
+                <th>نوع</th>
+                <th>مبلغ</th>
+                <th>ارز</th>
+                <th>بابت</th>
+                <th>شرح</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="ieTableBody">
+              <tr>
+                <td colspan="8" style="text-align:center; color:#64748b;">در حال بارگذاری...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
+
+    <!-- ============================================================
+         بخش ۳: طرف حساب‌ها و ارسال پیام در واتس‌اپ
+         ============================================================ -->
+    <div class="pl-view" id="view-counterparties">
+      <div class="pl-card">
+        <div class="pl-section-title">
+          <span>لیست طرف حساب‌ها و دکمه واتس‌اپ</span>
+        </div>
+        <div class="cp-list-grid" id="cpCardsGrid">
+          <div class="cp-card">در حال بارگذاری...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تسویه جزئی و ویرایش -->
+  <div class="pl-modal-backdrop" id="plModalBackdrop">
+    <div class="pl-modal-card" id="plModalContent"></div>
   </div>
 
   <script>
     (function () {
       const TX_TABLE = "personal_ledger_transactions";
       const ACCOUNTS_TABLE = "accounts";
-      const DEFAULT_COUNTERPARTY = "عمومی";
 
       const params = new URLSearchParams(window.location.search);
       const accountId = (
@@ -574,107 +797,76 @@
       ).trim();
 
       if (accountId) {
-        try {
-          localStorage.setItem("karimi_personal_ledger_account_id", accountId);
-        } catch (e) {}
+        try { localStorage.setItem("karimi_personal_ledger_account_id", accountId); } catch (e) {}
       }
 
-      const ownerNameEl = document.getElementById("plOwnerNameText");
-      const accPillEl = document.getElementById("plAccountIdPill");
-      const dbPillEl = document.getElementById("plDbStatePill");
-      const balancesGridEl = document.getElementById("plBalancesGrid");
-      const statusMsgEl = document.getElementById("plStatusMsg");
-      const formEl = document.getElementById("plTxForm");
-      const tbodyEl = document.getElementById("plTxTableBody");
-      const datalistEl = document.getElementById("plCounterpartyList");
-      const chipsEl = document.getElementById("plCounterpartyChips");
-      const rowsCountEl = document.getElementById("plRowsCountText");
-      const dateEl = document.getElementById("plTxDate");
+      const ownerNameEl = document.getElementById("plOwnerName");
+      const accBadgeEl = document.getElementById("plAccountIdBadge");
+      const dbBadgeEl = document.getElementById("plDbBadge");
+      const modalBackdrop = document.getElementById("plModalBackdrop");
+      const modalContent = document.getElementById("plModalContent");
 
-      const searchInputEl = document.getElementById("plSearchInput");
-      const filterTypeEl = document.getElementById("plFilterType");
-      const filterCurrEl = document.getElementById("plFilterCurrency");
-      const filterStatusEl = document.getElementById("plFilterStatus");
-
-      const refreshBtn = document.getElementById("plRefreshBtn");
-      const backBtn = document.getElementById("plBackBtn");
-
-      if (dateEl && !dateEl.value) {
-        dateEl.value = new Date().toISOString().slice(0, 10);
-      }
-
-      accPillEl.textContent = accountId || "بدون شناسه";
+      const todayStr = new Date().toISOString().slice(0, 10);
+      document.getElementById("dcDate").value = todayStr;
+      document.getElementById("ieDate").value = todayStr;
+      accBadgeEl.textContent = accountId || "بدون شناسه";
 
       let supabaseClient = null;
-      let allTransactions = [];
-      let selectedChipCounterparty = "";
+      let allRows = [];
 
-      function escapeHtml(str) {
-        return String(str ?? "")
+      function escapeHtml(s) {
+        return String(s ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
 
-      function setMsg(text, isError) {
-        statusMsgEl.style.color = isError ? "#b91c1c" : "#047857";
-        statusMsgEl.textContent = text || "";
-      }
-
-      function formatNum(n) {
+      function fmtNum(n) {
         return Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
       }
 
-      async function initDatabaseFromApiConfig() {
+      function cleanPhoneForWa(raw) {
+        const digits = String(raw || "").replace(/\D+/g, "");
+        return digits;
+      }
+
+      function buildWaUrl(phone, text) {
+        const clean = cleanPhoneForWa(phone);
+        const q = encodeURIComponent(text || "");
+        return clean ? `https://wa.me/${clean}?text=${q}` : `https://wa.me/?text=${q}`;
+      }
+
+      async function getDb() {
+        if (supabaseClient) return supabaseClient;
         const res = await fetch("/api/config", { cache: "no-store" });
-        if (!res.ok) {
-          throw new Error("پاسخ نامعتبر از /api/config");
-        }
+        if (!res.ok) throw new Error("خطا در دریافت تنظیمات از /api/config");
         const cfg = await res.json();
         if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) {
-          throw new Error("تنظیمات Supabase در /api/config یافت نشد");
-        }
-        if (!window.supabase || typeof window.supabase.createClient !== "function") {
-          throw new Error("کتابخانه Supabase بارگذاری نشد");
+          throw new Error("اطلاعات Supabase در /api/config ناقص است");
         }
         supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
-        dbPillEl.textContent = "متصل به دیتابیس";
-        dbPillEl.classList.remove("pl-pill-muted");
+        dbBadgeEl.textContent = "متصل به دیتابیس";
+        dbBadgeEl.classList.remove("pl-badge-muted");
         return supabaseClient;
       }
 
-      function extractOwnerName(row) {
-        if (!row || typeof row !== "object") return "";
-        const candidates = [
-          row.Name, row.name, row.full_name, row.fullname, row.FullName,
-          row.OwnerName, row.owner_name, row.Title, row.title, row.Username, row.username
-        ];
-        for (const v of candidates) {
-          if (typeof v === "string" && v.trim()) return v.trim();
-        }
-        return "";
-      }
-
-      async function loadAccountOwnerName() {
+      async function loadOwnerName() {
         if (!accountId) {
           ownerNameEl.textContent = "نامشخص";
           return;
         }
         try {
-          const db = supabaseClient || (await initDatabaseFromApiConfig());
-          const idColumns = ["AccountID", "accountid", "account_id", "id", "ID"];
-          for (const col of idColumns) {
-            const { data, error } = await db
-              .from(ACCOUNTS_TABLE)
-              .select("*")
-              .eq(col, accountId)
-              .limit(1);
-
+          const db = await getDb();
+          for (const col of ["AccountID", "accountid", "account_id", "id", "ID"]) {
+            const { data, error } = await db.from(ACCOUNTS_TABLE).select("*").eq(col, accountId).limit(1);
             if (!error && Array.isArray(data) && data.length > 0) {
-              const foundName = extractOwnerName(data[0]);
-              ownerNameEl.textContent = foundName || accountId;
-              return;
+              const r = data[0];
+              const name = r.Name || r.name || r.full_name || r.FullName || r.OwnerName || r.owner_name;
+              if (name && String(name).trim()) {
+                ownerNameEl.textContent = String(name).trim();
+                return;
+              }
             }
           }
           ownerNameEl.textContent = accountId;
@@ -683,317 +875,646 @@
         }
       }
 
-      /* اثر هر نوع تراکنش بر مانده خالص (طلب و دریافت_طلب مثبت، بدهی و پرداخت_بدهی منفی) */
-      function signedDelta(row) {
-        const amt = Number(row.amount || 0);
-        if (!Number.isFinite(amt)) return 0;
-        if (row.tx_type === "طلب" || row.tx_type === "دریافت_طلب") return amt;
-        if (row.tx_type === "بدهی" || row.tx_type === "پرداخت_بدهی") return -amt;
-        return 0;
+      function remainingOf(row) {
+        const total = Number(row.amount || 0);
+        const settled = Number(row.settled_amount || 0);
+        if ((row.status || "") === "تسویه_شده") return 0;
+        return Math.max(0, total - settled);
       }
 
-      function renderBalancesSummary(rows) {
-        const openRows = rows.filter((r) => (r.status || "باز") === "باز");
-        const currencies = [...new Set(openRows.map((r) => (r.currency || "IQD").trim()))];
+      /* رندر نمایش بزرگ و سبز مانده‌ها در بخش طلب و بدهی */
+      function renderBigGreenBalances() {
+        const dcRows = allRows.filter((r) => (r.module_type || "debt_credit") === "debt_credit");
+        const currencies = [...new Set(dcRows.map((r) => (r.currency || "IQD").trim()))];
+        const container = document.getElementById("dcBigGreenBalances");
 
         if (currencies.length === 0) {
-          balancesGridEl.innerHTML = `
-            <div class="pl-bal-box">
-              <div class="pl-bal-head">
-                <span class="pl-curr-badge">مانده خالص</span>
-                <span class="pl-net-val" dir="ltr">0</span>
-              </div>
-              <div class="pl-bal-sub">
-                <span>هیچ مورد باز ثبت نشده است</span>
-              </div>
+          container.innerHTML = `
+            <div class="pl-big-green-item">
+              <div class="pl-big-green-curr">مانده ارزها</div>
+              <div class="pl-big-green-amount">0</div>
+              <div class="pl-big-green-meta"><span>بدون مورد باز</span></div>
             </div>
           `;
           return;
         }
 
-        balancesGridEl.innerHTML = currencies
-          .map((curr) => {
-            const cRows = openRows.filter((r) => (r.currency || "IQD") === curr);
-            const plusSum = cRows
-              .filter((r) => r.tx_type === "طلب" || r.tx_type === "دریافت_طلب")
-              .reduce((acc, r) => acc + Number(r.amount || 0), 0);
-            const minusSum = cRows
-              .filter((r) => r.tx_type === "بدهی" || r.tx_type === "پرداخت_بدهی")
-              .reduce((acc, r) => acc + Number(r.amount || 0), 0);
-            const net = plusSum - minusSum;
-            const cls = net >= 0 ? "pos" : "neg";
-            const sign = net > 0 ? "+" : "";
+        container.innerHTML = currencies.map((curr) => {
+          const rows = dcRows.filter((r) => (r.currency || "IQD") === curr);
+          const talabRem = rows
+            .filter((r) => r.tx_type === "طلب")
+            .reduce((s, r) => s + remainingOf(r), 0);
+          const bedehiRem = rows
+            .filter((r) => r.tx_type === "بدهی")
+            .reduce((s, r) => s + remainingOf(r), 0);
+          const net = talabRem - bedehiRem;
 
-            return `
-              <div class="pl-bal-box">
-                <div class="pl-bal-head">
-                  <span class="pl-curr-badge">${escapeHtml(curr)}</span>
-                  <span class="pl-net-val ${cls}" dir="ltr">${sign}${formatNum(net)}</span>
-                </div>
-                <div class="pl-bal-sub">
-                  <span>مثبت: ${formatNum(plusSum)}</span>
-                  <span>منفی: ${formatNum(minusSum)}</span>
-                </div>
+          return `
+            <div class="pl-big-green-item">
+              <div class="pl-big-green-curr">ارز: ${escapeHtml(curr)}</div>
+              <div class="pl-big-green-amount">${fmtNum(net)}</div>
+              <div class="pl-big-green-meta">
+                <span>طلب باز: ${fmtNum(talabRem)}</span>
+                <span>بدهی باز: ${fmtNum(bedehiRem)}</span>
               </div>
-            `;
-          })
-          .join("");
+            </div>
+          `;
+        }).join("");
       }
 
-      function renderCounterpartyHelpers(rows) {
-        const names = [...new Set(
-          rows
-            .map((r) => (r.counterparty_name || "").trim())
-            .filter(Boolean)
-        )];
+      /* رندر مانده دوحالته خرج و مصرف: بدون احتمالی vs با احتمالی */
+      function renderDualBalances() {
+        const ieRows = allRows.filter((r) => r.module_type === "income_expense");
+        const dcRows = allRows.filter((r) => (r.module_type || "debt_credit") === "debt_credit");
+        const allCurr = [...new Set([
+          ...ieRows.map((r) => (r.currency || "IQD").trim()),
+          ...dcRows.map((r) => (r.currency || "IQD").trim())
+        ])];
 
-        datalistEl.innerHTML = names
-          .map((n) => `<option value="${escapeHtml(n)}"></option>`)
-          .join("");
-
-        if (names.length === 0) {
-          chipsEl.innerHTML = "";
+        const container = document.getElementById("ieDualBalances");
+        if (allCurr.length === 0) {
+          container.innerHTML = `<div class="pl-dual-card">هنوز تراکنشی ثبت نشده است.</div>`;
           return;
         }
 
-        chipsEl.innerHTML = names
-          .slice(0, 12)
-          .map((name) => {
-            const activeCls = selectedChipCounterparty === name ? "active" : "";
-            return `<button type="button" class="pl-cp-chip ${activeCls}" data-cp="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
-          })
-          .join("");
+        container.innerHTML = allCurr.map((curr) => {
+          const cIe = ieRows.filter((r) => (r.currency || "IQD") === curr);
+          const actualIncome = cIe.filter((r) => r.tx_type === "درآمد").reduce((s, r) => s + Number(r.amount || 0), 0);
+          const actualExpense = cIe.filter((r) => r.tx_type === "خرج").reduce((s, r) => s + Number(r.amount || 0), 0);
+          const withoutProbable = actualIncome - actualExpense;
 
-        chipsEl.querySelectorAll("[data-cp]").forEach((chip) => {
-          chip.addEventListener("click", function () {
-            const cpVal = chip.getAttribute("data-cp") || "";
-            if (selectedChipCounterparty === cpVal) {
-              selectedChipCounterparty = "";
-            } else {
-              selectedChipCounterparty = cpVal;
-              document.getElementById("plCounterpartyName").value = cpVal;
-            }
-            renderCounterpartyHelpers(allTransactions);
-            renderFilteredTable();
-          });
-        });
+          const cDc = dcRows.filter((r) => (r.currency || "IQD") === curr);
+          const probableIncome = cDc.filter((r) => r.tx_type === "طلب").reduce((s, r) => s + remainingOf(r), 0);
+          const probableExpense = cDc.filter((r) => r.tx_type === "بدهی").reduce((s, r) => s + remainingOf(r), 0);
+          const withProbable = withoutProbable + probableIncome - probableExpense;
+
+          return `
+            <div class="pl-dual-card">
+              <div class="pl-dual-title">
+                <span>کل حساب‌های من (${escapeHtml(curr)})</span>
+                <span class="pl-badge">${escapeHtml(curr)}</span>
+              </div>
+              <div class="pl-dual-line">
+                <span>مجموعه ما بدون احتمالی (واقعی):</span>
+                <strong style="color:${withoutProbable >= 0 ? "#047857" : "#b91c1c"};">${fmtNum(withoutProbable)}</strong>
+              </div>
+              <div class="pl-dual-line">
+                <span>مجموعه ما با احتمالی (+طلب / -بدهی):</span>
+                <strong style="color:${withProbable >= 0 ? "#047857" : "#b91c1c"};">${fmtNum(withProbable)}</strong>
+              </div>
+              <div style="margin-top:6px; font-size:0.7rem; color:#475569; display:flex; justify-content:space-between;">
+                <span>درآمد احتمالی (طلب): ${fmtNum(probableIncome)}</span>
+                <span>خرج احتمالی (بدهی): ${fmtNum(probableExpense)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
-      function renderFilteredTable() {
-        const q = (searchInputEl.value || "").trim().toLowerCase();
-        const fType = filterTypeEl.value;
-        const fCurr = filterCurrEl.value;
-        const fStatus = filterStatusEl.value;
+      /* رندر جدول طلب و بدهی */
+      function renderDebtCreditTable() {
+        const rows = allRows.filter((r) => (r.module_type || "debt_credit") === "debt_credit");
+        document.getElementById("dcCountText").textContent = `${rows.length} مورد`;
+        const tbody = document.getElementById("dcTableBody");
 
-        const filtered = allTransactions.filter((row) => {
-          if (selectedChipCounterparty && (row.counterparty_name || "") !== selectedChipCounterparty) {
-            return false;
-          }
-          if (fType !== "ALL" && row.tx_type !== fType) return false;
-          if (fCurr !== "ALL" && (row.currency || "IQD") !== fCurr) return false;
-          if (fStatus !== "ALL" && (row.status || "باز") !== fStatus) return false;
+        const names = [...new Set(rows.map((r) => (r.counterparty_name || "").trim()).filter(Boolean))];
+        document.getElementById("dcCpDatalist").innerHTML = names.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
 
-          if (q) {
-            const hay = [
-              row.counterparty_name,
-              row.counterparty_phone,
-              row.purpose_title,
-              row.description,
-              row.tx_type,
-              row.currency
-            ]
-              .join(" ")
-              .toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        rowsCountEl.textContent = `${filtered.length} مورد`;
-
-        if (filtered.length === 0) {
-          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b;">تراکنشی با این شرایط یافت نشد.</td></tr>`;
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#64748b;">موردی ثبت نشده است.</td></tr>`;
           return;
         }
 
-        tbodyEl.innerHTML = filtered
-          .map((row) => {
-            const typeKey = row.tx_type || "طلب";
-            const statusKey = row.status || "باز";
-            const nextStatus = statusKey === "باز" ? "تسویه_شده" : "باز";
-            const delta = signedDelta(row);
-            const amtColor = delta >= 0 ? "#047857" : "#b91c1c";
+        tbody.innerHTML = rows.map((r) => {
+          const rem = remainingOf(r);
+          const typeLabel = r.tx_type || "بدون نوع";
+          const typeCls = r.tx_type === "طلب" ? "pill-type-طلب" : (r.tx_type === "بدهی" ? "pill-type-بدهی" : "pl-badge-muted");
+          const canSettle = rem > 0 && (r.tx_type === "طلب" || r.tx_type === "بدهی");
 
-            return `
-              <tr>
-                <td dir="ltr">${escapeHtml(row.tx_date || "")}</td>
-                <td><span class="tag-type tag-${escapeHtml(typeKey)}">${escapeHtml(typeKey.replace("_", " "))}</span></td>
-                <td>
-                  <div>${escapeHtml(row.counterparty_name || DEFAULT_COUNTERPARTY)}</div>
-                  ${row.counterparty_phone ? `<div style="font-size:0.66rem; color:#64748b;" dir="ltr">${escapeHtml(row.counterparty_phone)}</div>` : ""}
-                </td>
-                <td>${escapeHtml(row.purpose_title || "")}</td>
-                <td dir="ltr" style="font-weight:900; color:${amtColor};">${escapeHtml(formatNum(row.amount))}</td>
-                <td>${escapeHtml(row.currency || "IQD")}</td>
-                <td><span class="tag-status-${escapeHtml(statusKey)}">${escapeHtml(statusKey.replace("_", " "))}</span></td>
-                <td>${escapeHtml(row.description || "-")}</td>
-                <td>
-                  <div style="display:flex; gap:4px;">
-                    <button type="button" class="pl-btn pl-btn-mini" data-toggle-id="${escapeHtml(row.id)}" data-next-status="${escapeHtml(nextStatus)}">
-                      ${statusKey === "باز" ? "تسویه" : "باز کردن"}
-                    </button>
-                    <button type="button" class="pl-btn pl-btn-danger" data-del-id="${escapeHtml(row.id)}">حذف</button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
+          return `
+            <tr>
+              <td dir="ltr">${escapeHtml(r.tx_date || "")}</td>
+              <td><span class="${typeCls}">${escapeHtml(typeLabel)}</span></td>
+              <td>
+                <strong>${escapeHtml(r.counterparty_name || "")}</strong>
+                ${r.counterparty_phone ? `<div style="font-size:0.68rem; color:#047857;" dir="ltr">WA: ${escapeHtml(r.counterparty_phone)}</div>` : ""}
+              </td>
+              <td>${escapeHtml(r.purpose_title || "-")}</td>
+              <td dir="ltr" style="font-weight:800;">${fmtNum(r.amount)}</td>
+              <td dir="ltr" style="font-weight:900; color:#047857;">${fmtNum(rem)}</td>
+              <td>${escapeHtml(r.currency || "IQD")}</td>
+              <td>${escapeHtml(r.status || "-")}</td>
+              <td style="max-width:170px; white-space:normal;">${escapeHtml(r.description || "-")}</td>
+              <td>
+                <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                  ${canSettle ? `<button type="button" class="pl-btn pl-btn-settle-part" data-part-id="${escapeHtml(r.id)}">تسویه جزئی</button>` : ""}
+                  ${canSettle ? `<button type="button" class="pl-btn pl-btn-settle-full" data-full-id="${escapeHtml(r.id)}">تسویه کل</button>` : ""}
+                  <button type="button" class="pl-btn pl-btn-edit" data-edit-id="${escapeHtml(r.id)}">ویرایش</button>
+                  <button type="button" class="pl-btn pl-btn-del" data-del-id="${escapeHtml(r.id)}">حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
 
-        tbodyEl.querySelectorAll("[data-toggle-id]").forEach((btn) => {
-          btn.addEventListener("click", async function () {
-            const id = btn.getAttribute("data-toggle-id");
-            const nextStatus = btn.getAttribute("data-next-status");
-            if (!id || !nextStatus) return;
-            try {
-              const db = supabaseClient || (await initDatabaseFromApiConfig());
-              const { error } = await db
-                .from(TX_TABLE)
-                .update({ status: nextStatus })
-                .eq("id", id)
-                .eq("account_id", accountId);
-              if (error) {
-                setMsg("خطا در تغییر وضعیت: " + error.message, true);
-                return;
-              }
-              await loadTransactions();
-            } catch (err) {
-              setMsg("خطا: " + (err && err.message ? err.message : err), true);
-            }
-          });
+        tbody.querySelectorAll("[data-part-id]").forEach((b) => {
+          b.addEventListener("click", () => openPartialSettleModal(b.getAttribute("data-part-id")));
         });
-
-        tbodyEl.querySelectorAll("[data-del-id]").forEach((btn) => {
-          btn.addEventListener("click", async function () {
-            const id = btn.getAttribute("data-del-id");
-            if (!id) return;
-            try {
-              const db = supabaseClient || (await initDatabaseFromApiConfig());
-              const { error } = await db
-                .from(TX_TABLE)
-                .delete()
-                .eq("id", id)
-                .eq("account_id", accountId);
-              if (error) {
-                setMsg("خطا در حذف: " + error.message, true);
-                return;
-              }
-              await loadTransactions();
-            } catch (err) {
-              setMsg("خطا: " + (err && err.message ? err.message : err), true);
-            }
-          });
+        tbody.querySelectorAll("[data-full-id]").forEach((b) => {
+          b.addEventListener("click", () => settleFullRow(b.getAttribute("data-full-id")));
+        });
+        tbody.querySelectorAll("[data-edit-id]").forEach((b) => {
+          b.addEventListener("click", () => openEditModal(b.getAttribute("data-edit-id")));
+        });
+        tbody.querySelectorAll("[data-del-id]").forEach((b) => {
+          b.addEventListener("click", () => deleteRow(b.getAttribute("data-del-id")));
         });
       }
 
-      async function loadTransactions() {
+      /* رندر جدول خرج و درآمد (شامل واقعی‌ها و احتمالی‌های ناشی از طلب و بدهی) */
+      function renderIncomeExpenseTable() {
+        const directIe = allRows
+          .filter((r) => r.module_type === "income_expense")
+          .map((r) => ({
+            ...r,
+            _sourceLabel: r.flow_kind === "settled_from_probable" ? "تبدیل‌شده به واقعی" : "خرج/درآمد واقعی",
+            _isProbable: false
+          }));
+
+        const probableFromDc = allRows
+          .filter((r) => (r.module_type || "debt_credit") === "debt_credit" && remainingOf(r) > 0 && (r.tx_type === "طلب" || r.tx_type === "بدهی"))
+          .map((r) => ({
+            ...r,
+            amount: remainingOf(r),
+            tx_type: r.tx_type === "طلب" ? "درآمد" : "خرج",
+            _sourceLabel: r.tx_type === "طلب" ? "درآمد احتمالی (طلب)" : "خرج احتمالی (بدهی)",
+            _isProbable: true
+          }));
+
+        const combined = [...directIe, ...probableFromDc].sort((a, b) => String(b.tx_date || "").localeCompare(String(a.tx_date || "")));
+        document.getElementById("ieCountText").textContent = `${combined.length} مورد`;
+        const tbody = document.getElementById("ieTableBody");
+
+        if (combined.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b;">موردی ثبت نشده است.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = combined.map((r) => {
+          const clsType = r.tx_type === "درآمد" ? "pill-type-درآمد" : "pill-type-خرج";
+          const clsFlow = r._isProbable ? "pill-flow-prob" : "pill-flow-real";
+          return `
+            <tr>
+              <td dir="ltr">${escapeHtml(r.tx_date || "")}</td>
+              <td><span class="${clsFlow}">${escapeHtml(r._sourceLabel)}</span></td>
+              <td><span class="${clsType}">${escapeHtml(r.tx_type || "")}</span></td>
+              <td dir="ltr" style="font-weight:900;">${fmtNum(r.amount)}</td>
+              <td>${escapeHtml(r.currency || "IQD")}</td>
+              <td>${escapeHtml(r.purpose_title || "-")}</td>
+              <td style="max-width:170px; white-space:normal;">${escapeHtml(r.description || r.counterparty_name || "-")}</td>
+              <td>
+                ${r._isProbable
+                  ? `<span style="font-size:0.7rem; color:#64748b;">در تب طلب/بدهی</span>`
+                  : `<button type="button" class="pl-btn pl-btn-del" data-del-ie="${escapeHtml(r.id)}">حذف</button>`
+                }
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("[data-del-ie]").forEach((b) => {
+          b.addEventListener("click", () => deleteRow(b.getAttribute("data-del-ie")));
+        });
+      }
+
+      /* رندر طرف حساب‌ها با دکمه ارسال پیام در واتس‌اپ */
+      function renderCounterpartiesTab() {
+        const dcRows = allRows.filter((r) => (r.module_type || "debt_credit") === "debt_credit" && (r.counterparty_name || "").trim());
+        const map = new Map();
+
+        for (const r of dcRows) {
+          const name = r.counterparty_name.trim();
+          if (!map.has(name)) {
+            map.set(name, { name, phone: r.counterparty_phone || "", byCurr: {} });
+          }
+          const entry = map.get(name);
+          if (!entry.phone && r.counterparty_phone) entry.phone = r.counterparty_phone;
+          const curr = r.currency || "IQD";
+          if (!entry.byCurr[curr]) entry.byCurr[curr] = { talab: 0, bedehi: 0 };
+          const rem = remainingOf(r);
+          if (r.tx_type === "طلب") entry.byCurr[curr].talab += rem;
+          if (r.tx_type === "بدهی") entry.byCurr[curr].bedehi += rem;
+        }
+
+        const grid = document.getElementById("cpCardsGrid");
+        if (map.size === 0) {
+          grid.innerHTML = `<div class="cp-card">هنوز طرف حسابی ثبت نشده است.</div>`;
+          return;
+        }
+
+        grid.innerHTML = Array.from(map.values()).map((cp) => {
+          const summaryParts = Object.entries(cp.byCurr).map(([c, v]) => {
+            const net = v.talab - v.bedehi;
+            return `${c}: ${fmtNum(net)} (طلب ${fmtNum(v.talab)} / بدهی ${fmtNum(v.bedehi)})`;
+          });
+          const msgText = `سلام ${cp.name} عزیز، یادآوری وضعیت حساب: ${summaryParts.join(" | ") || "تسویه"}`;
+          const waHref = buildWaUrl(cp.phone, msgText);
+
+          return `
+            <div class="cp-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:0.9rem; color:#064e3b;">${escapeHtml(cp.name)}</strong>
+                <span style="font-size:0.74rem; color:#475569;" dir="ltr">${escapeHtml(cp.phone || "بدون شماره")}</span>
+              </div>
+              <div style="font-size:0.76rem; font-weight:800; color:#047857;">
+                ${summaryParts.length ? summaryParts.map((s) => `<div>${escapeHtml(s)}</div>`).join("") : "مانده باز: 0"}
+              </div>
+              <div>
+                <a class="pl-btn-wa" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">
+                  ارسال پیام در واتس‌اپ
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* تسویه کل: ثبت تراکنش خودکار و صفر کردن باقی‌مانده ردیف */
+      async function settleFullRow(id) {
+        const row = allRows.find((r) => String(r.id) === String(id));
+        if (!row) return;
+        const rem = remainingOf(row);
+        if (rem <= 0) return;
+
+        try {
+          const db = await getDb();
+          const newSettled = Number(row.amount || 0);
+          const { error: upErr } = await db
+            .from(TX_TABLE)
+            .update({ settled_amount: newSettled, status: "تسویه_شده" })
+            .eq("id", row.id)
+            .eq("account_id", accountId);
+          if (upErr) throw upErr;
+
+          const convertedFlowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
+          const titleText = row.tx_type === "طلب"
+            ? `تسویه حساب طلب با ${row.counterparty_name || ""}`
+            : `تسویه حساب بدهی با ${row.counterparty_name || ""}`;
+
+          const { error: insErr } = await db.from(TX_TABLE).insert([{
+            account_id: accountId,
+            module_type: "income_expense",
+            tx_type: convertedFlowType,
+            flow_kind: "settled_from_probable",
+            counterparty_name: row.counterparty_name || null,
+            counterparty_phone: row.counterparty_phone || null,
+            purpose_title: titleText,
+            amount: rem,
+            currency: row.currency || "IQD",
+            tx_date: todayStr,
+            description: `${titleText} — تبدیل ${row.tx_type === "طلب" ? "درآمد احتمالی به درآمد واقعی" : "خرج احتمالی به خرج واقعی"}`,
+            status: "تسویه_شده",
+            settled_amount: rem,
+            parent_tx_id: row.id
+          }]);
+          if (insErr) throw insErr;
+
+          await reloadAll();
+        } catch (err) {
+          alert("خطا در تسویه کل: " + (err.message || err));
+        }
+      }
+
+      /* تسویه جزئی: کادر مقدار مبلغ و شرح */
+      function openPartialSettleModal(id) {
+        const row = allRows.find((r) => String(r.id) === String(id));
+        if (!row) return;
+        const rem = remainingOf(row);
+
+        modalContent.innerHTML = `
+          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">تسویه جزئی (${escapeHtml(row.counterparty_name || "")})</h3>
+          <div style="font-size:0.78rem; color:#475569; margin-bottom:10px;">
+            باقی‌مانده فعلی: <strong style="color:#047857;">${fmtNum(rem)} ${escapeHtml(row.currency || "IQD")}</strong>
+          </div>
+          <form id="partSettleForm">
+            <div class="pl-field" style="margin-bottom:10px;">
+              <label for="partAmount">مبلغ تسویه جزئی *</label>
+              <input type="number" step="any" min="0.01" max="${rem}" id="partAmount" dir="ltr" required>
+            </div>
+            <div class="pl-field" style="margin-bottom:12px;">
+              <label for="partDesc">شرح تسویه جزئی *</label>
+              <textarea id="partDesc" class="resizable" required placeholder="شرح این پرداخت یا دریافت جزئی..."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="pl-btn pl-btn-soft" id="closeModalBtn">انصراف</button>
+              <button type="submit" class="pl-btn pl-btn-primary">ثبت تسویه جزئی</button>
+            </div>
+          </form>
+        `;
+        modalBackdrop.classList.add("open");
+
+        document.getElementById("closeModalBtn").addEventListener("click", () => {
+          modalBackdrop.classList.remove("open");
+        });
+
+        document.getElementById("partSettleForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const partAmt = parseFloat(document.getElementById("partAmount").value);
+          const partDesc = document.getElementById("partDesc").value.trim();
+          if (!Number.isFinite(partAmt) || partAmt <= 0 || partAmt > rem) {
+            alert("مبلغ واردشده باید بزرگ‌تر از صفر و حداکثر برابر باقی‌مانده باشد.");
+            return;
+          }
+
+          try {
+            const db = await getDb();
+            const updatedSettled = Number(row.settled_amount || 0) + partAmt;
+            const nextStatus = updatedSettled >= Number(row.amount || 0) ? "تسویه_شده" : (row.status || "نیمه تسویه");
+
+            const { error: upErr } = await db
+              .from(TX_TABLE)
+              .update({ settled_amount: updatedSettled, status: nextStatus })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (upErr) throw upErr;
+
+            const convertedFlowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
+            const titleText = `تسویه جزئی با ${row.counterparty_name || ""}`;
+
+            const { error: insErr } = await db.from(TX_TABLE).insert([{
+              account_id: accountId,
+              module_type: "income_expense",
+              tx_type: convertedFlowType,
+              flow_kind: "settled_from_probable",
+              counterparty_name: row.counterparty_name || null,
+              counterparty_phone: row.counterparty_phone || null,
+              purpose_title: titleText,
+              amount: partAmt,
+              currency: row.currency || "IQD",
+              tx_date: todayStr,
+              description: partDesc || titleText,
+              status: "تسویه_شده",
+              settled_amount: partAmt,
+              parent_tx_id: row.id
+            }]);
+            if (insErr) throw insErr;
+
+            modalBackdrop.classList.remove("open");
+            await reloadAll();
+          } catch (err) {
+            alert("خطا در ثبت تسویه جزئی: " + (err.message || err));
+          }
+        });
+      }
+
+      /* ویرایش تراکنش طلب و بدهی */
+      function openEditModal(id) {
+        const row = allRows.find((r) => String(r.id) === String(id));
+        if (!row) return;
+
+        modalContent.innerHTML = `
+          <h3 style="margin:0 0 10px 0; font-size:0.95rem; color:#064e3b;">ویرایش تراکنش</h3>
+          <form id="editTxForm">
+            <div class="pl-field" style="margin-bottom:8px;">
+              <label>طرف حساب *</label>
+              <input type="text" id="editCp" value="${escapeHtml(row.counterparty_name || "")}" required>
+            </div>
+            <div class="pl-field" style="margin-bottom:8px;">
+              <label>شماره واتس‌اپ *</label>
+              <input type="text" id="editWa" dir="ltr" value="${escapeHtml(row.counterparty_phone || "")}" required>
+            </div>
+            <div class="pl-field" style="margin-bottom:8px;">
+              <label>مبلغ *</label>
+              <input type="number" step="any" min="0.01" id="editAmt" dir="ltr" value="${escapeHtml(row.amount)}" required>
+            </div>
+            <div class="pl-field" style="margin-bottom:8px;">
+              <label>بابت آن (اختیاری)</label>
+              <input type="text" id="editPurpose" value="${escapeHtml(row.purpose_title || "")}">
+            </div>
+            <div class="pl-field" style="margin-bottom:8px;">
+              <label>وضعیت (اختیاری)</label>
+              <input type="text" id="editStatus" value="${escapeHtml(row.status || "")}">
+            </div>
+            <div class="pl-field" style="margin-bottom:12px;">
+              <label>شرح</label>
+              <textarea id="editDesc" class="resizable">${escapeHtml(row.description || "")}</textarea>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="pl-btn pl-btn-soft" id="closeEditBtn">انصراف</button>
+              <button type="submit" class="pl-btn pl-btn-primary">ذخیره تغییرات</button>
+            </div>
+          </form>
+        `;
+        modalBackdrop.classList.add("open");
+
+        document.getElementById("closeEditBtn").addEventListener("click", () => {
+          modalBackdrop.classList.remove("open");
+        });
+
+        document.getElementById("editTxForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const cp = document.getElementById("editCp").value.trim();
+          const wa = document.getElementById("editWa").value.trim();
+          const amt = parseFloat(document.getElementById("editAmt").value);
+          const purp = document.getElementById("editPurpose").value.trim();
+          const st = document.getElementById("editStatus").value.trim();
+          const desc = document.getElementById("editDesc").value.trim();
+
+          if (!cp || !wa || !Number.isFinite(amt) || amt <= 0) {
+            alert("طرف حساب، شماره واتس‌اپ و مبلغ معتبر الزامی است.");
+            return;
+          }
+
+          try {
+            const db = await getDb();
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                counterparty_name: cp,
+                counterparty_phone: wa,
+                amount: amt,
+                purpose_title: purp || null,
+                status: st || null,
+                description: desc || null
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (error) throw error;
+
+            modalBackdrop.classList.remove("open");
+            await reloadAll();
+          } catch (err) {
+            alert("خطا در ویرایش: " + (err.message || err));
+          }
+        });
+      }
+
+      async function deleteRow(id) {
+        if (!confirm("این تراکنش حذف شود؟")) return;
+        try {
+          const db = await getDb();
+          const { error } = await db.from(TX_TABLE).delete().eq("id", id).eq("account_id", accountId);
+          if (error) throw error;
+          await reloadAll();
+        } catch (err) {
+          alert("خطا در حذف: " + (err.message || err));
+        }
+      }
+
+      /* ثبت فرم طلب / بدهی */
+      document.getElementById("dcForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msgEl = document.getElementById("dcMsg");
         if (!accountId) {
-          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b91c1c;">شناسه اکانت یافت نشد.</td></tr>`;
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = "شناسه اکانت یافت نشد.";
           return;
         }
 
-        const db = supabaseClient || (await initDatabaseFromApiConfig());
+        const txType = document.getElementById("dcTxType").value || null;
+        const currency = document.getElementById("dcCurrency").value;
+        const amount = parseFloat(document.getElementById("dcAmount").value);
+        const counterparty = document.getElementById("dcCounterparty").value.trim();
+        const whatsapp = document.getElementById("dcWhatsapp").value.trim();
+        const purpose = document.getElementById("dcPurpose").value.trim();
+        const txDate = document.getElementById("dcDate").value;
+        const status = document.getElementById("dcStatus").value.trim() || "پرداخت نشده";
+        const desc = document.getElementById("dcDesc").value.trim();
+
+        if (!counterparty || !whatsapp || !Number.isFinite(amount) || amount <= 0) {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = "طرف حساب، شماره واتس‌اپ و مبلغ الزامی هستند.";
+          return;
+        }
+
+        try {
+          msgEl.style.color = "#047857";
+          msgEl.textContent = "در حال ثبت...";
+          const db = await getDb();
+          const flowKind = txType === "طلب" ? "probable_income" : (txType === "بدهی" ? "probable_expense" : null);
+
+          const { error } = await db.from(TX_TABLE).insert([{
+            account_id: accountId,
+            module_type: "debt_credit",
+            tx_type: txType,
+            flow_kind: flowKind,
+            counterparty_name: counterparty,
+            counterparty_phone: whatsapp,
+            purpose_title: purpose || null,
+            amount: amount,
+            currency: currency,
+            tx_date: txDate || todayStr,
+            status: status,
+            settled_amount: 0,
+            description: desc || null
+          }]);
+          if (error) throw error;
+
+          document.getElementById("dcAmount").value = "";
+          document.getElementById("dcPurpose").value = "";
+          document.getElementById("dcDesc").value = "";
+          msgEl.textContent = "ثبت شد.";
+          await reloadAll();
+        } catch (err) {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = "خطا: " + (err.message || err);
+        }
+      });
+
+      /* ثبت فرم خرج و درآمد */
+      document.getElementById("ieForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msgEl = document.getElementById("ieMsg");
+        if (!accountId) {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = "شناسه اکانت یافت نشد.";
+          return;
+        }
+
+        const flowType = document.getElementById("ieFlowType").value;
+        const currency = document.getElementById("ieCurrency").value;
+        const amount = parseFloat(document.getElementById("ieAmount").value);
+        const purpose = document.getElementById("iePurpose").value.trim();
+        const cp = document.getElementById("ieCounterparty").value.trim();
+        const txDate = document.getElementById("ieDate").value;
+        const desc = document.getElementById("ieDesc").value.trim();
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = "مبلغ باید بزرگ‌تر از صفر باشد.";
+          return;
+        }
+
+        try {
+          msgEl.style.color = "#047857";
+          msgEl.textContent = "در حال ثبت...";
+          const db = await getDb();
+          const { error } = await db.from(TX_TABLE).insert([{
+            account_id: accountId,
+            module_type: "income_expense",
+            tx_type: flowType,
+            flow_kind: flowType === "درآمد" ? "actual_income" : "actual_expense",
+            counterparty_name: cp || null,
+            purpose_title: purpose || null,
+            amount: amount,
+            currency: currency,
+            tx_date: txDate || todayStr,
+            status: "ثبت_شده",
+            settled_amount: amount,
+            description: desc || null
+          }]);
+          if (error) throw error;
+
+          document.getElementById("ieAmount").value = "";
+          document.getElementById("iePurpose").value = "";
+          document.getElementById("ieCounterparty").value = "";
+          document.getElementById("ieDesc").value = "";
+          msgEl.textContent = "ثبت شد.";
+          await reloadAll();
+        } catch (err) {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = "خطا: " + (err.message || err);
+        }
+      });
+
+      async function reloadAll() {
+        if (!accountId) return;
+        const db = await getDb();
         const { data, error } = await db
           .from(TX_TABLE)
           .select("*")
           .eq("account_id", accountId)
           .order("tx_date", { ascending: false })
           .order("created_at", { ascending: false });
+        if (error) throw error;
 
-        if (error) {
-          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b91c1c;">خطا در دریافت اطلاعات: ${escapeHtml(error.message)}</td></tr>`;
-          return;
-        }
-
-        allTransactions = Array.isArray(data) ? data : [];
-        renderBalancesSummary(allTransactions);
-        renderCounterpartyHelpers(allTransactions);
-        renderFilteredTable();
+        allRows = Array.isArray(data) ? data : [];
+        renderBigGreenBalances();
+        renderDualBalances();
+        renderDebtCreditTable();
+        renderIncomeExpenseTable();
+        renderCounterpartiesTab();
       }
 
-      formEl.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        if (!accountId) {
-          setMsg("ابتدا وارد اکانت شوید تا شناسه حساب مشخص باشد.", true);
-          return;
-        }
+      /* جابه‌جایی بین تب‌ها */
+      document.querySelectorAll(".pl-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".pl-tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
 
-        const txType = document.getElementById("plTxType").value;
-        const currency = document.getElementById("plCurrency").value;
-        const rawCounterparty = document.getElementById("plCounterpartyName").value.trim();
-        const counterpartyName = rawCounterparty || DEFAULT_COUNTERPARTY;
-        const counterpartyPhone = document.getElementById("plCounterpartyPhone").value.trim();
-        const purposeTitle = document.getElementById("plPurposeTitle").value.trim();
-        const amount = parseFloat(document.getElementById("plAmount").value);
-        const txDate = document.getElementById("plTxDate").value;
-        const status = document.getElementById("plStatus").value || "باز";
-        const description = document.getElementById("plDescription").value.trim();
-
-        if (!purposeTitle || !Number.isFinite(amount) || amount <= 0 || !txDate) {
-          setMsg("لطفاً «بابت آن»، «مبلغ» و «تاریخ» را وارد کنید.", true);
-          return;
-        }
-
-        try {
-          setMsg("در حال ثبت تراکنش...", false);
-          const db = supabaseClient || (await initDatabaseFromApiConfig());
-          const { error } = await db.from(TX_TABLE).insert([
-            {
-              account_id: accountId,
-              tx_type: txType,
-              counterparty_name: counterpartyName,
-              counterparty_phone: counterpartyPhone || null,
-              purpose_title: purposeTitle,
-              amount: amount,
-              currency: currency,
-              tx_date: txDate,
-              description: description || null,
-              status: status
-            }
-          ]);
-
-          if (error) {
-            setMsg("خطا در ثبت: " + error.message, true);
-            return;
-          }
-
-          document.getElementById("plPurposeTitle").value = "";
-          document.getElementById("plAmount").value = "";
-          document.getElementById("plDescription").value = "";
-          setMsg("تراکنش با موفقیت ثبت شد.", false);
-          await loadTransactions();
-        } catch (err) {
-          setMsg("خطای اتصال: " + (err && err.message ? err.message : err), true);
-        }
+          document.querySelectorAll(".pl-view").forEach((v) => v.classList.remove("active"));
+          const targetView = document.getElementById("view-" + tab);
+          if (targetView) targetView.classList.add("active");
+        });
       });
 
-      [searchInputEl, filterTypeEl, filterCurrEl, filterStatusEl].forEach((el) => {
-        el.addEventListener("input", renderFilteredTable);
-        el.addEventListener("change", renderFilteredTable);
+      document.getElementById("plRefreshBtn").addEventListener("click", async () => {
+        await loadOwnerName();
+        await reloadAll();
       });
 
-      refreshBtn.addEventListener("click", async function () {
-        try {
-          setMsg("در حال به‌روزرسانی...", false);
-          await loadAccountOwnerName();
-          await loadTransactions();
-          setMsg("", false);
-        } catch (err) {
-          setMsg("خطا در به‌روزرسانی: " + (err && err.message ? err.message : err), true);
-        }
-      });
-
-      backBtn.addEventListener("click", function () {
+      document.getElementById("plBackBtn").addEventListener("click", () => {
         if (window.opener && !window.opener.closed) {
           window.opener.postMessage({ type: "KARIMI_PERSONAL_LEDGER_RETURNED", accountId }, "*");
         }
@@ -1004,15 +1525,19 @@
         }
       });
 
-      (async function bootstrap() {
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+      });
+
+      (async function init() {
         try {
-          await initDatabaseFromApiConfig();
-          await loadAccountOwnerName();
-          await loadTransactions();
+          await getDb();
+          await loadOwnerName();
+          await reloadAll();
         } catch (err) {
-          dbPillEl.textContent = "خطا در اتصال";
-          setMsg(err && err.message ? err.message : "خطا در راه‌اندازی صفحه", true);
-          tbodyEl.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b91c1c;">امکان خواندن تراکنش‌ها وجود ندارد.</td></tr>`;
+          dbBadgeEl.textContent = "خطا در اتصال";
+          document.getElementById("dcMsg").style.color = "#b91c1c";
+          document.getElementById("dcMsg").textContent = err.message || "خطا در راه‌اندازی";
         }
       })();
     })();
