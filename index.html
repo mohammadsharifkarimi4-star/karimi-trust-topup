@@ -6709,7 +6709,7 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
-<!-- ============================================================
+  <!-- ============================================================
      بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (معیار دینار)
      ============================================================ -->
 <style id="afg-bundles-clean-style">
@@ -7610,6 +7610,197 @@
     cursor: pointer;
   }
 
+
+  /* استایل اختصاصی و مدرن مودال تایید رمز خرید بسته (کاملاً تحت کنترل و قابل پاک‌سازی فوری) */
+  #afg-bundle-pin-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 2147483640;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    direction: rtl;
+    text-align: center;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  #afg-bundle-pin-modal.is-open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .afg-pin-card {
+    width: 100%;
+    max-width: 365px;
+    background: linear-gradient(155deg, rgba(240, 253, 250, 0.96) 0%, rgba(238, 242, 255, 0.96) 52%, rgba(224, 242, 254, 0.97) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 24px;
+    padding: 20px 16px 18px;
+    box-shadow: 0 26px 60px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #0f172a;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #afg-bundle-pin-modal.is-open .afg-pin-card {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .afg-pin-badge-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+  }
+
+  .afg-pin-title {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .afg-pin-summary-box {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 15px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+  }
+
+  .afg-pin-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #334155;
+  }
+
+  .afg-pin-summary-row strong {
+    color: #0f172a;
+    font-weight: 900;
+  }
+
+  .afg-pin-summary-price {
+    color: #047857 !important;
+    background: rgba(16, 185, 129, 0.14);
+    padding: 2px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(5, 150, 105, 0.25);
+  }
+
+  .afg-pin-input-wrap {
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .afg-pin-input-label {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 5px;
+  }
+
+  #afg-bundle-pin-input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(148, 163, 184, 0.55);
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.28em;
+    text-align: center;
+    direction: ltr;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #afg-bundle-pin-input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+
+  .afg-pin-error-msg {
+    display: none;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: rgba(254, 226, 226, 0.92);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: #991b1b;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .afg-pin-error-msg.show {
+    display: block;
+  }
+
+  .afg-pin-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .afg-pin-confirm-btn {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 13px;
+    padding: 11px 12px;
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(5, 150, 105, 0.28);
+    transition: transform 0.13s ease, opacity 0.13s ease;
+  }
+
+  .afg-pin-confirm-btn:active {
+    transform: scale(0.98);
+  }
+
+  .afg-pin-cancel-btn {
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    border-radius: 13px;
+    padding: 11px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
 </style>
 
 <!-- لودینگ تمام‌صفحه اختصاصی و قطعی -->
@@ -7709,6 +7900,45 @@
     <div class="afg-mandatory-actions">
       <button type="button" id="afg-mandatory-refresh-ok" class="afg-mandatory-ok-btn">اوکی (به‌روزرسانی حساب)</button>
       <button type="button" id="afg-mandatory-refresh-cancel" class="afg-mandatory-cancel-btn">انصراف</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- مودال اختصاصی و شیشه‌ای تایید خرید بسته با رمز حساب (حذف و پاک‌سازی کامل پس از تایید اول) -->
+<div id="afg-bundle-pin-modal" role="dialog" aria-modal="true" aria-label="تایید خرید بسته با رمز حساب">
+  <div class="afg-pin-card">
+    <div class="afg-pin-badge-icon">🔐</div>
+    <h3 class="afg-pin-title">تایید خرید بسته با رمز حساب</h3>
+    <div class="afg-pin-summary-box">
+      <div class="afg-pin-summary-row">
+        <span>بسته انتخابی:</span>
+        <strong id="afg-pin-sum-bundle">—</strong>
+      </div>
+      <div class="afg-pin-summary-row">
+        <span>شماره مقصد:</span>
+        <strong id="afg-pin-sum-phone" dir="ltr">—</strong>
+      </div>
+      <div class="afg-pin-summary-row">
+        <span>مبلغ قابل کسر:</span>
+        <strong id="afg-pin-sum-amount" class="afg-pin-summary-price">—</strong>
+      </div>
+    </div>
+    <div class="afg-pin-input-wrap">
+      <label for="afg-bundle-pin-input" class="afg-pin-input-label">رمز حساب (PIN) خود را وارد کنید</label>
+      <input
+        type="password"
+        id="afg-bundle-pin-input"
+        inputmode="numeric"
+        maxlength="12"
+        autocomplete="new-password"
+        placeholder="••••"
+      />
+    </div>
+    <div id="afg-bundle-pin-error" class="afg-pin-error-msg"></div>
+    <div class="afg-pin-actions">
+      <button type="button" id="afg-bundle-pin-confirm-btn" class="afg-pin-confirm-btn">تایید و فعال‌سازی بسته</button>
+      <button type="button" id="afg-bundle-pin-cancel-btn" class="afg-pin-cancel-btn">انصراف</button>
     </div>
   </div>
 </div>
@@ -7834,6 +8064,7 @@
     let accountRefreshedForCurrentPurchase = false;
     let pendingPreAuthPurchaseCtx = null;
     let authModalWatchdogInterval = null;
+    let activePinModalCtx = null;
 
     const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
     const loaderTitleEl = document.getElementById("afg-loader-title");
@@ -7856,6 +8087,14 @@
     const mandatoryRefreshModalEl = document.getElementById("afg-mandatory-refresh-modal");
     const mandatoryRefreshOkBtn = document.getElementById("afg-mandatory-refresh-ok");
     const mandatoryRefreshCancelBtn = document.getElementById("afg-mandatory-refresh-cancel");
+    const bundlePinModalEl = document.getElementById("afg-bundle-pin-modal");
+    const bundlePinSumBundleEl = document.getElementById("afg-pin-sum-bundle");
+    const bundlePinSumPhoneEl = document.getElementById("afg-pin-sum-phone");
+    const bundlePinSumAmountEl = document.getElementById("afg-pin-sum-amount");
+    const bundlePinInputEl = document.getElementById("afg-bundle-pin-input");
+    const bundlePinErrorEl = document.getElementById("afg-bundle-pin-error");
+    const bundlePinConfirmBtn = document.getElementById("afg-bundle-pin-confirm-btn");
+    const bundlePinCancelBtn = document.getElementById("afg-bundle-pin-cancel-btn");
     const loanConfirmBox = document.getElementById("afg-loan-confirm-box");
     const loanConfirmText = document.getElementById("afg-loan-confirm-text");
     const loanAcceptBtn = document.getElementById("afg-loan-accept-btn");
@@ -8037,7 +8276,94 @@
       });
     }
 
+    function destroyAndResetBundlePinModal() {
+      activePinModalCtx = null;
+      if (bundlePinInputEl) {
+        bundlePinInputEl.value = "";
+        bundlePinInputEl.removeAttribute("value");
+        bundlePinInputEl.blur();
+      }
+      if (bundlePinErrorEl) {
+        bundlePinErrorEl.className = "afg-pin-error-msg";
+        bundlePinErrorEl.textContent = "";
+      }
+      if (bundlePinModalEl) {
+        bundlePinModalEl.classList.remove("is-open");
+        bundlePinModalEl.style.display = "none";
+      }
+    }
+
+    function openCustomBundlePinModal(ctxObj) {
+      activePinModalCtx = ctxObj;
+      if (bundlePinSumBundleEl) bundlePinSumBundleEl.textContent = ctxObj.bundleTitle || "—";
+      if (bundlePinSumPhoneEl) bundlePinSumPhoneEl.textContent = ctxObj.phone || "—";
+      if (bundlePinSumAmountEl) bundlePinSumAmountEl.textContent = formatDinar(ctxObj.iqdPrice);
+      if (bundlePinInputEl) {
+        bundlePinInputEl.value = "";
+        bundlePinInputEl.removeAttribute("value");
+      }
+      if (bundlePinErrorEl) {
+        bundlePinErrorEl.className = "afg-pin-error-msg";
+        bundlePinErrorEl.textContent = "";
+      }
+      if (bundlePinModalEl) {
+        bundlePinModalEl.style.removeProperty("display");
+        bundlePinModalEl.classList.add("is-open");
+      }
+      setTimeout(() => {
+        if (bundlePinInputEl) bundlePinInputEl.focus();
+      }, 60);
+    }
+
+    async function verifyUserAccountPin(accId, rawPin) {
+      const cleanPin = typeof toEnglishDigits === "function" ? toEnglishDigits(String(rawPin || "").trim()) : String(rawPin || "").trim();
+      if (!cleanPin) return { ok: false, error: "لطفاً رمز حساب را وارد کنید." };
+
+      // بررسی مستقیم از آبجکت کاربر فعال در حافظه
+      const accObj = (typeof currentFoundUser !== "undefined" && currentFoundUser) ? currentFoundUser : null;
+      if (accObj && typeof getVal === "function") {
+        const memPinRaw = getVal(accObj, ["PIN", "pin", "Pin", "password", "Password", "tx_pin", "TxPin"]);
+        if (memPinRaw !== null && memPinRaw !== undefined && String(memPinRaw).trim() !== "") {
+          const memPin = typeof toEnglishDigits === "function" ? toEnglishDigits(String(memPinRaw).trim()) : String(memPinRaw).trim();
+          if (cleanPin === memPin) return { ok: true };
+          return { ok: false, error: "رمز حساب اشتباه است." };
+        }
+      }
+
+      // بررسی از دیتابیس سوپابیس در صورت نبودن رمز در حافظه
+      try {
+        if (typeof supabaseClient !== "undefined" && supabaseClient && accId) {
+          const { data } = await supabaseClient
+            .from("accounts")
+            .select("*")
+            .or(`AccountID.eq.${accId},accountid.eq.${accId},id.eq.${accId}`)
+            .limit(1)
+            .maybeSingle();
+          if (data) {
+            const dbPinRaw = data.PIN ?? data.pin ?? data.Pin ?? data.password ?? data.Password ?? data.tx_pin;
+            if (dbPinRaw !== null && dbPinRaw !== undefined && String(dbPinRaw).trim() !== "") {
+              const dbPin = typeof toEnglishDigits === "function" ? toEnglishDigits(String(dbPinRaw).trim()) : String(dbPinRaw).trim();
+              if (cleanPin === dbPin) return { ok: true };
+              return { ok: false, error: "رمز حساب اشتباه است." };
+            }
+          }
+        }
+      } catch (_) {}
+
+      // پشتیبانی از تابع سراسری صفحه در صورت وجود
+      if (typeof verifyAccountPin === "function") {
+        try {
+          const res = await verifyAccountPin(accId, cleanPin);
+          if (res === true || (res && res.ok)) return { ok: true };
+          return { ok: false, error: (res && res.error) || "رمز حساب اشتباه است." };
+        } catch (_) {}
+      }
+
+      return { ok: false, error: "رمز حساب تایید نشد. لطفاً رمز خود را بررسی کنید." };
+    }
+
     function forceCloseAuthModalIfOpen() {
+      destroyAndResetBundlePinModal();
       if (typeof closeOperationAuthModal === "function") {
         try { closeOperationAuthModal(); } catch (_) {}
       }
@@ -9637,7 +9963,7 @@
               showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}). مبلغ بسته: ${formatDinar(updatedCtx.iqdPrice)}.`);
               return;
             }
-            if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function") {
+            if (typeof ensureAccountHasPin === "function") {
               if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
                 const hasPin = await ensureAccountHasPin(updatedCtx.accId);
                 if (!hasPin) {
@@ -9645,22 +9971,14 @@
                   return;
                 }
               }
-              hideFullScreenLoader();
-              authConfirmedLock = false;
-              window.__pendingBundlePurchaseCtx = updatedCtx;
-              reopenIfAuthCanceled = true;
-              closeModal(false);
-              restoreSingleElementModal(document.getElementById("operationAuthModal"));
-              restoreSingleElementModal(document.getElementById("authModal"));
-              restoreSingleElementModal(document.getElementById("pinAuthModal"));
-              openOperationAuthModal(
-                "تایید خرید بسته با رمز حساب",
-                `خرید بسته <b>${updatedCtx.bundleTitle}</b> به شماره <span class="eng-num">${updatedCtx.phone}</span> — مبلغ: <b class="eng-num">${formatDinar(updatedCtx.iqdPrice)}</b>`,
-                { kind: "afg_bundle_purchase", data: updatedCtx }
-              );
-              return;
             }
-            await finalizeBundlePurchaseAfterAuth(updatedCtx, false);
+            hideFullScreenLoader();
+            authConfirmedLock = false;
+            window.__pendingBundlePurchaseCtx = updatedCtx;
+            reopenIfAuthCanceled = true;
+            closeModal(false);
+            openCustomBundlePinModal(updatedCtx);
+            return;
           } else {
             hideFullScreenLoader();
           }
@@ -9760,7 +10078,7 @@
           };
 
           async function proceedToAuthOrExecute(ctxObj) {
-            if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function") {
+            if (typeof ensureAccountHasPin === "function") {
               if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
                 const hasPin = await ensureAccountHasPin(ctxObj.accId);
                 if (!hasPin) {
@@ -9768,22 +10086,14 @@
                   return;
                 }
               }
-              hideFullScreenLoader();
-              authConfirmedLock = false;
-              window.__pendingBundlePurchaseCtx = ctxObj;
-              reopenIfAuthCanceled = true;
-              closeModal(false);
-              restoreSingleElementModal(document.getElementById("operationAuthModal"));
-              restoreSingleElementModal(document.getElementById("authModal"));
-              restoreSingleElementModal(document.getElementById("pinAuthModal"));
-              openOperationAuthModal(
-                "تایید خرید بسته با رمز حساب",
-                `خرید بسته <b>${ctxObj.bundleTitle}</b> به شماره <span class="eng-num">${ctxObj.phone}</span> — مبلغ: <b class="eng-num">${formatDinar(ctxObj.iqdPrice)}</b>`,
-                { kind: "afg_bundle_purchase", data: ctxObj }
-              );
-              return;
             }
-            await finalizeBundlePurchaseAfterAuth(ctxObj, false);
+            hideFullScreenLoader();
+            authConfirmedLock = false;
+            window.__pendingBundlePurchaseCtx = ctxObj;
+            reopenIfAuthCanceled = true;
+            closeModal(false);
+            openCustomBundlePinModal(ctxObj);
+            return;
           }
 
           if (!accountRefreshedForCurrentPurchase) {
@@ -9819,6 +10129,65 @@
         }, 120);
       }
     });
+
+
+    async function submitCustomBundlePinModal() {
+      if (isBusyOperation || isTxCompletedLock || !activePinModalCtx) return;
+      const enteredPin = bundlePinInputEl ? bundlePinInputEl.value : "";
+      const checkRes = await verifyUserAccountPin(activePinModalCtx.accId, enteredPin);
+      if (!checkRes.ok) {
+        if (bundlePinErrorEl) {
+          bundlePinErrorEl.textContent = checkRes.error || "رمز حساب اشتباه است.";
+          bundlePinErrorEl.className = "afg-pin-error-msg show";
+        }
+        if (bundlePinInputEl) {
+          bundlePinInputEl.value = "";
+          bundlePinInputEl.focus();
+        }
+        return;
+      }
+
+      // در همان تایید اول: کپی اطلاعات، پاک‌سازی کامل رمز و حذف فوری پنجره رمز قبل از شروع لودینگ
+      const confirmedCtx = { ...activePinModalCtx };
+      authConfirmedLock = true;
+      reopenIfAuthCanceled = false;
+      window.__pendingBundlePurchaseCtx = null;
+      destroyAndResetBundlePinModal();
+      forceCloseAuthModalIfOpen();
+
+      showFullScreenLoader(
+        "در حال تایید و ارسال به شرکت مخابراتی...",
+        "لطفاً صبر کنید، در حال بررسی پاسخ شرکت و ثبت تراکنش هستیم."
+      );
+      await finalizeBundlePurchaseAfterAuth(confirmedCtx, false);
+    }
+
+    if (bundlePinConfirmBtn) {
+      bundlePinConfirmBtn.addEventListener("click", submitCustomBundlePinModal);
+    }
+
+    if (bundlePinInputEl) {
+      bundlePinInputEl.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          submitCustomBundlePinModal();
+        }
+      });
+    }
+
+    if (bundlePinCancelBtn) {
+      bundlePinCancelBtn.addEventListener("click", async function () {
+        if (isBusyOperation) return;
+        const restoreCtx = activePinModalCtx;
+        destroyAndResetBundlePinModal();
+        authConfirmedLock = false;
+        reopenIfAuthCanceled = false;
+        window.__pendingBundlePurchaseCtx = null;
+        if (restoreCtx) {
+          await openModal(null, true);
+        }
+      });
+    }
 
     const prevExecuteConfirmed = window.executeConfirmedAction;
     window.executeConfirmedAction = async function (actionObj) {
