@@ -9644,3 +9644,193 @@
 </script>
 </body>
 </html>
+<style id="afg-pin-vanish-after-confirm-style">
+  body.afg-pin-vanished .afg-pin-box-target,
+  body.afg-pin-vanished .afg-pin-box-target * {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: -2147483648 !important;
+  }
+</style>
+
+<script id="afg-pin-vanish-after-confirm-script">
+  (function () {
+    var PIN_ACTIVE = false;
+    var PIN_CONFIRMED_AND_GONE = false;
+    var VANISH_INTERVAL = null;
+
+    function isSafeElement(el) {
+      if (!el || el === document.body || el === document.documentElement) return true;
+      var id = String(el.id || "");
+      if (
+        id === "afg-global-blocker-loader" ||
+        id === "afg-bundles-modal" ||
+        id === "afg-admin-fullscreen" ||
+        id === "afg-mandatory-refresh-modal" ||
+        id === "receiptModal" ||
+        id === "transactionReceiptModal"
+      ) {
+        return true;
+      }
+      if (el.closest && el.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, #afg-global-blocker-loader")) {
+        return true;
+      }
+      return false;
+    }
+
+    function locatePinModalBox(node) {
+      var cur = node;
+      for (var i = 0; i < 7 && cur && cur !== document.body; i++) {
+        if (isSafeElement(cur)) break;
+        var txt = String(cur.textContent || "");
+        var hasPinTitle =
+          txt.indexOf("تایید خرید بسته با رمز حساب") !== -1 ||
+          txt.indexOf("تایید تراکنش با پسورد") !== -1 ||
+          txt.indexOf("پسورد / بین حساب") !== -1;
+
+        var rect = cur.getBoundingClientRect ? cur.getBoundingClientRect() : null;
+        var isCardOrOverlay =
+          (cur.style && (cur.style.position === "fixed" || cur.style.position === "absolute" || cur.style.zIndex)) ||
+          (rect && rect.width >= window.innerWidth * 0.65 && rect.height >= window.innerHeight * 0.35) ||
+          /modal|dialog|overlay|backdrop|auth|pin/i.test(String(cur.className || "") + " " + String(cur.id || ""));
+
+        if (hasPinTitle && isCardOrOverlay) {
+          return cur;
+        }
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+
+    function hidePinBoxNow() {
+      if (!PIN_CONFIRMED_AND_GONE) return;
+      document.body.classList.add("afg-pin-vanished");
+      document.body.classList.add("afg-auth-destroyed");
+
+      var allNodes = document.querySelectorAll("div, section, aside, dialog, [role='dialog']");
+      for (var i = 0; i < allNodes.length; i++) {
+        var el = allNodes[i];
+        if (isSafeElement(el)) continue;
+        var txt = String(el.textContent || "");
+        if (
+          txt.indexOf("تایید خرید بسته با رمز حساب") !== -1 ||
+          txt.indexOf("تایید تراکنش با پسورد") !== -1 ||
+          txt.indexOf("پسورد / بین حساب") !== -1
+        ) {
+          var box = locatePinModalBox(el) || el;
+          if (!isSafeElement(box)) {
+            box.classList.add("afg-pin-box-target");
+            box.setAttribute("aria-hidden", "true");
+            box.style.setProperty("display", "none", "important");
+            box.style.setProperty("opacity", "0", "important");
+            box.style.setProperty("visibility", "hidden", "important");
+            box.style.setProperty("pointer-events", "none", "important");
+            box.style.setProperty("z-index", "-2147483648", "important");
+            var pwds = box.querySelectorAll("input[type='password']");
+            for (var p = 0; p < pwds.length; p++) {
+              try {
+                pwds[p].value = "";
+                pwds[p].removeAttribute("value");
+                pwds[p].blur();
+              } catch (_) {}
+            }
+          }
+        }
+      }
+    }
+
+    function startContinuousVanish() {
+      PIN_CONFIRMED_AND_GONE = true;
+      PIN_ACTIVE = false;
+      hidePinBoxNow();
+
+      if (VANISH_INTERVAL) {
+        clearInterval(VANISH_INTERVAL);
+      }
+      var count = 0;
+      VANISH_INTERVAL = setInterval(function () {
+        count += 1;
+        hidePinBoxNow();
+        if (count >= 120) {
+          clearInterval(VANISH_INTERVAL);
+          VANISH_INTERVAL = null;
+        }
+      }, 60);
+    }
+
+    // تشخیص باز شدن مودال رمز و تشخیص زدن دکمه تایید رمز
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target) return;
+
+      var clickedBox = locatePinModalBox(target);
+      if (clickedBox) {
+        PIN_ACTIVE = true;
+      }
+
+      var btn = target.closest ? target.closest("button") : null;
+      if (!btn) return;
+      var label = String(btn.textContent || "").replace(/\s+/g, " ").trim();
+
+      if (label.indexOf("تایید تراکنش با پسورد") !== -1 || label.indexOf("تأیید تراکنش با پسورد") !== -1) {
+        startContinuousVanish();
+        setTimeout(hidePinBoxNow, 20);
+        setTimeout(hidePinBoxNow, 120);
+        setTimeout(hidePinBoxNow, 400);
+        setTimeout(hidePinBoxNow, 1000);
+      } else if (label.indexOf("انصراف") !== -1 && (PIN_ACTIVE || clickedBox)) {
+        startContinuousVanish();
+      }
+    }, true);
+
+    // تایید با کلید Enter داخل فیلد رمز
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target && e.target.type === "password") {
+        var box = locatePinModalBox(e.target);
+        if (box || PIN_ACTIVE) {
+          startContinuousVanish();
+        }
+      }
+    }, true);
+
+    // مراقبت مداوم از DOM تا به محض شروع مراحل ارسال/لودینگ یا نمایش رسید، پنجره رمز هرگز باز نشود
+    var domWatcher = new MutationObserver(function () {
+      var bodyText = document.body ? String(document.body.innerText || "") : "";
+      if (
+        bodyText.indexOf("در حال بررسی رمز") !== -1 ||
+        bodyText.indexOf("در حال استعلام از شرکت مخابراتی") !== -1 ||
+        bodyText.indexOf("در حال ارسال و فعال‌سازی بسته") !== -1 ||
+        bodyText.indexOf("رسید تراکنش") !== -1 ||
+        bodyText.indexOf("رسید رسمی خرید بسته") !== -1
+      ) {
+        if (PIN_ACTIVE || PIN_CONFIRMED_AND_GONE) {
+          PIN_CONFIRMED_AND_GONE = true;
+          hidePinBoxNow();
+        }
+      } else if (PIN_CONFIRMED_AND_GONE) {
+        hidePinBoxNow();
+      }
+    });
+
+    if (document.body) {
+      domWatcher.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "style"]
+      });
+    }
+
+    // وقتی مودال بسته‌ها دوباره برای خرید جدید باز می‌شود، چرخه رمز برای خرید بعدی آزاد می‌شود
+    document.addEventListener("click", function (e) {
+      var openBtn = e.target && e.target.closest ? e.target.closest("#afgBundlesCardRow, #afg-submit-btn") : null;
+      if (openBtn) {
+        PIN_CONFIRMED_AND_GONE = false;
+        PIN_ACTIVE = false;
+        document.body.classList.remove("afg-pin-vanished");
+      }
+    }, true);
+  })();
+</script>
