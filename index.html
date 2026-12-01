@@ -7510,168 +7510,6 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
-
-  /* مودال اجباری به‌روزرسانی حساب قبل از تایید خرید */
-  #afg-mandatory-refresh-modal {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100dvh;
-    z-index: 2147483645;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    background: rgba(15, 23, 42, 0.44);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    direction: rtl;
-    text-align: center;
-    overscroll-behavior: contain;
-  }
-
-  #afg-mandatory-refresh-modal.is-open {
-    display: flex;
-  }
-
-  .afg-mandatory-card {
-    width: 100%;
-    max-width: 350px;
-    background: linear-gradient(155deg, rgba(240, 253, 250, 0.96) 0%, rgba(224, 242, 254, 0.96) 55%, rgba(236, 253, 245, 0.97) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 22px;
-    padding: 20px 16px;
-    box-shadow: 0 24px 54px rgba(15, 23, 42, 0.25);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    color: #0f172a;
-  }
-
-  .afg-mandatory-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    font-weight: 900;
-    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
-  }
-
-  .afg-mandatory-title {
-    font-size: 0.92rem;
-    font-weight: 900;
-    color: #0f172a;
-    line-height: 1.45;
-  }
-
-  .afg-mandatory-desc {
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: #334155;
-    line-height: 1.65;
-  }
-
-  .afg-mandatory-actions {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-    margin-top: 4px;
-  }
-
-  .afg-mandatory-ok-btn {
-    flex: 1;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 12px;
-    padding: 10px 12px;
-    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-    color: #ffffff;
-    font-size: 0.8rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
-  }
-
-  .afg-mandatory-cancel-btn {
-    border: 1px solid rgba(148, 163, 184, 0.5);
-    border-radius: 12px;
-    padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.85);
-    color: #334155;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  /* بهبود ظاهر مودال رمز/تایید سیستم و اطمینان از پاک‌سازی و بسته شدن سریع پس از تایید اول */
-  #operationAuthModal .modal-content,
-  #authModal .modal-content,
-  #pinAuthModal .modal-content,
-  .auth-modal .modal-content,
-  .pin-modal .modal-content {
-    background: linear-gradient(155deg, rgba(240, 253, 250, 0.96) 0%, rgba(238, 242, 255, 0.96) 52%, rgba(224, 242, 254, 0.97) 100%) !important;
-    backdrop-filter: blur(22px) !important;
-    -webkit-backdrop-filter: blur(22px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
-    border-radius: 22px !important;
-    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.24) !important;
-    color: #0f172a !important;
-  }
-
-  #operationAuthModal input[type="password"],
-  #authModal input[type="password"],
-  #pinAuthModal input[type="password"],
-  .auth-modal input[type="password"],
-  .pin-modal input[type="password"] {
-    border-radius: 13px !important;
-    border: 1.5px solid rgba(148, 163, 184, 0.55) !important;
-    background: rgba(255, 255, 255, 0.92) !important;
-    color: #0f172a !important;
-    font-weight: 900 !important;
-    text-align: center !important;
-  }
-
-  #operationAuthModal input[type="password"]:focus,
-  #authModal input[type="password"]:focus,
-  #pinAuthModal input[type="password"]:focus,
-  .auth-modal input[type="password"]:focus,
-  .pin-modal input[type="password"]:focus {
-    border-color: #059669 !important;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
-  }
-
-  /* قفل و مخفی‌سازی کامل مودال رمز به محض تایید رمز تا زیر لودینگ نماند و بالای رسید تراکنش قرار نگیرد */
-  body.afg-auth-destroyed #operationAuthModal,
-  body.afg-auth-destroyed #authModal,
-  body.afg-auth-destroyed #pinAuthModal,
-  body.afg-auth-destroyed #biometricAuthModal,
-  body.afg-auth-destroyed #confirmActionModal,
-  body.afg-auth-destroyed #txAuthModal,
-  body.afg-auth-destroyed #securityPinModal,
-  body.afg-auth-destroyed .auth-modal,
-  body.afg-auth-destroyed .pin-modal,
-  body.afg-auth-destroyed .modal-backdrop,
-  body.afg-auth-destroyed .swal2-container {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    z-index: -1 !important;
-  }
-
-  /* اطمینان از قرار گرفتن رسید تراکنش در بالاترین لایه (پس از لودینگ) */
-  #receiptModal,
-  #transactionReceiptModal,
-  .receipt-modal {
-    z-index: 2147483646 !important;
-  }
 </style>
 
 <!-- لودینگ تمام‌صفحه اختصاصی و قطعی -->
@@ -7756,21 +7594,6 @@
     </div>
 
     <div id="afg-fs-status-box" class="afg-msg" role="status"></div>
-  </div>
-</div>
-
-<!-- مودال اجباری به‌روزرسانی حساب پیش از تایید خرید -->
-<div id="afg-mandatory-refresh-modal" role="dialog" aria-modal="true" aria-label="به‌روزرسانی اجباری حساب">
-  <div class="afg-mandatory-card">
-    <div class="afg-mandatory-icon">↻</div>
-    <div class="afg-mandatory-title">حساب شما باید به‌روزرسانی شود</div>
-    <div class="afg-mandatory-desc">
-      برای اطمینان از آخرین موجودی، نرخ تبدیل و وضعیت حساب پیش از تایید خرید بسته، ابتدا حساب را به‌روزرسانی کنید. پس از زدن «اوکی» و تکمیل به‌روزرسانی، امکان خرید برای شما فعال می‌شود.
-    </div>
-    <div class="afg-mandatory-actions">
-      <button type="button" id="afg-mandatory-refresh-ok" class="afg-mandatory-ok-btn">اوکی (به‌روزرسانی حساب)</button>
-      <button type="button" id="afg-mandatory-refresh-cancel" class="afg-mandatory-cancel-btn">انصراف</button>
-    </div>
   </div>
 </div>
 
@@ -7892,10 +7715,6 @@
     let isTxCompletedLock = false;
     let authDismissTimers = [];
     let authConfirmedLock = false;
-    let accountRefreshedForCurrentPurchase = false;
-    let pendingPreAuthPurchaseCtx = null;
-    let authModalWatchdogInterval = null;
-    let awaitingAuthExecution = false;
 
     const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
     const loaderTitleEl = document.getElementById("afg-loader-title");
@@ -7915,9 +7734,6 @@
     const statusBox = document.getElementById("afg-status-box");
     const walletBadgeEl = document.getElementById("afg-wallet-balance-badge");
 
-    const mandatoryRefreshModalEl = document.getElementById("afg-mandatory-refresh-modal");
-    const mandatoryRefreshOkBtn = document.getElementById("afg-mandatory-refresh-ok");
-    const mandatoryRefreshCancelBtn = document.getElementById("afg-mandatory-refresh-cancel");
     const loanConfirmBox = document.getElementById("afg-loan-confirm-box");
     const loanConfirmText = document.getElementById("afg-loan-confirm-text");
     const loanAcceptBtn = document.getElementById("afg-loan-accept-btn");
@@ -8030,7 +7846,6 @@
       window.__pendingBundlePurchaseCtx = null;
       reopenIfAuthCanceled = false;
       authConfirmedLock = false;
-      awaitingAuthExecution = false;
 
       if (formEl && typeof formEl.reset === "function") {
         try { formEl.reset(); } catch (_) {}
@@ -8048,24 +7863,17 @@
 
     function hideSingleElementModal(el) {
       if (!el) return;
-      if (
-        el.id === "afg-bundles-modal" ||
-        el.id === "afg-admin-fullscreen" ||
-        el.id === "afg-global-blocker-loader" ||
-        el.id === "afg-mandatory-refresh-modal" ||
-        el.id === "receiptModal" ||
-        el.id === "transactionReceiptModal"
-      ) return;
-      if (el.closest && el.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) return;
-
       el.querySelectorAll("input[type='password'], input[type='tel'], input[type='text'], input[type='number']").forEach((inp) => {
+        try { inp.value = ""; } catch (_) {}
+      });
+      el.querySelectorAll("button, input").forEach((ctrl) => {
         try {
-          inp.value = "";
-          inp.removeAttribute("value");
+          if (ctrl.id !== "afg-refresh-account-btn" && ctrl.id !== "afg-close-modal") {
+            ctrl.disabled = true;
+          }
         } catch (_) {}
       });
-
-      el.classList.remove("open", "is-open", "show", "active", "in", "visible", "modal-show", "active-modal");
+      el.classList.remove("open", "is-open", "show", "active", "in", "visible");
       el.setAttribute("aria-hidden", "true");
       el.style.setProperty("display", "none", "important");
       el.style.setProperty("opacity", "0", "important");
@@ -8074,53 +7882,24 @@
     }
 
     function restoreSingleElementModal(el) {
-      document.body.classList.remove("afg-auth-destroyed");
       if (!el) return;
       el.style.removeProperty("display");
       el.style.removeProperty("opacity");
       el.style.removeProperty("visibility");
       el.style.removeProperty("pointer-events");
       el.removeAttribute("aria-hidden");
-      el.querySelectorAll("button, input, select").forEach((ctrl) => {
+      el.querySelectorAll("button, input").forEach((ctrl) => {
         try { ctrl.disabled = false; } catch (_) {}
       });
-      el.querySelectorAll("input[type='password'], input[type='tel'], input[type='text'], input[type='number']").forEach((inp) => {
-        try {
-          inp.value = "";
-          inp.removeAttribute("value");
-        } catch (_) {}
-      });
-    }
-
-    function clearAllAuthInputsGlobally() {
-      const inputs = document.querySelectorAll(
-        "#operationAuthModal input, #authModal input, #pinAuthModal input, #biometricAuthModal input, #confirmActionModal input, #txAuthModal input, #securityPinModal input, .auth-modal input, .pin-modal input, [role='dialog'] input[type='password']"
-      );
-      inputs.forEach((inp) => {
-        if (inp.closest && inp.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) return;
-        try {
-          inp.value = "";
-          inp.removeAttribute("value");
-          inp.dispatchEvent(new Event("input", { bubbles: true }));
-          inp.dispatchEvent(new Event("change", { bubbles: true }));
-        } catch (_) {}
+      el.querySelectorAll("input[type='password']").forEach((inp) => {
+        try { inp.value = ""; } catch (_) {}
       });
     }
 
     function forceCloseAuthModalIfOpen() {
-      document.body.classList.add("afg-auth-destroyed");
-
-      const closeFns = [
-        window.closeOperationAuthModal,
-        typeof closeOperationAuthModal === "function" ? closeOperationAuthModal : null,
-        window.closeAuthModal,
-        window.closePinModal
-      ];
-      closeFns.forEach((fn) => {
-        if (typeof fn === "function") {
-          try { fn(); } catch (_) {}
-        }
-      });
+      if (typeof closeOperationAuthModal === "function") {
+        try { closeOperationAuthModal(); } catch (_) {}
+      }
 
       const explicitIds = [
         "operationAuthModal",
@@ -8139,13 +7918,12 @@
         ".auth-modal, .pin-modal, .modal-backdrop, .swal2-container, [id*='auth'][class*='modal'], [id*='pin'][class*='modal'], [id*='Auth'][class*='modal'], [id*='Pin'][class*='modal']"
       );
       authModals.forEach((m) => {
-        if (m.id === "afg-bundles-modal" || m.id === "afg-admin-fullscreen" || m.id === "afg-global-blocker-loader" || m.id === "afg-mandatory-refresh-modal") return;
-        if (m.closest && m.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) return;
+        if (m.id === "afg-bundles-modal" || m.id === "afg-admin-fullscreen" || m.id === "afg-global-blocker-loader") return;
         hideSingleElementModal(m);
       });
 
       document.querySelectorAll("[role='dialog']").forEach((dlg) => {
-        if (dlg.id === "afg-bundles-modal" || dlg.id === "afg-admin-fullscreen" || dlg.id === "afg-global-blocker-loader" || dlg.id === "afg-mandatory-refresh-modal") return;
+        if (dlg.id === "afg-bundles-modal" || dlg.id === "afg-admin-fullscreen" || dlg.id === "afg-global-blocker-loader") return;
         if (dlg.closest && dlg.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) return;
         const txt = String(dlg.textContent || "");
         if (/رمز|PIN|pin|تایید عملیات|تأیید عملیات|احراز هویت|پسورد/i.test(txt)) {
@@ -8153,52 +7931,13 @@
         }
       });
 
-      clearAllAuthInputsGlobally();
       document.body.classList.remove("modal-open");
-      document.documentElement.classList.remove("modal-open");
-    }
-
-    function stopAuthModalWatchdog() {
-      if (authModalWatchdogInterval) {
-        clearInterval(authModalWatchdogInterval);
-        authModalWatchdogInterval = null;
-      }
-    }
-
-    function startAuthModalWatchdogForCompletedTx() {
-      stopAuthModalWatchdog();
-      forceCloseAuthModalIfOpen();
-      clearAllAuthInputsGlobally();
-      let ticks = 0;
-      authModalWatchdogInterval = setInterval(function () {
-        ticks += 1;
-        forceCloseAuthModalIfOpen();
-        clearAllAuthInputsGlobally();
-        hideAfnAndRateRowsInReceiptIfBundle();
-        if (ticks >= 80) {
-          stopAuthModalWatchdog();
-        }
-      }, 100);
-    }
-
-    if (typeof MutationObserver !== "undefined" && document.body) {
-      const authGuardObserver = new MutationObserver(function () {
-        if (authConfirmedLock || isTxCompletedLock || isBusyOperation) {
-          forceCloseAuthModalIfOpen();
-        }
-      });
-      authGuardObserver.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["class", "style", "aria-hidden"]
-      });
     }
 
     function scheduleAuthModalCloseBurst() {
       clearAuthDismissTimers();
       forceCloseAuthModalIfOpen();
-      const delays = [0, 15, 50, 120, 240, 420, 750, 1200];
+      const delays = [15, 50, 120, 240, 420, 750];
       delays.forEach((ms) => {
         const t = setTimeout(function () {
           forceCloseAuthModalIfOpen();
@@ -8207,28 +7946,27 @@
       });
     }
 
-    /* شنود کلیک روی دکمه‌های تایید مودال رمز برای بستن فوری و نمایش لودینگ بدون قفل کردن اجرای عملیات */
+    /* شنود کلیک روی دکمه‌های تایید مودال رمز برای بستن فوری و نمایش لودینگ */
     document.addEventListener("click", function (e) {
       const target = e.target;
       if (!target) return;
       const modalContainer = target.closest?.("#operationAuthModal, #authModal, #pinAuthModal, .auth-modal, .pin-modal, [role='dialog']");
       if (!modalContainer) return;
-      if (modalContainer.id === "afg-bundles-modal" || modalContainer.id === "afg-admin-fullscreen" || modalContainer.id === "afg-global-blocker-loader" || modalContainer.id === "afg-mandatory-refresh-modal") return;
+      if (modalContainer.id === "afg-bundles-modal" || modalContainer.id === "afg-admin-fullscreen" || modalContainer.id === "afg-global-blocker-loader") return;
 
       const btnText = String(target.textContent || "").trim();
       const isConfirmBtn =
         target.matches?.("[data-auth-confirm], .auth-confirm-btn, #confirmAuthBtn, #authConfirmBtn, button[type='submit']") ||
-        /تایید\s*تراکنش|تأیید\s*تراکنش|تایید\s*و\s*ادامه|تأیید\s*و\s*ادامه|تایید|تأیید|ثبت\s*رمز|ورود\s*رمز/i.test(btnText);
+        /تایید\s*تراکنش|تأیید\s*تراکنش|تایید\s*و\s*ادامه|تأیید\s*و\s*ادامه|ثبت\s*رمز|ورود\s*رمز/i.test(btnText);
 
-      if (isConfirmBtn && (window.__pendingBundlePurchaseCtx || awaitingAuthExecution || reopenIfAuthCanceled)) {
+      if (isConfirmBtn && (window.__pendingBundlePurchaseCtx || reopenIfAuthCanceled)) {
         authConfirmedLock = true;
         reopenIfAuthCanceled = false;
-        clearAllAuthInputsGlobally();
-        scheduleAuthModalCloseBurst();
         showFullScreenLoader(
           "در حال تایید و ارسال به شرکت مخابراتی...",
-          "لطفاً صبر کنید، در حال بررسی پاسخ شرکت و ثبت تراکنش هستیم."
+          "لطفاً صبر کنید، مودال رمز بسته شد و درخواست در حال پردازش است."
         );
+        scheduleAuthModalCloseBurst();
       }
     }, true);
 
@@ -8243,7 +7981,7 @@
 
     window.addEventListener("popstate", function () {
       pushedHistoryStep = false;
-      if (isBusyOperation || awaitingAuthExecution) return;
+      if (isBusyOperation) return;
       if (adminFsEl && adminFsEl.classList.contains("is-open")) {
         closeAdminFullscreen(false);
         return;
@@ -8574,13 +8312,9 @@
 
     async function openModal(e, keepStatus) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
-      stopAuthModalWatchdog();
       isTxCompletedLock = false;
       authConfirmedLock = false;
       reopenIfAuthCanceled = false;
-      awaitingAuthExecution = false;
-      accountRefreshedForCurrentPurchase = false;
-      pendingPreAuthPurchaseCtx = null;
       clearPhoneInputField();
       if (!keepStatus) {
         resetFiltersAndListCompletely();
@@ -8615,7 +8349,6 @@
         if (isBusyOperation) return;
         reopenIfAuthCanceled = false;
         authConfirmedLock = false;
-        awaitingAuthExecution = false;
         window.__pendingBundlePurchaseCtx = null;
         closeAdminFullscreen(false);
         closeModal(true);
@@ -8628,7 +8361,6 @@
         if (e.target === modalEl) {
           reopenIfAuthCanceled = false;
           authConfirmedLock = false;
-          awaitingAuthExecution = false;
           window.__pendingBundlePurchaseCtx = null;
           closeAdminFullscreen(false);
           closeModal(true);
@@ -8837,6 +8569,7 @@
         .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
         .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
 
+      // تبدیل حجم‌های ترکیبی یا جدا مثل 1GB Data / GB Data 1 / 500MB / 10GB
       s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\b/g, "$1 گیگابایت ");
       s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)\b/g, "$1 مگابایت ");
       s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)\b/g, "$1 ترابایت ");
@@ -8844,6 +8577,7 @@
       s = s.replace(/\b(?:MB|Mb|mb)\b/gi, " مگابایت ");
       s = s.replace(/\b(?:TB|Tb|tb)\b/gi, " ترابایت ");
 
+      // عبارات و کلمات رایج بسته‌های مخابراتی افغانستان (روشن، افغان بی‌سیم، آتوما/ام‌تی‌ان، اتصالات)
       const phraseReplacements = [
         [/\bdata\s*and\s*voice\b/gi, " اینترنت و تماس "],
         [/\bvoice\s*and\s*data\b/gi, " تماس و اینترنت "],
@@ -8930,6 +8664,7 @@
         s = s.replace(regex, fa);
       }
 
+      // اگر عبارت ترکیبی مثل "گیگابایت اینترنت ۱" یا "اینترنت ۱ گیگابایت" ایجاد شد، مرتب‌تر نمایش داده شود
       s = s.replace(/گیگابایت\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 گیگابایت");
       s = s.replace(/مگابایت\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 مگابایت");
       s = s.replace(/اینترنت\s+گیگابایت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 گیگابایت");
@@ -8939,6 +8674,7 @@
       s = s.replace(/تماس\s+دقیقه\s+(\d+(?:[.,]\d+)?)/g, "تماس $1 دقیقه");
       s = s.replace(/(\d+(?:[.,]\d+)?)\s+دقیقه\s+تماس/g, "تماس $1 دقیقه");
 
+      // تبدیل اعداد انگلیسی باقی‌مانده به فارسی برای نمایش یکدست فارسی
       if (typeof toPersianDigits === "function") {
         s = toPersianDigits(s);
       } else {
@@ -9332,7 +9068,6 @@
         card.addEventListener("click", async function () {
           listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
           card.classList.add("active");
-          accountRefreshedForCurrentPurchase = false;
           selectedBundleData = {
             bundleId: id,
             bundleTitle: faTitle,
@@ -9363,7 +9098,6 @@
 
     if (phoneEl) {
       phoneEl.addEventListener("input", async function () {
-        accountRefreshedForCurrentPurchase = false;
         const digits = normalizeTenDigitPhoneInput(phoneEl.value);
         if (phoneEl.value !== digits) {
           phoneEl.value = digits;
@@ -9497,12 +9231,10 @@
 
     async function executeFinalBundleDeductionAndReceipt(ctx) {
       if (isTxCompletedLock) {
-        awaitingAuthExecution = false;
         scheduleAuthModalCloseBurst();
         return;
       }
 
-      awaitingAuthExecution = false;
       reopenIfAuthCanceled = false;
       scheduleAuthModalCloseBurst();
       hideLoanConfirmation();
@@ -9615,8 +9347,6 @@
         hideFullScreenLoader();
 
         if (typeof showReceiptForTransactionData === "function") {
-          forceCloseAuthModalIfOpen();
-          clearAllAuthInputsGlobally();
           showReceiptForTransactionData({
             ...txRow,
             TransID: txId,
@@ -9631,16 +9361,16 @@
             balance_after_iqd: nextBal,
             is_credit_wallet_receipt: true
           });
-          accountRefreshedForCurrentPurchase = false;
-          startAuthModalWatchdogForCompletedTx();
-          [20, 80, 180, 360, 700, 1200, 2000].forEach(function (delayMs) {
-            setTimeout(function () {
-              closeModal(false);
-              forceCloseAuthModalIfOpen();
-              clearAllAuthInputsGlobally();
-              hideAfnAndRateRowsInReceiptIfBundle();
-            }, delayMs);
-          });
+          setTimeout(function () {
+            closeModal(false);
+            scheduleAuthModalCloseBurst();
+            hideAfnAndRateRowsInReceiptIfBundle();
+          }, 50);
+          setTimeout(function () {
+            closeModal(false);
+            scheduleAuthModalCloseBurst();
+            hideAfnAndRateRowsInReceiptIfBundle();
+          }, 220);
         }
       } catch (err) {
         authConfirmedLock = false;
@@ -9653,10 +9383,7 @@
 
     async function finalizeBundlePurchaseAfterAuth(ctx, skipLoanCheck) {
       scheduleAuthModalCloseBurst();
-      if (isTxCompletedLock) {
-        awaitingAuthExecution = false;
-        return;
-      }
+      if (isTxCompletedLock) return;
 
       if (!skipLoanCheck) {
         showFullScreenLoader(
@@ -9670,7 +9397,6 @@
         const { walletBalance } = getActiveAccountInfo();
         if (walletBalance < updatedCtx.iqdPrice) {
           authConfirmedLock = false;
-          awaitingAuthExecution = false;
           await openModal(null, true);
           showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}). مبلغ نهایی: ${formatDinar(updatedCtx.iqdPrice)}.`);
           return;
@@ -9678,7 +9404,6 @@
 
         if (updatedCtx.hasLoan) {
           authConfirmedLock = false;
-          awaitingAuthExecution = false;
           await openModal(null, true);
           showLoanConfirmation(updatedCtx);
           return;
@@ -9708,110 +9433,10 @@
       });
     }
 
-    if (mandatoryRefreshOkBtn) {
-      mandatoryRefreshOkBtn.addEventListener("click", async function () {
-        if (isBusyOperation) return;
-        const ctxToContinue = pendingPreAuthPurchaseCtx;
-        if (mandatoryRefreshModalEl) mandatoryRefreshModalEl.classList.remove("is-open");
-        showFullScreenLoader(
-          "در حال به‌روزرسانی حساب و قیمت‌ها...",
-          "لطفاً صبر کنید، حساب در حال به‌روزرسانی است"
-        );
-        try {
-          const activeOp = (ctxToContinue && ctxToContinue.operator) || (operatorEl ? operatorEl.value : "");
-          lastFetchedOp = "";
-          currentBundles = [];
-          await syncBundleRateAndWallet(true);
-          if (activeOp && ["awcc", "atoma", "etisalat"].includes(activeOp)) {
-            await loadBundlesFromCompany(activeOp);
-          }
-          accountRefreshedForCurrentPurchase = true;
-          pendingPreAuthPurchaseCtx = null;
-
-          if (ctxToContinue) {
-            let refreshedBaseAfn = ctxToContinue.baseAfnPrice || ctxToContinue.afnPrice;
-            let matchedBundleCardEl = null;
-            let matchedBundleObj = null;
-
-            if (Array.isArray(currentBundles) && currentBundles.length > 0) {
-              const foundIdx = currentBundles.findIndex((b, idx) => {
-                const bId = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
-                return bId === String(ctxToContinue.bundleId);
-              });
-              if (foundIdx !== -1) {
-                matchedBundleObj = currentBundles[foundIdx];
-                const afnFromList = extractBundleAfnPrice(matchedBundleObj);
-                if (afnFromList > 0) refreshedBaseAfn = afnFromList;
-              }
-            }
-
-            const refreshedIqd = computeDinarFromAfn(refreshedBaseAfn) || ctxToContinue.iqdPrice;
-            selectedBundleData = {
-              bundleId: ctxToContinue.bundleId,
-              bundleTitle: ctxToContinue.bundleTitle,
-              baseAfnPrice: refreshedBaseAfn,
-              baseIqdPrice: refreshedIqd,
-              afnPrice: refreshedBaseAfn,
-              iqdPrice: refreshedIqd
-            };
-
-            if (listEl) {
-              const cards = Array.from(listEl.querySelectorAll(".afg-bundle-item"));
-              cards.forEach((c) => c.classList.remove("active"));
-              if (matchedBundleObj) {
-                const targetFaTitle = translateBundleTextToPersian(matchedBundleObj.title || matchedBundleObj.name || matchedBundleObj.bundle_name || ctxToContinue.bundleTitle);
-                matchedBundleCardEl = cards.find((c) => String(c.textContent || "").includes(targetFaTitle)) || null;
-              }
-              if (!matchedBundleCardEl && cards.length > 0) {
-                matchedBundleCardEl = cards.find((c) => String(c.textContent || "").includes(ctxToContinue.bundleTitle)) || null;
-              }
-              if (matchedBundleCardEl) {
-                matchedBundleCardEl.classList.add("active");
-              }
-            }
-
-            const { walletBalance } = getActiveAccountInfo();
-            updateWalletBalanceBadge();
-            hideFullScreenLoader();
-
-            if (modalEl) modalEl.classList.add("is-open");
-            pushStepToHistory();
-
-            if (walletBalance < refreshedIqd) {
-              accountRefreshedForCurrentPurchase = false;
-              showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}). مبلغ بسته: ${formatDinar(refreshedIqd)}.`);
-              return;
-            }
-
-            showStatus(
-              "info",
-              `حساب و موجودی به‌روزرسانی شد (موجودی: <b>${formatDinar(walletBalance)}</b> — مبلغ بسته: <b>${formatDinar(refreshedIqd)}</b>). در صورت تایید، دکمه «ارسال و فعال‌سازی بسته» را بزنید.`
-            );
-            return;
-          } else {
-            hideFullScreenLoader();
-          }
-        } catch (err) {
-          hideFullScreenLoader();
-          accountRefreshedForCurrentPurchase = false;
-          showStatus("error", err?.message || "خطا در به‌روزرسانی حساب.");
-        }
-      });
-    }
-
-    if (mandatoryRefreshCancelBtn) {
-      mandatoryRefreshCancelBtn.addEventListener("click", function () {
-        if (isBusyOperation) return;
-        pendingPreAuthPurchaseCtx = null;
-        if (mandatoryRefreshModalEl) mandatoryRefreshModalEl.classList.remove("is-open");
-        showStatus("info", "برای تایید خرید بسته، ابتدا باید حساب به‌روزرسانی شود.");
-      });
-    }
-
     if (formEl) {
       formEl.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (isBusyOperation || isTxCompletedLock || authConfirmedLock || awaitingAuthExecution) return;
+        if (isBusyOperation || isTxCompletedLock || authConfirmedLock) return;
         hideLoanConfirmation();
 
         showFullScreenLoader("در حال بررسی اطلاعات خرید...", "لطفاً چند لحظه صبر کنید");
@@ -9886,46 +9511,31 @@
             iqdPrice: selectedBundleData.iqdPrice
           };
 
-          async function proceedToAuthOrExecute(ctxObj) {
-            if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function") {
-              if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
-                const hasPin = await ensureAccountHasPin(ctxObj.accId);
-                if (!hasPin) {
-                  hideFullScreenLoader();
-                  return;
-                }
+          if (typeof ensureAccountHasPin === "function" && typeof openOperationAuthModal === "function") {
+            if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
+              const hasPin = await ensureAccountHasPin(accId);
+              if (!hasPin) {
+                hideFullScreenLoader();
+                return;
               }
-              hideFullScreenLoader();
-              isTxCompletedLock = false;
-              authConfirmedLock = false;
-              awaitingAuthExecution = true;
-              document.body.classList.remove("afg-auth-destroyed");
-              window.__pendingBundlePurchaseCtx = ctxObj;
-              reopenIfAuthCanceled = true;
-              closeModal(false);
-              restoreSingleElementModal(document.getElementById("operationAuthModal"));
-              restoreSingleElementModal(document.getElementById("authModal"));
-              restoreSingleElementModal(document.getElementById("pinAuthModal"));
-              openOperationAuthModal(
-                "تایید خرید بسته با رمز حساب",
-                `خرید بسته <b>${ctxObj.bundleTitle}</b> به شماره <span class="eng-num">${ctxObj.phone}</span> — مبلغ: <b class="eng-num">${formatDinar(ctxObj.iqdPrice)}</b>`,
-                { kind: "afg_bundle_purchase", data: ctxObj }
-              );
-              return;
             }
-            await finalizeBundlePurchaseAfterAuth(ctxObj, false);
-          }
-
-          if (!accountRefreshedForCurrentPurchase) {
             hideFullScreenLoader();
-            pendingPreAuthPurchaseCtx = purchaseContext;
-            if (mandatoryRefreshModalEl) {
-              mandatoryRefreshModalEl.classList.add("is-open");
-            }
+            authConfirmedLock = false;
+            window.__pendingBundlePurchaseCtx = purchaseContext;
+            reopenIfAuthCanceled = true;
+            closeModal(false);
+            restoreSingleElementModal(document.getElementById("operationAuthModal"));
+            restoreSingleElementModal(document.getElementById("authModal"));
+            restoreSingleElementModal(document.getElementById("pinAuthModal"));
+            openOperationAuthModal(
+              "تایید خرید بسته با رمز حساب",
+              `خرید بسته <b>${purchaseContext.bundleTitle}</b> به شماره <span class="eng-num">${phone}</span> — مبلغ: <b class="eng-num">${formatDinar(purchaseContext.iqdPrice)}</b>`,
+              { kind: "afg_bundle_purchase", data: purchaseContext }
+            );
             return;
           }
 
-          await proceedToAuthOrExecute(purchaseContext);
+          await finalizeBundlePurchaseAfterAuth(purchaseContext, false);
         } catch (err) {
           hideFullScreenLoader();
           showStatus("error", err?.message || "خطا در آماده‌سازی خرید بسته");
@@ -9941,7 +9551,6 @@
         /انصراف|لغو|بستن/.test(String(target.textContent || "").trim());
       if (isCancel && target.closest?.("#operationAuthModal, #authModal, .auth-modal, [role='dialog']")) {
         authConfirmedLock = false;
-        awaitingAuthExecution = false;
         setTimeout(function () {
           if (reopenIfAuthCanceled && window.__pendingBundlePurchaseCtx) openModal(null, true);
         }, 120);
@@ -9951,16 +9560,12 @@
     const prevExecuteConfirmed = window.executeConfirmedAction;
     window.executeConfirmedAction = async function (actionObj) {
       if (actionObj && actionObj.kind === "afg_bundle_purchase") {
-        if (isTxCompletedLock) {
-          awaitingAuthExecution = false;
+        if (isTxCompletedLock || isBusyOperation) {
           scheduleAuthModalCloseBurst();
           return;
         }
         authConfirmedLock = true;
         reopenIfAuthCanceled = false;
-        awaitingAuthExecution = false;
-        forceCloseAuthModalIfOpen();
-        clearAllAuthInputsGlobally();
         showFullScreenLoader(
           "در حال تایید و ارسال به شرکت مخابراتی...",
           "لطفاً صبر کنید، در حال بررسی پاسخ شرکت و ثبت تراکنش هستیم."
