@@ -7796,7 +7796,7 @@
       postTxWatchTimer = setTimeout(function () {
         forceCloseAuthModalIfOpen();
         stopPostTxAuthWatch();
-      }, 4500);
+      }, 6000);
     }
 
     function showFullScreenLoader(title, sub) {
@@ -7908,12 +7908,11 @@
       return false;
     }
 
-    function hideSingleElementModal(el) {
-      if (!el) return;
+    function applyHideStyles(el) {
+      if (!el || el === document.body || el === document.documentElement) return;
+      if (el.id === "afg-bundles-modal" || el.id === "afg-admin-fullscreen" || el.id === "afg-global-blocker-loader") return;
       if (isReceiptElement(el)) return;
-      el.querySelectorAll("input[type='password']").forEach((inp) => {
-        try { inp.value = ""; } catch (_) {}
-      });
+      el.dataset.afgHiddenAuth = "1";
       el.classList.remove("open", "is-open", "show", "active", "in", "visible");
       el.setAttribute("aria-hidden", "true");
       el.style.setProperty("display", "none", "important");
@@ -7922,13 +7921,40 @@
       el.style.setProperty("pointer-events", "none", "important");
     }
 
+    function hideSingleElementModal(el) {
+      if (!el) return;
+      if (isReceiptElement(el)) return;
+      el.querySelectorAll("input[type='password']").forEach((inp) => {
+        try { inp.value = ""; } catch (_) {}
+      });
+      applyHideStyles(el);
+
+      // بستن پوشش تیره بیرونی (Overlay/Backdrop) که ممکن است والد مستقیم پنجره رمز باشد
+      const parent = el.parentElement;
+      if (parent && parent !== document.body && parent !== document.documentElement) {
+        const pStyle = window.getComputedStyle ? window.getComputedStyle(parent) : null;
+        const isFixedOverlay = pStyle && (pStyle.position === "fixed" || pStyle.position === "absolute") &&
+          (parent.children.length <= 2 || /modal|overlay|backdrop|auth|pin|dialog|popup/i.test(`${parent.id} ${parent.className}`));
+        if (isFixedOverlay && !parent.querySelector("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) {
+          applyHideStyles(parent);
+        }
+      }
+    }
+
     function restoreSingleElementModal(el) {
       if (!el) return;
-      el.style.removeProperty("display");
-      el.style.removeProperty("opacity");
-      el.style.removeProperty("visibility");
-      el.style.removeProperty("pointer-events");
-      el.removeAttribute("aria-hidden");
+      const targets = [el];
+      if (el.parentElement && el.parentElement.dataset && el.parentElement.dataset.afgHiddenAuth === "1") {
+        targets.push(el.parentElement);
+      }
+      targets.forEach((node) => {
+        delete node.dataset.afgHiddenAuth;
+        node.style.removeProperty("display");
+        node.style.removeProperty("opacity");
+        node.style.removeProperty("visibility");
+        node.style.removeProperty("pointer-events");
+        node.removeAttribute("aria-hidden");
+      });
       el.querySelectorAll("button, input").forEach((ctrl) => {
         try { ctrl.disabled = false; } catch (_) {}
       });
@@ -7963,13 +7989,22 @@
         hideSingleElementModal(m);
       });
 
-      document.querySelectorAll("[role='dialog']").forEach((dlg) => {
-        if (dlg.id === "afg-bundles-modal" || dlg.id === "afg-admin-fullscreen" || dlg.id === "afg-global-blocker-loader") return;
-        if (isReceiptElement(dlg)) return;
-        const txt = String(dlg.textContent || "");
-        if (/رمز|PIN|pin|تایید عملیات|تأیید عملیات|تایید خرید بسته|احراز هویت|پسورد/i.test(txt)) {
-          hideSingleElementModal(dlg);
+      // جستجو در تمام کادرهای شناور صفحه (حتی اگر role='dialog' نداشته باشند)
+      document.querySelectorAll("div, section, dialog").forEach((box) => {
+        if (box.id === "afg-bundles-modal" || box.id === "afg-admin-fullscreen" || box.id === "afg-global-blocker-loader") return;
+        if (isReceiptElement(box)) return;
+        const txt = String(box.textContent || "");
+        if (!/تایید خرید بسته با رمز حساب|تایید تراکنش با پسورد/i.test(txt)) return;
+        if (txt.length > 650) return;
+
+        let wrapper = box;
+        while (wrapper.parentElement && wrapper.parentElement !== document.body) {
+          const st = window.getComputedStyle ? window.getComputedStyle(wrapper) : null;
+          if (st && st.position === "fixed") break;
+          wrapper = wrapper.parentElement;
         }
+        hideSingleElementModal(wrapper);
+        hideSingleElementModal(box);
       });
 
       if (isTxCompletedLock) {
@@ -7986,7 +8021,7 @@
     function scheduleAuthModalCloseBurst() {
       clearAuthDismissTimers();
       forceCloseAuthModalIfOpen();
-      const delays = [15, 50, 120, 240, 420, 750, 1200, 1800];
+      const delays = [15, 50, 120, 240, 420, 750, 1200, 1800, 2600];
       delays.forEach((ms) => {
         const t = setTimeout(function () {
           forceCloseAuthModalIfOpen();
@@ -7995,7 +8030,7 @@
       });
     }
 
-    /* شنود کلیک روی دکمه‌های تایید یا انصراف مودال رمز */
+    /* شنود کلیک روی دکمه‌های تایید مودال رمز */
     document.addEventListener("click", function (e) {
       const target = e.target;
       if (!target) return;
@@ -8311,7 +8346,7 @@
         currentBundles = [];
         await syncBundleRateAndWallet(true);
         if (activeOp && ["awcc", "atoma", "etisalat"].includes(activeOp)) {
-          await loadBundlesFromCompany(activeOp);
+          await loadBundlesFromCompany(activeOp, false);
         } else {
           renderBundleCards();
         }
@@ -8622,10 +8657,10 @@
         .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
         .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
 
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\b/g, "$1 گیگابایت ");
+      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\b/g, "$1 جی‌بی ");
       s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)\b/g, "$1 مگابایت ");
       s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)\b/g, "$1 ترابایت ");
-      s = s.replace(/\b(?:GB|Gb|gb)\b/gi, " گیگابایت ");
+      s = s.replace(/\b(?:GB|Gb|gb)\b/gi, " جی‌بی ");
       s = s.replace(/\b(?:MB|Mb|mb)\b/gi, " مگابایت ");
       s = s.replace(/\b(?:TB|Tb|tb)\b/gi, " ترابایت ");
 
@@ -8715,11 +8750,12 @@
         s = s.replace(regex, fa);
       }
 
-      s = s.replace(/گیگابایت\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 گیگابایت");
+      s = s.replace(/گیگابایت/g, "جی‌بی");
+      s = s.replace(/جی‌بی\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 جی‌بی");
       s = s.replace(/مگابایت\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 مگابایت");
-      s = s.replace(/اینترنت\s+گیگابایت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 گیگابایت");
+      s = s.replace(/اینترنت\s+جی‌بی\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 جی‌بی");
       s = s.replace(/اینترنت\s+مگابایت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 مگابایت");
-      s = s.replace(/(\d+(?:[.,]\d+)?)\s+گیگابایت\s+اینترنت/g, "اینترنت $1 گیگابایت");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+جی‌بی\s+اینترنت/g, "اینترنت $1 جی‌بی");
       s = s.replace(/(\d+(?:[.,]\d+)?)\s+مگابایت\s+اینترنت/g, "اینترنت $1 مگابایت");
       s = s.replace(/تماس\s+دقیقه\s+(\d+(?:[.,]\d+)?)/g, "تماس $1 دقیقه");
       s = s.replace(/(\d+(?:[.,]\d+)?)\s+دقیقه\s+تماس/g, "تماس $1 دقیقه");
@@ -8975,7 +9011,7 @@
       return bestResult;
     }
 
-    async function loadBundlesFromCompany(op) {
+    async function loadBundlesFromCompany(op, silentLoader) {
       if (!["awcc", "atoma", "etisalat"].includes(op)) return;
       selectedBundleData = null;
       hideLoanConfirmation();
@@ -8986,7 +9022,9 @@
       }
 
       listEl.innerHTML = '<div style="text-align:center;color:#047857;font-size:0.78rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
-      showFullScreenLoader("در حال دریافت بسته‌های شبکه...", "لطفاً چند لحظه صبر کنید");
+      if (!silentLoader) {
+        showFullScreenLoader("در حال دریافت بسته‌های شبکه...", "لطفاً چند لحظه صبر کنید");
+      }
 
       try {
         await syncBundleRateAndWallet(false);
@@ -9006,7 +9044,9 @@
         currentBundles = [];
         listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
       } finally {
-        hideFullScreenLoader();
+        if (!silentLoader) {
+          hideFullScreenLoader();
+        }
       }
     }
 
@@ -9187,14 +9227,14 @@
         netBadgeEl.textContent = `شبکه: ${info.label}`;
         if (operatorEl.value !== info.code) {
           operatorEl.value = info.code;
-          await loadBundlesFromCompany(info.code);
+          await loadBundlesFromCompany(info.code, true);
         } else if (digits.length === 10 && selectedBundleData && selectedBundleData.loanCheckedPhone !== digits) {
           await previewLoanStatusOnSelection(digits, info.code, selectedBundleData);
         }
       });
     }
 
-    if (operatorEl) operatorEl.addEventListener("change", function () { loadBundlesFromCompany(operatorEl.value); });
+    if (operatorEl) operatorEl.addEventListener("change", function () { loadBundlesFromCompany(operatorEl.value, false); });
     if (categoryEl) categoryEl.addEventListener("change", renderBundleCards);
     if (periodEl) periodEl.addEventListener("change", renderBundleCards);
 
