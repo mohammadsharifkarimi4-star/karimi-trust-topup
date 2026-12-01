@@ -6709,16 +6709,16 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
-  <!-- ============================================================
+<!-- ============================================================
      بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (معیار دینار)
      ============================================================ -->
 <style id="afg-bundles-clean-style">
   #afgBundlesCardRow {
     width: 100%;
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.24) 100%);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(13, 148, 136, 0.2) 100%);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(52, 211, 153, 0.45);
+    border: 1px solid rgba(16, 185, 129, 0.35);
     border-radius: 18px;
     padding: 12px 13px;
     display: flex;
@@ -6727,7 +6727,7 @@
     gap: 10px;
     cursor: pointer;
     text-align: right;
-    box-shadow: 0 10px 24px rgba(6, 78, 59, 0.14);
+    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
     direction: rtl;
     box-sizing: border-box;
     transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
@@ -6735,8 +6735,8 @@
   }
 
   #afgBundlesCardRow:hover {
-    border-color: rgba(16, 185, 129, 0.75);
-    box-shadow: 0 14px 28px rgba(6, 78, 59, 0.2);
+    border-color: rgba(5, 150, 105, 0.65);
+    box-shadow: 0 12px 26px rgba(15, 118, 110, 0.18);
   }
 
   #afgBundlesCardRow:active { transform: translate3d(0, 0, 0) scale(0.985); }
@@ -6758,7 +6758,7 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -6766,7 +6766,7 @@
     font-size: 1.05rem;
     font-weight: 900;
     flex-shrink: 0;
-    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
   }
 
   .afg-row-texts { min-width: 0; flex: 1; }
@@ -6789,9 +6789,9 @@
   }
 
   .afg-row-open-btn {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
-    border: 1px solid rgba(167, 243, 208, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 11px;
     padding: 7px 12px;
     font-size: 0.72rem;
@@ -6799,10 +6799,10 @@
     cursor: pointer;
     flex-shrink: 0;
     white-space: nowrap;
-    box-shadow: 0 6px 14px rgba(4, 120, 87, 0.24);
+    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
   }
 
-  /* لودینگ تمام‌صفحه اختصاصی و قطعی */
+  /* لودینگ تمام‌صفحه اختصاصی و قطعی — همیشه بالای مودال رمز */
   #afg-global-blocker-loader {
     position: fixed;
     inset: 0;
@@ -6813,9 +6813,9 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(15, 23, 42, 0.68);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(15, 23, 42, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     direction: rtl;
     text-align: center;
     overscroll-behavior: contain;
@@ -6827,26 +6827,27 @@
 
   .afg-loader-card {
     width: 100%;
-    max-width: 310px;
-    background: linear-gradient(160deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    max-width: 320px;
+    background: linear-gradient(155deg, rgba(240, 253, 250, 0.92) 0%, rgba(224, 242, 254, 0.94) 55%, rgba(236, 253, 245, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 22px;
     padding: 20px 16px;
-    box-shadow: 0 24px 50px rgba(2, 6, 23, 0.52);
+    box-shadow: 0 22px 48px rgba(15, 118, 110, 0.22);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    color: #0f172a;
   }
 
   .afg-loader-spinner {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    border: 4px solid rgba(52, 211, 153, 0.22);
-    border-top-color: #10b981;
+    border: 4px solid rgba(16, 185, 129, 0.2);
+    border-top-color: #059669;
     animation: afgSpin 0.8s linear infinite;
   }
 
@@ -6857,18 +6858,18 @@
   .afg-loader-title {
     font-size: 0.88rem;
     font-weight: 900;
-    color: #f8fafc;
+    color: #0f172a;
     line-height: 1.45;
   }
 
   .afg-loader-sub {
     font-size: 0.73rem;
     font-weight: 700;
-    color: #cbd5e1;
+    color: #334155;
     line-height: 1.5;
   }
 
-  /* مودال اصلی مشتری */
+  /* مودال اصلی مشتری — شیشه‌ای لطیف (نه تاریک سنگین و نه سفید خشک) */
   #afg-bundles-modal {
     position: fixed;
     inset: 0;
@@ -6879,9 +6880,9 @@
     align-items: center;
     justify-content: center;
     padding: 8px;
-    background: rgba(2, 6, 23, 0.62);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     direction: rtl;
     text-align: right;
     opacity: 0;
@@ -6906,12 +6907,12 @@
     box-sizing: border-box;
     padding: 13px;
     border-radius: 22px;
-    background: linear-gradient(165deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 24px 54px rgba(2, 6, 23, 0.55);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    color: #f8fafc;
+    background: linear-gradient(160deg, rgba(240, 253, 250, 0.92) 0%, rgba(238, 242, 255, 0.93) 52%, rgba(224, 242, 254, 0.94) 100%);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 22px 52px rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #0f172a;
     transform: translate3d(0, 12px, 0) scale(0.985);
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
@@ -6934,7 +6935,7 @@
     gap: 8px;
     padding-bottom: 9px;
     margin-bottom: 9px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
     flex-shrink: 0;
   }
 
@@ -6942,7 +6943,7 @@
     margin: 0;
     font-size: 0.92rem;
     font-weight: 900;
-    color: #f8fafc;
+    color: #0f172a;
     cursor: pointer;
     user-select: none;
   }
@@ -6951,7 +6952,7 @@
     margin: 3px 0 0 0;
     font-size: 0.69rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #475569;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -6960,18 +6961,47 @@
 
   .afg-wallet-pill {
     background: rgba(16, 185, 129, 0.16);
-    color: #6ee7b7;
-    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.35);
     border-radius: 9px;
     padding: 2px 8px;
     font-size: 0.69rem;
     font-weight: 900;
   }
 
+  .afg-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .afg-refresh-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 242, 254, 0.9) 100%);
+    color: #0f766e;
+    border: 1px solid rgba(13, 148, 136, 0.35);
+    border-radius: 11px;
+    padding: 6px 10px;
+    font-size: 0.71rem;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+    transition: transform 0.14s ease, background-color 0.14s ease;
+  }
+
+  .afg-refresh-btn:hover {
+    background: rgba(255, 255, 255, 0.98);
+  }
+
+  .afg-refresh-btn:active {
+    transform: scale(0.96);
+  }
+
   .afg-close-btn {
-    background: rgba(51, 65, 85, 0.72);
-    color: #f1f5f9;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.72);
+    color: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.45);
     border-radius: 11px;
     padding: 6px 11px;
     font-size: 0.73rem;
@@ -6982,7 +7012,7 @@
   }
 
   .afg-close-btn:hover {
-    background: rgba(71, 85, 105, 0.9);
+    background: rgba(255, 255, 255, 0.95);
   }
 
   .afg-close-btn:active {
@@ -7004,7 +7034,7 @@
     display: block;
     font-size: 0.72rem;
     font-weight: 800;
-    color: #e2e8f0;
+    color: #1e293b;
     margin-bottom: 3px;
   }
 
@@ -7013,18 +7043,19 @@
     width: 100%;
     padding: 8px 10px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    background: rgba(15, 23, 42, 0.72);
-    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(255, 255, 255, 0.76);
+    color: #0f172a;
     font-size: 0.84rem;
     font-weight: 800;
     outline: none;
-    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
   }
 
   .afg-field input:focus,
   .afg-field select:focus {
-    border-color: #10b981;
+    background: rgba(255, 255, 255, 0.94);
+    border-color: #059669;
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
   }
 
@@ -7032,11 +7063,11 @@
     margin-top: 3px;
     font-size: 0.7rem;
     font-weight: 800;
-    color: #6ee7b7;
+    color: #047857;
     min-height: 15px;
   }
 
-  .afg-net-badge.warn { color: #fca5a5; }
+  .afg-net-badge.warn { color: #b91c1c; }
 
   .afg-filters-row {
     display: grid;
@@ -7049,7 +7080,7 @@
     display: block;
     font-size: 0.68rem;
     font-weight: 800;
-    color: #cbd5e1;
+    color: #334155;
     margin-bottom: 3px;
   }
 
@@ -7057,16 +7088,17 @@
     width: 100%;
     padding: 7px 8px;
     border-radius: 11px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    background: rgba(15, 23, 42, 0.72);
-    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(255, 255, 255, 0.76);
+    color: #0f172a;
     font-size: 0.76rem;
     font-weight: 800;
     outline: none;
   }
 
   .afg-filters-row select:focus {
-    border-color: #10b981;
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #059669;
   }
 
   .afg-bundle-list {
@@ -7092,13 +7124,13 @@
   .afg-bundle-list::-webkit-scrollbar-thumb,
   .afg-fs-body::-webkit-scrollbar-thumb,
   .afg-admin-bundles-scroll::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.35);
+    background: rgba(100, 116, 139, 0.35);
     border-radius: 999px;
   }
 
   .afg-bundle-item {
-    background: rgba(30, 41, 59, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 14px;
     padding: 9px 11px;
     display: flex;
@@ -7106,6 +7138,7 @@
     justify-content: space-between;
     gap: 8px;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     will-change: transform;
   }
@@ -7113,14 +7146,14 @@
   .afg-bundle-item:active { transform: translate3d(0, 0, 0) scale(0.988); }
 
   .afg-bundle-item:hover {
-    border-color: rgba(52, 211, 153, 0.55);
-    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(5, 150, 105, 0.55);
+    background: rgba(255, 255, 255, 0.92);
   }
 
   .afg-bundle-item.active {
-    border-color: #10b981;
-    background: rgba(16, 185, 129, 0.2);
-    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.18);
+    border-color: #059669;
+    background: linear-gradient(135deg, rgba(209, 250, 229, 0.88) 0%, rgba(204, 251, 241, 0.88) 100%);
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.16);
   }
 
   .afg-bundle-info { min-width: 0; flex: 1; }
@@ -7128,21 +7161,21 @@
   .afg-bundle-name {
     font-size: 0.8rem;
     font-weight: 900;
-    color: #f8fafc;
+    color: #0f172a;
     line-height: 1.35;
   }
 
   .afg-bundle-meta {
     font-size: 0.67rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #475569;
     margin-top: 2px;
   }
 
   .afg-bundle-price {
-    background: rgba(16, 185, 129, 0.18);
-    color: #6ee7b7;
-    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(16, 185, 129, 0.16);
+    color: #047857;
+    border: 1px solid rgba(5, 150, 105, 0.3);
     border-radius: 10px;
     padding: 5px 8px;
     font-size: 0.76rem;
@@ -7154,13 +7187,13 @@
   /* باکس تایید مبلغ نهایی در صورت وجود وام قبلی */
   .afg-loan-confirm-box {
     display: none;
-    background: rgba(245, 158, 11, 0.14);
+    background: rgba(254, 243, 199, 0.9);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(251, 191, 36, 0.45);
+    border: 1px solid rgba(217, 119, 6, 0.45);
     border-radius: 14px;
     padding: 10px 12px;
     margin-bottom: 8px;
-    color: #fef3c7;
+    color: #451a03;
   }
 
   .afg-loan-confirm-box.is-open {
@@ -7170,7 +7203,7 @@
   .afg-loan-confirm-title {
     font-size: 0.78rem;
     font-weight: 900;
-    color: #fcd34d;
+    color: #92400e;
     margin-bottom: 4px;
   }
 
@@ -7178,7 +7211,7 @@
     font-size: 0.72rem;
     font-weight: 800;
     line-height: 1.55;
-    color: #fef9c3;
+    color: #451a03;
     margin-bottom: 8px;
   }
 
@@ -7192,7 +7225,7 @@
     border: none;
     border-radius: 10px;
     padding: 8px 10px;
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 900;
@@ -7200,11 +7233,11 @@
   }
 
   .afg-loan-cancel-btn {
-    border: 1px solid rgba(251, 191, 36, 0.45);
+    border: 1px solid rgba(180, 83, 9, 0.4);
     border-radius: 10px;
     padding: 8px 12px;
-    background: rgba(15, 23, 42, 0.65);
-    color: #fde68a;
+    background: rgba(255, 255, 255, 0.85);
+    color: #92400e;
     font-size: 0.75rem;
     font-weight: 900;
     cursor: pointer;
@@ -7215,21 +7248,21 @@
   .afg-submit-btn {
     width: 100%;
     padding: 11px 14px;
-    border: 1px solid rgba(167, 243, 208, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 13px;
-    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
     font-size: 0.86rem;
     font-weight: 900;
     cursor: pointer;
     line-height: 1.4;
     white-space: nowrap;
-    box-shadow: 0 10px 22px rgba(4, 120, 87, 0.34);
+    box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
     transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
   }
 
   .afg-submit-btn:hover {
-    box-shadow: 0 12px 26px rgba(16, 185, 129, 0.42);
+    box-shadow: 0 12px 26px rgba(13, 148, 136, 0.36);
   }
 
   .afg-submit-btn:active { transform: translate3d(0, 0, 0) scale(0.99); }
@@ -7247,11 +7280,11 @@
   }
 
   .afg-msg.show { display: block; }
-  .afg-msg.success { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
-  .afg-msg.error { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.38); }
-  .afg-msg.info { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.38); }
+  .afg-msg.success { background: rgba(209, 250, 229, 0.9); color: #065f46; border: 1px solid rgba(5, 150, 105, 0.35); }
+  .afg-msg.error { background: rgba(254, 226, 226, 0.92); color: #991b1b; border: 1px solid rgba(220, 38, 38, 0.35); }
+  .afg-msg.info { background: rgba(219, 234, 254, 0.92); color: #1e40af; border: 1px solid rgba(37, 99, 235, 0.32); }
 
-  /* صفحه مدیریت تمام‌صفحه و کاملاً جدا از صفحه مشتری */
+  /* صفحه مدیریت تمام‌صفحه شیشه‌ای لطیف */
   #afg-admin-fullscreen {
     position: fixed;
     inset: 0;
@@ -7260,8 +7293,8 @@
     z-index: 1000000;
     display: none;
     flex-direction: column;
-    background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 45%), #0b1120;
-    color: #f8fafc;
+    background: linear-gradient(155deg, #ecfdf5 0%, #eff6ff 52%, #f0f9ff 100%);
+    color: #0f172a;
     direction: rtl;
     text-align: right;
     overflow: hidden;
@@ -7289,10 +7322,10 @@
     justify-content: space-between;
     gap: 10px;
     padding: 12px 14px;
-    background: rgba(15, 23, 42, 0.86);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
     flex-shrink: 0;
   }
 
@@ -7300,14 +7333,14 @@
     margin: 0;
     font-size: 0.94rem;
     font-weight: 900;
-    color: #f8fafc;
+    color: #0f172a;
   }
 
   .afg-fs-sub {
     margin: 2px 0 0 0;
     font-size: 0.7rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #475569;
   }
 
   .afg-fs-body {
@@ -7323,13 +7356,13 @@
   }
 
   .afg-fs-card {
-    background: rgba(30, 41, 59, 0.72);
+    background: rgba(255, 255, 255, 0.76);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 16px;
     padding: 12px;
-    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.32);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
 
   .afg-login-field { margin-bottom: 10px; }
@@ -7339,23 +7372,23 @@
     font-size: 0.74rem;
     font-weight: 800;
     margin-bottom: 4px;
-    color: #e2e8f0;
+    color: #1e293b;
   }
 
   .afg-login-field input {
     width: 100%;
     padding: 9px 11px;
     border-radius: 11px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
     font-size: 0.84rem;
     font-weight: 800;
-    background: rgba(15, 23, 42, 0.75);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.88);
+    color: #0f172a;
     outline: none;
   }
 
   .afg-login-field input:focus {
-    border-color: #10b981;
+    border-color: #059669;
   }
 
   .afg-admin-rate-row {
@@ -7368,29 +7401,29 @@
     flex: 1;
     padding: 8px 10px;
     border-radius: 11px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
     font-size: 0.84rem;
     font-weight: 800;
-    background: rgba(15, 23, 42, 0.75);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.88);
+    color: #0f172a;
     outline: none;
   }
 
   .afg-admin-rate-row input:focus {
-    border-color: #10b981;
+    border-color: #059669;
   }
 
   .afg-admin-save-btn {
-    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
-    border: 1px solid rgba(167, 243, 208, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 11px;
     padding: 9px 14px;
     font-size: 0.76rem;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 8px 18px rgba(4, 120, 87, 0.28);
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.24);
   }
 
   .afg-fs-filters-grid {
@@ -7404,11 +7437,11 @@
     width: 100%;
     padding: 7px 8px;
     border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
     font-size: 0.75rem;
     font-weight: 800;
-    background: rgba(15, 23, 42, 0.75);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.88);
+    color: #0f172a;
     outline: none;
   }
 
@@ -7422,11 +7455,11 @@
   .afg-admin-search-row select {
     padding: 8px 10px;
     border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
     font-size: 0.76rem;
     font-weight: 800;
-    background: rgba(15, 23, 42, 0.75);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.88);
+    color: #0f172a;
     outline: none;
   }
 
@@ -7437,10 +7470,10 @@
     min-height: 200px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 12px;
     padding: 4px 8px;
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(255, 255, 255, 0.75);
   }
 
   .afg-admin-bundle-row {
@@ -7449,10 +7482,10 @@
     justify-content: space-between;
     gap: 8px;
     padding: 8px 6px;
-    border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
     font-size: 0.74rem;
     font-weight: 800;
-    color: #e2e8f0;
+    color: #1e293b;
   }
 
   .afg-admin-bundle-row:last-child { border-bottom: none; }
@@ -7468,8 +7501,8 @@
 
   .afg-admin-afn-tag {
     background: rgba(16, 185, 129, 0.16);
-    color: #6ee7b7;
-    border: 1px solid rgba(52, 211, 153, 0.3);
+    color: #047857;
+    border: 1px solid rgba(5, 150, 105, 0.3);
     border-radius: 8px;
     padding: 3px 8px;
     font-size: 0.71rem;
@@ -7484,7 +7517,7 @@
   <div class="afg-loader-card">
     <div class="afg-loader-spinner"></div>
     <div id="afg-loader-title" class="afg-loader-title">در حال ارتباط با شرکت مخابراتی...</div>
-    <div id="afg-loader-sub" class="afg-loader-sub">لطفاً صبر کنید، در حال بررسی مبلغ نهایی و وضعیت سیم‌کارت هستیم.</div>
+    <div id="afg-loader-sub" class="afg-loader-sub">لطفاً صبر کنید، در حال بررسی پاسخ شرکت و ثبت تراکنش هستیم.</div>
   </div>
 </div>
 
@@ -7521,7 +7554,7 @@
       </div>
 
       <div class="afg-fs-card" style="display:flex;flex-direction:column;flex:1;min-height:260px;">
-        <div style="font-size:0.74rem;font-weight:800;color:#cbd5e1;margin-bottom:6px;">فیلتر و انتخاب بسته‌ها (مبلغ واقعی افغانی شرکت — تیک = پنهان شدن):</div>
+        <div style="font-size:0.74rem;font-weight:800;color:#334155;margin-bottom:6px;">فیلتر و انتخاب بسته‌ها (مبلغ واقعی افغانی شرکت — تیک = پنهان شدن):</div>
 
         <div class="afg-fs-filters-grid">
           <select id="afg-fs-operator">
@@ -7575,7 +7608,10 @@
           <span class="afg-wallet-pill" id="afg-wallet-balance-badge">موجودی: —</span>
         </p>
       </div>
-      <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
+      <div class="afg-top-actions">
+        <button type="button" id="afg-refresh-account-btn" class="afg-refresh-btn" title="به‌روزرسانی حساب، نرخ و بسته‌ها">به‌روزرسانی</button>
+        <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
+      </div>
     </div>
 
     <form id="afg-bundle-form" autocomplete="off">
@@ -7592,7 +7628,7 @@
             autocorrect="off"
             autocapitalize="off"
             spellcheck="false"
-            placeholder="0770000000"
+            placeholder="0700000000"
             dir="ltr"
             required
           />
@@ -7634,7 +7670,7 @@
       </div>
 
       <div id="afg-bundle-list" class="afg-bundle-list">
-        <div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:24px 8px;">
+        <div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">
           شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.
         </div>
       </div>
@@ -7678,6 +7714,7 @@
     let isBusyOperation = false;
     let isTxCompletedLock = false;
     let authDismissTimers = [];
+    let authConfirmedLock = false;
 
     const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
     const loaderTitleEl = document.getElementById("afg-loader-title");
@@ -7685,6 +7722,7 @@
 
     const modalEl = document.getElementById("afg-bundles-modal");
     const closeBtn = document.getElementById("afg-close-modal");
+    const refreshAccountBtn = document.getElementById("afg-refresh-account-btn");
     const formEl = document.getElementById("afg-bundle-form");
     const submitBtn = document.getElementById("afg-submit-btn");
     const phoneEl = document.getElementById("afg-phone");
@@ -7767,7 +7805,7 @@
         ? `مبلغ بدهکاری قبلی ثبت‌شده از شرکت: <b>${ctx.loanAfn} AFN</b> (${formatDinar(computeDinarFromAfn(ctx.loanAfn))}). `
         : "";
       const companyNotePart = ctx.companyRawNote
-        ? `<br><span style="color:#fde68a;">پاسخ شرکت: ${ctx.companyRawNote}</span>`
+        ? `<br><span style="color:#92400e;">پاسخ شرکت: ${ctx.companyRawNote}</span>`
         : "";
       loanConfirmText.innerHTML =
         `سیم‌کارت <b>${ctx.phone}</b> دارای قرض‌داری قبلی است و همراه با بسته تسویه می‌شود. ` +
@@ -7788,12 +7826,26 @@
       hideLoanConfirmation();
     }
 
+    function resetFiltersAndListCompletely() {
+      if (operatorEl) operatorEl.value = "";
+      if (categoryEl) categoryEl.value = "all";
+      if (periodEl) periodEl.value = "all";
+      selectedBundleData = null;
+      currentBundles = [];
+      lastFetchedOp = "";
+      if (listEl) {
+        listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
+        listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
+      }
+    }
+
     function resetFormFieldsCompletely() {
       clearPhoneInputField();
-      selectedBundleData = null;
+      resetFiltersAndListCompletely();
       pendingLoanConfirmationCtx = null;
       window.__pendingBundlePurchaseCtx = null;
       reopenIfAuthCanceled = false;
+      authConfirmedLock = false;
 
       if (formEl && typeof formEl.reset === "function") {
         try { formEl.reset(); } catch (_) {}
@@ -7801,13 +7853,6 @@
       if (phoneEl) {
         phoneEl.value = "";
         phoneEl.removeAttribute("value");
-      }
-      if (operatorEl) operatorEl.value = "";
-      if (categoryEl) categoryEl.value = "all";
-      if (periodEl) periodEl.value = "all";
-      if (listEl) {
-        listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
-        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
       }
       if (statusBox) {
         statusBox.className = "afg-msg";
@@ -7820,6 +7865,13 @@
       if (!el) return;
       el.querySelectorAll("input[type='password'], input[type='tel'], input[type='text'], input[type='number']").forEach((inp) => {
         try { inp.value = ""; } catch (_) {}
+      });
+      el.querySelectorAll("button, input").forEach((ctrl) => {
+        try {
+          if (ctrl.id !== "afg-refresh-account-btn" && ctrl.id !== "afg-close-modal") {
+            ctrl.disabled = true;
+          }
+        } catch (_) {}
       });
       el.classList.remove("open", "is-open", "show", "active", "in", "visible");
       el.setAttribute("aria-hidden", "true");
@@ -7836,6 +7888,12 @@
       el.style.removeProperty("visibility");
       el.style.removeProperty("pointer-events");
       el.removeAttribute("aria-hidden");
+      el.querySelectorAll("button, input").forEach((ctrl) => {
+        try { ctrl.disabled = false; } catch (_) {}
+      });
+      el.querySelectorAll("input[type='password']").forEach((inp) => {
+        try { inp.value = ""; } catch (_) {}
+      });
     }
 
     function forceCloseAuthModalIfOpen() {
@@ -7868,7 +7926,7 @@
         if (dlg.id === "afg-bundles-modal" || dlg.id === "afg-admin-fullscreen" || dlg.id === "afg-global-blocker-loader") return;
         if (dlg.closest && dlg.closest("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']")) return;
         const txt = String(dlg.textContent || "");
-        if (/رمز|PIN|pin|تایید عملیات|تأیید عملیات|احراز هویت/i.test(txt)) {
+        if (/رمز|PIN|pin|تایید عملیات|تأیید عملیات|احراز هویت|پسورد/i.test(txt)) {
           hideSingleElementModal(dlg);
         }
       });
@@ -7879,7 +7937,7 @@
     function scheduleAuthModalCloseBurst() {
       clearAuthDismissTimers();
       forceCloseAuthModalIfOpen();
-      const delays = [25, 80, 180, 360, 650];
+      const delays = [15, 50, 120, 240, 420, 750];
       delays.forEach((ms) => {
         const t = setTimeout(function () {
           forceCloseAuthModalIfOpen();
@@ -7887,6 +7945,30 @@
         authDismissTimers.push(t);
       });
     }
+
+    /* شنود کلیک روی دکمه‌های تایید مودال رمز برای بستن فوری و نمایش لودینگ */
+    document.addEventListener("click", function (e) {
+      const target = e.target;
+      if (!target) return;
+      const modalContainer = target.closest?.("#operationAuthModal, #authModal, #pinAuthModal, .auth-modal, .pin-modal, [role='dialog']");
+      if (!modalContainer) return;
+      if (modalContainer.id === "afg-bundles-modal" || modalContainer.id === "afg-admin-fullscreen" || modalContainer.id === "afg-global-blocker-loader") return;
+
+      const btnText = String(target.textContent || "").trim();
+      const isConfirmBtn =
+        target.matches?.("[data-auth-confirm], .auth-confirm-btn, #confirmAuthBtn, #authConfirmBtn, button[type='submit']") ||
+        /تایید\s*تراکنش|تأیید\s*تراکنش|تایید\s*و\s*ادامه|تأیید\s*و\s*ادامه|ثبت\s*رمز|ورود\s*رمز/i.test(btnText);
+
+      if (isConfirmBtn && (window.__pendingBundlePurchaseCtx || reopenIfAuthCanceled)) {
+        authConfirmedLock = true;
+        reopenIfAuthCanceled = false;
+        showFullScreenLoader(
+          "در حال تایید و ارسال به شرکت مخابراتی...",
+          "لطفاً صبر کنید، مودال رمز بسته شد و درخواست در حال پردازش است."
+        );
+        scheduleAuthModalCloseBurst();
+      }
+    }, true);
 
     function pushStepToHistory() {
       try {
@@ -8128,16 +8210,17 @@
       walletBadgeEl.textContent = `موجودی: ${formatDinar(walletBalance)}`;
     }
 
-    async function syncBundleRateAndWallet() {
+    async function syncBundleRateAndWallet(forceRefresh) {
       try {
         if (typeof fetchAppSettingsFromSupabase === "function") await fetchAppSettingsFromSupabase();
       } catch (_) {}
 
-      let rate = readStrictBundlesRateFromState();
+      let rate = 0;
+      try {
+        rate = await fetchBundlesRateFromDb();
+      } catch (_) {}
       if (!rate) {
-        try {
-          rate = await fetchBundlesRateFromDb();
-        } catch (_) {}
+        rate = readStrictBundlesRateFromState();
       }
 
       if (rate > 0) {
@@ -8151,11 +8234,45 @@
         adminRateInput.value = String(bundleRateIqd);
       }
 
+      const { accId } = getActiveAccountInfo();
       try {
-        if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(false);
+        if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(Boolean(forceRefresh));
+      } catch (_) {}
+      try {
+        if (forceRefresh && typeof processDashboard === "function" && accId) {
+          await processDashboard(accId, true);
+        }
       } catch (_) {}
 
       updateWalletBalanceBadge();
+    }
+
+    async function handleManualAccountRefresh() {
+      if (isBusyOperation) return;
+      showFullScreenLoader(
+        "در حال به‌روزرسانی حساب و قیمت‌ها...",
+        "دریافت آخرین نرخ، موجودی کیف پول و لیست بسته‌ها از دیتابیس و شرکت"
+      );
+      try {
+        const activeOp = operatorEl ? operatorEl.value : "";
+        lastFetchedOp = "";
+        currentBundles = [];
+        await syncBundleRateAndWallet(true);
+        if (activeOp && ["awcc", "atoma", "etisalat"].includes(activeOp)) {
+          await loadBundlesFromCompany(activeOp);
+        } else {
+          renderBundleCards();
+        }
+        showStatus("success", `حساب، موجودی و نرخ (${bundleRateIqd || "—"}) با موفقیت به‌روزرسانی شد.`);
+      } catch (err) {
+        showStatus("error", err?.message || "خطا در به‌روزرسانی اطلاعات.");
+      } finally {
+        hideFullScreenLoader();
+      }
+    }
+
+    if (refreshAccountBtn) {
+      refreshAccountBtn.addEventListener("click", handleManualAccountRefresh);
     }
 
     function getHiddenBundleKeys() {
@@ -8196,15 +8313,19 @@
     async function openModal(e, keepStatus) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
       isTxCompletedLock = false;
+      authConfirmedLock = false;
       reopenIfAuthCanceled = false;
       clearPhoneInputField();
-      if (!keepStatus && statusBox) {
-        statusBox.className = "afg-msg";
-        statusBox.innerHTML = "";
+      if (!keepStatus) {
+        resetFiltersAndListCompletely();
+        if (statusBox) {
+          statusBox.className = "afg-msg";
+          statusBox.innerHTML = "";
+        }
       }
       showFullScreenLoader("در حال آماده‌سازی بخش بسته‌ها...", "دریافت نرخ و موجودی کیف پول");
       try {
-        await syncBundleRateAndWallet();
+        await syncBundleRateAndWallet(false);
       } finally {
         hideFullScreenLoader();
       }
@@ -8227,6 +8348,7 @@
       closeBtn.addEventListener("click", function () {
         if (isBusyOperation) return;
         reopenIfAuthCanceled = false;
+        authConfirmedLock = false;
         window.__pendingBundlePurchaseCtx = null;
         closeAdminFullscreen(false);
         closeModal(true);
@@ -8238,6 +8360,7 @@
         if (isBusyOperation) return;
         if (e.target === modalEl) {
           reopenIfAuthCanceled = false;
+          authConfirmedLock = false;
           window.__pendingBundlePurchaseCtx = null;
           closeAdminFullscreen(false);
           closeModal(true);
@@ -8288,7 +8411,7 @@
           if (fsOperatorEl && operatorEl && operatorEl.value) {
             fsOperatorEl.value = operatorEl.value;
           }
-          await syncBundleRateAndWallet();
+          await syncBundleRateAndWallet(false);
           hideFullScreenLoader();
           renderAdminDrawerContent();
           showFsStatus("success", "وارد بخش مدیریت تمام‌صفحه شدید.");
@@ -8320,12 +8443,12 @@
 
       const targetOp = (fsOperatorEl && fsOperatorEl.value) ? fsOperatorEl.value : (operatorEl ? operatorEl.value : "");
       if (!targetOp) {
-        adminBundlesListEl.innerHTML = '<div style="color:#94a3b8;font-size:0.74rem;padding:12px 4px;">شبکه مورد نظر را انتخاب کنید تا بسته‌ها بارگذاری شوند.</div>';
+        adminBundlesListEl.innerHTML = '<div style="color:#475569;font-size:0.74rem;padding:12px 4px;">شبکه مورد نظر را انتخاب کنید تا بسته‌ها بارگذاری شوند.</div>';
         return;
       }
 
       if (lastFetchedOp !== targetOp || currentBundles.length === 0) {
-        adminBundlesListEl.innerHTML = '<div style="color:#6ee7b7;font-size:0.74rem;font-weight:800;padding:12px 4px;">در حال دریافت بسته‌های شبکه...</div>';
+        adminBundlesListEl.innerHTML = '<div style="color:#047857;font-size:0.74rem;font-weight:800;padding:12px 4px;">در حال دریافت بسته‌های شبکه...</div>';
         try {
           const res = await callBundlesApi({ action: "list", operator: targetOp, lang: "en" });
           if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
@@ -8365,7 +8488,7 @@
         });
 
       if (items.length === 0) {
-        adminBundlesListEl.innerHTML = '<div style="color:#94a3b8;font-size:0.74rem;padding:12px 4px;">بسته‌ای با این فیلتر یا جستجو پیدا نشد.</div>';
+        adminBundlesListEl.innerHTML = '<div style="color:#475569;font-size:0.74rem;padding:12px 4px;">بسته‌ای با این فیلتر یا جستجو پیدا نشد.</div>';
         return;
       }
 
@@ -8383,7 +8506,7 @@
         const lbl = document.createElement("label");
         lbl.appendChild(chk);
         const span = document.createElement("span");
-        span.textContent = `${item.faTitle} (${item.rawTitle})`;
+        span.textContent = item.faTitle;
         lbl.appendChild(span);
 
         const tag = document.createElement("span");
@@ -8439,37 +8562,124 @@
 
     function translateBundleTextToPersian(rawText) {
       let s = String(rawText || "بسته")
-        .replace(/\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)/gi, "")
-        .replace(/کسر\s*با\s*مالیات\s*:?/gi, "")
-        .replace(/قیمت\s*پایه\s*:?/gi, "")
-        .replace(/\|/g, " ")
-        .replace(/@\s*$/g, "");
+        .replace(/\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)/gi, " ")
+        .replace(/کسر\s*با\s*مالیات\s*:?/gi, " ")
+        .replace(/قیمت\s*پایه\s*:?/gi, " ")
+        .replace(/[|_/@]+/g, " ")
+        .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
+        .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
 
-      const replacements = [
-        [/monthly/gi, "ماهانه"],
-        [/weekly/gi, "هفتگی"],
-        [/daily/gi, "روزانه"],
-        [/nightly/gi, "شبانه"],
-        [/night/gi, "شبانه"],
-        [/hourly/gi, "ساعتی"],
-        [/hours?/gi, "ساعته"],
-        [/data\s*bundle/gi, "بسته اینترنت"],
-        [/data/gi, "اینترنت"],
-        [/combo/gi, "ترکیبی"],
-        [/on-net/gi, "هم‌شبکه"],
-        [/off-net/gi, "سایر شبکه‌ها"],
-        [/min(?:utes?)?/gi, "دقیقه"],
-        [/sms/gi, "پیامک"],
-        [/voice/gi, "تماس"],
-        [/call/gi, "تماس"],
-        [/unlimited/gi, "نامحدود"],
-        [/validity/gi, "اعتبار"],
-        [/day/gi, "روز"],
-        [/days/gi, "روزه"]
+      // تبدیل حجم‌های ترکیبی یا جدا مثل 1GB Data / GB Data 1 / 500MB / 10GB
+      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\b/g, "$1 گیگابایت ");
+      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)\b/g, "$1 مگابایت ");
+      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)\b/g, "$1 ترابایت ");
+      s = s.replace(/\b(?:GB|Gb|gb)\b/gi, " گیگابایت ");
+      s = s.replace(/\b(?:MB|Mb|mb)\b/gi, " مگابایت ");
+      s = s.replace(/\b(?:TB|Tb|tb)\b/gi, " ترابایت ");
+
+      // عبارات و کلمات رایج بسته‌های مخابراتی افغانستان (روشن، افغان بی‌سیم، آتوما/ام‌تی‌ان، اتصالات)
+      const phraseReplacements = [
+        [/\bdata\s*and\s*voice\b/gi, " اینترنت و تماس "],
+        [/\bvoice\s*and\s*data\b/gi, " تماس و اینترنت "],
+        [/\binternet\s*and\s*call\b/gi, " اینترنت و تماس "],
+        [/\bcall\s*and\s*internet\b/gi, " تماس و اینترنت "],
+        [/\bon-?net\s*(?:minutes?|mins?|call|voice|sms)?\b/gi, " تماس هم‌شبکه "],
+        [/\boff-?net\s*(?:minutes?|mins?|call|voice|sms)?\b/gi, " تماس سایر شبکه‌ها "],
+        [/\ball-?net\s*(?:minutes?|mins?|call|voice|sms)?\b/gi, " تماس همه شبکه‌ها "],
+        [/\bother\s*networks?\b/gi, " سایر شبکه‌ها "],
+        [/\bsame\s*network\b/gi, " هم‌شبکه "],
+        [/\bnight\s*(?:time|pack|bundle|data|internet)?\b/gi, " شبانه "],
+        [/\bnightly\b/gi, " شبانه "],
+        [/\bdaily\s*(?:pack|bundle|data|internet)?\b/gi, " روزانه "],
+        [/\bweekly\s*(?:pack|bundle|data|internet)?\b/gi, " هفتگی "],
+        [/\bmonthly\s*(?:pack|bundle|data|internet)?\b/gi, " ماهانه "],
+        [/\bhourly\b/gi, " ساعتی "],
+        [/\b3\s*days?\b/gi, " ۳ روزه "],
+        [/\b7\s*days?\b/gi, " ۷ روزه "],
+        [/\b10\s*days?\b/gi, " ۱۰ روزه "],
+        [/\b14\s*days?\b/gi, " ۱۴ روزه "],
+        [/\b15\s*days?\b/gi, " ۱۵ روزه "],
+        [/\b30\s*days?\b/gi, " ۳۰ روزه "],
+        [/\b1\s*day\b/gi, " ۱ روزه "],
+        [/\bdata\s*bundle\b/gi, " بسته اینترنت "],
+        [/\binternet\s*bundle\b/gi, " بسته اینترنت "],
+        [/\bvoice\s*bundle\b/gi, " بسته تماس "],
+        [/\bcall\s*bundle\b/gi, " بسته تماس "],
+        [/\bsms\s*bundle\b/gi, " بسته پیامک "],
+        [/\bcombo\s*(?:pack|bundle)?\b/gi, " بسته ترکیبی "],
+        [/\bsocial\s*(?:media|pack|bundle)?\b/gi, " شبکه‌های اجتماعی "],
+        [/\bwhatsapp\b/gi, " واتساپ "],
+        [/\bfacebook\b/gi, " فیسبوک "],
+        [/\byoutube\b/gi, " یوتیوب "],
+        [/\binstagram\b/gi, " اینستاگرام "],
+        [/\btiktok\b/gi, " تیک‌تاک "],
+        [/\broaming\b/gi, " رومینگ "],
+        [/\bunlimited\b/gi, " نامحدود "],
+        [/\bvalidity\b/gi, " اعتبار "],
+        [/\bduration\b/gi, " مدت "],
+        [/\bminutes?\b/gi, " دقیقه "],
+        [/\bmins?\b/gi, " دقیقه "],
+        [/\bseconds?\b/gi, " ثانیه "],
+        [/\bsecs?\b/gi, " ثانیه "],
+        [/\bsms\b/gi, " پیامک "],
+        [/\bvoice\b/gi, " تماس "],
+        [/\bcalls?\b/gi, " تماس "],
+        [/\bdata\b/gi, " اینترنت "],
+        [/\binternet\b/gi, " اینترنت "],
+        [/\bnet\b/gi, " اینترنت "],
+        [/\bcombo\b/gi, " ترکیبی "],
+        [/\bmix\b/gi, " ترکیبی "],
+        [/\bpack(?:s|age)?\b/gi, " بسته "],
+        [/\bbundle\b/gi, " بسته "],
+        [/\bdays?\b/gi, " روز "],
+        [/\bweeks?\b/gi, " هفته "],
+        [/\bmonths?\b/gi, " ماه "],
+        [/\bhours?\b/gi, " ساعت "],
+        [/\bhrs?\b/gi, " ساعت "],
+        [/\bfor\b/gi, " برای "],
+        [/\bto\b/gi, " به "],
+        [/\bplus\b/gi, " پلاس "],
+        [/\bpro\b/gi, " پرو "],
+        [/\bmax\b/gi, " مکس "],
+        [/\bsuper\b/gi, " سوپر "],
+        [/\bmini\b/gi, " مینی "],
+        [/\bsmart\b/gi, " هوشمند "],
+        [/\bfree\b/gi, " رایگان "],
+        [/\bbonus\b/gi, " هدیه "],
+        [/\bnight\b/gi, " شبانه "],
+        [/\bday\b/gi, " روزانه "],
+        [/\bweek\b/gi, " هفتگی "],
+        [/\bmonth\b/gi, " ماهانه "],
+        [/\bactive\b/gi, " فعال "],
+        [/\bsuccess(?:ful)?\b/gi, " موفق "],
+        [/\bfailed?\b/gi, " ناموفق "],
+        [/\berror\b/gi, " خطا "],
+        [/\bloan\b/gi, " وام/قرض "],
+        [/\bdebt\b/gi, " بدهی "],
+        [/\bdue\b/gi, " باقی‌مانده "],
+        [/\bbalance\b/gi, " موجودی "]
       ];
 
-      for (const [regex, fa] of replacements) {
+      for (const [regex, fa] of phraseReplacements) {
         s = s.replace(regex, fa);
+      }
+
+      // اگر عبارت ترکیبی مثل "گیگابایت اینترنت ۱" یا "اینترنت ۱ گیگابایت" ایجاد شد، مرتب‌تر نمایش داده شود
+      s = s.replace(/گیگابایت\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 گیگابایت");
+      s = s.replace(/مگابایت\s+اینترنت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 مگابایت");
+      s = s.replace(/اینترنت\s+گیگابایت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 گیگابایت");
+      s = s.replace(/اینترنت\s+مگابایت\s+(\d+(?:[.,]\d+)?)/g, "اینترنت $1 مگابایت");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+گیگابایت\s+اینترنت/g, "اینترنت $1 گیگابایت");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+مگابایت\s+اینترنت/g, "اینترنت $1 مگابایت");
+      s = s.replace(/تماس\s+دقیقه\s+(\d+(?:[.,]\d+)?)/g, "تماس $1 دقیقه");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+دقیقه\s+تماس/g, "تماس $1 دقیقه");
+
+      // تبدیل اعداد انگلیسی باقی‌مانده به فارسی برای نمایش یکدست فارسی
+      if (typeof toPersianDigits === "function") {
+        s = toPersianDigits(s);
+      } else {
+        const faDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+        s = s.replace(/[0-9]/g, (d) => faDigits[Number(d)]);
       }
 
       return s.replace(/\s{2,}/g, " ").trim() || "بسته";
@@ -8726,11 +8936,11 @@
         return;
       }
 
-      listEl.innerHTML = '<div style="text-align:center;color:#6ee7b7;font-size:0.78rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
+      listEl.innerHTML = '<div style="text-align:center;color:#047857;font-size:0.78rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
       showFullScreenLoader("در حال دریافت بسته‌های شبکه...", "لطفاً چند لحظه صبر کنید");
 
       try {
-        await syncBundleRateAndWallet();
+        await syncBundleRateAndWallet(false);
         const res = await callBundlesApi({ action: "list", operator: op, lang: "en" });
         if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
           currentBundles = res.data.bundles;
@@ -8741,11 +8951,11 @@
           }
         } else {
           currentBundles = [];
-          listEl.innerHTML = '<div style="text-align:center;color:#fca5a5;font-size:0.76rem;font-weight:800;padding:20px 8px;">لیست بسته‌ای برای این شبکه دریافت نشد.</div>';
+          listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">لیست بسته‌ای برای این شبکه دریافت نشد.</div>';
         }
       } catch (_) {
         currentBundles = [];
-        listEl.innerHTML = '<div style="text-align:center;color:#fca5a5;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
       } finally {
         hideFullScreenLoader();
       }
@@ -8820,7 +9030,7 @@
       hideLoanConfirmation();
 
       if (!op) {
-        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید.</div>';
         return;
       }
 
@@ -8833,7 +9043,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:0.76rem;font-weight:700;padding:20px 8px;">بسته‌ای برای نمایش وجود ندارد.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:20px 8px;">بسته‌ای برای نمایش وجود ندارد.</div>';
         return;
       }
 
@@ -8920,7 +9130,7 @@
           selectedBundleData = null;
           netBadgeEl.className = "afg-net-badge warn";
           netBadgeEl.textContent = `بسته‌های این شماره (${info.label}) فعال نیست.`;
-          listEl.innerHTML = `<div style="text-align:center;color:#fca5a5;font-size:0.76rem;font-weight:800;padding:20px 8px;">بسته‌های این شماره (${info.label}) فعال نیست.</div>`;
+          listEl.innerHTML = `<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">بسته‌های این شماره (${info.label}) فعال نیست.</div>`;
           return;
         }
 
@@ -9031,7 +9241,7 @@
 
       showFullScreenLoader(
         "در حال ارسال و فعال‌سازی بسته...",
-        "دریافت پاسخ نهایی از شرکت و کسر از کیف پول کردیت"
+        "دریافت پاسخ نهایی از شرکت و ثبت در سیستم"
       );
 
       try {
@@ -9050,14 +9260,17 @@
         });
 
         const data = res.data || {};
+        const companyRawMsg = String(data.company_message || data.message || data.error || data.rawText || "").trim();
+        const companyFaMsg = translateBundleTextToPersian(companyRawMsg || "پاسخ ناموفق از شرکت مخابراتی.");
         const apiSucceeded = Boolean(res.ok && data.ok !== false && data.success !== false && !data.error);
 
         if (!apiSucceeded) {
-          hideFullScreenLoader();
+          isTxCompletedLock = true;
+          authConfirmedLock = false;
           scheduleAuthModalCloseBurst();
-          const errMsg = translateBundleTextToPersian(data.company_message || data.message || data.error || "ثبت بسته از سمت شرکت ناموفق بود.");
+          hideFullScreenLoader();
           await openModal(null, true);
-          showStatus("error", errMsg);
+          showStatus("error", `پاسخ شرکت (ناموفق): ${companyFaMsg}`);
           return;
         }
 
@@ -9069,8 +9282,10 @@
           ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0) : 0;
 
         if (currentBal < finalChargeIqd) {
-          hideFullScreenLoader();
+          isTxCompletedLock = true;
+          authConfirmedLock = false;
           scheduleAuthModalCloseBurst();
+          hideFullScreenLoader();
           await openModal(null, true);
           showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(currentBal)}). مبلغ نهایی: ${formatDinar(finalChargeIqd)}.`);
           return;
@@ -9119,6 +9334,7 @@
         }
 
         isTxCompletedLock = true;
+        authConfirmedLock = false;
 
         if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
         if (typeof processDashboard === "function" && ctx.accId) processDashboard(ctx.accId, false);
@@ -9157,10 +9373,11 @@
           }, 220);
         }
       } catch (err) {
+        authConfirmedLock = false;
         hideFullScreenLoader();
         scheduleAuthModalCloseBurst();
         await openModal(null, true);
-        showStatus("error", err?.message || "خطا در ارسال یا ثبت بسته");
+        showStatus("error", `پاسخ / خطا: ${err?.message || "خطا در ارسال یا ثبت بسته"}`);
       }
     }
 
@@ -9179,12 +9396,14 @@
         const updatedCtx = checked.ctx || ctx;
         const { walletBalance } = getActiveAccountInfo();
         if (walletBalance < updatedCtx.iqdPrice) {
+          authConfirmedLock = false;
           await openModal(null, true);
           showStatus("error", `موجودی کیف پول کردیت کافی نیست (${formatDinar(walletBalance)}). مبلغ نهایی: ${formatDinar(updatedCtx.iqdPrice)}.`);
           return;
         }
 
         if (updatedCtx.hasLoan) {
+          authConfirmedLock = false;
           await openModal(null, true);
           showLoanConfirmation(updatedCtx);
           return;
@@ -9217,12 +9436,12 @@
     if (formEl) {
       formEl.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (isBusyOperation || isTxCompletedLock) return;
+        if (isBusyOperation || isTxCompletedLock || authConfirmedLock) return;
         hideLoanConfirmation();
 
         showFullScreenLoader("در حال بررسی اطلاعات خرید...", "لطفاً چند لحظه صبر کنید");
         try {
-          await syncBundleRateAndWallet();
+          await syncBundleRateAndWallet(false);
 
           if (!bundleRateIqd || bundleRateIqd <= 0) {
             hideFullScreenLoader();
@@ -9301,6 +9520,7 @@
               }
             }
             hideFullScreenLoader();
+            authConfirmedLock = false;
             window.__pendingBundlePurchaseCtx = purchaseContext;
             reopenIfAuthCanceled = true;
             closeModal(false);
@@ -9330,6 +9550,7 @@
       const isCancel = target.matches?.("[data-auth-cancel], .auth-cancel-btn, .auth-close-btn, #closeAuthModal, #cancelAuthBtn") ||
         /انصراف|لغو|بستن/.test(String(target.textContent || "").trim());
       if (isCancel && target.closest?.("#operationAuthModal, #authModal, .auth-modal, [role='dialog']")) {
+        authConfirmedLock = false;
         setTimeout(function () {
           if (reopenIfAuthCanceled && window.__pendingBundlePurchaseCtx) openModal(null, true);
         }, 120);
@@ -9343,12 +9564,21 @@
           scheduleAuthModalCloseBurst();
           return;
         }
+        authConfirmedLock = true;
+        reopenIfAuthCanceled = false;
+        showFullScreenLoader(
+          "در حال تایید و ارسال به شرکت مخابراتی...",
+          "لطفاً صبر کنید، در حال بررسی پاسخ شرکت و ثبت تراکنش هستیم."
+        );
+        scheduleAuthModalCloseBurst();
+
         const ctx = actionObj.data || window.__pendingBundlePurchaseCtx;
         window.__pendingBundlePurchaseCtx = null;
-        reopenIfAuthCanceled = false;
-        scheduleAuthModalCloseBurst();
         if (ctx) {
           await finalizeBundlePurchaseAfterAuth(ctx, false);
+        } else {
+          authConfirmedLock = false;
+          hideFullScreenLoader();
         }
         scheduleAuthModalCloseBurst();
         return;
