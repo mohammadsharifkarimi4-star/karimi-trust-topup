@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حساب و کتاب شخصی — امانت‌داری کریمی</title>
+  <title>حساب و کتاب شخصی</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
@@ -109,7 +109,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 215px;
+      max-width: 230px;
     }
 
     /* دکمه‌ها */
@@ -180,7 +180,6 @@
       box-shadow: 0 6px 14px rgba(22, 163, 74, 0.2);
     }
 
-    /* چیدمان عمودی دکمه‌ها */
     .vertical-btn-stack {
       display: flex;
       flex-direction: column;
@@ -195,7 +194,6 @@
       font-size: 0.84rem;
     }
 
-    /* چرخنده لودینگ */
     .spinner {
       width: 14px;
       height: 14px;
@@ -220,7 +218,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* لایه‌های صفحات */
     .layer {
       display: none;
       flex-direction: column;
@@ -253,7 +250,6 @@
       color: var(--emerald-950);
     }
 
-    /* کارت نمایش مانده */
     .big-green-card {
       background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
       border: 1.5px solid #34d399;
@@ -290,7 +286,6 @@
       flex-wrap: wrap;
     }
 
-    /* انتخاب ارز به صورت دکمه‌ای */
     .curr-btn-row {
       margin-top: 9px;
       padding-top: 8px;
@@ -328,9 +323,27 @@
       margin-top: 1px;
     }
 
-    /* ============================================================
-       فیلتر زمانی هوشمند در بالای صفحه گزارش‌ها
-       ============================================================ */
+    /* باکس درخواست‌های در انتظار تایید */
+    .pending-approval-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pending-approval-text {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #92400e;
+      line-height: 1.5;
+    }
+
+    /* فیلتر زمانی */
     .time-filter-card {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -400,9 +413,7 @@
       color: var(--emerald-800);
     }
 
-    /* ============================================================
-       کارت‌های سه‌گانه گزارش شفاف و توضیحی
-       ============================================================ */
+    /* کارت‌های گزارش */
     .report-cards-stack {
       display: flex;
       flex-direction: column;
@@ -521,7 +532,7 @@
       background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
     }
 
-    /* فرم مستقل ثبت تراکنش */
+    /* فرم‌ها */
     .standalone-entry-card {
       display: none;
     }
@@ -576,6 +587,7 @@
     }
 
     .field input,
+    .field select,
     .field textarea {
       width: 100%;
       padding: 8px 10px;
@@ -594,12 +606,30 @@
     }
 
     .field input:focus,
+    .field select:focus,
     .field textarea:focus {
       border-color: var(--emerald-600);
     }
 
     .span-2 {
       grid-column: 1 / -1;
+    }
+
+    .cp-lookup-badge {
+      margin-top: 5px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .cp-lookup-badge.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
     }
 
     .feedback-msg {
@@ -609,9 +639,7 @@
       min-height: 16px;
     }
 
-    /* ============================================================
-       ردیف‌های باریک، فشرده و قابل کلیک جدول تراکنش‌ها
-       ============================================================ */
+    /* لیست تراکنش‌ها */
     .slim-tx-list {
       display: flex;
       flex-direction: column;
@@ -672,6 +700,7 @@
       align-items: center;
       gap: 5px;
       min-width: 0;
+      flex-wrap: wrap;
     }
 
     .slim-tx-name {
@@ -727,6 +756,9 @@
     .st-open { background: #fef3c7; color: #92400e; }
     .st-partial { background: #dbeafe; color: #1e40af; }
     .st-settled { background: #d1fae5; color: #065f46; }
+    .st-pending-app { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .st-approved { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
+    .st-rejected { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
 
     .slim-click-cue {
       display: inline-flex;
@@ -757,9 +789,7 @@
     .badge-خرج { background: #ffe4e6; color: #9f1239; }
     .badge-settled { background: #e0f2fe; color: #075985; }
 
-    /* ============================================================
-       کادر سفید و رسمی رسید سند (فقط این بخش عکس گرفته می‌شود)
-       ============================================================ */
+    /* کادر رسید رسمی */
     .official-receipt-capture {
       background: #ffffff;
       border: 2px solid #047857;
@@ -801,9 +831,10 @@
       border-radius: 10px;
       padding: 6px 10px;
       margin-bottom: 11px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 900;
       color: #064e3b;
+      flex-wrap: wrap;
     }
 
     .receipt-statement-box {
@@ -813,10 +844,37 @@
       padding: 11px 12px;
       font-size: 0.8rem;
       font-weight: 800;
-      line-height: 1.8;
+      line-height: 1.85;
       color: #0f172a;
       margin-bottom: 11px;
       text-align: justify;
+    }
+
+    .receipt-sig-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+
+    .receipt-sig-approved {
+      background: #ecfdf5;
+      border: 1.5px solid #34d399;
+      color: #064e3b;
+    }
+
+    .receipt-sig-pending {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .receipt-sig-rejected {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #9f1239;
     }
 
     .receipt-specs {
@@ -883,7 +941,6 @@
       color: #64748b;
     }
 
-    /* دکمه‌های مدیریتی زیر رسید (بیرون از کادر عکس) */
     .receipt-outside-actions {
       margin-top: 12px;
       padding-top: 10px;
@@ -903,7 +960,7 @@
       flex: 1 1 auto;
     }
 
-    /* طرف حساب‌ها */
+    /* جدول طرف حساب‌ها */
     .cp-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -942,7 +999,38 @@
       width: 34px;
     }
 
-    /* نوار ثابت پایین صفحه */
+    /* کارت درخواست منتظر تایید طرف حساب */
+    .approval-item-card {
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      border-radius: 15px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .approval-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .approval-item-desc {
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.65;
+      background: #fffbeb;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #fde68a;
+    }
+
+    /* نوار ثابت پایین */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -995,7 +1083,6 @@
       color: #0f172a;
     }
 
-    /* مودال تسویه جزئی، ویرایش و پاپ‌آپ رسید */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1014,7 +1101,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
       max-height: 92vh;
       overflow-y: auto;
       background: #ffffff;
@@ -1042,6 +1129,9 @@
       </div>
     </header>
 
+    <!-- بنر درخواست‌های تایید منتظر اقدام برای حساب فعلی -->
+    <div id="incomingApprovalsBannerSlot"></div>
+
     <!-- ============================================================
          لایه ۱: منوی اصلی
          ============================================================ -->
@@ -1065,13 +1155,15 @@
           <button type="button" class="btn btn-primary" id="openTotalAndDetailsBtn">
             <span>مانده حساب کل و جزئیات</span>
           </button>
+          <button type="button" class="btn btn-amber" id="openApprovalsFromHomeBtn">
+            <span id="homeApprovalsBtnLabel">صندوق تاییدیه‌ها و امضای طرف حساب</span>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
          لایه ۲: صفحه گزارش‌ها — مانده حساب کل و جزئیات
-         شامل: ۱. فیلتر زمانی هوشمند  ۲. سه کارت شفاف و توضیحی
          ============================================================ -->
     <section class="layer" id="layer-mainCalc">
       <div class="glass-card">
@@ -1079,7 +1171,6 @@
           <h2 class="section-title">مانده حساب کل و جزئیات</h2>
         </div>
 
-        <!-- نوار فیلتر زمانی هوشمند -->
         <div class="time-filter-card" id="timeFilterCard">
           <div class="time-filter-tabs">
             <button type="button" class="tf-tab-btn active" data-tf-mode="all">همه زمان‌ها</button>
@@ -1091,7 +1182,6 @@
           <div class="tf-active-label" id="timeFilterSummaryLabel">بازه نمایش: همه زمان‌ها (کل حساب‌ها از ابتدا تا الان)</div>
         </div>
 
-        <!-- سه کارت گزارش توضیحی -->
         <div id="mainCalcCards">
           <div class="report-card">در حال محاسبه...</div>
         </div>
@@ -1135,7 +1225,13 @@
             </div>
 
             <div class="field">
-              <label for="dcCounterparty">طرف حساب *</label>
+              <label for="dcCounterpartyAccountId">آیدی حساب طرف حساب *</label>
+              <input type="text" id="dcCounterpartyAccountId" list="cpAccountIdSuggestList" dir="ltr" placeholder="مثلاً ACC-123456" required />
+              <datalist id="cpAccountIdSuggestList"></datalist>
+            </div>
+
+            <div class="field">
+              <label for="dcCounterparty">نام طرف حساب *</label>
               <input type="text" id="dcCounterparty" list="cpSuggestList" placeholder="نام طرف حساب" required />
               <datalist id="cpSuggestList"></datalist>
             </div>
@@ -1150,12 +1246,18 @@
               <input type="number" step="any" min="0.01" id="dcAmount" dir="ltr" placeholder="0" required />
             </div>
 
+            <div class="field span-2">
+              <div id="dcAccountLookupBadge" class="cp-lookup-badge warn">
+                آیدی حساب طرف حساب را وارد کنید تا وضعیت حساب سیستمی او بررسی شود (تایید و امضا با اکانت خودِ طرف حساب انجام می‌شود).
+              </div>
+            </div>
+
             <div class="field">
               <label for="dcPurpose">بابت آن (اختیاری)</label>
               <input type="text" id="dcPurpose" placeholder="اختیاری" />
             </div>
 
-            <div class="field span-2">
+            <div class="field">
               <label for="dcDateTime">تاریخ و ساعت</label>
               <input type="datetime-local" id="dcDateTime" dir="ltr" required />
             </div>
@@ -1168,7 +1270,7 @@
             <div class="field span-2">
               <button type="submit" class="btn btn-primary" id="dcSubmitBtn" style="width:100%; padding:11px;">
                 <span class="spinner"></span>
-                <span>ثبت تراکنش</span>
+                <span>ثبت و ارسال برای تایید طرف حساب</span>
               </button>
             </div>
           </div>
@@ -1246,7 +1348,7 @@
     </section>
 
     <!-- ============================================================
-         لایه ۵: جدول تراکنش‌های «طلب و بدهی» (ردیف‌های باریک و قابل کلیک)
+         لایه ۵: جدول تراکنش‌های «طلب و بدهی»
          ============================================================ -->
     <section class="layer" id="layer-dcTxTable">
       <div class="glass-card" style="padding:10px;">
@@ -1260,7 +1362,7 @@
     </section>
 
     <!-- ============================================================
-         لایه ۶: جدول تراکنش‌های «درآمد و خرج» (ردیف‌های باریک و قابل کلیک)
+         لایه ۶: جدول تراکنش‌های «درآمد و خرج»
          ============================================================ -->
     <section class="layer" id="layer-ieTxTable">
       <div class="glass-card" style="padding:10px;">
@@ -1285,6 +1387,43 @@
         <div id="cpCardsContainer">در حال بارگذاری...</div>
       </div>
     </section>
+
+    <!-- ============================================================
+         لایه ۸: صندوق تاییدیه‌ها و امضای طرف حساب
+         ============================================================ -->
+    <section class="layer" id="layer-approvals">
+      <div class="glass-card" style="padding:10px;">
+        <div class="section-head" style="padding:0 4px;">
+          <h2 class="section-title">تایید و امضای تراکنش‌ها با حساب طرف حساب</h2>
+        </div>
+
+        <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:10px 12px; margin-bottom:10px;">
+          <div style="font-size:0.74rem; font-weight:800; color:#334155; margin-bottom:6px;">
+            حالت تایید را انتخاب کنید (برای ثبت امضای رسمی، طرف حساب باید با آیدی حساب، نام و شماره خود تایید کند):
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="signerModeSelect">تاییدکننده فعلی:</label>
+              <select id="signerModeSelect">
+                <option value="counterparty">طرف حساب (امضا با اکانت و مشخصات طرف حساب)</option>
+                <option value="owner">صاحب حساب فعلی</option>
+              </select>
+            </div>
+            <div class="field" id="signerCpAccountSelectWrap">
+              <label for="signerCpAccountIdInput">آیدی حساب طرف حساب تاییدکننده *</label>
+              <input type="text" id="signerCpAccountIdInput" list="cpAccountIdSuggestList" dir="ltr" placeholder="آیدی حساب طرف حساب (مثلاً ACC-...)" />
+            </div>
+          </div>
+          <div id="signerIdentityPreview" class="cp-lookup-badge" style="margin-top:8px;">
+            در انتظار انتخاب آیدی حساب طرف حساب...
+          </div>
+        </div>
+
+        <div id="approvalsListContainer" style="display:flex; flex-direction:column; gap:8px;">
+          در حال بارگذاری...
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- نوار ثابت پایین صفحه -->
@@ -1294,7 +1433,7 @@
       <button type="button" class="dock-btn is-active" data-go="home">منوی اصلی</button>
       <button type="button" class="dock-btn" data-go="debtCredit">طلب/بدهی</button>
       <button type="button" class="dock-btn" data-go="incomeExpense">درآمد/خرج</button>
-      <button type="button" class="dock-btn" data-go="counterparties">طرف حساب</button>
+      <button type="button" class="dock-btn" data-go="approvals" id="dockApprovalsBtn">تاییدیه‌ها</button>
     </div>
   </nav>
 
@@ -1337,8 +1476,9 @@
       let supabaseClient = null;
       let allTransactions = [];
       let ownerPureName = "صاحب حساب";
+      let ownerPhone = "";
+      let accountsCacheById = new Map();
 
-      /* ارز انتخابی داشبورد و فرم‌ها */
       let selectedDisplayCurrency = "";
       let selectedDcFormCurrency = "";
       let selectedIeFormCurrency = "";
@@ -1346,9 +1486,8 @@
       let dcTxType = "طلب";
       let ieTxType = "خرج";
 
-      /* وضعیت فیلتر زمانی هوشمند */
       const nowObj = new Date();
-      let timeFilterMode = "all"; // all | monthly | yearly | custom
+      let timeFilterMode = "all";
       let filterYear = nowObj.getFullYear();
       let filterMonth = nowObj.getMonth() + 1;
       let filterFromDate = `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, "0")}-01`;
@@ -1362,7 +1501,8 @@
         incomeExpense: "layer-incomeExpense",
         dcTxTable: "layer-dcTxTable",
         ieTxTable: "layer-ieTxTable",
-        counterparties: "layer-counterparties"
+        counterparties: "layer-counterparties",
+        approvals: "layer-approvals"
       };
 
       function syncDockActive(viewName) {
@@ -1474,6 +1614,10 @@
         showLayer("mainCalc", true);
       });
 
+      document.getElementById("openApprovalsFromHomeBtn").addEventListener("click", () => {
+        showLayer("approvals", true);
+      });
+
       backBtn.addEventListener("click", goBackStep);
 
       function toLocalDateTimeInputValue(d = new Date()) {
@@ -1494,6 +1638,24 @@
 
       function fmtNumber(val) {
         return Number(val || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+      }
+
+      function extractAccountName(r) {
+        return String(
+          r.Name || r.name || r.full_name || r.FullName || r.OwnerName || r.owner_name || ""
+        ).trim();
+      }
+
+      function extractAccountPhone(r) {
+        return String(
+          r.Phone || r.phone || r.mobile || r.Mobile || r.whatsapp || r.WhatsApp || r.tel || r.Tel || ""
+        ).trim();
+      }
+
+      function extractAccountIdVal(r) {
+        return String(
+          r.AccountID || r.accountid || r.account_id || r.id || r.ID || ""
+        ).trim();
       }
 
       function parseDateTimeParts(row) {
@@ -1543,6 +1705,46 @@
         return false;
       }
 
+      /* وضعیت‌های تایید:
+         pending_create | pending_edit | pending_partial | pending_full | pending_delete | approved | rejected
+      */
+      function getApprovalStatus(row) {
+        const st = String(row.approval_status || "").trim();
+        if (st) return st;
+        if (isDebtCreditRow(row)) return "pending_create";
+        return "approved";
+      }
+
+      function isPendingApproval(row) {
+        const st = getApprovalStatus(row);
+        return st.startsWith("pending_");
+      }
+
+      function isApprovedByCounterparty(row) {
+        return Boolean(row.approval_signature && String(row.approval_signature).trim() && !isPendingApproval(row) && getApprovalStatus(row) !== "rejected");
+      }
+
+      function getPendingStageLabel(st) {
+        switch (st) {
+          case "pending_create": return "در انتظار تایید ثبت اولیه";
+          case "pending_edit": return "در انتظار تایید ویرایش";
+          case "pending_partial": return "در انتظار تایید تسویه جزئی";
+          case "pending_full": return "در انتظار تایید تسویه کامل";
+          case "pending_delete": return "در انتظار تایید حذف";
+          case "rejected": return "رد شده توسط طرف حساب";
+          default: return "تایید و امضا شده";
+        }
+      }
+
+      function parsePendingChange(row) {
+        if (!row.pending_change_json) return null;
+        try {
+          return JSON.parse(row.pending_change_json);
+        } catch (e) {
+          return null;
+        }
+      }
+
       async function initDb() {
         if (supabaseClient) return supabaseClient;
         const res = await fetch("/api/config", { cache: "no-store" });
@@ -1555,36 +1757,76 @@
         return supabaseClient;
       }
 
+      async function lookupAccountById(accId) {
+        const clean = String(accId || "").trim();
+        if (!clean) return null;
+        if (accountsCacheById.has(clean)) return accountsCacheById.get(clean);
+
+        try {
+          const db = await initDb();
+          for (const col of ["AccountID", "accountid", "account_id", "id", "ID"]) {
+            const { data, error } = await db.from(ACCOUNTS_TABLE).select("*").eq(col, clean).limit(1);
+            if (!error && Array.isArray(data) && data.length > 0) {
+              const r = data[0];
+              const info = {
+                accountId: extractAccountIdVal(r) || clean,
+                name: extractAccountName(r) || clean,
+                phone: extractAccountPhone(r) || ""
+              };
+              accountsCacheById.set(clean, info);
+              return info;
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
       async function loadAccountOwner() {
         if (!accountId) {
           ownerDisplayEl.textContent = "صاحب حساب: نامشخص";
           ownerPureName = "صاحب حساب";
+          ownerPhone = "";
           return;
         }
-        try {
-          const db = await initDb();
-          for (const col of ["AccountID", "accountid", "account_id", "id", "ID"]) {
-            const { data, error } = await db.from(ACCOUNTS_TABLE).select("*").eq(col, accountId).limit(1);
-            if (!error && Array.isArray(data) && data.length > 0) {
-              const r = data[0];
-              const name = r.Name || r.name || r.full_name || r.FullName || r.OwnerName || r.owner_name;
-              if (name && String(name).trim()) {
-                ownerPureName = String(name).trim();
-                ownerDisplayEl.textContent = `${ownerPureName} (${accountId})`;
-                return;
-              }
-            }
-          }
+        const info = await lookupAccountById(accountId);
+        if (info) {
+          ownerPureName = info.name;
+          ownerPhone = info.phone;
+          ownerDisplayEl.textContent = `${ownerPureName} (${accountId})`;
+        } else {
           ownerPureName = accountId;
-          ownerDisplayEl.textContent = accountId;
-        } catch (err) {
-          ownerPureName = accountId;
+          ownerPhone = "";
           ownerDisplayEl.textContent = accountId;
         }
       }
 
+      /* بررسی زنده آیدی حساب طرف حساب هنگام تایپ */
+      const dcCpAccInput = document.getElementById("dcCounterpartyAccountId");
+      const dcLookupBadge = document.getElementById("dcAccountLookupBadge");
+
+      dcCpAccInput.addEventListener("input", async () => {
+        const val = dcCpAccInput.value.trim();
+        if (!val) {
+          dcLookupBadge.className = "cp-lookup-badge warn";
+          dcLookupBadge.textContent = "آیدی حساب طرف حساب را وارد کنید تا وضعیت حساب سیستمی او بررسی شود (تایید و امضا با اکانت خودِ طرف حساب انجام می‌شود).";
+          return;
+        }
+        const found = await lookupAccountById(val);
+        if (found) {
+          dcLookupBadge.className = "cp-lookup-badge";
+          dcLookupBadge.textContent = `حساب معتبر شناسایی شد: ${found.name} | آیدی: ${found.accountId}${found.phone ? ` | شماره: ${found.phone}` : ""}`;
+          const nameInput = document.getElementById("dcCounterparty");
+          const waInput = document.getElementById("dcWhatsapp");
+          if (!nameInput.value.trim() && found.name) nameInput.value = found.name;
+          if (!waInput.value.trim() && found.phone) waInput.value = found.phone;
+        } else {
+          dcLookupBadge.className = "cp-lookup-badge warn";
+          dcLookupBadge.textContent = `آیدی «${val}» در جدول حساب‌ها پیدا نشد؛ می‌توانید اطلاعات را وارد کنید و هنگام تایید، طرف حساب با حساب خود تایید نماید.`;
+        }
+      });
+
       /* ============================================================
-         بخش ۱: فیلتر زمانی هوشمند
+         فیلتر زمانی
          ============================================================ */
       function getAvailableYears() {
         const years = new Set([nowObj.getFullYear()]);
@@ -1687,7 +1929,7 @@
         if (timeFilterMode === "all") return rows;
 
         return rows.filter((r) => {
-          const d = parseDateTimeParts(r).dateKey; // YYYY-MM-DD
+          const d = parseDateTimeParts(r).dateKey;
           if (timeFilterMode === "monthly") {
             const prefix = `${filterYear}-${String(filterMonth).padStart(2, "0")}`;
             return d.startsWith(prefix);
@@ -1704,10 +1946,9 @@
         });
       }
 
-      /* محاسبه شاخص‌ها (با پشتیبانی از فیلتر زمانی) */
       function computeCurrencyMetrics(curr, sourceRows = allTransactions) {
         const ieRows = sourceRows.filter((r) => isIncomeExpenseRow(r) && (r.currency || "").trim() === curr);
-        const dcRows = sourceRows.filter((r) => isDebtCreditRow(r) && (r.currency || "").trim() === curr);
+        const dcRows = sourceRows.filter((r) => isDebtCreditRow(r) && (r.currency || "").trim() === curr && getApprovalStatus(r) !== "rejected");
 
         const actualIncome = ieRows.filter((r) => r.tx_type === "درآمد").reduce((s, r) => s + Number(r.amount || 0), 0);
         const actualExpense = ieRows.filter((r) => r.tx_type === "خرج").reduce((s, r) => s + Number(r.amount || 0), 0);
@@ -1720,12 +1961,11 @@
         const totalBedehi = openBedehiRows.reduce((s, r) => s + remainingOf(r), 0);
         const probableBalance = totalTalab - totalBedehi;
 
-        /* شمارش تعداد افراد یکتا برای طلب و بدهی تسویه‌نشده */
         const talabPeopleSet = new Set(
-          openTalabRows.map((r) => (r.counterparty_name || "").trim() || `سند-${r.id}`)
+          openTalabRows.map((r) => (r.counterparty_name || r.counterparty_account_id || "").trim() || `سند-${r.id}`)
         );
         const bedehiPeopleSet = new Set(
-          openBedehiRows.map((r) => (r.counterparty_name || "").trim() || `سند-${r.id}`)
+          openBedehiRows.map((r) => (r.counterparty_name || r.counterparty_account_id || "").trim() || `سند-${r.id}`)
         );
 
         const mainAccountTotal = realBalance + probableBalance;
@@ -1792,13 +2032,9 @@
         });
       }
 
-      /* ============================================================
-         بخش ۲: ساخت سه‌کارت گزارش شفاف و توضیحی
-         ============================================================ */
       function buildDetailedReportHtml(m, currButtonsHtml) {
         const currLabel = escapeHtml(m.curr);
 
-        /* الف) کارت اول: وضعیت درآمد و خرج واقعی */
         let ieNarrativeClass = "narrative-zero";
         let ieNarrativeText = `در این بازه، خرج و درآمد شما کاملاً مساوی و برابر بوده است.`;
         if (m.realBalance > 0) {
@@ -1809,7 +2045,6 @@
           ieNarrativeText = `متاسفانه در این بازه، خرج شما به میزان <strong dir="ltr">${fmtNumber(Math.abs(m.realBalance))} ${currLabel}</strong> از درآمدتان بیشتر شده است.`;
         }
 
-        /* ب) کارت دوم: وضعیت طلب و بدهی احتمالی */
         let dcNarrativeClass = "narrative-zero";
         let dcNarrativeText = `مجموع طلب‌ها و بدهی‌های شما با هم برابر است و در صورت تسویه، حساب شما سر‌به‌سر می‌شود.`;
         if (m.probableBalance > 0) {
@@ -1820,7 +2055,6 @@
           dcNarrativeText = `در مجموع حساب‌های تسویه‌نشده، شما به میزان <strong dir="ltr">${fmtNumber(Math.abs(m.probableBalance))} ${currLabel}</strong> بیشتر بدهکار هستید.`;
         }
 
-        /* ج) کارت سوم: جمع کل و نتیجه نهایی حساب */
         let finalBannerClass = "zero";
         let finalHeadline = `حساب کلی شما کاملاً صفر و تصفیه خواهد بود.`;
         if (m.mainAccountTotal > 0) {
@@ -1835,7 +2069,6 @@
 
         return `
           <div class="report-cards-stack">
-            <!-- کارت اول: وضعیت درآمد و خرج واقعی (نقدی و قطعی) -->
             <div class="report-card">
               <div class="report-card-header">
                 <span class="report-card-title">۱. وضعیت درآمد و خرج واقعی (نقدی و قطعی)</span>
@@ -1858,7 +2091,6 @@
               </div>
             </div>
 
-            <!-- کارت دوم: وضعیت طلب و بدهی احتمالی (تسویه‌نشده‌ها) -->
             <div class="report-card">
               <div class="report-card-header">
                 <span class="report-card-title">۲. وضعیت طلب و بدهی احتمالی (تسویه‌نشده‌ها)</span>
@@ -1883,7 +2115,6 @@
               </div>
             </div>
 
-            <!-- کارت سوم: جمع کل و نتیجه نهایی حساب -->
             <div class="report-card report-final-card">
               <div class="report-card-header">
                 <span class="report-card-title">۳. جمع کل و نتیجه نهایی حساب</span>
@@ -1914,7 +2145,6 @@
         const mFiltered = computeCurrencyMetrics(activeCurr, filteredRows);
         const currButtonsHtml = renderDisplayCurrButtons(selectedDisplayCurrency);
 
-        /* منوی اصلی: نمایش کل حساب‌ها */
         document.getElementById("homeIeBalanceCard").innerHTML = `
           <div class="big-green-card">
             <div class="big-green-curr">درآمد کسر خرج — ${escapeHtml(mAll.curr)}</div>
@@ -1939,10 +2169,8 @@
           </div>
         `;
 
-        /* صفحه گزارش‌ها (تحت تاثیر فیلتر زمانی هوشمند) */
         document.getElementById("mainCalcCards").innerHTML = buildDetailedReportHtml(mFiltered, currButtonsHtml);
 
-        /* صفحه طلب و بدهی */
         document.getElementById("dcBigGreenList").innerHTML = `
           <div class="big-green-card">
             <div class="big-green-curr">مانده طلب و بدهی — ${escapeHtml(mAll.curr)}</div>
@@ -1955,7 +2183,6 @@
           </div>
         `;
 
-        /* صفحه درآمد و خرج */
         document.getElementById("ieBigGreenList").innerHTML = `
           <div class="big-green-card">
             <div class="big-green-curr">درآمد کسر خرج — ${escapeHtml(mAll.curr)}</div>
@@ -1973,7 +2200,6 @@
         renderFormCurrButtons("ieFormCurrButtons", selectedIeFormCurrency, (v) => { selectedIeFormCurrency = v; });
       }
 
-      /* باز و بسته کردن صفحه مستقل ثبت طلب و بدهی */
       document.getElementById("openDcFormBtn").addEventListener("click", () => {
         document.getElementById("dcOverviewBox").style.display = "none";
         document.getElementById("dcStandaloneFormCard").classList.add("open");
@@ -1997,7 +2223,6 @@
         document.getElementById("dcTabTalab").classList.remove("active");
       });
 
-      /* باز و بسته کردن صفحه مستقل ثبت درآمد و خرج */
       document.getElementById("openIeFormBtn").addEventListener("click", () => {
         document.getElementById("ieOverviewBox").style.display = "none";
         document.getElementById("ieStandaloneFormCard").classList.add("open");
@@ -2030,11 +2255,18 @@
       });
 
       /* ============================================================
-         بخش ۳: طراحی ردیف‌های باریک، فشرده و قابل کلیک جدول تراکنش‌ها
+         لیست تراکنش‌ها
          ============================================================ */
       function getTxStatusMeta(row, isDcSection) {
         if (!isDcSection) {
           return { label: "ثبت‌شده", cls: "st-settled" };
+        }
+        const appSt = getApprovalStatus(row);
+        if (isPendingApproval(row)) {
+          return { label: getPendingStageLabel(appSt), cls: "st-pending-app" };
+        }
+        if (appSt === "rejected") {
+          return { label: "رد شده", cls: "st-rejected" };
         }
         const totalAmt = Number(row.amount || 0);
         const settledAmt = Number(row.settled_amount || 0);
@@ -2044,7 +2276,7 @@
         if (settledAmt > 0 && settledAmt < totalAmt) {
           return { label: "تسویه جزئی", cls: "st-partial" };
         }
-        return { label: "تسویه‌نشده", cls: "st-open" };
+        return { label: "تایید شده / باز", cls: "st-approved" };
       }
 
       function buildSlimTransactionListHtml(rows, isDcSection) {
@@ -2081,9 +2313,10 @@
             const sign = isPlus ? "+" : "-";
             const statusMeta = getTxStatusMeta(row, isDcSection);
             const primaryName = (row.counterparty_name || row.purpose_title || row.description || "تراکنش مالی").trim();
-            const subDetail = row.counterparty_name && row.purpose_title
-              ? `بابت: ${row.purpose_title}`
-              : (row.description || "");
+            const subDetail = [
+              row.counterparty_account_id ? `آیدی: ${row.counterparty_account_id}` : "",
+              row.counterparty_name && row.purpose_title ? `بابت: ${row.purpose_title}` : (row.description || "")
+            ].filter(Boolean).join(" • ");
 
             html += `
               <div class="slim-tx-row ${isPlus ? "is-plus" : "is-minus"}" data-open-tx="${escapeHtml(row.id)}" role="button" tabindex="0">
@@ -2116,12 +2349,21 @@
 
       function renderDailyTransactions() {
         const cpSuggest = document.getElementById("cpSuggestList");
+        const cpAccSuggest = document.getElementById("cpAccountIdSuggestList");
+
         const names = [...new Set(
           allTransactions
             .map((r) => (r.counterparty_name || "").trim())
             .filter(Boolean)
         )];
+        const accIds = [...new Set(
+          allTransactions
+            .map((r) => (r.counterparty_account_id || "").trim())
+            .filter(Boolean)
+        )];
+
         cpSuggest.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+        cpAccSuggest.innerHTML = accIds.map((a) => `<option value="${escapeHtml(a)}"></option>`).join("");
 
         const dcRowsOnly = allTransactions.filter((r) => isDebtCreditRow(r));
         const ieRowsOnly = allTransactions.filter((r) => isIncomeExpenseRow(r));
@@ -2137,7 +2379,6 @@
         });
       }
 
-      /* یافتن اقساط و پرداخت‌های جزئی ثبت‌شده برای یک سند طلب یا بدهی */
       function getChildInstallments(parentRow) {
         return allTransactions
           .filter((r) => String(r.parent_tx_id || "") === String(parentRow.id))
@@ -2146,26 +2387,30 @@
       }
 
       /* ============================================================
-         بخش ۴: پاپ‌آپ رسید رسمی سند + گرفتن اسکرین‌شات فقط از کادر رسید + اشتراک‌گذاری
+         متن رسید رسمی
+         - در درآمد و خرج: ساده و بی‌طرف، بدون مخاطب و بدون «اینجانب فلانی»
+         - در طلب و بدهی: با طرف حساب، وضعیت تایید و امضای طرف حساب
          ============================================================ */
       function buildOfficialReceiptStatement(row, installments) {
         const curr = escapeHtml(row.currency || "");
         const totalAmt = Number(row.amount || 0);
         const settledAmt = Number(row.settled_amount || 0);
         const remAmt = remainingOf(row);
-        const userName = escapeHtml(ownerPureName);
         const cpName = escapeHtml((row.counterparty_name || "طرف حساب").trim());
-        const purposeRaw = (row.purpose_title || row.description || "معامله مالی").trim();
+        const purposeRaw = (row.purpose_title || row.description || "موارد ثبت‌شده").trim();
         const purposeText = escapeHtml(purposeRaw);
         const dt = parseDateTimeParts(row);
         const regDate = escapeHtml(dt.dateKey);
         const isTalab = row.tx_type === "طلب";
         const isBedehi = row.tx_type === "بدهی";
 
-        /* اگر تراکنش مربوط به بخش درآمد و خرج باشد */
+        /* بخش درآمد و خرج: ساده، بی‌طرف، بدون «اینجانب فلانی» و بدون مخاطب */
         if (!isTalab && !isBedehi) {
-          const kindWord = row.tx_type === "درآمد" ? "درآمد نقدی" : "هزینه / خرج";
-          return `سند ثبت ${kindWord}: اینجانب <strong>${userName}</strong> مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> را در تاریخ <strong dir="ltr">${regDate}</strong> در دفتر حساب شخصی خود ثبت نموده‌ام.`;
+          if (row.tx_type === "درآمد") {
+            return `مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> دریافت شد.`;
+          } else {
+            return `مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> خرج شد.`;
+          }
         }
 
         const instCount = installments.length > 0 ? installments.length : (settledAmt > 0 ? 1 : 0);
@@ -2173,31 +2418,72 @@
           ? escapeHtml(installments[installments.length - 1]._dt.dateKey)
           : regDate;
 
-        /* ۱. در صورت تسویه نشده (کامل باقیمانده) */
         if (settledAmt <= 0 && !isFullySettled(row)) {
           if (isTalab) {
-            return `اینجانب <strong>${userName}</strong> مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> از <strong>${cpName}</strong> طلبکار هستم و تا این لحظه هیچ مبلغی بابت آن دریافت نشده است.`;
+            return `مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> به عنوان طلب از طرف حساب <strong>${cpName}</strong> ثبت شده و تا این لحظه مبلغی بابت آن دریافت نشده است.`;
           } else {
-            return `اینجانب <strong>${userName}</strong> مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> به <strong>${cpName}</strong> بدهکار هستم و تا این لحظه هیچ مبلغی بابت آن پرداخت نشده است.`;
+            return `مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> به عنوان بدهی به طرف حساب <strong>${cpName}</strong> ثبت شده و تا این لحظه مبلغی بابت آن پرداخت نشده است.`;
           }
         }
 
-        /* ۲. در صورت تسویه جزئی (قسطی / بخشی پرداخت‌شده) */
         if (!isFullySettled(row) && settledAmt > 0 && remAmt > 0) {
           if (isTalab) {
-            return `اینجانب <strong>${userName}</strong> مبلغ کل <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> از <strong>${cpName}</strong> طلبکار بوده‌ام. تا تاریخ <strong dir="ltr">${lastPaymentDate}</strong> مبلغ <strong dir="ltr">${fmtNumber(settledAmt)} ${curr}</strong> در <strong>${instCount} قسط</strong> دریافت شده و مبلغ <strong dir="ltr">${fmtNumber(remAmt)} ${curr}</strong> هنوز تسویه نشده است.`;
+            return `مبلغ کل <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> با طرف حساب <strong>${cpName}</strong> ثبت شده است. تا تاریخ <strong dir="ltr">${lastPaymentDate}</strong> مبلغ <strong dir="ltr">${fmtNumber(settledAmt)} ${curr}</strong> در <strong>${instCount} قسط</strong> دریافت شده و مبلغ <strong dir="ltr">${fmtNumber(remAmt)} ${curr}</strong> باقیمانده است.`;
           } else {
-            return `اینجانب <strong>${userName}</strong> مبلغ کل <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> به <strong>${cpName}</strong> بدهکار بوده‌ام. تا تاریخ <strong dir="ltr">${lastPaymentDate}</strong> مبلغ <strong dir="ltr">${fmtNumber(settledAmt)} ${curr}</strong> در <strong>${instCount} قسط</strong> پرداخت شده و مبلغ <strong dir="ltr">${fmtNumber(remAmt)} ${curr}</strong> هنوز تسویه نشده است.`;
+            return `مبلغ کل <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> در تاریخ <strong dir="ltr">${regDate}</strong> با طرف حساب <strong>${cpName}</strong> ثبت شده است. تا تاریخ <strong dir="ltr">${lastPaymentDate}</strong> مبلغ <strong dir="ltr">${fmtNumber(settledAmt)} ${curr}</strong> در <strong>${instCount} قسط</strong> پرداخت شده و مبلغ <strong dir="ltr">${fmtNumber(remAmt)} ${curr}</strong> باقیمانده است.`;
           }
         }
 
-        /* ۳. در صورت تسویه کامل (تصفیه شده) */
         const actionVerb = isTalab ? "دریافت شد" : "پرداخت شد";
         const qestPhrase = instCount > 1
           ? `طی <strong>${instCount} قسط</strong> و در تاریخ <strong dir="ltr">${lastPaymentDate}</strong> ${actionVerb}`
           : `در تاریخ <strong dir="ltr">${lastPaymentDate}</strong> به صورت یکجا ${actionVerb}`;
 
-        return `تأییدیه تسویه حساب کامل: مبلغ کل <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> بین <strong>${userName}</strong> و <strong>${cpName}</strong> به طور کامل تسویه گردید (${qestPhrase}) و دیگر هیچ‌گونه طلب یا بدهی بابت این سند باقی نمانده است.`;
+        return `تاییدیه تسویه حساب کامل: مبلغ کل <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> با طرف حساب <strong>${cpName}</strong> به طور کامل تسویه گردید (${qestPhrase}) و هیچ مبلغ باقیمانده‌ای بابت این سند وجود ندارد.`;
+      }
+
+      function buildSignatureBlockHtml(row) {
+        if (!isDebtCreditRow(row)) return "";
+        const appSt = getApprovalStatus(row);
+        const sigText = String(row.approval_signature || "").trim();
+        const approvedDateStr = row.approved_at ? new Date(row.approved_at).toLocaleString("fa-IR") : "";
+
+        if (isPendingApproval(row)) {
+          const pendingObj = parsePendingChange(row);
+          let extraPendingNote = "";
+          if (pendingObj) {
+            if (pendingObj.op === "partial") {
+              extraPendingNote = ` | درخواست قسط: ${fmtNumber(pendingObj.partAmt)} ${escapeHtml(row.currency || "")}`;
+            } else if (pendingObj.op === "full") {
+              extraPendingNote = ` | درخواست تسویه کامل باقی‌مانده: ${fmtNumber(pendingObj.remAmt)} ${escapeHtml(row.currency || "")}`;
+            } else if (pendingObj.op === "edit") {
+              extraPendingNote = ` | مبلغ پیشنهادی جدید: ${fmtNumber(pendingObj.amount)} ${escapeHtml(row.currency || "")}`;
+            }
+          }
+          return `
+            <div class="receipt-sig-box receipt-sig-pending">
+              وضعیت تایید: <strong>${escapeHtml(getPendingStageLabel(appSt))}</strong>${extraPendingNote}<br />
+              این تراکنش تا زمان تایید و امضای طرف حساب با اکانت خودش در وضعیت انتظار باقی می‌ماند.
+            </div>
+          `;
+        }
+
+        if (appSt === "rejected") {
+          return `
+            <div class="receipt-sig-box receipt-sig-rejected">
+              وضعیت: <strong>رد شده توسط طرف حساب</strong><br />
+              ${sigText ? `ثبت‌شده توسط: ${escapeHtml(sigText)}` : ""}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="receipt-sig-box receipt-sig-approved">
+            تایید و امضای دیجیتال: <strong>${escapeHtml(sigText || "تایید شده توسط طرف حساب")}</strong><br />
+            <span>طرف تاییدکننده در سیستم حساب دارد و با اکانت خودش تایید کرده است.</span>
+            ${approvedDateStr ? `<br /><span style="font-size:0.68rem;">زمان تایید: ${escapeHtml(approvedDateStr)}</span>` : ""}
+          </div>
+        `;
       }
 
       function openReceiptPopup(txId) {
@@ -2209,13 +2495,16 @@
         const settledAmt = Number(row.settled_amount || 0);
         const settledDone = isFullySettled(row);
         const isDebtCredit = isDebtCreditRow(row);
-        const canSettle = isDebtCredit && rem > 0 && (row.tx_type === "طلب" || row.tx_type === "بدهی");
+        const pendingNow = isPendingApproval(row);
+        const canSettle = isDebtCredit && rem > 0 && !pendingNow && (row.tx_type === "طلب" || row.tx_type === "بدهی");
         const installments = isDebtCredit ? getChildInstallments(row) : [];
         const statementHtml = buildOfficialReceiptStatement(row, installments);
+        const sigBlockHtml = buildSignatureBlockHtml(row);
 
         let statusBadgeText = "سند ثبت‌شده";
         if (isDebtCredit) {
-          if (settledDone) statusBadgeText = "وضعیت: تسویه کامل";
+          if (pendingNow) statusBadgeText = getPendingStageLabel(getApprovalStatus(row));
+          else if (settledDone) statusBadgeText = "وضعیت: تسویه کامل";
           else if (settledAmt > 0) statusBadgeText = "وضعیت: تسویه جزئی (قسطی)";
           else statusBadgeText = "وضعیت: تسویه‌نشده";
         }
@@ -2233,10 +2522,9 @@
         ` : "";
 
         modalBox.innerHTML = `
-          <!-- بخش بالا: کادر سفید و رسمی «رسید سند» (فقط همین بخش عکس گرفته می‌شود) -->
           <div class="official-receipt-capture" id="officialReceiptCaptureBox">
             <div class="receipt-head">
-              <div class="receipt-brand">رسید رسمی ثبت حساب — امانت‌داری کریمی</div>
+              <div class="receipt-brand">رسید رسمی ثبت حساب</div>
               <div class="receipt-sub-brand">سند دیجیتال شفافیت مالی و حساب‌کتاب</div>
             </div>
 
@@ -2249,8 +2537,11 @@
               ${statementHtml}
             </div>
 
+            ${sigBlockHtml}
+
             <div class="receipt-specs">
               ${row.counterparty_name ? `<div class="receipt-spec-row"><span>طرف حساب:</span><strong>${escapeHtml(row.counterparty_name)}</strong></div>` : ""}
+              ${row.counterparty_account_id ? `<div class="receipt-spec-row"><span>آیدی حساب طرف حساب:</span><strong dir="ltr">${escapeHtml(row.counterparty_account_id)}</strong></div>` : ""}
               <div class="receipt-spec-row"><span>مبلغ کل سند:</span><strong dir="ltr">${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}</strong></div>
               ${isDebtCredit ? `
                 <div class="receipt-spec-row"><span>مبلغ تسویه‌شده:</span><strong dir="ltr" style="color:#047857;">${fmtNumber(settledAmt)} ${escapeHtml(row.currency || "")}</strong></div>
@@ -2263,23 +2554,28 @@
             ${installmentsListHtml}
 
             <div class="receipt-footer-sign">
-              <span>صادرشده از سامانه امانت‌داری کریمی</span>
+              <span>سند ثبت‌شده در سیستم حساب‌کتاب</span>
               <span dir="ltr">ID: #${escapeHtml(String(row.id).slice(0, 8))}</span>
             </div>
           </div>
 
-          <!-- بخش پایین: دکمه‌های مدیریتی (بیرون از کادر عکس) -->
           <div class="receipt-outside-actions">
+            ${isDebtCredit && pendingNow ? `
+              <button type="button" class="btn btn-amber" id="goApproveThisTxBtn" style="width:100%; padding:10px;">
+                بررسی و تایید با اکانت طرف حساب
+              </button>
+            ` : ""}
+
             <button type="button" class="btn btn-wa" id="shareReceiptImageBtn" style="width:100%; padding:11px;">
               <span class="spinner"></span>
               <span>اشتراک‌گذاری تصویر رسید (واتساپ / تلگرام)</span>
             </button>
 
             <div class="receipt-secondary-btns">
-              ${canSettle ? `<button type="button" class="btn btn-amber" id="receiptPartialBtn">ثبت تسویه جزئی</button>` : ""}
-              ${canSettle ? `<button type="button" class="btn btn-primary" id="receiptFullBtn">تسویه کامل</button>` : ""}
-              ${!settledDone ? `<button type="button" class="btn btn-blue" id="receiptEditBtn">ویرایش</button>` : ""}
-              ${!settledDone ? `<button type="button" class="btn btn-danger" id="receiptDeleteBtn">حذف تراکنش</button>` : ""}
+              ${canSettle ? `<button type="button" class="btn btn-amber" id="receiptPartialBtn">درخواست تسویه جزئی</button>` : ""}
+              ${canSettle ? `<button type="button" class="btn btn-primary" id="receiptFullBtn">درخواست تسویه کامل</button>` : ""}
+              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-blue" id="receiptEditBtn">درخواست ویرایش</button>` : ""}
+              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-danger" id="receiptDeleteBtn">درخواست حذف</button>` : ""}
               <button type="button" class="btn btn-soft" id="closeReceiptPopupBtn">بستن</button>
             </div>
           </div>
@@ -2291,7 +2587,19 @@
           modalBackdrop.classList.remove("open");
         });
 
-        /* گرفتن عکس باکیفیت فقط از کادر رسید بالا و اشتراک‌گذاری مستقیم */
+        const goApproveBtn = document.getElementById("goApproveThisTxBtn");
+        if (goApproveBtn) {
+          goApproveBtn.addEventListener("click", () => {
+            modalBackdrop.classList.remove("open");
+            if (row.counterparty_account_id) {
+              document.getElementById("signerModeSelect").value = "counterparty";
+              document.getElementById("signerCpAccountIdInput").value = row.counterparty_account_id;
+              updateSignerPreview();
+            }
+            showLayer("approvals", true);
+          });
+        }
+
         document.getElementById("shareReceiptImageBtn").addEventListener("click", async () => {
           const shareBtn = document.getElementById("shareReceiptImageBtn");
           const captureTarget = document.getElementById("officialReceiptCaptureBox");
@@ -2315,17 +2623,16 @@
             const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png", 1.0));
             if (!blob) throw new Error("خطا در ساخت تصویر رسید");
 
-            const fileName = `receipt-karimi-${String(row.id).slice(0, 6)}.png`;
+            const fileName = `receipt-${String(row.id).slice(0, 6)}.png`;
             const imageFile = new File([blob], fileName, { type: "image/png" });
 
             if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
               await navigator.share({
                 files: [imageFile],
-                title: "رسید رسمی حساب — امانت‌داری کریمی",
+                title: "رسید رسمی حساب",
                 text: `رسید حساب ${row.counterparty_name || ""}`
               });
             } else {
-              /* اگر مرورگر دسکتاپ بود و Share API فایل نداشت، فایل را دانلود و واتساپ را باز می‌کند */
               const url = URL.createObjectURL(blob);
               const a = document.createElement("a");
               a.href = url;
@@ -2351,27 +2658,30 @@
             openPartialSettlementModal(row);
           });
           document.getElementById("receiptFullBtn").addEventListener("click", () => {
-            applyFullSettlement(row);
+            requestFullSettlementApproval(row);
           });
         }
 
-        if (!settledDone) {
+        if (!settledDone && !pendingNow) {
           document.getElementById("receiptEditBtn").addEventListener("click", () => {
             openEditTransactionModal(row);
           });
           document.getElementById("receiptDeleteBtn").addEventListener("click", () => {
-            deleteTransactionById(row);
+            requestDeleteTransactionApproval(row);
           });
         }
       }
 
-      /* ثبت تسویه جزئی (قسط جدید) */
+      /* ============================================================
+         ثبت درخواست‌های نیازمند تایید طرف حساب (تسویه جزئی، کامل، ویرایش، حذف)
+         ============================================================ */
       function openPartialSettlementModal(row) {
         const rem = remainingOf(row);
         modalBox.innerHTML = `
-          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">ثبت تسویه جزئی (${escapeHtml(row.counterparty_name || row.tx_type || "")})</h3>
+          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">درخواست تسویه جزئی (${escapeHtml(row.counterparty_name || row.tx_type || "")})</h3>
           <div style="font-size:0.78rem; color:#475569; margin-bottom:10px;">
-            باقی‌مانده فعلی: <strong style="color:#047857;">${fmtNumber(rem)} ${escapeHtml(row.currency || "")}</strong>
+            باقی‌مانده فعلی: <strong style="color:#047857;">${fmtNumber(rem)} ${escapeHtml(row.currency || "")}</strong><br />
+            <span style="font-size:0.71rem; color:#92400e;">پس از ثبت درخواست، تا تایید طرف حساب با اکانت خودش اعمال نمی‌شود.</span>
           </div>
           <form id="partialForm">
             <div class="field" style="margin-bottom:10px;">
@@ -2388,7 +2698,7 @@
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
               <button type="button" class="btn btn-soft" id="cancelModalBtn">بازگشت به رسید</button>
-              <button type="submit" class="btn btn-primary">ثبت تسویه جزئی</button>
+              <button type="submit" class="btn btn-primary">ثبت درخواست تسویه جزئی</button>
             </div>
           </form>
         `;
@@ -2408,102 +2718,71 @@
 
           try {
             const db = await initDb();
-            const newSettled = Number(row.settled_amount || 0) + partAmt;
-            const nextStatus = newSettled >= Number(row.amount || 0) ? "تسویه_شده" : "نیمه تسویه";
-
-            const { error: upErr } = await db
+            const payload = JSON.stringify({
+              op: "partial",
+              partAmt,
+              partDate,
+              partDesc
+            });
+            const { error } = await db
               .from(TX_TABLE)
-              .update({ settled_amount: newSettled, status: nextStatus })
+              .update({
+                approval_status: "pending_partial",
+                pending_change_json: payload
+              })
               .eq("id", row.id)
               .eq("account_id", accountId);
-            if (upErr) throw upErr;
-
-            const flowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
-            const cpName = row.counterparty_name || "";
-            const autoTitle = flowType === "درآمد"
-              ? (cpName ? `تسویه جزئی با ${cpName} (دریافت قسط)` : "تسویه جزئی و دریافت نقد")
-              : (cpName ? `تسویه جزئی با ${cpName} (پرداخت قسط)` : "تسویه جزئی و پرداخت نقد");
-
-            const { error: insErr } = await db.from(TX_TABLE).insert([{
-              account_id: accountId,
-              module_type: "income_expense",
-              tx_type: flowType,
-              flow_kind: "settled_from_probable",
-              counterparty_name: row.counterparty_name || null,
-              counterparty_phone: row.counterparty_phone || null,
-              purpose_title: autoTitle,
-              amount: partAmt,
-              currency: row.currency || null,
-              tx_date: partDate,
-              description: partDesc ? `${partDesc} — ${autoTitle}` : autoTitle,
-              status: "تسویه_شده",
-              settled_amount: partAmt,
-              parent_tx_id: row.id
-            }]);
-            if (insErr) throw insErr;
+            if (error) throw error;
 
             await reloadAllData();
             openReceiptPopup(row.id);
           } catch (err) {
-            alert("خطا در تسویه جزئی: " + (err.message || err));
+            alert("خطا در ثبت درخواست تسویه جزئی: " + (err.message || err));
           }
         });
       }
 
-      /* تسویه کامل و انتقال خودکار به بخش درآمد و خرج واقعی */
-      async function applyFullSettlement(row) {
+      async function requestFullSettlementApproval(row) {
         const rem = remainingOf(row);
         if (rem <= 0) return;
 
         try {
           const db = await initDb();
-          const { error: upErr } = await db
+          const payload = JSON.stringify({
+            op: "full",
+            remAmt: rem,
+            settleDate: new Date().toISOString().slice(0, 10)
+          });
+          const { error } = await db
             .from(TX_TABLE)
-            .update({ settled_amount: Number(row.amount || 0), status: "تسویه_شده" })
+            .update({
+              approval_status: "pending_full",
+              pending_change_json: payload
+            })
             .eq("id", row.id)
             .eq("account_id", accountId);
-          if (upErr) throw upErr;
-
-          const flowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
-          const cpName = row.counterparty_name || "";
-          const autoTitle = flowType === "درآمد"
-            ? (cpName ? `تسویه کامل با ${cpName} و دریافت نقد` : "تسویه کامل و دریافت نقد")
-            : (cpName ? `تسویه کامل با ${cpName} و پرداخت نقد` : "تسویه کامل و پرداخت نقد");
-
-          const { error: insErr } = await db.from(TX_TABLE).insert([{
-            account_id: accountId,
-            module_type: "income_expense",
-            tx_type: flowType,
-            flow_kind: "settled_from_probable",
-            counterparty_name: row.counterparty_name || null,
-            counterparty_phone: row.counterparty_phone || null,
-            purpose_title: autoTitle,
-            amount: rem,
-            currency: row.currency || null,
-            tx_date: new Date().toISOString().slice(0, 10),
-            description: autoTitle,
-            status: "تسویه_شده",
-            settled_amount: rem,
-            parent_tx_id: row.id
-          }]);
-          if (insErr) throw insErr;
+          if (error) throw error;
 
           await reloadAllData();
           openReceiptPopup(row.id);
         } catch (err) {
-          alert("خطا در تسویه کامل: " + (err.message || err));
+          alert("خطا در ثبت درخواست تسویه کامل: " + (err.message || err));
         }
       }
 
-      /* ویرایش تراکنش */
       function openEditTransactionModal(row) {
         const isDebtCredit = isDebtCreditRow(row);
         modalBox.innerHTML = `
-          <h3 style="margin:0 0 10px 0; font-size:0.95rem; color:#064e3b;">ویرایش تراکنش</h3>
+          <h3 style="margin:0 0 10px 0; font-size:0.95rem; color:#064e3b;">درخواست ویرایش تراکنش</h3>
+          ${isDebtCredit ? `<div style="font-size:0.71rem; color:#92400e; margin-bottom:8px;">تغییرات پس از تایید طرف حساب با اکانت خودش اعمال می‌شود.</div>` : ""}
           <form id="editForm">
             ${isDebtCredit ? `
               <div class="field" style="margin-bottom:8px;">
-                <label>طرف حساب *</label>
+                <label>آیدی حساب طرف حساب *</label>
+                <input type="text" id="edCpAccId" dir="ltr" value="${escapeHtml(row.counterparty_account_id || "")}" required />
+              </div>
+              <div class="field" style="margin-bottom:8px;">
+                <label>نام طرف حساب *</label>
                 <input type="text" id="edCp" value="${escapeHtml(row.counterparty_name || "")}" required />
               </div>
               <div class="field" style="margin-bottom:8px;">
@@ -2525,7 +2804,7 @@
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
               <button type="button" class="btn btn-soft" id="cancelEditBtn">بازگشت به رسید</button>
-              <button type="submit" class="btn btn-primary">ذخیره</button>
+              <button type="submit" class="btn btn-primary">${isDebtCredit ? "ثبت درخواست ویرایش" : "ذخیره"}</button>
             </div>
           </form>
         `;
@@ -2537,26 +2816,47 @@
           const amt = parseFloat(document.getElementById("edAmt").value);
           const purpose = document.getElementById("edPurpose").value.trim();
           const desc = document.getElementById("edDesc").value.trim();
+          const cpAccId = isDebtCredit ? document.getElementById("edCpAccId").value.trim() : row.counterparty_account_id;
           const cp = isDebtCredit ? document.getElementById("edCp").value.trim() : row.counterparty_name;
           const wa = isDebtCredit ? document.getElementById("edWa").value.trim() : row.counterparty_phone;
 
           if (!Number.isFinite(amt) || amt <= 0) return;
-          if (isDebtCredit && (!cp || !wa)) return;
+          if (isDebtCredit && (!cp || !wa || !cpAccId)) return;
 
           try {
             const db = await initDb();
-            const { error } = await db
-              .from(TX_TABLE)
-              .update({
-                counterparty_name: cp || null,
-                counterparty_phone: wa || null,
+            if (!isDebtCredit) {
+              const { error } = await db
+                .from(TX_TABLE)
+                .update({
+                  amount: amt,
+                  settled_amount: amt,
+                  purpose_title: purpose || null,
+                  description: desc || null
+                })
+                .eq("id", row.id)
+                .eq("account_id", accountId);
+              if (error) throw error;
+            } else {
+              const payload = JSON.stringify({
+                op: "edit",
+                counterparty_account_id: cpAccId,
+                counterparty_name: cp,
+                counterparty_phone: wa,
                 amount: amt,
                 purpose_title: purpose || null,
                 description: desc || null
-              })
-              .eq("id", row.id)
-              .eq("account_id", accountId);
-            if (error) throw error;
+              });
+              const { error } = await db
+                .from(TX_TABLE)
+                .update({
+                  approval_status: "pending_edit",
+                  pending_change_json: payload
+                })
+                .eq("id", row.id)
+                .eq("account_id", accountId);
+              if (error) throw error;
+            }
 
             await reloadAllData();
             openReceiptPopup(row.id);
@@ -2566,30 +2866,387 @@
         });
       }
 
-      async function deleteTransactionById(row) {
-        if (!confirm("آیا از حذف این تراکنش مطمئن هستید؟")) return;
+      async function requestDeleteTransactionApproval(row) {
+        if (!isDebtCreditRow(row)) {
+          if (!confirm("آیا از حذف این تراکنش مطمئن هستید؟")) return;
+          try {
+            const db = await initDb();
+            const { error } = await db.from(TX_TABLE).delete().eq("id", row.id).eq("account_id", accountId);
+            if (error) throw error;
+            modalBackdrop.classList.remove("open");
+            await reloadAllData();
+          } catch (err) {
+            alert("خطا در حذف: " + (err.message || err));
+          }
+          return;
+        }
+
+        if (!confirm("آیا درخواست حذف این تراکنش برای تایید طرف حساب ثبت شود؟")) return;
         try {
           const db = await initDb();
-          const { error } = await db.from(TX_TABLE).delete().eq("id", row.id).eq("account_id", accountId);
+          const { error } = await db
+            .from(TX_TABLE)
+            .update({
+              approval_status: "pending_delete",
+              pending_change_json: JSON.stringify({ op: "delete" })
+            })
+            .eq("id", row.id)
+            .eq("account_id", accountId);
           if (error) throw error;
-          modalBackdrop.classList.remove("open");
+
           await reloadAllData();
+          openReceiptPopup(row.id);
         } catch (err) {
-          alert("خطا در حذف: " + (err.message || err));
+          alert("خطا در ثبت درخواست حذف: " + (err.message || err));
         }
       }
 
-      /* طرف حساب‌ها به صورت جدول رسمی شماره‌گذاری‌شده با واتس‌اپ */
+      /* ============================================================
+         اجرای تایید و امضا توسط طرف حساب (با اکانت، آیدی، نام و شماره خود او)
+         ============================================================ */
+      async function resolveSignerIdentity() {
+        const mode = document.getElementById("signerModeSelect").value;
+        if (mode === "owner") {
+          return {
+            ok: true,
+            accountId: accountId || "OWNER",
+            name: ownerPureName,
+            phone: ownerPhone || "-",
+            signatureString: `${ownerPureName} | آیدی: ${accountId || "-"} | شماره: ${ownerPhone || "-"}`
+          };
+        }
+
+        const enteredId = document.getElementById("signerCpAccountIdInput").value.trim();
+        if (!enteredId) {
+          return { ok: false, message: "لطفاً آیدی حساب طرف حساب را وارد کنید." };
+        }
+        const accInfo = await lookupAccountById(enteredId);
+        if (!accInfo) {
+          return {
+            ok: false,
+            message: `آیدی حساب «${enteredId}» در سیستم پیدا نشد. تایید باید با اکانت ثبت‌شده در سیستم انجام شود.`
+          };
+        }
+
+        return {
+          ok: true,
+          accountId: accInfo.accountId,
+          name: accInfo.name,
+          phone: accInfo.phone || "-",
+          signatureString: `${accInfo.name} | آیدی: ${accInfo.accountId} | شماره: ${accInfo.phone || "-"}`
+        };
+      }
+
+      async function updateSignerPreview() {
+        const previewEl = document.getElementById("signerIdentityPreview");
+        const wrapEl = document.getElementById("signerCpAccountSelectWrap");
+        const mode = document.getElementById("signerModeSelect").value;
+        wrapEl.style.display = mode === "counterparty" ? "" : "none";
+
+        const res = await resolveSignerIdentity();
+        if (res.ok) {
+          previewEl.className = "cp-lookup-badge";
+          previewEl.textContent = `امضای ثبت‌شونده: ${res.signatureString} (طرف تاییدکننده در سیستم حساب دارد و با اکانت خودش تایید کرده است)`;
+        } else {
+          previewEl.className = "cp-lookup-badge warn";
+          previewEl.textContent = res.message;
+        }
+      }
+
+      document.getElementById("signerModeSelect").addEventListener("change", updateSignerPreview);
+      document.getElementById("signerCpAccountIdInput").addEventListener("input", updateSignerPreview);
+
+      async function approvePendingTransaction(row) {
+        const signer = await resolveSignerIdentity();
+        if (!signer.ok) {
+          alert(signer.message);
+          return;
+        }
+
+        if (row.counterparty_account_id && String(row.counterparty_account_id).trim() !== String(signer.accountId).trim()) {
+          alert(`این سند مربوط به آیدی حساب «${row.counterparty_account_id}» است؛ لطفاً با همان اکانت طرف حساب وارد شوید.`);
+          return;
+        }
+
+        const db = await initDb();
+        const st = getApprovalStatus(row);
+        const changeObj = parsePendingChange(row);
+        const nowIso = new Date().toISOString();
+
+        try {
+          if (st === "pending_delete") {
+            const { error } = await db.from(TX_TABLE).delete().eq("id", row.id).eq("account_id", accountId);
+            if (error) throw error;
+          } else if (st === "pending_edit" && changeObj) {
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                counterparty_account_id: changeObj.counterparty_account_id || signer.accountId,
+                counterparty_name: changeObj.counterparty_name || row.counterparty_name,
+                counterparty_phone: changeObj.counterparty_phone || row.counterparty_phone,
+                amount: changeObj.amount,
+                purpose_title: changeObj.purpose_title,
+                description: changeObj.description,
+                approval_status: "approved",
+                approved_at: nowIso,
+                approval_signature: signer.signatureString,
+                pending_change_json: null
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (error) throw error;
+          } else if (st === "pending_partial" && changeObj) {
+            const partAmt = Number(changeObj.partAmt || 0);
+            const partDate = changeObj.partDate || new Date().toISOString().slice(0, 10);
+            const partDesc = changeObj.partDesc || "";
+            const newSettled = Number(row.settled_amount || 0) + partAmt;
+            const nextStatus = newSettled >= Number(row.amount || 0) ? "تسویه_شده" : "نیمه تسویه";
+
+            const { error: upErr } = await db
+              .from(TX_TABLE)
+              .update({
+                settled_amount: newSettled,
+                status: nextStatus,
+                approval_status: "approved",
+                approved_at: nowIso,
+                approval_signature: signer.signatureString,
+                pending_change_json: null
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (upErr) throw upErr;
+
+            const flowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
+            const cpName = row.counterparty_name || signer.name;
+            const autoTitle = flowType === "درآمد"
+              ? `تسویه جزئی با ${cpName} (دریافت قسط)`
+              : `تسویه جزئی با ${cpName} (پرداخت قسط)`;
+
+            const { error: insErr } = await db.from(TX_TABLE).insert([{
+              account_id: accountId,
+              module_type: "income_expense",
+              tx_type: flowType,
+              flow_kind: "settled_from_probable",
+              counterparty_name: row.counterparty_name || signer.name,
+              counterparty_phone: row.counterparty_phone || signer.phone,
+              counterparty_account_id: signer.accountId,
+              purpose_title: autoTitle,
+              amount: partAmt,
+              currency: row.currency || null,
+              tx_date: partDate,
+              description: partDesc ? `${partDesc} — ${autoTitle}` : autoTitle,
+              status: "تسویه_شده",
+              settled_amount: partAmt,
+              approval_status: "approved",
+              approved_at: nowIso,
+              approval_signature: signer.signatureString,
+              parent_tx_id: row.id
+            }]);
+            if (insErr) throw insErr;
+          } else if (st === "pending_full") {
+            const rem = remainingOf(row);
+            const settleDate = (changeObj && changeObj.settleDate) || new Date().toISOString().slice(0, 10);
+
+            const { error: upErr } = await db
+              .from(TX_TABLE)
+              .update({
+                settled_amount: Number(row.amount || 0),
+                status: "تسویه_شده",
+                approval_status: "approved",
+                approved_at: nowIso,
+                approval_signature: signer.signatureString,
+                pending_change_json: null
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (upErr) throw upErr;
+
+            if (rem > 0) {
+              const flowType = row.tx_type === "طلب" ? "درآمد" : "خرج";
+              const cpName = row.counterparty_name || signer.name;
+              const autoTitle = flowType === "درآمد"
+                ? `تسویه کامل با ${cpName} و دریافت نقد`
+                : `تسویه کامل با ${cpName} و پرداخت نقد`;
+
+              const { error: insErr } = await db.from(TX_TABLE).insert([{
+                account_id: accountId,
+                module_type: "income_expense",
+                tx_type: flowType,
+                flow_kind: "settled_from_probable",
+                counterparty_name: row.counterparty_name || signer.name,
+                counterparty_phone: row.counterparty_phone || signer.phone,
+                counterparty_account_id: signer.accountId,
+                purpose_title: autoTitle,
+                amount: rem,
+                currency: row.currency || null,
+                tx_date: settleDate,
+                description: autoTitle,
+                status: "تسویه_شده",
+                settled_amount: rem,
+                approval_status: "approved",
+                approved_at: nowIso,
+                approval_signature: signer.signatureString,
+                parent_tx_id: row.id
+              }]);
+              if (insErr) throw insErr;
+            }
+          } else {
+            /* pending_create */
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                counterparty_account_id: row.counterparty_account_id || signer.accountId,
+                counterparty_name: row.counterparty_name || signer.name,
+                counterparty_phone: row.counterparty_phone || signer.phone,
+                approval_status: "approved",
+                approved_at: nowIso,
+                approval_signature: signer.signatureString,
+                pending_change_json: null
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (error) throw error;
+          }
+
+          await reloadAllData();
+        } catch (err) {
+          alert("خطا در ثبت تایید و امضا: " + (err.message || err));
+        }
+      }
+
+      async function rejectPendingTransaction(row) {
+        const signer = await resolveSignerIdentity();
+        if (!signer.ok) {
+          alert(signer.message);
+          return;
+        }
+        try {
+          const db = await initDb();
+          const st = getApprovalStatus(row);
+          if (st === "pending_create") {
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                approval_status: "rejected",
+                approval_signature: `رد شده توسط: ${signer.signatureString}`
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (error) throw error;
+          } else {
+            /* برگشت درخواست تغییر به حالت تاییدشده قبلی */
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                approval_status: row.approval_signature ? "approved" : "pending_create",
+                pending_change_json: null
+              })
+              .eq("id", row.id)
+              .eq("account_id", accountId);
+            if (error) throw error;
+          }
+          await reloadAllData();
+        } catch (err) {
+          alert("خطا در رد درخواست: " + (err.message || err));
+        }
+      }
+
+      function renderApprovalsSection() {
+        const pendingRows = allTransactions.filter((r) => isDebtCreditRow(r) && isPendingApproval(r));
+        const count = pendingRows.length;
+
+        document.getElementById("homeApprovalsBtnLabel").textContent =
+          count > 0 ? `صندوق تاییدیه‌ها و امضای طرف حساب (${count} مورد منتظر)` : "صندوق تاییدیه‌ها و امضای طرف حساب";
+        document.getElementById("dockApprovalsBtn").textContent =
+          count > 0 ? `تایید (${count})` : "تاییدیه‌ها";
+
+        const bannerSlot = document.getElementById("incomingApprovalsBannerSlot");
+        if (count > 0) {
+          bannerSlot.innerHTML = `
+            <div class="pending-approval-banner">
+              <div class="pending-approval-text">
+                ${count} تراکنش / درخواست در انتظار تایید و امضای طرف حساب با اکانت خودش قرار دارد.
+              </div>
+              <button type="button" class="btn btn-amber" id="quickOpenApprovalsBtn">مشاهده و تایید</button>
+            </div>
+          `;
+          document.getElementById("quickOpenApprovalsBtn").addEventListener("click", () => {
+            showLayer("approvals", true);
+          });
+        } else {
+          bannerSlot.innerHTML = "";
+        }
+
+        const listEl = document.getElementById("approvalsListContainer");
+        if (count === 0) {
+          listEl.innerHTML = `<div style="text-align:center; color:#64748b; padding:14px; font-weight:800;">هیچ درخواست تاییدنشده‌ای وجود ندارد.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = pendingRows.map((row) => {
+          const st = getApprovalStatus(row);
+          const ch = parsePendingChange(row);
+          let detailLine = `نوع: <strong>${escapeHtml(row.tx_type || "")}</strong> | مبلغ سند: <strong dir="ltr">${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}</strong> | طرف حساب: <strong>${escapeHtml(row.counterparty_name || "-")}</strong>${row.counterparty_account_id ? ` (<span dir="ltr">${escapeHtml(row.counterparty_account_id)}</span>)` : ""}`;
+
+          if (st === "pending_partial" && ch) {
+            detailLine += `<br />درخواست تسویه جزئی به مبلغ: <strong dir="ltr" style="color:#047857;">${fmtNumber(ch.partAmt)} ${escapeHtml(row.currency || "")}</strong> در تاریخ <span dir="ltr">${escapeHtml(ch.partDate || "")}</span>`;
+          } else if (st === "pending_full" && ch) {
+            detailLine += `<br />درخواست تسویه کامل باقی‌مانده: <strong dir="ltr" style="color:#047857;">${fmtNumber(ch.remAmt)} ${escapeHtml(row.currency || "")}</strong>`;
+          } else if (st === "pending_edit" && ch) {
+            detailLine += `<br />درخواست ویرایش به مبلغ: <strong dir="ltr">${fmtNumber(ch.amount)} ${escapeHtml(row.currency || "")}</strong>${ch.purpose_title ? ` | بابت: ${escapeHtml(ch.purpose_title)}` : ""}`;
+          } else if (st === "pending_delete") {
+            detailLine += `<br />درخواست حذف کامل این تراکنش`;
+          }
+
+          return `
+            <div class="approval-item-card">
+              <div class="approval-item-head">
+                <span class="slim-status-pill st-pending-app">${escapeHtml(getPendingStageLabel(st))}</span>
+                <span style="font-size:0.68rem; color:#64748b;" dir="ltr">ID: #${escapeHtml(String(row.id).slice(0, 8))}</span>
+              </div>
+              <div class="approval-item-desc">${detailLine}</div>
+              <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" data-approve-id="${escapeHtml(row.id)}">تایید و امضا با اکانت طرف حساب</button>
+                <button type="button" class="btn btn-danger" data-reject-id="${escapeHtml(row.id)}">رد درخواست</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-approve-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-approve-id");
+            const r = allTransactions.find((x) => String(x.id) === String(id));
+            if (r) await approvePendingTransaction(r);
+          });
+        });
+
+        listEl.querySelectorAll("[data-reject-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-reject-id");
+            const r = allTransactions.find((x) => String(x.id) === String(id));
+            if (r) await rejectPendingTransaction(r);
+          });
+        });
+      }
+
+      /* طرف حساب‌ها */
       function renderCounterparties() {
-        const dcRows = allTransactions.filter((r) => isDebtCreditRow(r) && (r.counterparty_name || "").trim());
+        const dcRows = allTransactions.filter((r) => isDebtCreditRow(r) && (r.counterparty_name || "").trim() && getApprovalStatus(r) !== "rejected");
         const map = new Map();
 
         for (const r of dcRows) {
           const name = r.counterparty_name.trim();
           if (!map.has(name)) {
-            map.set(name, { name, phone: r.counterparty_phone || "", byCurr: {} });
+            map.set(name, {
+              name,
+              accId: r.counterparty_account_id || "",
+              phone: r.counterparty_phone || "",
+              byCurr: {}
+            });
           }
           const entry = map.get(name);
+          if (!entry.accId && r.counterparty_account_id) entry.accId = r.counterparty_account_id;
           if (!entry.phone && r.counterparty_phone) entry.phone = r.counterparty_phone;
           const curr = r.currency || "IQD";
           if (!entry.byCurr[curr]) entry.byCurr[curr] = { talab: 0, bedehi: 0 };
@@ -2618,6 +3275,7 @@
               <td class="row-num-cell">${idx + 1}</td>
               <td>
                 <div style="font-weight:900; color:#064e3b;">${escapeHtml(cp.name)}</div>
+                ${cp.accId ? `<div style="font-size:0.68rem; color:#047857;" dir="ltr">${escapeHtml(cp.accId)}</div>` : ""}
                 <div style="font-size:0.7rem; color:#475569;" dir="ltr">${escapeHtml(cp.phone || "-")}</div>
               </td>
               <td style="font-size:0.72rem; color:#047857; font-weight:800;">
@@ -2651,7 +3309,7 @@
         `;
       }
 
-      /* ثبت فرم طلب و بدهی */
+      /* ثبت فرم طلب و بدهی (نیازمند تایید طرف حساب) */
       document.getElementById("dcForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const fb = document.getElementById("dcFeedback");
@@ -2667,6 +3325,7 @@
           return;
         }
 
+        const cpAccId = document.getElementById("dcCounterpartyAccountId").value.trim();
         const cp = document.getElementById("dcCounterparty").value.trim();
         const wa = document.getElementById("dcWhatsapp").value.trim();
         const amount = parseFloat(document.getElementById("dcAmount").value);
@@ -2674,9 +3333,9 @@
         const dtRaw = document.getElementById("dcDateTime").value;
         const desc = document.getElementById("dcDesc").value.trim();
 
-        if (!cp || !wa || !Number.isFinite(amount) || amount <= 0) {
+        if (!cpAccId || !cp || !wa || !Number.isFinite(amount) || amount <= 0) {
           fb.style.color = "#be123c";
-          fb.textContent = "طرف حساب، شماره واتس‌اپ و مبلغ الزامی هستند.";
+          fb.textContent = "آیدی حساب طرف حساب، نام، شماره واتس‌اپ و مبلغ الزامی هستند.";
           return;
         }
 
@@ -2696,6 +3355,7 @@
             module_type: "debt_credit",
             tx_type: dcTxType,
             flow_kind: dcTxType === "طلب" ? "probable_income" : "probable_expense",
+            counterparty_account_id: cpAccId,
             counterparty_name: cp,
             counterparty_phone: wa,
             purpose_title: purpose || null,
@@ -2705,10 +3365,12 @@
             created_at: createdAtIso,
             status: "باز",
             settled_amount: 0,
+            approval_status: "pending_create",
             description: desc || null
           }]);
           if (error) throw error;
 
+          document.getElementById("dcCounterpartyAccountId").value = "";
           document.getElementById("dcAmount").value = "";
           document.getElementById("dcPurpose").value = "";
           document.getElementById("dcDesc").value = "";
@@ -2775,6 +3437,7 @@
             created_at: createdAtIso,
             status: "ثبت_شده",
             settled_amount: amount,
+            approval_status: "approved",
             description: desc || null
           }]);
           if (error) throw error;
@@ -2811,6 +3474,7 @@
         renderHomeAndBalances();
         renderDailyTransactions();
         renderCounterparties();
+        renderApprovalsSection();
       }
 
       refreshBtn.addEventListener("click", async () => {
@@ -2832,6 +3496,7 @@
       });
 
       renderTimeFilterControls();
+      updateSignerPreview();
 
       (async function bootstrap() {
         try {
