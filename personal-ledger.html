@@ -1202,6 +1202,7 @@
         <div class="vertical-btn-stack">
           <button type="button" class="btn btn-primary" id="openDcFormBtn">ثبت طلب / بدهی</button>
           <button type="button" class="btn btn-outline-emerald" id="openDcTableBtn">جدول تراکنش‌های طلب و بدهی</button>
+          <button type="button" class="btn btn-wa" id="openDcCounterpartiesBtn">لیست طرف حساب‌ها و ارسال واتس‌اپ</button>
         </div>
       </div>
 
@@ -1409,6 +1410,7 @@
           تایید تراکنش‌های دریافتی فقط توسط اکانت طرف حساب انجام می‌شود (امکان خودتاییدی تراکنش ارسالی وجود ندارد).
         </div>
 
+        <div id="rejectedCreatorNoticeContainer" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
         <div id="approvalsListContainer" style="display:flex; flex-direction:column; gap:8px;">
           در حال بارگذاری...
         </div>
@@ -1673,7 +1675,25 @@
         return { dateKey, timeStr, sortTs };
       }
 
+      function getPendingCreateAmount(row) {
+        const ch = parsePendingChange(row);
+        if (ch && ch.op === "create" && Number(ch.intendedAmount || 0) > 0) {
+          return Number(ch.intendedAmount);
+        }
+        return Number(row.amount || 0);
+      }
+
+      function getDisplayAmount(row) {
+        if (isDebtCreditRow(row) && getApprovalStatus(row) === "pending_create") {
+          return 0;
+        }
+        return Number(row.amount || 0);
+      }
+
       function remainingOf(row) {
+        if (isDebtCreditRow(row) && getApprovalStatus(row) === "pending_create") {
+          return 0;
+        }
         const amt = Number(row.amount || 0);
         const settled = Number(row.settled_amount || 0);
         if ((row.status || "") === "تسویه_شده") return 0;
@@ -2360,6 +2380,10 @@
         showLayer("ieTxTable", true);
       });
 
+      document.getElementById("openDcCounterpartiesBtn").addEventListener("click", () => {
+        showLayer("counterparties", true);
+      });
+
       /* ============================================================
          لیست تراکنش‌ها
          ============================================================ */
@@ -2425,6 +2449,8 @@
             const amtColor = isPlus ? "#047857" : "#be123c";
             const sign = isPlus ? "+" : "-";
             const statusMeta = getTxStatusMeta(row, isDcSection);
+            const isPendingCreateRow = isDcSection && getApprovalStatus(row) === "pending_create";
+            const intendedAmt = isPendingCreateRow ? getPendingCreateAmount(row) : Number(row.amount || 0);
             const effName = isDcSection ? getEffectiveCounterpartyNameForCurrentAccount(row) : (row.counterparty_name || "");
             const primaryName = (effName || row.purpose_title || row.description || "تراکنش مالی").trim();
             const subDetail = [
@@ -2447,7 +2473,7 @@
 
                 <div class="slim-tx-right">
                   <div class="slim-tx-amt-col">
-                    <span class="slim-tx-amt" style="color:${amtColor};">${sign}${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}</span>
+                    <span class="slim-tx-amt" style="color:${isPendingCreateRow ? "#92400e" : amtColor};">${isPendingCreateRow ? `معلق (${fmtNumber(intendedAmt)} ${escapeHtml(row.currency || "")})` : `${sign}${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}`}</span>
                     <span class="slim-status-pill ${statusMeta.cls}">${escapeHtml(statusMeta.label)}</span>
                   </div>
                   <span class="slim-click-cue">مشاهده رسید ◀</span>
@@ -2507,7 +2533,8 @@
          ============================================================ */
       function buildOfficialReceiptStatement(row, installments) {
         const curr = escapeHtml(row.currency || "");
-        const totalAmt = Number(row.amount || 0);
+        const isPendingCreate = isDebtCreditRow(row) && getApprovalStatus(row) === "pending_create";
+        const totalAmt = isPendingCreate ? getPendingCreateAmount(row) : Number(row.amount || 0);
         const settledAmt = Number(row.settled_amount || 0);
         const remAmt = remainingOf(row);
         const effType = getEffectiveTxTypeForCurrentAccount(row);
@@ -2528,6 +2555,12 @@
 
         if (settledAmt > 0 && remAmt > 0) {
           return `مبلغ <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> بابت <strong>«${purposeText}»</strong> با <strong>${effName}</strong> (${fmtNumber(settledAmt)} ${curr} تسویه و <strong dir="ltr">${fmtNumber(remAmt)} ${curr}</strong> باقی‌مانده).`;
+        }
+
+        if (isPendingCreate) {
+          return isTalab
+            ? `درخواست ثبت طلب (مبلغ درخواستی: <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> — تا تایید طرف حساب مبلغ اعمال نمی‌شود) از <strong>${effName}</strong> بابت <strong>«${purposeText}»</strong> در <strong dir="ltr">${regDate}</strong>.`
+            : `درخواست ثبت بدهی (مبلغ درخواستی: <strong dir="ltr">${fmtNumber(totalAmt)} ${curr}</strong> — تا تایید طرف حساب مبلغ اعمال نمی‌شود) به <strong>${effName}</strong> بابت <strong>«${purposeText}»</strong> در <strong dir="ltr">${regDate}</strong>.`;
         }
 
         return isTalab
@@ -2639,10 +2672,10 @@
             </button>
 
             <div class="receipt-secondary-btns">
-              ${canSettle ? `<button type="button" class="btn btn-amber" id="receiptPartialBtn">درخواست تسویه جزئی</button>` : ""}
-              ${canSettle ? `<button type="button" class="btn btn-primary" id="receiptFullBtn">درخواست تسویه کامل</button>` : ""}
-              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-blue" id="receiptEditBtn">درخواست ویرایش</button>` : ""}
-              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-danger" id="receiptDeleteBtn">درخواست حذف</button>` : ""}
+              ${canSettle ? `<button type="button" class="btn btn-amber" id="receiptPartialBtn">${oneWay ? "تسویه جزئی" : "درخواست تسویه جزئی"}</button>` : ""}
+              ${canSettle ? `<button type="button" class="btn btn-primary" id="receiptFullBtn">${oneWay ? "تسویه کامل" : "درخواست تسویه کامل"}</button>` : ""}
+              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-blue" id="receiptEditBtn">${oneWay ? "ویرایش" : "درخواست ویرایش"}</button>` : ""}
+              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-danger" id="receiptDeleteBtn">${oneWay ? "حذف" : "درخواست حذف"}</button>` : ""}
               <button type="button" class="btn btn-soft" id="closeReceiptPopupBtn">بستن</button>
             </div>
           </div>
@@ -2735,15 +2768,20 @@
       }
 
       /* ============================================================
-         ثبت درخواست‌های نیازمند تایید طرف حساب (تسویه جزئی، کامل، ویرایش، حذف)
+         عملیات تسویه، ویرایش و حذف:
+         - اگر یک‌طرفه باشد: تمام اختیارات مستقیم و بدون نیاز به تایید در دست صاحب حساب است.
+         - اگر دوطرفه باشد: ثبت درخواست برای تایید طرف حساب انجام می‌شود.
          ============================================================ */
       function openPartialSettlementModal(row) {
         const rem = remainingOf(row);
+        const isDirect = isOneWayRow(row);
         modalBox.innerHTML = `
-          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">درخواست تسویه جزئی (${escapeHtml(row.counterparty_name || row.tx_type || "")})</h3>
+          <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:#064e3b;">${isDirect ? "تسویه جزئی" : "درخواست تسویه جزئی"} (${escapeHtml(row.counterparty_name || row.tx_type || "")})</h3>
           <div style="font-size:0.78rem; color:#475569; margin-bottom:10px;">
             باقی‌مانده فعلی: <strong style="color:#047857;">${fmtNumber(rem)} ${escapeHtml(row.currency || "")}</strong><br />
-            <span style="font-size:0.71rem; color:#92400e;">پس از ثبت درخواست، تا تایید طرف حساب با اکانت خودش اعمال نمی‌شود.</span>
+            ${isDirect
+              ? `<span style="font-size:0.71rem; color:#047857;">تراکنش یک‌طرفه است و بلافاصله و بدون نیاز به تایید اعمال می‌شود.</span>`
+              : `<span style="font-size:0.71rem; color:#92400e;">پس از ثبت درخواست، تا تایید طرف حساب با اکانت خودش اعمال نمی‌شود.</span>`}
           </div>
           <form id="partialForm">
             <div class="field" style="margin-bottom:10px;">
@@ -2760,7 +2798,7 @@
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
               <button type="button" class="btn btn-soft" id="cancelModalBtn">بازگشت به رسید</button>
-              <button type="submit" class="btn btn-primary">ثبت درخواست تسویه جزئی</button>
+              <button type="submit" class="btn btn-primary">${isDirect ? "ثبت تسویه جزئی" : "ثبت درخواست تسویه جزئی"}</button>
             </div>
           </form>
         `;
@@ -2780,26 +2818,41 @@
 
           try {
             const db = await initDb();
-            const payload = JSON.stringify({
-              op: "partial",
-              partAmt,
-              partDate,
-              partDesc,
-              requestedBy: accountId
-            });
-            const { error } = await db
-              .from(TX_TABLE)
-              .update({
-                approval_status: "pending_partial",
-                pending_change_json: payload
-              })
-              .eq("id", row.id);
-            if (error) throw error;
+            if (isDirect) {
+              const newSettled = Number(row.settled_amount || 0) + partAmt;
+              const nextStatus = newSettled >= Number(row.amount || 0) ? "تسویه_شده" : "نیمه تسویه";
+              const mergedDesc = [row.description || "", partDesc ? `[تسویه جزئی ${partDate}: ${partAmt}] ${partDesc}` : `[تسویه جزئی ${partDate}: ${partAmt}]`].filter(Boolean).join(" | ");
+              const { error } = await db
+                .from(TX_TABLE)
+                .update({
+                  settled_amount: newSettled,
+                  status: nextStatus,
+                  description: mergedDesc
+                })
+                .eq("id", row.id);
+              if (error) throw error;
+            } else {
+              const payload = JSON.stringify({
+                op: "partial",
+                partAmt,
+                partDate,
+                partDesc,
+                requestedBy: accountId
+              });
+              const { error } = await db
+                .from(TX_TABLE)
+                .update({
+                  approval_status: "pending_partial",
+                  pending_change_json: payload
+                })
+                .eq("id", row.id);
+              if (error) throw error;
+            }
 
             await reloadAllData();
             openReceiptPopup(row.id);
           } catch (err) {
-            alert("خطا در ثبت درخواست تسویه جزئی: " + (err.message || err));
+            alert("خطا در ثبت تسویه جزئی: " + (err.message || err));
           }
         });
       }
@@ -2807,38 +2860,51 @@
       async function requestFullSettlementApproval(row) {
         const rem = remainingOf(row);
         if (rem <= 0) return;
+        const isDirect = isOneWayRow(row);
 
         try {
           const db = await initDb();
-          const payload = JSON.stringify({
-            op: "full",
-            remAmt: rem,
-            settleDate: new Date().toISOString().slice(0, 10),
-            requestedBy: accountId
-          });
-          const { error } = await db
-            .from(TX_TABLE)
-            .update({
-              approval_status: "pending_full",
-              pending_change_json: payload
-            })
-            .eq("id", row.id);
-          if (error) throw error;
+          if (isDirect) {
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                settled_amount: Number(row.amount || 0),
+                status: "تسویه_شده"
+              })
+              .eq("id", row.id);
+            if (error) throw error;
+          } else {
+            const payload = JSON.stringify({
+              op: "full",
+              remAmt: rem,
+              settleDate: new Date().toISOString().slice(0, 10),
+              requestedBy: accountId
+            });
+            const { error } = await db
+              .from(TX_TABLE)
+              .update({
+                approval_status: "pending_full",
+                pending_change_json: payload
+              })
+              .eq("id", row.id);
+            if (error) throw error;
+          }
 
           await reloadAllData();
           openReceiptPopup(row.id);
         } catch (err) {
-          alert("خطا در ثبت درخواست تسویه کامل: " + (err.message || err));
+          alert("خطا در ثبت تسویه کامل: " + (err.message || err));
         }
       }
 
       function openEditTransactionModal(row) {
         const isDebtCredit = isDebtCreditRow(row);
+        const isDirect = !isDebtCredit || isOneWayRow(row);
         modalBox.innerHTML = `
-          <h3 style="margin:0 0 10px 0; font-size:0.95rem; color:#064e3b;">درخواست ویرایش تراکنش</h3>
-          ${isDebtCredit ? `<div style="font-size:0.71rem; color:#92400e; margin-bottom:8px;">تغییرات پس از تایید طرف حساب با اکانت خودش اعمال می‌شود.</div>` : ""}
+          <h3 style="margin:0 0 10px 0; font-size:0.95rem; color:#064e3b;">${isDirect ? "ویرایش تراکنش" : "درخواست ویرایش تراکنش"}</h3>
+          ${!isDirect ? `<div style="font-size:0.71rem; color:#92400e; margin-bottom:8px;">تغییرات پس از تایید طرف حساب با اکانت خودش اعمال می‌شود.</div>` : ""}
           <form id="editForm">
-            ${isDebtCredit ? `
+            ${isDebtCredit && !isOneWayRow(row) ? `
               <div class="field" style="margin-bottom:8px;">
                 <label>آیدی حساب طرف حساب *</label>
                 <input type="text" id="edCpAccId" dir="ltr" value="${escapeHtml(row.counterparty_account_id || "")}" required />
@@ -2851,7 +2917,12 @@
                 <label>شماره واتس‌اپ *</label>
                 <input type="text" id="edWa" dir="ltr" value="${escapeHtml(row.counterparty_phone || "")}" required />
               </div>
-            ` : ""}
+            ` : (isDebtCredit && isOneWayRow(row) ? `
+              <div class="field" style="margin-bottom:8px;">
+                <label>نام / عنوان (اختیاری)</label>
+                <input type="text" id="edCpOneWay" value="${escapeHtml(row.counterparty_name || "")}" />
+              </div>
+            ` : "")}
             <div class="field" style="margin-bottom:8px;">
               <label>مبلغ *</label>
               <input type="number" step="any" min="0.01" id="edAmt" dir="ltr" value="${escapeHtml(row.amount)}" required />
@@ -2866,7 +2937,7 @@
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
               <button type="button" class="btn btn-soft" id="cancelEditBtn">بازگشت به رسید</button>
-              <button type="submit" class="btn btn-primary">${isDebtCredit ? "ثبت درخواست ویرایش" : "ذخیره"}</button>
+              <button type="submit" class="btn btn-primary">${isDirect ? "ذخیره تغییرات" : "ثبت درخواست ویرایش"}</button>
             </div>
           </form>
         `;
@@ -2878,26 +2949,32 @@
           const amt = parseFloat(document.getElementById("edAmt").value);
           const purpose = document.getElementById("edPurpose").value.trim();
           const desc = document.getElementById("edDesc").value.trim();
-          const cpAccId = isDebtCredit ? document.getElementById("edCpAccId").value.trim() : row.counterparty_account_id;
-          const cp = isDebtCredit ? document.getElementById("edCp").value.trim() : row.counterparty_name;
-          const wa = isDebtCredit ? document.getElementById("edWa").value.trim() : row.counterparty_phone;
+          const cpAccId = (isDebtCredit && !isOneWayRow(row)) ? document.getElementById("edCpAccId").value.trim() : row.counterparty_account_id;
+          const cp = (isDebtCredit && !isOneWayRow(row))
+            ? document.getElementById("edCp").value.trim()
+            : ((isDebtCredit && isOneWayRow(row)) ? (document.getElementById("edCpOneWay").value.trim() || "ثبت یک‌طرفه") : row.counterparty_name);
+          const wa = (isDebtCredit && !isOneWayRow(row)) ? document.getElementById("edWa").value.trim() : row.counterparty_phone;
 
           if (!Number.isFinite(amt) || amt <= 0) return;
-          if (isDebtCredit && (!cp || !wa || !cpAccId)) return;
+          if (isDebtCredit && !isOneWayRow(row) && (!cp || !wa || !cpAccId)) return;
 
           try {
             const db = await initDb();
-            if (!isDebtCredit) {
+            if (isDirect) {
+              const currentSettled = Number(row.settled_amount || 0);
+              const nextSettled = isDebtCredit ? Math.min(amt, currentSettled) : amt;
+              const nextStatus = isDebtCredit ? (nextSettled >= amt ? "تسویه_شده" : (nextSettled > 0 ? "نیمه تسویه" : "باز")) : "ثبت_شده";
               const { error } = await db
                 .from(TX_TABLE)
                 .update({
+                  counterparty_name: cp || null,
                   amount: amt,
-                  settled_amount: amt,
+                  settled_amount: nextSettled,
+                  status: nextStatus,
                   purpose_title: purpose || null,
                   description: desc || null
                 })
-                .eq("id", row.id)
-                .eq("account_id", accountId);
+                .eq("id", row.id);
               if (error) throw error;
             } else {
               const payload = JSON.stringify({
@@ -2929,11 +3006,12 @@
       }
 
       async function requestDeleteTransactionApproval(row) {
-        if (!isDebtCreditRow(row)) {
+        const isDirect = !isDebtCreditRow(row) || isOneWayRow(row);
+        if (isDirect) {
           if (!confirm("آیا از حذف این تراکنش مطمئن هستید؟")) return;
           try {
             const db = await initDb();
-            const { error } = await db.from(TX_TABLE).delete().eq("id", row.id).eq("account_id", accountId);
+            const { error } = await db.from(TX_TABLE).delete().eq("id", row.id);
             if (error) throw error;
             modalBackdrop.classList.remove("open");
             await reloadAllData();
@@ -3116,10 +3194,14 @@
               if (cpUpErr) throw cpUpErr;
             }
           } else {
-            /* pending_create: تایید طرف مقابل و ثبت متقابل در هر دو حساب پس از تایید */
+            /* pending_create: تایید طرف مقابل و اعمال مبلغ درخواستی روی همان سند مشترک */
+            const finalAmt = getPendingCreateAmount(row);
             const { error } = await db
               .from(TX_TABLE)
               .update({
+                amount: finalAmt,
+                settled_amount: 0,
+                status: "باز",
                 counterparty_account_id: row.counterparty_account_id || signer.accountId,
                 counterparty_name: row.counterparty_name || signer.name,
                 counterparty_phone: row.counterparty_phone || signer.phone,
@@ -3130,41 +3212,100 @@
               })
               .eq("id", row.id);
             if (error) throw error;
-
-            if (!cpRow) {
-              const oppositeType = row.tx_type === "طلب" ? "بدهی" : "طلب";
-              const creatorInfo = await lookupAccountById(row.account_id);
-              const creatorName = (creatorInfo && creatorInfo.name) || row.owner_name || row.account_id;
-              const creatorPhone = (creatorInfo && creatorInfo.phone) || row.owner_phone || null;
-
-              const { error: recipErr } = await db.from(TX_TABLE).insert([{
-                account_id: signer.accountId,
-                module_type: "debt_credit",
-                tx_type: oppositeType,
-                flow_kind: oppositeType === "طلب" ? "probable_income" : "probable_expense",
-                counterparty_account_id: row.account_id,
-                counterparty_name: creatorName,
-                counterparty_phone: creatorPhone,
-                purpose_title: row.purpose_title || null,
-                amount: Number(row.amount || 0),
-                currency: row.currency,
-                tx_date: row.tx_date,
-                created_at: nowIso,
-                status: "باز",
-                settled_amount: 0,
-                approval_status: "approved",
-                approved_at: nowIso,
-                approval_signature: signer.signatureString,
-                description: row.description || null
-              }]);
-              if (recipErr) throw recipErr;
-            }
           }
 
           await reloadAllData();
         } catch (err) {
           alert("خطا در ثبت تایید و امضا: " + (err.message || err));
         }
+      }
+
+      function getRejectedNoticesKey() {
+        return `karimi_rejected_notices_${accountId || "default"}`;
+      }
+
+      function loadRejectedNotices() {
+        try {
+          const raw = localStorage.getItem(getRejectedNoticesKey());
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveRejectedNotices(list) {
+        try {
+          localStorage.setItem(getRejectedNoticesKey(), JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function pushRejectedNoticeForCreator(row, signer) {
+        if (!row || !row.account_id) return;
+        const noticeId = `rej_${row.id}_${Date.now()}`;
+        const noticeItem = {
+          noticeId,
+          creatorAccountId: String(row.account_id).trim(),
+          tx_type: row.tx_type || "طلب",
+          counterparty_account_id: row.counterparty_account_id || "",
+          counterparty_name: row.counterparty_name || "",
+          counterparty_phone: row.counterparty_phone || "",
+          amount: getPendingCreateAmount(row),
+          currency: row.currency || "IQD",
+          purpose_title: row.purpose_title || "",
+          description: row.description || "",
+          rejectedBy: signer ? signer.signatureString : (row.counterparty_name || row.counterparty_account_id || "طرف حساب"),
+          rejectedAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+        };
+        const list = loadRejectedNotices();
+        list.unshift(noticeItem);
+        saveRejectedNotices(list);
+      }
+
+      async function resendRejectedNotice(noticeId) {
+        const list = loadRejectedNotices();
+        const item = list.find((x) => x.noticeId === noticeId);
+        if (!item || !accountId) return;
+
+        try {
+          const db = await initDb();
+          const nowDate = new Date();
+          const { error } = await db.from(TX_TABLE).insert([{
+            account_id: accountId,
+            module_type: "debt_credit",
+            tx_type: item.tx_type || "طلب",
+            flow_kind: item.tx_type === "طلب" ? "probable_income" : "probable_expense",
+            counterparty_account_id: item.counterparty_account_id || null,
+            counterparty_name: item.counterparty_name || null,
+            counterparty_phone: item.counterparty_phone || null,
+            purpose_title: item.purpose_title || null,
+            amount: 0,
+            currency: item.currency || "IQD",
+            tx_date: nowDate.toISOString().slice(0, 10),
+            created_at: nowDate.toISOString(),
+            status: "معلق",
+            settled_amount: 0,
+            approval_status: "pending_create",
+            pending_change_json: JSON.stringify({
+              op: "create",
+              intendedAmount: Number(item.amount || 0),
+              requestedBy: accountId
+            }),
+            description: item.description || null
+          }]);
+          if (error) throw error;
+
+          saveRejectedNotices(list.filter((x) => x.noticeId !== noticeId));
+          await reloadAllData();
+        } catch (err) {
+          alert("خطا در ارسال دوباره درخواست: " + (err.message || err));
+        }
+      }
+
+      function dismissRejectedNotice(noticeId) {
+        const list = loadRejectedNotices().filter((x) => x.noticeId !== noticeId);
+        saveRejectedNotices(list);
+        renderApprovalsSection();
       }
 
       async function rejectPendingTransaction(row) {
@@ -3177,6 +3318,7 @@
           const db = await initDb();
           const st = getApprovalStatus(row);
           if (st === "pending_create") {
+            pushRejectedNoticeForCreator(row, signer);
             const { error } = await db
               .from(TX_TABLE)
               .delete()
@@ -3226,6 +3368,43 @@
           bannerSlot.innerHTML = "";
         }
 
+        const rejectedNotices = loadRejectedNotices().filter((n) => !accountId || n.creatorAccountId === accountId);
+        const rejContainer = document.getElementById("rejectedCreatorNoticeContainer");
+        if (rejectedNotices.length > 0) {
+          rejContainer.innerHTML = rejectedNotices.map((n) => `
+            <div class="approval-item-card" style="border-color:#fda4af;">
+              <div class="approval-item-head">
+                <span class="slim-status-pill st-rejected">رد شده توسط طرف حساب</span>
+                <span style="font-size:0.68rem; color:#64748b;" dir="ltr">${escapeHtml(n.rejectedAt || "")}</span>
+              </div>
+              <div class="approval-item-desc" style="background:#fff1f2; border-color:#fecdd3;">
+                درخواست ثبت <strong>${escapeHtml(n.tx_type)}</strong> به مبلغ درخواستی <strong dir="ltr">${fmtNumber(n.amount)} ${escapeHtml(n.currency)}</strong> با <strong>${escapeHtml(n.counterparty_name || "-")}</strong> (<strong dir="ltr">${escapeHtml(n.counterparty_account_id || "-")}</strong>) رد شد و از سیستم پاک گردید.<br />
+                <span style="font-size:0.71rem; color:#9f1239;">ردکننده: ${escapeHtml(n.rejectedBy || "-")}</span>
+              </div>
+              <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" data-resend-notice="${escapeHtml(n.noticeId)}">درخواست دوباره</button>
+                <button type="button" class="btn btn-danger" data-dismiss-notice="${escapeHtml(n.noticeId)}">حذف پیام</button>
+              </div>
+            </div>
+          `).join("");
+
+          rejContainer.querySelectorAll("[data-resend-notice]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const nid = btn.getAttribute("data-resend-notice");
+              if (nid) await resendRejectedNotice(nid);
+            });
+          });
+
+          rejContainer.querySelectorAll("[data-dismiss-notice]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const nid = btn.getAttribute("data-dismiss-notice");
+              if (nid) dismissRejectedNotice(nid);
+            });
+          });
+        } else {
+          rejContainer.innerHTML = "";
+        }
+
         const listEl = document.getElementById("approvalsListContainer");
         if (count === 0) {
           listEl.innerHTML = `<div style="text-align:center; color:#64748b; padding:14px; font-weight:800;">هیچ درخواست تاییدنشده‌ای وجود ندارد.</div>`;
@@ -3240,7 +3419,8 @@
           const effType = getEffectiveTxTypeForCurrentAccount(row);
           const creatorId = row.account_id || "-";
           const cpId = row.counterparty_account_id || "-";
-          let detailLine = `ثبت‌کننده: <strong dir="ltr">${escapeHtml(creatorId)}</strong> (${escapeHtml(row.owner_name || "-")}) | طرف حساب: <strong>${escapeHtml(row.counterparty_name || "-")}</strong> (<strong dir="ltr">${escapeHtml(cpId)}</strong>)<br />نوع برای شما: <strong>${escapeHtml(effType || "")}</strong> | مبلغ: <strong dir="ltr">${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}</strong>${!targetedToMe ? ` <span style="color:#92400e;">(در انتظار تایید طرف حساب در اکانت ${escapeHtml(cpId)})</span>` : ""}`;
+          const shownAmt = st === "pending_create" ? getPendingCreateAmount(row) : Number(row.amount || 0);
+          let detailLine = `ثبت‌کننده: <strong dir="ltr">${escapeHtml(creatorId)}</strong> (${escapeHtml(row.owner_name || "-")}) | طرف حساب: <strong>${escapeHtml(row.counterparty_name || "-")}</strong> (<strong dir="ltr">${escapeHtml(cpId)}</strong>)<br />نوع برای شما: <strong>${escapeHtml(effType || "")}</strong> | مبلغ معلق (در انتظار تایید): <strong dir="ltr">${fmtNumber(shownAmt)} ${escapeHtml(row.currency || "")}</strong>${!targetedToMe ? ` <span style="color:#92400e;">(در انتظار تایید طرف حساب در اکانت ${escapeHtml(cpId)})</span>` : ""}`;
 
           if (st === "pending_partial" && ch) {
             detailLine += `<br />درخواست تسویه جزئی به مبلغ: <strong dir="ltr" style="color:#047857;">${fmtNumber(ch.partAmt)} ${escapeHtml(row.currency || "")}</strong> در تاریخ <span dir="ltr">${escapeHtml(ch.partDate || "")}</span>`;
@@ -3335,14 +3515,16 @@
               <td>
                 <div style="font-weight:900; color:#064e3b;">${escapeHtml(cp.name)}</div>
                 ${cp.accId ? `<div style="font-size:0.68rem; color:#047857;" dir="ltr">${escapeHtml(cp.accId)}</div>` : ""}
-                <div style="font-size:0.7rem; color:#475569;" dir="ltr">${escapeHtml(cp.phone || "-")}</div>
+              </td>
+              <td dir="ltr" style="font-size:0.74rem; font-weight:900; color:#0f172a;">
+                ${escapeHtml(cp.phone || "ثبت نشده")}
               </td>
               <td style="font-size:0.72rem; color:#047857; font-weight:800;">
                 ${lines.length ? lines.map((l) => `<div>${escapeHtml(l)}</div>`).join("") : "مانده: 0"}
               </td>
               <td>
                 <a class="btn btn-wa" style="padding:7px 10px; font-size:0.72rem;" href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer">
-                  واتس‌اپ
+                  ارسال واتس‌اپ
                 </a>
               </td>
             </tr>
@@ -3356,8 +3538,9 @@
                 <tr>
                   <th style="text-align:center;">#</th>
                   <th>طرف حساب</th>
+                  <th>شماره واتس‌اپ</th>
                   <th>مانده‌ها</th>
-                  <th>اقدام</th>
+                  <th>واتس‌اپ</th>
                 </tr>
               </thead>
               <tbody>
@@ -3424,13 +3607,18 @@
             counterparty_name: cp || (isOneWay ? "ثبت یک‌طرفه" : null),
             counterparty_phone: isOneWay ? null : wa,
             purpose_title: purpose || null,
-            amount: amount,
+            amount: isOneWay ? amount : 0,
             currency: selectedDcFormCurrency,
             tx_date: txDate,
             created_at: createdAtIso,
-            status: "باز",
+            status: isOneWay ? "باز" : "معلق",
             settled_amount: 0,
             approval_status: isOneWay ? "one_way" : "pending_create",
+            pending_change_json: isOneWay ? null : JSON.stringify({
+              op: "create",
+              intendedAmount: amount,
+              requestedBy: accountId
+            }),
             description: isOneWay ? (desc ? `[یک‌طرفه] ${desc}` : "[یک‌طرفه]") : (desc || null)
           }]);
           if (error) throw error;
@@ -3534,7 +3722,16 @@
           .order("created_at", { ascending: false });
         if (error) throw error;
 
-        allTransactions = Array.isArray(data) ? data : [];
+        const rawRows = Array.isArray(data) ? data : [];
+        const uniqueAccIds = [...new Set(rawRows.map((r) => String(r.account_id || "").trim()).filter(Boolean))];
+        await Promise.all(uniqueAccIds.map((id) => lookupAccountById(id)));
+        allTransactions = rawRows.map((r) => {
+          const accInfo = accountsCacheById.get(String(r.account_id || "").trim());
+          return {
+            ...r,
+            owner_name: r.owner_name || (accInfo && accInfo.name) || r.account_id
+          };
+        });
         renderTimeFilterControls();
         renderHomeAndBalances();
         renderDailyTransactions();
