@@ -2309,11 +2309,12 @@
         document.getElementById("dcRegModeOneWay").classList.toggle("active", isOneWay);
 
         document.getElementById("dcAccountIdFieldWrap").style.display = isOneWay ? "none" : "";
-        document.getElementById("dcWhatsappFieldWrap").style.display = isOneWay ? "none" : "";
+        document.getElementById("dcWhatsappFieldWrap").style.display = "";
         document.getElementById("dcLookupBadgeWrap").style.display = isOneWay ? "none" : "";
 
         const accInput = document.getElementById("dcCounterpartyAccountId");
         const waInput = document.getElementById("dcWhatsapp");
+        const waLabel = document.getElementById("dcWhatsappLabel");
         const cpInput = document.getElementById("dcCounterparty");
         const cpLabel = document.getElementById("dcCounterpartyLabel");
         const submitBtnText = document.getElementById("dcSubmitBtnText");
@@ -2321,15 +2322,18 @@
         if (isOneWay) {
           accInput.required = false;
           accInput.value = "";
-          waInput.required = false;
-          waInput.value = "";
-          cpInput.required = false;
-          cpLabel.textContent = "نام طرف حساب (اختیاری)";
-          cpInput.placeholder = "اختیاری";
-          submitBtnText.textContent = "ثبت یک‌طرفه (بدون نیاز به تایید)";
+          waInput.required = true;
+          waLabel.textContent = "شماره تماس *";
+          waInput.placeholder = "شماره تماس / واتس‌اپ";
+          cpInput.required = true;
+          cpLabel.textContent = "نام طرف حساب *";
+          cpInput.placeholder = "نام طرف حساب";
+          submitBtnText.textContent = "ثبت یک‌طرفه (مستقیم و بدون نیاز به تایید)";
         } else {
           accInput.required = true;
           waInput.required = true;
+          waLabel.textContent = "شماره واتس‌اپ *";
+          waInput.placeholder = "مثلاً 9647800000000";
           cpInput.required = true;
           cpLabel.textContent = "نام طرف حساب *";
           cpInput.placeholder = "نام طرف حساب";
@@ -2645,7 +2649,8 @@
 
             <div class="receipt-specs" style="padding-top:7px; gap:3px;">
               <div class="receipt-spec-row"><span>اکانت ثبت‌کننده:</span><strong dir="ltr">${escapeHtml(row.account_id || "-")}</strong></div>
-              ${!oneWay ? `<div class="receipt-spec-row"><span>طرف حساب:</span><strong>${escapeHtml(row.counterparty_name || "-")}</strong></div>` : ""}
+              ${row.counterparty_name ? `<div class="receipt-spec-row"><span>طرف حساب:</span><strong>${escapeHtml(row.counterparty_name)}</strong></div>` : ""}
+              ${row.counterparty_phone ? `<div class="receipt-spec-row"><span>شماره تماس:</span><strong dir="ltr">${escapeHtml(row.counterparty_phone)}</strong></div>` : ""}
               ${!oneWay && row.counterparty_account_id ? `<div class="receipt-spec-row"><span>اکانت طرف حساب:</span><strong dir="ltr">${escapeHtml(row.counterparty_account_id)}</strong></div>` : ""}
               ${!oneWay && row.approval_signature ? `<div class="receipt-spec-row"><span>تاییدکننده:</span><strong>${escapeHtml(row.approval_signature)}</strong></div>` : ""}
               <div class="receipt-spec-row"><span>مبلغ:</span><strong dir="ltr">${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}</strong></div>
@@ -3470,7 +3475,7 @@
 
       /* طرف حساب‌ها */
       function renderCounterparties() {
-        const dcRows = allTransactions.filter((r) => isDebtCreditRow(r) && !isOneWayRow(r) && getApprovalStatus(r) !== "rejected" && getEffectiveCounterpartyNameForCurrentAccount(r).trim());
+        const dcRows = allTransactions.filter((r) => isDebtCreditRow(r) && getApprovalStatus(r) !== "rejected" && (getEffectiveCounterpartyNameForCurrentAccount(r).trim() || (r.counterparty_phone || "").trim()));
         const map = new Map();
 
         for (const r of dcRows) {
@@ -3570,12 +3575,17 @@
         const isOneWay = dcEntryMode === "one_way";
         const cpAccId = isOneWay ? "" : document.getElementById("dcCounterpartyAccountId").value.trim();
         const cp = document.getElementById("dcCounterparty").value.trim();
-        const wa = isOneWay ? "" : document.getElementById("dcWhatsapp").value.trim();
+        const wa = document.getElementById("dcWhatsapp").value.trim();
         const amount = parseFloat(document.getElementById("dcAmount").value);
         const purpose = document.getElementById("dcPurpose").value.trim();
         const dtRaw = document.getElementById("dcDateTime").value;
         const desc = document.getElementById("dcDesc").value.trim();
 
+        if (isOneWay && (!cp || !wa)) {
+          fb.style.color = "#be123c";
+          fb.textContent = "در ثبت یک‌طرفه، نام طرف حساب و شماره تماس الزامی هستند.";
+          return;
+        }
         if (!isOneWay && (!cpAccId || !cp || !wa)) {
           fb.style.color = "#be123c";
           fb.textContent = "در ثبت دوطرفه، آیدی حساب طرف حساب، نام و شماره واتس‌اپ الزامی هستند.";
@@ -3604,10 +3614,10 @@
             tx_type: dcTxType,
             flow_kind: dcTxType === "طلب" ? "probable_income" : "probable_expense",
             counterparty_account_id: isOneWay ? null : cpAccId,
-            counterparty_name: cp || (isOneWay ? "ثبت یک‌طرفه" : null),
-            counterparty_phone: isOneWay ? null : wa,
+            counterparty_name: cp,
+            counterparty_phone: wa,
             purpose_title: purpose || null,
-            amount: isOneWay ? amount : 0,
+            amount: amount,
             currency: selectedDcFormCurrency,
             tx_date: txDate,
             created_at: createdAtIso,
