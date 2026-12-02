@@ -1511,6 +1511,21 @@
         document.getElementById("ieOverviewBox").style.display = "";
       }
 
+      function showLayerLoadingIndicator(viewName) {
+        const loadingHtml = `<div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:18px; color:#047857; font-weight:900; font-size:0.8rem;"><span class="spinner" style="display:inline-block;"></span><span>در حال بارگذاری اطلاعات لحظه‌ای...</span></div>`;
+        if (viewName === "dcTxTable") {
+          document.getElementById("dcDailyTxContainer").innerHTML = loadingHtml;
+        } else if (viewName === "ieTxTable") {
+          document.getElementById("ieDailyTxContainer").innerHTML = loadingHtml;
+        } else if (viewName === "counterparties") {
+          document.getElementById("cpCardsContainer").innerHTML = loadingHtml;
+        } else if (viewName === "approvals") {
+          document.getElementById("approvalsListContainer").innerHTML = loadingHtml;
+        } else if (viewName === "mainCalc") {
+          document.getElementById("mainCalcCards").innerHTML = `<div class="report-card">${loadingHtml}</div>`;
+        }
+      }
+
       function showLayer(viewName, pushHistory = true) {
         closeStandaloneForms();
         const targetId = layerIds[viewName] || layerIds.home;
@@ -1519,6 +1534,7 @@
           if (el) el.classList.toggle("active", id === targetId);
         });
         syncDockActive(viewName);
+        showLayerLoadingIndicator(viewName);
 
         if (pushHistory) {
           const topView = navStack[navStack.length - 1];
@@ -1530,6 +1546,17 @@
           }
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
+
+        (async () => {
+          try {
+            refreshBtn.disabled = true;
+            refreshBtn.classList.add("is-loading");
+            await reloadAllData();
+          } catch (e) {} finally {
+            refreshBtn.disabled = false;
+            refreshBtn.classList.remove("is-loading");
+          }
+        })();
       }
 
       function exitToMainApp() {
@@ -2606,6 +2633,8 @@
       function openReceiptPopup(txId) {
         const row = allTransactions.find((r) => String(r.id) === String(txId));
         if (!row) return;
+        modalBox.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:22px; color:#047857; font-weight:900; font-size:0.82rem;"><span class="spinner" style="display:inline-block;"></span><span>در حال آماده‌سازی رسید...</span></div>`;
+        modalBackdrop.classList.add("open");
 
         const dt = parseDateTimeParts(row);
         const rem = remainingOf(row);
@@ -2679,8 +2708,8 @@
             <div class="receipt-secondary-btns">
               ${canSettle ? `<button type="button" class="btn btn-amber" id="receiptPartialBtn">${oneWay ? "تسویه جزئی" : "درخواست تسویه جزئی"}</button>` : ""}
               ${canSettle ? `<button type="button" class="btn btn-primary" id="receiptFullBtn">${oneWay ? "تسویه کامل" : "درخواست تسویه کامل"}</button>` : ""}
-              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-blue" id="receiptEditBtn">${oneWay ? "ویرایش" : "درخواست ویرایش"}</button>` : ""}
-              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-danger" id="receiptDeleteBtn">${oneWay ? "حذف" : "درخواست حذف"}</button>` : ""}
+              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-blue" id="receiptEditBtn">${!isDebtCredit || oneWay ? "ویرایش" : "درخواست ویرایش"}</button>` : ""}
+              ${!settledDone && !pendingNow ? `<button type="button" class="btn btn-danger" id="receiptDeleteBtn">${!isDebtCredit || oneWay ? "حذف" : "درخواست حذف"}</button>` : ""}
               <button type="button" class="btn btn-soft" id="closeReceiptPopupBtn">بستن</button>
             </div>
           </div>
@@ -3634,9 +3663,16 @@
           if (error) throw error;
 
           document.getElementById("dcCounterpartyAccountId").value = "";
+          document.getElementById("dcCounterparty").value = "";
+          document.getElementById("dcWhatsapp").value = "";
           document.getElementById("dcAmount").value = "";
           document.getElementById("dcPurpose").value = "";
           document.getElementById("dcDesc").value = "";
+          document.getElementById("dcDateTime").value = toLocalDateTimeInputValue();
+          selectedDcFormCurrency = "";
+          dcLookupBadge.className = "cp-lookup-badge warn";
+          dcLookupBadge.textContent = "آیدی حساب طرف حساب را وارد کنید تا وضعیت حساب سیستمی او بررسی شود (تایید و امضا با اکانت خودِ طرف حساب انجام می‌شود).";
+          renderFormCurrButtons("dcFormCurrButtons", selectedDcFormCurrency, (v) => { selectedDcFormCurrency = v; });
           fb.textContent = "";
           closeStandaloneForms();
           await reloadAllData();
@@ -3708,6 +3744,9 @@
           document.getElementById("ieAmount").value = "";
           document.getElementById("iePurpose").value = "";
           document.getElementById("ieDesc").value = "";
+          document.getElementById("ieDateTime").value = toLocalDateTimeInputValue();
+          selectedIeFormCurrency = "";
+          renderFormCurrButtons("ieFormCurrButtons", selectedIeFormCurrency, (v) => { selectedIeFormCurrency = v; });
           fb.textContent = "";
           closeStandaloneForms();
           await reloadAllData();
@@ -3765,6 +3804,12 @@
 
       modalBackdrop.addEventListener("click", (e) => {
         if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && accountId) {
+          reloadAllData().catch(() => {});
+        }
       });
 
       renderTimeFilterControls();
