@@ -1110,6 +1110,93 @@
       border: 1.5px solid #34d399;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
     }
+  
+    .glass-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 254, 250, 0.95) 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.34);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .slim-tx-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .slim-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .slim-mini-btn.edit-btn {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+    .slim-mini-btn.del-btn {
+      background: #ffe4e6;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+    .slim-mini-btn:active {
+      transform: scale(0.95);
+    }
+    .cp-horiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cp-horiz-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid #86efac;
+      border-radius: 13px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+    }
+    .cp-horiz-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .cp-horiz-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #064e3b;
+      white-space: nowrap;
+    }
+    .cp-horiz-phone {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #334155;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .cp-horiz-bal {
+      font-size: 0.73rem;
+      font-weight: 900;
+      color: #047857;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -1511,18 +1598,28 @@
         document.getElementById("ieOverviewBox").style.display = "";
       }
 
+      function sectionLoadingHtml(label = "در حال بارگذاری...") {
+        return `<div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; color:#047857; font-weight:900; font-size:0.78rem; background:#ecfdf5; border:1px dashed #34d399; border-radius:14px;"><span class="spinner" style="display:inline-block;"></span><span>${escapeHtml(label)}</span></div>`;
+      }
+
       function showLayerLoadingIndicator(viewName) {
-        const loadingHtml = `<div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:18px; color:#047857; font-weight:900; font-size:0.8rem;"><span class="spinner" style="display:inline-block;"></span><span>در حال بارگذاری اطلاعات لحظه‌ای...</span></div>`;
-        if (viewName === "dcTxTable") {
-          document.getElementById("dcDailyTxContainer").innerHTML = loadingHtml;
+        if (viewName === "home") {
+          document.getElementById("homeIeBalanceCard").innerHTML = sectionLoadingHtml("در حال بارگذاری درآمد و خرج...");
+          document.getElementById("homeDcBalanceCard").innerHTML = sectionLoadingHtml("در حال بارگذاری طلب و بدهی...");
+        } else if (viewName === "debtCredit") {
+          document.getElementById("dcBigGreenList").innerHTML = sectionLoadingHtml("در حال بارگذاری مانده طلب و بدهی...");
+        } else if (viewName === "incomeExpense") {
+          document.getElementById("ieBigGreenList").innerHTML = sectionLoadingHtml("در حال بارگذاری مانده درآمد و خرج...");
+        } else if (viewName === "dcTxTable") {
+          document.getElementById("dcDailyTxContainer").innerHTML = sectionLoadingHtml("در حال بارگذاری تراکنش‌های طلب و بدهی...");
         } else if (viewName === "ieTxTable") {
-          document.getElementById("ieDailyTxContainer").innerHTML = loadingHtml;
+          document.getElementById("ieDailyTxContainer").innerHTML = sectionLoadingHtml("در حال بارگذاری تراکنش‌های درآمد و خرج...");
         } else if (viewName === "counterparties") {
-          document.getElementById("cpCardsContainer").innerHTML = loadingHtml;
+          document.getElementById("cpCardsContainer").innerHTML = sectionLoadingHtml("در حال بارگذاری لیست طرف حساب‌ها...");
         } else if (viewName === "approvals") {
-          document.getElementById("approvalsListContainer").innerHTML = loadingHtml;
+          document.getElementById("approvalsListContainer").innerHTML = sectionLoadingHtml("در حال بارگذاری صندوق تاییدیه‌ها...");
         } else if (viewName === "mainCalc") {
-          document.getElementById("mainCalcCards").innerHTML = `<div class="report-card">${loadingHtml}</div>`;
+          document.getElementById("mainCalcCards").innerHTML = sectionLoadingHtml("در حال محاسبه گزارش جامع...");
         }
       }
 
@@ -1912,6 +2009,17 @@
           dcLookupBadge.textContent = "آیدی حساب طرف حساب را وارد کنید تا وضعیت حساب سیستمی او بررسی شود (تایید و امضا با اکانت خودِ طرف حساب انجام می‌شود).";
           return;
         }
+        if (accountId && val.toLowerCase() === String(accountId).trim().toLowerCase()) {
+          dcLookupBadge.className = "cp-lookup-badge warn";
+          dcLookupBadge.style.background = "#ffe4e6";
+          dcLookupBadge.style.borderColor = "#fda4af";
+          dcLookupBadge.style.color = "#be123c";
+          dcLookupBadge.textContent = "این اکانت آیدی خود شماست و نمی‌شود! در تراکنش دوطرفه باید آیدی حساب طرف مقابل وارد شود تا خودش تایید کند.";
+          return;
+        }
+        dcLookupBadge.style.background = "";
+        dcLookupBadge.style.borderColor = "";
+        dcLookupBadge.style.color = "";
         const found = await lookupAccountById(val);
         if (found) {
           dcLookupBadge.className = "cp-lookup-badge";
@@ -2507,7 +2615,12 @@
                     <span class="slim-tx-amt" style="color:${isPendingCreateRow ? "#92400e" : amtColor};">${isPendingCreateRow ? `معلق (${fmtNumber(intendedAmt)} ${escapeHtml(row.currency || "")})` : `${sign}${fmtNumber(row.amount)} ${escapeHtml(row.currency || "")}`}</span>
                     <span class="slim-status-pill ${statusMeta.cls}">${escapeHtml(statusMeta.label)}</span>
                   </div>
-                  <span class="slim-click-cue">مشاهده رسید ◀</span>
+                  ${!isDcSection ? `
+                    <span class="slim-tx-actions">
+                      <button type="button" class="slim-mini-btn edit-btn" data-inline-edit="${escapeHtml(row.id)}">ویرایش</button>
+                      <button type="button" class="slim-mini-btn del-btn" data-inline-del="${escapeHtml(row.id)}">حذف</button>
+                    </span>
+                  ` : `<span class="slim-click-cue">مشاهده رسید ◀</span>`}
                 </div>
               </div>
             `;
@@ -2546,6 +2659,24 @@
           el.addEventListener("click", () => {
             const id = el.getAttribute("data-open-tx");
             if (id) openReceiptPopup(id);
+          });
+        });
+
+        document.querySelectorAll("[data-inline-edit]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-inline-edit");
+            const r = allTransactions.find((x) => String(x.id) === String(id));
+            if (r) openEditTransactionModal(r);
+          });
+        });
+
+        document.querySelectorAll("[data-inline-del]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-inline-del");
+            const r = allTransactions.find((x) => String(x.id) === String(id));
+            if (r) requestDeleteTransactionApproval(r);
           });
         });
       }
@@ -3534,55 +3665,33 @@
           return;
         }
 
-        const rowsHtml = Array.from(map.values()).map((cp, idx) => {
-          const lines = Object.entries(cp.byCurr).map(([c, v]) => {
+        const horizHtml = Array.from(map.values()).map((cp, idx) => {
+          const parts = Object.entries(cp.byCurr).map(([c, v]) => {
             const net = v.talab - v.bedehi;
-            return `${c}: ${fmtNumber(net)} (طلب ${fmtNumber(v.talab)} / بدهی ${fmtNumber(v.bedehi)})`;
+            return `${c}: ${fmtNumber(net)} (ط ${fmtNumber(v.talab)} / ب ${fmtNumber(v.bedehi)})`;
           });
+          const balSummary = parts.length ? parts.join(" • ") : "مانده: 0";
           const digits = String(cp.phone || "").replace(/\D+/g, "");
-          const msg = encodeURIComponent(`سلام ${cp.name}، وضعیت حساب: ${lines.join(" | ") || "0"}`);
+          const msg = encodeURIComponent(`سلام ${cp.name}، وضعیت حساب: ${balSummary}`);
           const waLink = digits ? `https://wa.me/${digits}?text=${msg}` : `https://wa.me/?text=${msg}`;
 
           return `
-            <tr>
-              <td class="row-num-cell">${idx + 1}</td>
-              <td>
-                <div style="font-weight:900; color:#064e3b;">${escapeHtml(cp.name)}</div>
-                ${cp.accId ? `<div style="font-size:0.68rem; color:#047857;" dir="ltr">${escapeHtml(cp.accId)}</div>` : ""}
-              </td>
-              <td dir="ltr" style="font-size:0.74rem; font-weight:900; color:#0f172a;">
-                ${escapeHtml(cp.phone || "ثبت نشده")}
-              </td>
-              <td style="font-size:0.72rem; color:#047857; font-weight:800;">
-                ${lines.length ? lines.map((l) => `<div>${escapeHtml(l)}</div>`).join("") : "مانده: 0"}
-              </td>
-              <td>
-                <a class="btn btn-wa" style="padding:7px 10px; font-size:0.72rem;" href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer">
-                  ارسال واتس‌اپ
-                </a>
-              </td>
-            </tr>
+            <div class="cp-horiz-card">
+              <div class="cp-horiz-info">
+                <span class="badge-kind badge-settled">${idx + 1}</span>
+                <span class="cp-horiz-name">${escapeHtml(cp.name)}</span>
+                ${cp.accId ? `<span class="cp-horiz-phone" dir="ltr">${escapeHtml(cp.accId)}</span>` : ""}
+                <span class="cp-horiz-phone" dir="ltr">${escapeHtml(cp.phone || "بدون شماره")}</span>
+                <span class="cp-horiz-bal" dir="ltr">${escapeHtml(balSummary)}</span>
+              </div>
+              <a class="btn btn-wa" style="padding:5px 10px; font-size:0.7rem; flex-shrink:0;" href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer">
+                واتس‌اپ
+              </a>
+            </div>
           `;
         }).join("");
 
-        container.innerHTML = `
-          <div class="cp-table-wrap">
-            <table class="cp-official-table">
-              <thead>
-                <tr>
-                  <th style="text-align:center;">#</th>
-                  <th>طرف حساب</th>
-                  <th>شماره واتس‌اپ</th>
-                  <th>مانده‌ها</th>
-                  <th>واتس‌اپ</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-              </tbody>
-            </table>
-          </div>
-        `;
+        container.innerHTML = `<div class="cp-horiz-list">${horizHtml}</div>`;
       }
 
       /* ثبت فرم طلب و بدهی (نیازمند تایید طرف حساب) */
@@ -3618,6 +3727,11 @@
         if (!isOneWay && (!cpAccId || !cp || !wa)) {
           fb.style.color = "#be123c";
           fb.textContent = "در ثبت دوطرفه، آیدی حساب طرف حساب، نام و شماره واتس‌اپ الزامی هستند.";
+          return;
+        }
+        if (!isOneWay && accountId && cpAccId.toLowerCase() === String(accountId).trim().toLowerCase()) {
+          fb.style.color = "#be123c";
+          fb.textContent = "این اکانت آیدی خود شماست و نمی‌شود! در حالت دوطرفه نمی‌توانید اکانت خودتان را انتخاب کنید.";
           return;
         }
         if (!Number.isFinite(amount) || amount <= 0) {
