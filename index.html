@@ -10186,3 +10186,236 @@
     }
   })();
 </script>
+<!-- شروع کد بدون تداخل برای هدر بالا و دکمه‌های نصب و اشتراک‌گذاری -->
+<style id="karimiHeaderPackStyle">
+  .karimi-hdr-polished {
+    border-radius: 10px !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+  }
+  .karimi-hdr-polished:hover {
+    transform: translateY(-1px) scale(1.04) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+  }
+  .karimi-hdr-polished:active {
+    transform: scale(0.95) !important;
+  }
+
+  .karimi-hdr-wa {
+    background: rgba(236, 253, 245, 0.96) !important;
+    border: 1px solid rgba(37, 211, 102, 0.45) !important;
+  }
+  .karimi-hdr-wa svg,
+  .karimi-hdr-wa i {
+    color: #16a34a !important;
+    fill: #16a34a !important;
+    animation: karimiHdrWaPulse 2.4s infinite ease-in-out !important;
+  }
+
+  .karimi-hdr-refresh {
+    background: rgba(240, 249, 255, 0.96) !important;
+    border: 1px solid rgba(2, 132, 199, 0.35) !important;
+  }
+  .karimi-hdr-refresh svg,
+  .karimi-hdr-refresh i {
+    color: #0284c7 !important;
+    stroke: #0284c7 !important;
+    transition: transform 0.35s ease !important;
+  }
+  .karimi-hdr-refresh:hover svg,
+  .karimi-hdr-refresh:hover i {
+    transform: rotate(90deg) !important;
+  }
+
+  #karimiHdrExtraBtns {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+
+  .karimi-hdr-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .karimi-hdr-mini:hover {
+    transform: translateY(-1px) scale(1.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+  .karimi-hdr-mini:active {
+    transform: scale(0.95);
+  }
+  .karimi-hdr-mini svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .karimi-hdr-install {
+    background: rgba(240, 253, 244, 0.96);
+    border: 1px solid rgba(21, 128, 61, 0.38);
+  }
+  .karimi-hdr-install svg {
+    stroke: #15803d;
+    fill: none;
+    animation: karimiHdrFloat 2s infinite ease-in-out;
+  }
+
+  .karimi-hdr-share {
+    background: rgba(239, 246, 255, 0.96);
+    border: 1px solid rgba(37, 99, 235, 0.38);
+  }
+  .karimi-hdr-share svg {
+    stroke: #2563eb;
+    fill: none;
+  }
+
+  @keyframes karimiHdrWaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  @keyframes karimiHdrFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(1.8px); }
+  }
+
+  @media (max-width: 390px) {
+    #karimiHdrExtraBtns {
+      gap: 4px;
+      margin-right: 4px;
+    }
+    .karimi-hdr-mini {
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
+    }
+    .karimi-hdr-mini svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+</style>
+
+<script id="karimiHeaderPackScript">
+  (() => {
+    const apkUrl = "https://github.com/mohammadsharifkarimi4-star/karimi-trust-topup/releases/download/v1.0.0/karimi-trust.apk";
+
+    const waSvg =
+      '<svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.66-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.56 18.42c-.32.9-1.86 1.72-2.58 1.82-.68.1-1.54.14-2.48-.16-.57-.18-1.3-.42-2.24-.82-3.94-1.7-6.51-5.67-6.71-5.94-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.4.78-.5 1.04-.5.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.69 1.2 2.89.1.2.16.43.03.69-.13.26-.2.43-.4.66-.2.23-.42.51-.6.69-.2.2-.41.42-.18.82.23.4 1.04 1.71 2.23 2.77 1.53 1.36 2.82 1.79 3.22 1.99.4.2.63.17.87-.1.23-.26 1-1.16 1.27-1.56.26-.4.53-.33.9-.2.36.13 2.32 1.09 2.72 1.29.4.2.66.3.76.46.1.17.1.98-.22 1.88z"/></svg>';
+
+    async function handleHdrShare() {
+      const pageUrl = window.location.href;
+      const shareText = "لینک برنامه:\n" + pageUrl + "\n\nنسخه اندروید:\n" + apkUrl;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title || "امانت‌داری کریمی",
+            text: shareText,
+            url: pageUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareText);
+        alert("لینک کپی شد.");
+      } catch (_) {
+        prompt("این متن را کپی کنید:", shareText);
+      }
+    }
+
+    function applyHdrUpgrade() {
+      const topControls = Array.from(document.querySelectorAll("button, a")).filter((el) => {
+        if (el.closest("#karimiHdrExtraBtns")) return false;
+        const r = el.getBoundingClientRect();
+        return r.top >= 0 && r.top < 110 && r.width >= 20 && r.width <= 72 && r.height >= 20 && r.height <= 72;
+      });
+
+      let msgEl = null;
+      let refreshEl = null;
+
+      for (const el of topControls) {
+        const meta = ((el.getAttribute("title") || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.className || "")).toLowerCase();
+        if (!msgEl && (meta.includes("message") || meta.includes("chat") || meta.includes("whatsapp") || meta.includes("پیام"))) {
+          msgEl = el;
+        } else if (!refreshEl && (meta.includes("refresh") || meta.includes("reload") || meta.includes("sync") || meta.includes("بروز") || meta.includes("به‌روز"))) {
+          refreshEl = el;
+        }
+      }
+
+      if ((!msgEl || !refreshEl) && topControls.length >= 2) {
+        const iconBtns = topControls.filter((el) => el.querySelector("svg, i, img"));
+        if (!msgEl && iconBtns[0]) msgEl = iconBtns[0];
+        if (!refreshEl && iconBtns[1] && iconBtns[1] !== msgEl) refreshEl = iconBtns[1];
+      }
+
+      if (msgEl) {
+        msgEl.classList.add("karimi-hdr-polished", "karimi-hdr-wa");
+        msgEl.setAttribute("title", "پیام");
+        msgEl.setAttribute("aria-label", "پیام");
+        if (!msgEl.dataset.karimiWaDone) {
+          msgEl.innerHTML = waSvg;
+          msgEl.dataset.karimiWaDone = "1";
+        }
+      }
+
+      if (refreshEl) {
+        refreshEl.classList.add("karimi-hdr-polished", "karimi-hdr-refresh");
+        refreshEl.setAttribute("title", "بروزرسانی");
+        refreshEl.setAttribute("aria-label", "بروزرسانی");
+      }
+
+      const target = refreshEl || msgEl;
+      if (target && target.parentElement && !document.getElementById("karimiHdrExtraBtns")) {
+        const wrap = document.createElement("div");
+        wrap.id = "karimiHdrExtraBtns";
+
+        const installLink = document.createElement("a");
+        installLink.className = "karimi-hdr-mini karimi-hdr-install";
+        installLink.href = apkUrl;
+        installLink.setAttribute("download", "karimi-trust.apk");
+        installLink.setAttribute("title", "نصب");
+        installLink.setAttribute("aria-label", "نصب");
+        installLink.innerHTML =
+          '<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
+
+        const shareBtn = document.createElement("button");
+        shareBtn.type = "button";
+        shareBtn.className = "karimi-hdr-mini karimi-hdr-share";
+        shareBtn.setAttribute("title", "اشتراک‌گذاری");
+        shareBtn.setAttribute("aria-label", "اشتراک‌گذاری");
+        shareBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+        shareBtn.addEventListener("click", handleHdrShare);
+
+        wrap.appendChild(installLink);
+        wrap.appendChild(shareBtn);
+        target.parentElement.insertBefore(wrap, target.nextSibling);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(applyHdrUpgrade, 250));
+    } else {
+      setTimeout(applyHdrUpgrade, 250);
+    }
+    window.addEventListener("load", () => setTimeout(applyHdrUpgrade, 400));
+  })();
+</script>
+<!-- پایان کد بدون تداخل برای هدر بالا و دکمه‌های نصب و اشتراک‌گذاری -->
