@@ -10186,260 +10186,335 @@
     }
   })();
 </script>
-<!-- شروع دکمه‌های وسط فضای خالی صفحه ورود + راهنمای بعد از نصب -->
-<style id="karimiMidSpaceStyle">
-  #karimiMidSpaceWrap {
-    width: calc(100% - 32px);
-    max-width: 420px;
-    margin: 22px auto 32px auto;
+<!-- شروع دکمه‌های نصب و اشتراک‌گذاری دقیقاً در فضای خالی پایین صفحه ورود -->
+<style id="karimiBottomExactStyle">
+  #karimiLoginBottomSlot {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 430px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 11px;
+    gap: 10px;
+    z-index: 9998;
     box-sizing: border-box;
-    position: relative;
-    z-index: 10;
+    pointer-events: none;
   }
 
-  .karimi-mid-install-btn {
+  .karimi-bottom-card-btn {
+    pointer-events: auto;
     width: 100%;
     box-sizing: border-box;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 11px;
     padding: 12px 14px;
     border-radius: 18px;
     text-decoration: none;
     cursor: pointer;
-    background: linear-gradient(135deg, rgba(236, 253, 245, 0.95), rgba(209, 250, 229, 0.9));
-    border: 1.5px solid rgba(22, 163, 74, 0.38);
-    color: #065f46;
     backdrop-filter: blur(14px) saturate(150%);
     -webkit-backdrop-filter: blur(14px) saturate(150%);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
 
-  .karimi-mid-install-btn:hover {
+  .karimi-bottom-card-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.15);
   }
 
-  .karimi-mid-install-btn:active {
+  .karimi-bottom-card-btn:active {
     transform: scale(0.98);
   }
 
-  .karimi-mid-android-badge {
+  .karimi-bottom-install {
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.96), rgba(209, 250, 229, 0.92));
+    border: 1.5px solid rgba(22, 163, 74, 0.38);
+    color: #065f46;
+  }
+
+  .karimi-bottom-share {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.96), rgba(224, 242, 254, 0.92));
+    border: 1.5px solid rgba(37, 99, 235, 0.35);
+    color: #1e3a8a;
+  }
+
+  .karimi-bottom-icon-box {
     width: 36px;
     height: 36px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #16a34a, #059669);
-    box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
-  .karimi-mid-android-badge svg {
-    width: 20px;
-    height: 20px;
-    fill: #ffffff;
-    animation: karimiMidBounce 2s infinite ease-in-out;
+  .karimi-bottom-install .karimi-bottom-icon-box {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28);
   }
 
-  .karimi-mid-install-text {
+  .karimi-bottom-share .karimi-bottom-icon-box {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.26);
+  }
+
+  .karimi-bottom-icon-box svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .karimi-bottom-android-svg {
+    fill: #ffffff;
+    animation: karimiBottomBounce 2s infinite ease-in-out;
+  }
+
+  .karimi-bottom-share-svg {
+    stroke: #ffffff;
+    fill: none;
+    animation: karimiBottomPulse 2.2s infinite ease-in-out;
+  }
+
+  .karimi-bottom-label {
     font-size: 12.5px;
     font-weight: 700;
     line-height: 1.55;
     text-align: right;
   }
 
-  /* دکمه اشتراک‌گذاری جمع‌وجور و غیرعریض */
-  .karimi-mid-share-compact {
+  /* دکمه‌های کوچک در هدر بالا فقط وقتی وارد حساب می‌شویم */
+  #karimiInsideHeaderActions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+
+  .karimi-top-small-btn {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    width: auto;
-    padding: 9px 18px;
-    border-radius: 999px;
+    text-decoration: none;
     cursor: pointer;
-    background: linear-gradient(135deg, rgba(239, 246, 255, 0.96), rgba(224, 242, 254, 0.92));
-    border: 1.5px solid rgba(37, 99, 235, 0.35);
-    color: #1e3a8a;
-    font-size: 12.5px;
-    font-weight: 700;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    padding: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
 
-  .karimi-mid-share-compact:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 11px 24px rgba(37, 99, 235, 0.18);
+  .karimi-top-small-btn:hover {
+    transform: translateY(-1px) scale(1.04);
   }
 
-  .karimi-mid-share-compact:active {
-    transform: scale(0.96);
+  .karimi-top-small-btn:active {
+    transform: scale(0.95);
   }
 
-  .karimi-mid-share-compact svg {
-    width: 16px;
-    height: 16px;
+  .karimi-top-small-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .karimi-top-inst {
+    background: rgba(240, 253, 244, 0.96);
+    border: 1px solid rgba(21, 128, 61, 0.38);
+  }
+  .karimi-top-inst svg {
+    stroke: #15803d;
+    fill: none;
+    animation: karimiBottomBounce 2s infinite ease-in-out;
+  }
+
+  .karimi-top-shr {
+    background: rgba(239, 246, 255, 0.96);
+    border: 1px solid rgba(37, 99, 235, 0.38);
+  }
+  .karimi-top-shr svg {
     stroke: #2563eb;
     fill: none;
-    animation: karimiMidPulse 2.2s infinite ease-in-out;
+    animation: karimiBottomPulse 2.2s infinite ease-in-out;
   }
 
-  /* بنر راهنمای بعد از زدن نصب */
-  #karimiInstallGuideToast {
-    position: fixed;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-14px);
-    opacity: 0;
-    width: calc(100% - 32px);
-    max-width: 400px;
-    padding: 12px 15px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1.5px solid rgba(22, 163, 74, 0.45);
-    color: #065f46;
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.6;
-    text-align: center;
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    z-index: 100000;
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-
-  #karimiInstallGuideToast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @keyframes karimiMidBounce {
+  @keyframes karimiBottomBounce {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(2px); }
   }
 
-  @keyframes karimiMidPulse {
+  @keyframes karimiBottomPulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.14); }
+    50% { transform: scale(1.13); }
+  }
+
+  @media (max-width: 390px) {
+    .karimi-top-small-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+    }
+    .karimi-top-small-btn svg {
+      width: 13px;
+      height: 13px;
+    }
   }
 </style>
 
-<script id="karimiMidSpaceScript">
+<script id="karimiBottomExactScript">
   (() => {
-    const APP_LINK = "https://karimi-trust-topup.vercel.app";
-    const APK_LINK = "https://github.com/mohammadsharifkarimi4-star/karimi-trust-topup/releases/download/v1.0.0/karimi-trust.apk";
-    const SHARE_BODY = "من از برنامه حسابداری کریمی برای ارسال شارژ یا بسته اینترنت استفاده می‌کنم.\n" + APP_LINK;
+    const APP_URL = "https://karimi-trust-topup.vercel.app";
+    const APK_URL = "https://github.com/mohammadsharifkarimi4-star/karimi-trust-topup/releases/download/v1.0.0/karimi-trust.apk";
+    const SHARE_MSG = "من از برنامه حسابداری کریمی برای ارسال شارژ یا بسته اینترنت استفاده می‌کنم.\n" + APP_URL;
 
     const ANDROID_SVG =
-      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<svg class="karimi-bottom-android-svg" viewBox="0 0 24 24" aria-hidden="true">' +
       '<path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.86.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.3 1.3A5.983 5.983 0 0 0 6 7h12c0-2.05-1.03-3.86-2.57-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/>' +
       '</svg>';
 
     const SHARE_SVG =
+      '<svg class="karimi-bottom-share-svg" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
+      '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>' +
+      '</svg>';
+
+    const TOP_INST_SVG =
+      '<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>' +
+      '</svg>';
+
+    const TOP_SHR_SVG =
       '<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
       '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>' +
       '</svg>';
 
-    function showPostDownloadGuide() {
-      let toast = document.getElementById("karimiInstallGuideToast");
-      if (!toast) {
-        toast = document.createElement("div");
-        toast.id = "karimiInstallGuideToast";
-        toast.textContent = "فایل برنامه در حال دانلود است؛ پس از دانلود شدن، روی فایل بزنید تا نصب شود.";
-        document.body.appendChild(toast);
-      }
-      toast.classList.add("show");
-      clearTimeout(toast._hideTimer);
-      toast._hideTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 4500);
-    }
-
-    async function openShareSheet() {
+    async function runDirectShare() {
       if (navigator.share) {
         try {
           await navigator.share({
             title: "امانت‌داری کریمی",
-            text: SHARE_BODY,
-            url: APP_LINK
+            text: SHARE_MSG,
+            url: APP_URL
           });
         } catch (_) {}
         return;
       }
-      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_BODY), "_blank", "noopener,noreferrer");
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_MSG), "_blank", "noopener,noreferrer");
     }
 
-    function isLoginViewActive() {
+    function checkIsOnLoginPage() {
       const inputs = Array.from(document.querySelectorAll("input"));
       return inputs.some((inp) => {
         const ph = (inp.getAttribute("placeholder") || "").toLowerCase();
         const tp = (inp.getAttribute("type") || "").toLowerCase();
-        const r = inp.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && (ph.includes("077") || tp === "tel");
+        const rect = inp.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && (ph.includes("077") || tp === "tel");
       });
     }
 
-    function placeInMiddleEmptySpace() {
+    function ensureLoginBottomSlot() {
+      if (!document.body || document.getElementById("karimiLoginBottomSlot")) return;
+
+      const slot = document.createElement("div");
+      slot.id = "karimiLoginBottomSlot";
+
+      const btnInstall = document.createElement("a");
+      btnInstall.className = "karimi-bottom-card-btn karimi-bottom-install";
+      btnInstall.href = APK_URL;
+      btnInstall.setAttribute("download", "karimi-trust.apk");
+      btnInstall.innerHTML =
+        '<span class="karimi-bottom-icon-box">' + ANDROID_SVG + '</span>' +
+        '<span class="karimi-bottom-label">اگر از گوشی اندروید استفاده می‌کنید، توصیه می‌کنیم برنامه را نصب کنید</span>';
+
+      const btnShare = document.createElement("button");
+      btnShare.type = "button";
+      btnShare.className = "karimi-bottom-card-btn karimi-bottom-share";
+      btnShare.innerHTML =
+        '<span class="karimi-bottom-icon-box">' + SHARE_SVG + '</span>' +
+        '<span class="karimi-bottom-label">اشتراک‌گذاری</span>';
+      btnShare.addEventListener("click", runDirectShare);
+
+      slot.appendChild(btnInstall);
+      slot.appendChild(btnShare);
+      document.body.appendChild(slot);
+    }
+
+    function removeLoginBottomSlot() {
+      const slot = document.getElementById("karimiLoginBottomSlot");
+      if (slot) slot.remove();
+    }
+
+    function ensureTopHeaderButtons() {
+      if (document.getElementById("karimiInsideHeaderActions")) return;
+      const topControls = Array.from(document.querySelectorAll("button, a")).filter((el) => {
+        if (el.closest("#karimiLoginBottomSlot, #karimiInsideHeaderActions")) return false;
+        const r = el.getBoundingClientRect();
+        return r.width >= 20 && r.width <= 75 && r.height >= 20 && r.height <= 75 && r.top >= -5 && r.top < 110;
+      });
+      if (topControls.length === 0) return;
+
+      const anchor = topControls[topControls.length - 1];
+      if (!anchor || !anchor.parentElement) return;
+
+      const group = document.createElement("div");
+      group.id = "karimiInsideHeaderActions";
+
+      const inst = document.createElement("a");
+      inst.className = "karimi-top-small-btn karimi-top-inst";
+      inst.href = APK_URL;
+      inst.setAttribute("download", "karimi-trust.apk");
+      inst.setAttribute("title", "نصب");
+      inst.setAttribute("aria-label", "نصب");
+      inst.innerHTML = TOP_INST_SVG;
+
+      const shr = document.createElement("button");
+      shr.type = "button";
+      shr.className = "karimi-top-small-btn karimi-top-shr";
+      shr.setAttribute("title", "اشتراک‌گذاری");
+      shr.setAttribute("aria-label", "اشتراک‌گذاری");
+      shr.innerHTML = TOP_SHR_SVG;
+      shr.addEventListener("click", runDirectShare);
+
+      group.appendChild(inst);
+      group.appendChild(shr);
+      anchor.parentElement.insertBefore(group, anchor.nextSibling);
+    }
+
+    function removeTopHeaderButtons() {
+      const grp = document.getElementById("karimiInsideHeaderActions");
+      if (grp) grp.remove();
+    }
+
+    function syncScreenState() {
       if (!document.body) return;
-      const existing = document.getElementById("karimiMidSpaceWrap");
-
-      if (!isLoginViewActive()) {
-        if (existing) existing.remove();
-        return;
+      if (checkIsOnLoginPage()) {
+        ensureLoginBottomSlot();
+        removeTopHeaderButtons();
+      } else {
+        removeLoginBottomSlot();
+        ensureTopHeaderButtons();
       }
-
-      if (existing) return;
-
-      const wrap = document.createElement("div");
-      wrap.id = "karimiMidSpaceWrap";
-
-      const installLink = document.createElement("a");
-      installLink.className = "karimi-mid-install-btn";
-      installLink.href = APK_LINK;
-      installLink.setAttribute("download", "karimi-trust.apk");
-      installLink.innerHTML =
-        '<span class="karimi-mid-android-badge">' + ANDROID_SVG + '</span>' +
-        '<span class="karimi-mid-install-text">اگر از گوشی اندروید استفاده می‌کنید، توصیه می‌کنیم برنامه را نصب کنید</span>';
-      installLink.addEventListener("click", () => {
-        setTimeout(showPostDownloadGuide, 250);
-      });
-
-      const shareBtn = document.createElement("button");
-      shareBtn.type = "button";
-      shareBtn.className = "karimi-mid-share-compact";
-      shareBtn.innerHTML = SHARE_SVG + "<span>اشتراک‌گذاری</span>";
-      shareBtn.addEventListener("click", openShareSheet);
-
-      wrap.appendChild(installLink);
-      wrap.appendChild(shareBtn);
-      document.body.appendChild(wrap);
     }
 
-    let n = 0;
-    const iv = setInterval(() => {
-      placeInMiddleEmptySpace();
-      n += 1;
-      if (n >= 30) clearInterval(iv);
+    let count = 0;
+    const timer = setInterval(() => {
+      syncScreenState();
+      count += 1;
+      if (count >= 30) clearInterval(timer);
     }, 300);
 
-    document.addEventListener("click", () => setTimeout(placeInMiddleEmptySpace, 150));
+    document.addEventListener("click", () => setTimeout(syncScreenState, 150));
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", placeInMiddleEmptySpace);
+      document.addEventListener("DOMContentLoaded", syncScreenState);
     } else {
-      placeInMiddleEmptySpace();
+      syncScreenState();
     }
   })();
 </script>
-<!-- پایان دکمه‌های وسط فضای خالی صفحه ورود + راهنمای بعد از نصب -->
+<!-- پایان دکمه‌های نصب و اشتراک‌گذاری دقیقاً در فضای خالی پایین صفحه ورود -->
