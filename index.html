@@ -10186,25 +10186,25 @@
     }
   })();
 </script>
-<!-- شروع زیباسازی امن و تمام‌عرض صفحه ورود (بدون تغییر در چیدمان ستونی) -->
-<style id="karimiCleanLoginStyle">
-  /* فقط پس‌زمینه نرم و شیشه‌ای بدون دست زدن به عرض یا فلکس/گرید صفحه */
-  body.karimi-clean-login {
+<!-- شروع زیباسازی امن و بدون به‌هم‌ریختگی صفحه ورود -->
+<style id="karimiFixedLoginStyle">
+  body.karimi-fixed-login-mode {
     background:
-      radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 40%),
-      radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.10), transparent 42%),
-      linear-gradient(170deg, #f2fdf7 0%, #f8fafc 55%, #ecfdf5 100%) !important;
+      radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(37, 99, 235, 0.10), transparent 45%),
+      linear-gradient(170deg, #f2fdf7 0%, #f8fafc 55%, #ecfdf5 100%);
   }
 
-  /* حفظ تمام‌عرض بودن فرم و عناصر اصلی */
-  body.karimi-clean-login form,
-  body.karimi-clean-login .card,
-  body.karimi-clean-login [class*="card"] {
+  /* حفظ تمام‌عرض بودن و جلوگیری از دو ستونه شدن */
+  body.karimi-fixed-login-mode .karimi-no-split {
+    width: 100% !important;
     max-width: 100% !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
   }
 
-  /* متن راهنمای بالای ایجاد حساب جدید */
-  .karimi-clean-hint {
+  /* متن بالای دکمه ایجاد حساب جدید */
+  .karimi-fixed-hint {
     width: 100%;
     box-sizing: border-box;
     text-align: center;
@@ -10214,19 +10214,15 @@
     margin: 12px 0 6px 0;
     line-height: 1.6;
   }
-  .karimi-clean-hint span {
+  .karimi-fixed-hint span {
     color: #15803d;
     text-decoration: underline;
     cursor: pointer;
   }
 
   /* دکمه ایجاد حساب جدید */
-  .karimi-clean-signup-btn {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    background: rgba(255, 255, 255, 0.88) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+  .karimi-fixed-signup {
+    background: rgba(255, 255, 255, 0.9) !important;
     border: 1.5px solid rgba(22, 163, 74, 0.36) !important;
     color: #15803d !important;
     border-radius: 14px !important;
@@ -10235,55 +10231,51 @@
   }
 
   /* دکمه ورود با اثر انگشت */
-  .karimi-clean-bio-btn {
-    width: 100% !important;
-    box-sizing: border-box !important;
+  .karimi-fixed-bio {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 8px !important;
-    background: linear-gradient(135deg, rgba(236, 253, 245, 0.95), rgba(239, 246, 255, 0.95)) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.96), rgba(239, 246, 255, 0.96)) !important;
     border: 1.5px solid rgba(16, 185, 129, 0.42) !important;
     color: #065f46 !important;
     border-radius: 14px !important;
     font-weight: 700 !important;
     box-shadow: 0 8px 18px rgba(16, 185, 129, 0.14) !important;
   }
-  .karimi-clean-bio-svg {
+  .karimi-fixed-bio-svg {
     width: 21px;
     height: 21px;
     flex-shrink: 0;
     stroke: #059669;
     fill: none;
-    animation: karimiCleanPulse 2.2s infinite ease-in-out;
+    animation: karimiFixedBioPulse 2.2s infinite ease-in-out;
   }
-  @keyframes karimiCleanPulse {
+  @keyframes karimiFixedBioPulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.12); }
   }
 
-  /* باکس افقی و کاملاً خوانا برای نصب اندروید و اشتراک‌گذاری */
-  #karimiCleanAndroidBox {
+  /* باکس شیشه‌ای و تمام‌عرض در پایین فرم ورود */
+  #karimiFixedAndroidCard {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    width: 100%;
-    max-width: 480px;
+    width: calc(100% - 24px);
+    max-width: 460px;
     box-sizing: border-box;
-    margin: 14px auto 22px auto;
+    margin: 14px auto 24px auto;
     padding: 14px 15px;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.9);
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
   }
-  .karimi-clean-android-text {
+  .karimi-fixed-android-text {
     flex: 1 1 auto;
     min-width: 0;
     font-size: 12.5px;
@@ -10293,14 +10285,14 @@
     writing-mode: horizontal-tb !important;
     text-align: right;
   }
-  .karimi-clean-android-btns {
+  .karimi-fixed-android-btns {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
   }
-  .karimi-clean-install {
+  .karimi-fixed-install {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -10313,7 +10305,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .karimi-clean-share {
+  .karimi-fixed-share {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -10328,27 +10320,27 @@
     white-space: nowrap;
   }
 
-  /* در صفحه ورود، دکمه‌های اضافی بالا را مخفی نگه می‌داریم تا فقط پیام در بالا بماند */
-  body.karimi-clean-login #karimiSafeExtraGroup,
-  body.karimi-clean-login #karimiSafeFallbackBar,
-  body.karimi-clean-login [aria-label="بروزرسانی"],
-  body.karimi-clean-login [title="بروزرسانی"],
-  body.karimi-clean-login [aria-label="نصب"],
-  body.karimi-clean-login [title="نصب"],
-  body.karimi-clean-login [aria-label="اشتراک‌گذاری"],
-  body.karimi-clean-login [title="اشتراک‌گذاری"] {
+  /* در صفحه ورود فقط آیکون پیام در بالا بماند */
+  body.karimi-fixed-login-mode #karimiSafeExtraGroup,
+  body.karimi-fixed-login-mode #karimiSafeFallbackBar,
+  body.karimi-fixed-login-mode [aria-label="بروزرسانی"],
+  body.karimi-fixed-login-mode [title="بروزرسانی"],
+  body.karimi-fixed-login-mode [aria-label="نصب"],
+  body.karimi-fixed-login-mode [title="نصب"],
+  body.karimi-fixed-login-mode [aria-label="اشتراک‌گذاری"],
+  body.karimi-fixed-login-mode [title="اشتراک‌گذاری"] {
     display: none !important;
   }
 </style>
 
-<script id="karimiCleanLoginScript">
+<script id="karimiFixedLoginScript">
   (() => {
-    const APP_LINK = "https://karimi-trust-topup.vercel.app";
-    const APK_LINK = "https://github.com/mohammadsharifkarimi4-star/karimi-trust-topup/releases/download/v1.0.0/karimi-trust.apk";
-    const SHARE_MSG = "من از برنامه حسابداری کریمی برای ارسال شارژ یا بسته اینترنت استفاده می‌کنم.\n" + APP_LINK;
+    const MAIN_URL = "https://karimi-trust-topup.vercel.app";
+    const APK_URL = "https://github.com/mohammadsharifkarimi4-star/karimi-trust-topup/releases/download/v1.0.0/karimi-trust.apk";
+    const SHARE_TEXT = "من از برنامه حسابداری کریمی برای ارسال شارژ یا بسته اینترنت استفاده می‌کنم.\n" + MAIN_URL;
 
-    const BIO_SVG =
-      '<svg class="karimi-clean-bio-svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    const BIO_ICON =
+      '<svg class="karimi-fixed-bio-svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M12 11a2 2 0 0 1 2 2v3"/>' +
       '<path d="M9 13a3 3 0 0 1 6 0v4"/>' +
       '<path d="M6.5 14.5a5.5 5.5 0 0 1 11 0v3.5"/>' +
@@ -10357,127 +10349,122 @@
       '<path d="M3.52 9A9 9 0 0 1 12 3"/>' +
       '</svg>';
 
-    async function doCleanShare() {
+    async function directSocialShare() {
       if (navigator.share) {
         try {
           await navigator.share({
             title: "امانت‌داری کریمی",
-            text: SHARE_MSG,
-            url: APP_LINK
+            text: SHARE_TEXT,
+            url: MAIN_URL
           });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
+        } catch (_) {}
+        return;
       }
-      try {
-        await navigator.clipboard.writeText(SHARE_MSG);
-        alert("لینک و توضیحات برنامه کپی شد.");
-      } catch (_) {
-        prompt("این متن را کپی کنید:", SHARE_MSG);
-      }
+      // اگر محیط اشتراک‌گذاری مستقیم پشتیبانی نکرد، بدون alert به اشتراک‌گذاری وب/واتس‌اپ هدایت شود
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener,noreferrer");
     }
 
-    function detectLogin() {
+    function onLoginView() {
       const hasInput = !!document.querySelector('input[placeholder*="077"], input[type="tel"]');
-      const bodyTxt = (document.body && document.body.innerText) || "";
-      return hasInput && (bodyTxt.includes("ورود به حساب") || bodyTxt.includes("شماره تماس"));
+      const txt = (document.body && document.body.innerText) || "";
+      return hasInput && (txt.includes("ورود به حساب") || txt.includes("شماره تماس"));
     }
 
-    function applyCleanLogin() {
+    function applyFixedLogin() {
       if (!document.body) return;
-      const isLogin = detectLogin();
-      document.body.classList.toggle("karimi-clean-login", isLogin);
+      const active = onLoginView();
+      document.body.classList.toggle("karimi-fixed-login-mode", active);
 
-      if (!isLogin) {
-        const box = document.getElementById("karimiCleanAndroidBox");
-        if (box) box.remove();
+      if (!active) {
+        const oldCard = document.getElementById("karimiFixedAndroidCard");
+        if (oldCard) oldCard.remove();
         return;
       }
 
-      const nodes = Array.from(document.querySelectorAll("button, a, div"));
-      let signupNode = null;
-      let bioNode = null;
+      const els = Array.from(document.querySelectorAll("button, a, div"));
+      let createBtn = null;
+      let bioBtn = null;
 
-      for (const n of nodes) {
-        if (n.id === "karimiCleanAndroidBox" || n.closest("#karimiCleanAndroidBox, #karimiCleanHintText")) continue;
-        const t = (n.innerText || "").trim();
+      for (const el of els) {
+        if (el.id === "karimiFixedAndroidCard" || el.closest("#karimiFixedAndroidCard, #karimiFixedHint")) continue;
+        const t = (el.innerText || "").trim();
         if (!t || t.length > 55) continue;
-        if (!signupNode && (t.includes("افتتاح حساب") || t.includes("ایجاد حساب"))) signupNode = n;
-        if (!bioNode && (t.includes("اثر انگشت") || t.includes("قفل گوشی"))) bioNode = n;
+        if (!createBtn && (t.includes("افتتاح حساب") || t.includes("ایجاد حساب"))) createBtn = el;
+        if (!bioBtn && (t.includes("اثر انگشت") || t.includes("قفل گوشی"))) bioBtn = el;
       }
 
-      if (signupNode && !signupNode.dataset.cleanSignup) {
-        signupNode.textContent = "ایجاد حساب جدید";
-        signupNode.classList.add("karimi-clean-signup-btn");
-        signupNode.dataset.cleanSignup = "1";
+      if (createBtn && !createBtn.dataset.fixedSignup) {
+        createBtn.textContent = "ایجاد حساب جدید";
+        createBtn.classList.add("karimi-fixed-signup");
+        createBtn.dataset.fixedSignup = "1";
 
-        if (signupNode.parentElement && !document.getElementById("karimiCleanHintText")) {
+        if (createBtn.parentElement && !document.getElementById("karimiFixedHint")) {
           const hint = document.createElement("div");
-          hint.id = "karimiCleanHintText";
-          hint.className = "karimi-clean-hint";
-          hint.innerHTML = 'اگر هنوز حسابی ندارید <span id="karimiCleanHintBtn">اینجا کلیک کنید</span>';
-          signupNode.parentElement.insertBefore(hint, signupNode);
-          const clickSpan = document.getElementById("karimiCleanHintBtn");
-          if (clickSpan) clickSpan.addEventListener("click", () => signupNode.click());
+          hint.id = "karimiFixedHint";
+          hint.className = "karimi-fixed-hint";
+          hint.innerHTML = 'اگر هنوز حسابی ندارید <span id="karimiFixedHintClick">اینجا کلیک کنید</span>';
+          createBtn.parentElement.insertBefore(hint, createBtn);
+          const sp = document.getElementById("karimiFixedHintClick");
+          if (sp) sp.addEventListener("click", () => createBtn.click());
         }
       }
 
-      if (bioNode && !bioNode.dataset.cleanBio) {
-        bioNode.innerHTML = BIO_SVG + "<span>ورود با اثر انگشت</span>";
-        bioNode.classList.add("karimi-clean-bio-btn");
-        bioNode.dataset.cleanBio = "1";
+      if (bioBtn && !bioBtn.dataset.fixedBio) {
+        bioBtn.innerHTML = BIO_ICON + "<span>ورود با اثر انگشت</span>";
+        bioBtn.classList.add("karimi-fixed-bio");
+        bioBtn.dataset.fixedBio = "1";
       }
 
-      if (!document.getElementById("karimiCleanAndroidBox")) {
-        const box = document.createElement("div");
-        box.id = "karimiCleanAndroidBox";
+      if (!document.getElementById("karimiFixedAndroidCard")) {
+        const card = document.createElement("div");
+        card.id = "karimiFixedAndroidCard";
 
-        const p = document.createElement("div");
-        p.className = "karimi-clean-android-text";
-        p.textContent = "اگر گوشی شما اندروید است، توصیه می‌کنیم برنامه را نصب کنید.";
+        const desc = document.createElement("div");
+        desc.className = "karimi-fixed-android-text";
+        desc.textContent = "اگر گوشی شما اندروید است، توصیه می‌کنیم برنامه را نصب کنید.";
 
         const btns = document.createElement("div");
-        btns.className = "karimi-clean-android-btns";
+        btns.className = "karimi-fixed-android-btns";
 
         const inst = document.createElement("a");
-        inst.className = "karimi-clean-install";
-        inst.href = APK_LINK;
+        inst.className = "karimi-fixed-install";
+        inst.href = APK_URL;
         inst.setAttribute("download", "karimi-trust.apk");
         inst.textContent = "نصب";
 
         const shr = document.createElement("button");
         shr.type = "button";
-        shr.className = "karimi-clean-share";
+        shr.className = "karimi-fixed-share";
         shr.textContent = "اشتراک‌گذاری";
-        shr.addEventListener("click", doCleanShare);
+        shr.addEventListener("click", directSocialShare);
 
         btns.appendChild(inst);
         btns.appendChild(shr);
-        box.appendChild(p);
-        box.appendChild(btns);
+        card.appendChild(desc);
+        card.appendChild(btns);
 
-        const container = (bioNode && bioNode.closest("form, .card, div")) || document.querySelector("form");
-        if (container && container.parentElement) {
-          container.parentElement.insertBefore(box, container.nextSibling);
+        // داخل خود فرم یا انتهای body قرار می‌گیرد تا هیچ ستونی را به هم نریزد
+        const formEl = document.querySelector("form");
+        if (formEl) {
+          formEl.appendChild(card);
         } else {
-          document.body.appendChild(box);
+          document.body.appendChild(card);
         }
       }
     }
 
-    let n = 0;
-    const iv = setInterval(() => {
-      applyCleanLogin();
-      n += 1;
-      if (n >= 20) clearInterval(iv);
+    let i = 0;
+    const loop = setInterval(() => {
+      applyFixedLogin();
+      i += 1;
+      if (i >= 20) clearInterval(loop);
     }, 350);
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", applyCleanLogin);
+      document.addEventListener("DOMContentLoaded", applyFixedLogin);
     } else {
-      applyCleanLogin();
+      applyFixedLogin();
     }
   })();
 </script>
-<!-- پایان زیباسازی امن و تمام‌عرض صفحه ورود -->
+<!-- پایان زیباسازی امن و بدون به‌هم‌ریختگی صفحه ورود -->
