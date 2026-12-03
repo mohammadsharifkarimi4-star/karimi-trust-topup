@@ -10186,7 +10186,7 @@
     }
   })();
 </script>
-<!-- شروع دکمه‌های نصب، اشتراک‌گذاری و درباره امانتداری کریمی -->
+<!-- شروع دکمه‌های نصب و اشتراک‌گذاری دقیقاً در فضای خالی پایین صفحه ورود -->
 <style id="karimiBottomExactStyle">
   #karimiLoginBottomSlot {
     position: fixed;
@@ -10242,12 +10242,6 @@
     color: #1e3a8a;
   }
 
-  .karimi-bottom-about {
-    background: linear-gradient(135deg, rgba(250, 245, 255, 0.96), rgba(243, 232, 255, 0.90));
-    border: 1.5px solid rgba(124, 58, 237, 0.32);
-    color: #4c1d95;
-  }
-
   .karimi-bottom-icon-box {
     width: 36px;
     height: 36px;
@@ -10268,11 +10262,6 @@
     box-shadow: 0 6px 14px rgba(37, 99, 235, 0.26);
   }
 
-  .karimi-bottom-about .karimi-bottom-icon-box {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
-    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
-  }
-
   .karimi-bottom-icon-box svg {
     width: 20px;
     height: 20px;
@@ -10289,117 +10278,11 @@
     animation: karimiBottomPulse 2.2s infinite ease-in-out;
   }
 
-  .karimi-bottom-about-svg {
-    stroke: #ffffff;
-    fill: none;
-    animation: karimiBottomPulse 2.5s infinite ease-in-out;
-  }
-
   .karimi-bottom-label {
     font-size: 12.5px;
     font-weight: 700;
     line-height: 1.55;
     text-align: right;
-  }
-
-  /* پنجره شیشه‌ای در مورد امانتداری کریمی */
-  #karimiAboutModalBackdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.36);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 100000;
-    box-sizing: border-box;
-  }
-
-  #karimiAboutModalBackdrop.open {
-    display: flex;
-    animation: karimiModalFadeIn 0.22s ease-out;
-  }
-
-  #karimiAboutModalCard {
-    width: 100%;
-    max-width: 440px;
-    max-height: 82vh;
-    overflow-y: auto;
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(240, 253, 244, 0.95));
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1.5px solid rgba(255, 255, 255, 0.92);
-    border-radius: 24px;
-    padding: 20px 18px;
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    color: #0f172a;
-    direction: rtl;
-    text-align: right;
-    box-sizing: border-box;
-  }
-
-  .karimi-about-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  }
-
-  .karimi-about-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    color: #065f46;
-  }
-
-  .karimi-about-close {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    background: rgba(255, 255, 255, 0.85);
-    color: #334155;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-
-  .karimi-about-close:hover {
-    background: #ffffff;
-    transform: scale(1.05);
-  }
-
-  .karimi-about-section {
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(16, 185, 129, 0.18);
-    border-radius: 16px;
-    padding: 12px 13px;
-    margin-bottom: 11px;
-    font-size: 12.8px;
-    line-height: 1.75;
-    color: #1e293b;
-  }
-
-  .karimi-about-section strong {
-    color: #065f46;
-  }
-
-  .karimi-about-list {
-    margin: 6px 0 0 0;
-    padding-right: 18px;
-  }
-
-  .karimi-about-list li {
-    margin-bottom: 5px;
   }
 
   /* دکمه‌های کوچک در هدر بالا فقط وقتی وارد حساب می‌شویم */
@@ -10470,11 +10353,6 @@
     50% { transform: scale(1.13); }
   }
 
-  @keyframes karimiModalFadeIn {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
   @media (max-width: 390px) {
     .karimi-top-small-btn {
       width: 24px;
@@ -10487,36 +10365,6 @@
     }
   }
 </style>
-
-<div id="karimiAboutModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="karimiAboutModalTitle">
-  <div id="karimiAboutModalCard">
-    <div class="karimi-about-header">
-      <h3 id="karimiAboutModalTitle" class="karimi-about-title">در مورد امانتداری کریمی</h3>
-      <button type="button" id="karimiAboutCloseBtn" class="karimi-about-close" aria-label="بستن">×</button>
-    </div>
-
-    <div class="karimi-about-section">
-      در <strong>امانتداری کریمی</strong>، ما با تعهد و دقت کامل از امانت‌های نقدی شما نگهداری می‌کنیم و خدمات تحویل و تسویه حساب را به‌صورت منظم انجام می‌دهیم:
-      <ul class="karimi-about-list">
-        <li><strong>در افغانستان:</strong> امکان دریافت و تحویل در تمام ولایات افغانستان، همراه با انجام پرداخت‌ها با <strong>هزینه مناسب</strong> و به‌صرفه.</li>
-        <li><strong>در ایران و پاکستان:</strong> امکان تسویه و پرداخت به <strong>تومان</strong> در ایران و پاکستان.</li>
-        <li><strong>تسویه نقدی:</strong> انجام تسویه نقدی در محل فعالیت ما.</li>
-      </ul>
-    </div>
-
-    <div class="karimi-about-section">
-      <strong>شفافیت و نظم حساب‌ها:</strong> این برنامه را برای روشن ماندن حساب‌ها طراحی کرده‌ایم تا وضعیت حساب، مانده‌ها و سوابق شما کاملاً شفاف و روشن باشد. همچنین یک بخش ویژه برای <strong>حساب کتاب‌های شخصی و روزمره</strong> در نظر گرفته شده تا بتوانید <strong>قرضداری‌ها، طلب‌ها، درآمد و خرج‌های روزانه</strong> خود را به‌راحتی مدیریت کنید.
-    </div>
-
-    <div class="karimi-about-section">
-      <strong>ارسال کردیت و فعال‌سازی بسته:</strong> گزینه ارسال کردیت کارت و فعال‌سازی بسته‌ها نیز به سیستم متصل شده است تا اگر موجودی داشته باشید، مستقیم و آنی از همان موجودی خود اقدام کنید.
-    </div>
-
-    <div class="karimi-about-section">
-      <strong>نحوه ورود:</strong> اگر از قبل حساب دارید، شماره تماس خود را بزنید و وارد شوید؛ و اگر هنوز حسابی ندارید، روی <strong>افتتاح حساب جدید</strong> بزنید.
-    </div>
-  </div>
-</div>
 
 <script id="karimiBottomExactScript">
   (() => {
@@ -10535,11 +10383,6 @@
       '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>' +
       '</svg>';
 
-    const ABOUT_SVG =
-      '<svg class="karimi-bottom-about-svg" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>' +
-      '</svg>';
-
     const TOP_INST_SVG =
       '<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>' +
@@ -10550,31 +10393,6 @@
       '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
       '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>' +
       '</svg>';
-
-    function openAboutModal() {
-      const backdrop = document.getElementById("karimiAboutModalBackdrop");
-      if (backdrop) backdrop.classList.add("open");
-    }
-
-    function closeAboutModal() {
-      const backdrop = document.getElementById("karimiAboutModalBackdrop");
-      if (backdrop) backdrop.classList.remove("open");
-    }
-
-    function bindModalEvents() {
-      const backdrop = document.getElementById("karimiAboutModalBackdrop");
-      const closeBtn = document.getElementById("karimiAboutCloseBtn");
-      if (closeBtn && !closeBtn.dataset.bound) {
-        closeBtn.addEventListener("click", closeAboutModal);
-        closeBtn.dataset.bound = "1";
-      }
-      if (backdrop && !backdrop.dataset.bound) {
-        backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) closeAboutModal();
-        });
-        backdrop.dataset.bound = "1";
-      }
-    }
 
     async function runDirectShare() {
       if (navigator.share) {
@@ -10622,30 +10440,20 @@
         '<span class="karimi-bottom-label">اشتراک‌گذاری</span>';
       btnShare.addEventListener("click", runDirectShare);
 
-      const btnAbout = document.createElement("button");
-      btnAbout.type = "button";
-      btnAbout.className = "karimi-bottom-card-btn karimi-bottom-about";
-      btnAbout.innerHTML =
-        '<span class="karimi-bottom-icon-box">' + ABOUT_SVG + '</span>' +
-        '<span class="karimi-bottom-label">در مورد امانتداری کریمی</span>';
-      btnAbout.addEventListener("click", openAboutModal);
-
       slot.appendChild(btnInstall);
       slot.appendChild(btnShare);
-      slot.appendChild(btnAbout);
       document.body.appendChild(slot);
     }
 
     function removeLoginBottomSlot() {
       const slot = document.getElementById("karimiLoginBottomSlot");
       if (slot) slot.remove();
-      closeAboutModal();
     }
 
     function ensureTopHeaderButtons() {
       if (document.getElementById("karimiInsideHeaderActions")) return;
       const topControls = Array.from(document.querySelectorAll("button, a")).filter((el) => {
-        if (el.closest("#karimiLoginBottomSlot, #karimiInsideHeaderActions, #karimiAboutModalBackdrop")) return false;
+        if (el.closest("#karimiLoginBottomSlot, #karimiInsideHeaderActions")) return false;
         const r = el.getBoundingClientRect();
         return r.width >= 20 && r.width <= 75 && r.height >= 20 && r.height <= 75 && r.top >= -5 && r.top < 110;
       });
@@ -10685,7 +10493,6 @@
 
     function syncScreenState() {
       if (!document.body) return;
-      bindModalEvents();
       if (checkIsOnLoginPage()) {
         ensureLoginBottomSlot();
         removeTopHeaderButtons();
@@ -10710,4 +10517,4 @@
     }
   })();
 </script>
-<!-- پایان دکمه‌های نصب، اشتراک‌گذاری و درباره امانتداری کریمی -->
+<!-- پایان دکمه‌های نصب و اشتراک‌گذاری دقیقاً در فضای خالی پایین صفحه ورود -->
