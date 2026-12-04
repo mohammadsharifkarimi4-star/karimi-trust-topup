@@ -9757,11 +9757,10 @@
           if (!balUpd || !balUpd.ok) throw new Error(balUpd?.error || "خطا در کسر موجودی از کیف پول کردیت.");
         }
 
-        const officialDesc =
-          `رسید رسمی خرید بسته (${ctx.bundleTitle}) از کیف پول کردیت ${ctx.walletId} — ` +
+       const officialDesc =
+          `بسته با موفقیت فعال گردید (${ctx.bundleTitle}) از کیف پول کردیت ${ctx.walletId} — ` +
           `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
-          `مبلغ کسر: ${formatDinar(finalChargeIqd)}${loanSummaryText} | کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyMsg}`;
-
+          `کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyMsg}`;
         const txRow = {
           tx_id: txId,
           wallet_id: ctx.walletId,
