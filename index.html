@@ -1354,21 +1354,21 @@
           <div id="candidateManagerHint" style="font-size:0.74rem; color:var(--emerald-700); font-weight:800; margin-bottom:12px;"></div>
           <input type="hidden" id="accountIdInput">
           <div id="loginPinRequiredBox" class="form-group">
-            <label for="loginAccountPinInput">پین / پسورد حساب</label>
-            <input type="password" id="loginAccountPinInput" placeholder="پین یا پسورد خود را وارد کنید" dir="ltr" onkeydown="if(event.key==='Enter') verifyAccount()">
+            <label for="loginAccountPinInput">رمز</label>
+            <input type="password" id="loginAccountPinInput" placeholder="رمز خود را وارکنید" dir="ltr" onkeydown="if(event.key==='Enter') verifyAccount()">
           </div>
           <div id="legacyNoPinSetupBox" class="warn-callout-box hidden">
             <div style="margin-bottom:6px;">ایجاد رمز جدید برای حساب:</div>
             <div class="form-group" style="margin-bottom:6px;">
-              <label for="legacyInitialPinInput">ایجاد پسورد / پین جدید</label>
-              <input type="password" id="legacyInitialPinInput" placeholder="پسورد جدید" dir="ltr">
+              <label for="legacyInitialPinInput">ایجاد رمز جدید</label>
+              <input type="password" id="legacyInitialPinInput" placeholder="رمز" dir="ltr">
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label for="legacyInitialPinConfirmInput">تکرار پسورد / پین جدید</label>
-              <input type="password" id="legacyInitialPinConfirmInput" placeholder="تکرار پسورد" dir="ltr">
+              <label for="legacyInitialPinConfirmInput">همان را در اینجا تکرار کنید</label>
+              <input type="password" id="legacyInitialPinConfirmInput" placeholder="تکرار رمز" dir="ltr">
             </div>
           </div>
-          <button type="button" class="btn btn-primary" onclick="verifyAccount()">ورود با پین / پسورد</button>
+          <button type="button" class="btn btn-primary" onclick="verifyAccount()">وارد شدن با رمز</button>
           <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="navigateToStep('phone')">بازگشت</button>
         </div>
       </div>
@@ -1380,10 +1380,10 @@
             <h4>افتتاح حساب جدید</h4>
           </div>
           <div class="warn-callout-box">
-            رمز حداقل ۶ کاراکتر شامل حروف کوچک، بزرگ و عدد؛ شماره همراه با + و کد کشور.
+            رمز باید انگلیسی و حداقل ۶ کاراکتر شامل حروف کوچک، بزرگ و عدد؛ شماره همراه با + و کد کشور.
           </div>
           <div class="form-group">
-            <label for="regAccId">شناسه حساب (Account ID)</label>
+            <label for="regAccId"> شناسه حساب این بخش خودکارایجاد شده (Account ID)</label>
             <input type="text" id="regAccId" dir="ltr" readonly>
           </div>
           <div class="form-group">
@@ -1392,7 +1392,7 @@
           </div>
           <div class="form-group">
             <label for="regPhone">شماره همراه (با + و کد کشور)</label>
-            <input type="tel" id="regPhone" placeholder="+[کد کشور]..." dir="ltr">
+            <input type="tel" id="regPhone" placeholder="+964700000000" dir="ltr">
           </div>
           <div class="form-group">
             <label for="regPin">رمز ثابت / پین (حروف کوچک، بزرگ و عدد)</label>
@@ -1552,7 +1552,7 @@
                   <div class="fancy-opt-badge">📲</div>
                   <div>
                     <span class="fancy-opt-title">کردیت</span>
-                    <span id="srvMenuSubAfn" class="fancy-opt-sub">ارسال مستقیم کردیت (فقط کردیت؛ بدون بسته‌های اینترنت و تماس)</span>
+                    <span id="srvMenuSubAfn" class="fancy-opt-sub">ارسال کردیت به افغانستان(متیو)</span>
                   </div>
                 </div>
                 <span class="fancy-opt-cta">باز کردن</span>
