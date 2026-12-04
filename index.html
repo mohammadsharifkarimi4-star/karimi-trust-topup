@@ -5992,8 +5992,8 @@
           return;
         }
 
-        const companyRespNote = payload.companyResponse ? ` | پاسخ شرکت: ${payload.companyResponse}` : '';
-        const officialAfnDesc = `رسید رسمی ارسال کردیت افغانستان (از کیف پول کردیت ${wId}) — صاحب حساب: ${payload.accName} | مبلغ ${formatEnMoney(payload.afnAmt)} AFN (معادل ${formatEnMoney(payload.requiredIqd)} IQD) به شماره ${payload.targetPhone} (${resolvedNetwork}) با کد پیگیری ${apiRef} موفقانه ارسال شد.${companyRespNote}`;
+        const companyRespNote = payload.companyResponse ? ` | Status: ${payload.companyResponse}` : ' | Status: Sent Successfully';
+        const officialAfnDesc = `ارسال کردیت با موفقیت انجام شد — Official Credit Receipt | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | Tracking ID: ${apiRef}${companyRespNote}`;
 
         const cwInsertRes = await insertCreditWalletTxRow({
           tx_id: txId,
