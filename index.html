@@ -5062,7 +5062,7 @@
         Currency: 'IQD',
         Date: row.created_at || new Date().toISOString(),
         Description: row.description || getCreditWalletOpLabel(row.operation_type),
-        Status: 'ثبت شده در جدول کیف کردیت',
+        Status: String(row.external_ref || '').toUpperCase() === 'PENDING' ? 'در حال بررسی (PENDING)' : (String(row.external_ref || '').toUpperCase() === 'FAILED' ? 'ناموفق (وجه برگشت داده شد)' : 'ثبت شده در جدول کیف کردیت'),
         balance_before_iqd: balBefore,
         balance_after_iqd: balAfter,
         is_credit_wallet_receipt: true
@@ -5801,6 +5801,17 @@
       showReceiptForTransactionData(debitRow);
     }
 
+    async function updateCreditWalletTxRowByTxId(txId, patchObj) {
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return { ok: false, error: 'اتصال به دیتابیس برقرار نیست' };
+      const { error } = await _supabase
+        .from('credit_wallet_transactions')
+        .update(patchObj)
+        .eq('tx_id', String(txId));
+      if (error) return { ok: false, error: error.message };
+      return { ok: true };
+    }
+
     async function runTopupAfterPin(payload) {
       await forceSyncBeforeOperation(payload.accId);
       if (payload.mode === 'afn' && !appSettingsState.topup_afn_enabled) {
@@ -5812,12 +5823,10 @@
         return;
       }
       if (payload.mode === 'afn') {
-        const prevIds = getUserTransactionIds(payload.accId);
         const nowIso = new Date().toISOString();
         const txId = 'AFN-' + Math.floor(100000 + Math.random() * 900000);
-        const assigned = getVal(currentFoundUser, ['AssignedUserEmail', 'assigneduseremail']) || OWNER_EMAIL;
 
-        showRealLoading('در حال ارسال کردیت...', 'تشخیص خودکار شبکه و ارتباط با شرکت سرویس‌دهنده');
+        showRealLoading('در حال ثبت و بررسی موجودی...', 'کسر اولیه از کیف پول و ثبت تراکنش در حال بررسی');
         const detectedOp = detectAfnOperatorFromPhone(payload.targetPhone);
         if (!detectedOp) {
           hideRealLoading();
@@ -5827,6 +5836,56 @@
         const intlPhone = payload.intlPhone || detectedOp.intlPhone;
         const resolvedNetwork = payload.afnNetwork || detectedOp.networkLabel;
         const resolvedOperatorCode = payload.operatorCode || detectedOp.operatorCode;
+
+        // ۱. کسر فوری مبلغ از کیف پول کردیت قبل از تماس با سرور شرکت
+        await ensureCreditWalletRow(payload.accId);
+        const wId = getCurrentCreditWalletId();
+        const curWBal = getCurrentCreditWalletBalanceIqd();
+        const requiredIqdNum = Number(payload.requiredIqd);
+        if (curWBal < requiredIqdNum || requiredIqdNum <= 0) {
+          hideRealLoading();
+          alert('موجودی کیف پول کردیت کافی نیست.');
+          return;
+        }
+
+        const nextWBalAfterHold = Math.max(0, curWBal - requiredIqdNum);
+        const holdUpdateRes = await updateCreditWalletBalanceInDb(wId, payload.accId, nextWBalAfterHold);
+        if (!holdUpdateRes.ok) {
+          hideRealLoading();
+          alert('خطا در کسر اولیه مبلغ از کیف پول کردیت: ' + holdUpdateRes.error);
+          return;
+        }
+
+        // ۲. ثبت فوری تراکنش با وضعیت «در حال بررسی» (PENDING) قبل از تماس با سرور شرکت
+        const pendingDesc = `در حال بررسی (PENDING) — درخواست ارسال کردیت | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | Ref: ${txId}`;
+        const pendingInsertRes = await insertCreditWalletTxRow({
+          tx_id: txId,
+          wallet_id: wId,
+          account_id: payload.accId,
+          operation_type: 'credit_topup',
+          direction: 'debit',
+          amount_iqd: requiredIqdNum,
+          amount_afn: Number(payload.afnAmt),
+          exchange_rate: Number(payload.rate),
+          target_phone: String(payload.targetPhone),
+          operator_code: String(resolvedOperatorCode),
+          external_ref: 'PENDING',
+          description: pendingDesc,
+          created_at: nowIso
+        });
+
+        if (!pendingInsertRes || !pendingInsertRes.ok) {
+          // اگر ثبت در جدول تراکنش‌ها خطا داد، موجودی کیف پول را فوراً برمی‌گردانیم
+          await updateCreditWalletBalanceInDb(wId, payload.accId, curWBal);
+          hideRealLoading();
+          alert('خطا در ثبت اولیه تراکنش در جدول کیف کردیت: ' + (pendingInsertRes && pendingInsertRes.error ? pendingInsertRes.error : 'خطای نامشخص'));
+          return;
+        }
+
+        // به‌روزرسانی آنی نمایشگر کیف پول در پس‌زمینه
+        await refreshCreditWalletData(true);
+
+        showRealLoading('در حال ارسال کردیت...', 'تراکنش در حال بررسی ثبت شد — در انتظار پاسخ شرکت سرویس‌دهنده');
 
         const endpointUrl = (appSettingsState.afn_api_endpoint || '/api/iimobile-topup').trim() || '/api/iimobile-topup';
         const modeVal = (appSettingsState.afn_api_mode || 'proxy_api').trim() || 'proxy_api';
@@ -5873,22 +5932,20 @@
           }
 
           const bodyFallback = (rawBodyStr && rawBodyStr.trim()) ? rawBodyStr.trim() : (parsedJson ? JSON.stringify(parsedJson) : '');
-          const httpPart = `HTTP ${respObj.status}${respObj.statusText ? ' ' + respObj.statusText : ''}`.trim();
-          return bodyFallback ? `${stagePrefix}${httpPart} | ${bodyFallback}` : `${stagePrefix}${httpPart}`;
+          const httpPart = respObj ? `HTTP ${respObj.status}${respObj.statusText ? ' ' + respObj.statusText : ''}`.trim() : '';
+          return bodyFallback ? `${stagePrefix}${httpPart} | ${bodyFallback}`.replace(/^ \| /, '') : `${stagePrefix}${httpPart}`;
         }
 
-        function evaluateStrictProviderSuccess(respObj, parsedJson) {
-          if (!respObj || !respObj.ok) {
-            return { confirmed: false, txCode: '', companyMsg: '' };
+        function evaluateProviderOutcome(respObj, rawBodyStr, parsedJson) {
+          // اگر هیچ پاسخی نرسید یا JSON معتبر نبود یا خطای شبکه/تایم‌اوت/سرور 502-504 رخ داد => وضعیت نامشخص (PENDING)
+          if (!respObj) {
+            return { outcome: 'pending', txCode: '', companyMsg: 'پاسخی از سرور دریافت نشد (در حال بررسی)' };
+          }
+          if ([408, 429, 500, 502, 503, 504, 520, 522, 524].includes(respObj.status)) {
+            return { outcome: 'pending', txCode: '', companyMsg: `پاسخ نامشخص سرور (HTTP ${respObj.status}) — در حال بررسی` };
           }
           if (!parsedJson || typeof parsedJson !== 'object') {
-            return { confirmed: false, txCode: '', companyMsg: '' };
-          }
-          if (parsedJson.ok !== true) {
-            return { confirmed: false, txCode: '', companyMsg: '' };
-          }
-          if (parsedJson.success === false || parsedJson.failed === true || parsedJson.error) {
-            return { confirmed: false, txCode: '', companyMsg: '' };
+            return { outcome: 'pending', txCode: '', companyMsg: 'پاسخ غیرمنتظره از سرور — در حال بررسی' };
           }
 
           const statusNorm = String(
@@ -5899,39 +5956,45 @@
             ''
           ).trim().toLowerCase();
 
-          const negativeStatuses = ['failed', 'fail', 'error', 'rejected', 'declined', 'denied', 'cancelled', 'canceled', 'invalid', 'timeout', 'expired', 'reversed'];
-          if (statusNorm && negativeStatuses.includes(statusNorm)) {
-            return { confirmed: false, txCode: '', companyMsg: '' };
+          const pendingStatuses = ['pending', 'processing', 'in_progress', 'queued', 'submitted', 'unknown', 'timeout'];
+          if (pendingStatuses.includes(statusNorm) || parsedJson.pending === true) {
+            return { outcome: 'pending', txCode: '', companyMsg: 'در حال بررسی توسط شرکت سرویس‌دهنده' };
           }
 
-          const rawTxCode = (
-            parsedJson.txid ||
-            parsedJson.txnid ||
-            parsedJson.transaction_id ||
-            parsedJson.reference_id ||
-            parsedJson.tracking_code ||
-            parsedJson.ref ||
-            parsedJson.id ||
-            (parsedJson.raw && (parsedJson.raw.txid || parsedJson.raw.txnid || parsedJson.raw.transaction_id || parsedJson.raw.reference_id || parsedJson.raw.tracking_code || parsedJson.raw.ref || parsedJson.raw.id)) ||
-            ''
-          );
-          const txCodeStr = String(rawTxCode || '').trim() || ('II-' + Date.now().toString().slice(-6));
+          const negativeStatuses = ['failed', 'fail', 'error', 'rejected', 'declined', 'denied', 'cancelled', 'canceled', 'invalid', 'expired', 'reversed'];
+          if (!respObj.ok || parsedJson.ok === false || parsedJson.success === false || parsedJson.failed === true || parsedJson.error || (statusNorm && negativeStatuses.includes(statusNorm))) {
+            const errMsg = extractRealProviderErrorMessage(respObj, rawBodyStr, parsedJson);
+            return { outcome: 'failed', txCode: '', companyMsg: errMsg || 'خطا از سمت شرکت سرویس‌دهنده' };
+          }
 
-          const rawMsg = (
-            parsedJson.company_message ||
-            parsedJson.message ||
-            parsedJson.msg ||
-            (parsedJson.raw && (parsedJson.raw.company_message || parsedJson.raw.msg || parsedJson.raw.message)) ||
-            ''
-          );
-          const companyMsgStr = typeof rawMsg === 'string' ? rawMsg.trim() : (rawMsg ? JSON.stringify(rawMsg) : '');
+          if (parsedJson.ok === true) {
+            const rawTxCode = (
+              parsedJson.txid ||
+              parsedJson.txnid ||
+              parsedJson.transaction_id ||
+              parsedJson.reference_id ||
+              parsedJson.tracking_code ||
+              parsedJson.ref ||
+              parsedJson.id ||
+              (parsedJson.raw && (parsedJson.raw.txid || parsedJson.raw.txnid || parsedJson.raw.transaction_id || parsedJson.raw.reference_id || parsedJson.raw.tracking_code || parsedJson.raw.ref || parsedJson.raw.id)) ||
+              ''
+            );
+            const txCodeStr = String(rawTxCode || '').trim() || ('II-' + Date.now().toString().slice(-6));
+            const rawMsg = (
+              parsedJson.company_message ||
+              parsedJson.message ||
+              parsedJson.msg ||
+              (parsedJson.raw && (parsedJson.raw.company_message || parsedJson.raw.msg || parsedJson.raw.message)) ||
+              ''
+            );
+            const companyMsgStr = typeof rawMsg === 'string' ? rawMsg.trim() : (rawMsg ? JSON.stringify(rawMsg) : '');
+            return { outcome: 'success', txCode: txCodeStr, companyMsg: companyMsgStr };
+          }
 
-          return { confirmed: true, txCode: txCodeStr, companyMsg: companyMsgStr };
+          return { outcome: 'pending', txCode: '', companyMsg: 'وضعیت پاسخ نامشخص — در حال بررسی' };
         }
 
-        let apiOk = false;
-        let apiRef = '';
-        let lastErr = '';
+        let outcomeResult = { outcome: 'pending', txCode: '', companyMsg: '' };
 
         try {
           const resp = await fetch(endpointUrl, {
@@ -5943,7 +6006,8 @@
               network: resolvedNetwork,
               phone: intlPhone,
               amount: Number(payload.afnAmt),
-              rate: Number(payload.rate || getAfnExchangeRate())
+              rate: Number(payload.rate || getAfnExchangeRate()),
+              client_tx_id: txId
             })
           });
 
@@ -5955,92 +6019,139 @@
             json = null;
           }
 
-          const verdict = evaluateStrictProviderSuccess(resp, json);
-          if (verdict.confirmed) {
-            apiOk = true;
-            apiRef = verdict.txCode;
-            payload.companyResponse = verdict.companyMsg;
-          } else {
-            apiOk = false;
-            lastErr = extractRealProviderErrorMessage(resp, rawText, json);
-          }
+          outcomeResult = evaluateProviderOutcome(resp, rawText, json);
         } catch (err) {
-          apiOk = false;
-          lastErr = (err && err.message) ? String(err.message) : 'Network connection failed';
+          // قطع اینترنت یا خطای ارتباط => پول همچنان کسرشده می‌ماند و وضعیت روی در حال بررسی قفل می‌شود
+          outcomeResult = {
+            outcome: 'pending',
+            txCode: '',
+            companyMsg: (err && err.message) ? `قطع ارتباط / در حال بررسی: ${String(err.message)}` : 'قطع ارتباط — تراکنش در حال بررسی'
+          };
         }
 
-        if (!apiOk || !apiRef) {
+        // حالت ۱: شرکت صریحاً و قطعی پاسخ موفق داد => تغییر وضعیت به موفق و صدور رسید نهایی
+        if (outcomeResult.outcome === 'success') {
+          const apiRef = outcomeResult.txCode;
+          const companyRespNote = outcomeResult.companyMsg ? ` | Status: ${outcomeResult.companyMsg}` : ' | Status: Sent Successfully';
+          const officialAfnDesc = `ارسال کردیت با موفقیت انجام شد — Official Credit Receipt | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | Tracking ID: ${apiRef}${companyRespNote}`;
+
+          await updateCreditWalletTxRowByTxId(txId, {
+            external_ref: String(apiRef),
+            description: officialAfnDesc
+          });
+
+          const cwReceiptTx = {
+            tx_id: txId,
+            TransID: txId,
+            wallet_id: wId,
+            account_id: payload.accId,
+            operation_type: 'credit_topup',
+            OperationType: 'ارسال کردیت (کیف پول کردیت)',
+            direction: 'debit',
+            Direction: 'بدهکار (کیف کردیت)',
+            amount_iqd: requiredIqdNum,
+            Amount: requiredIqdNum,
+            amount_afn: Number(payload.afnAmt),
+            exchange_rate: Number(payload.rate),
+            target_phone: String(payload.targetPhone),
+            operator_code: String(resolvedOperatorCode),
+            external_ref: String(apiRef),
+            Currency: 'IQD',
+            Status: 'موفق (تایید شده)',
+            created_at: nowIso,
+            Date: nowIso,
+            description: officialAfnDesc,
+            Description: officialAfnDesc,
+            balance_before_iqd: Number(curWBal),
+            balance_after_iqd: Number(nextWBalAfterHold),
+            is_credit_wallet_receipt: true
+          };
+
           hideRealLoading();
-          notifyAccountEvent('ارسال کردیت ناموفق', lastErr || 'پاسخ منفی یا خطا در ارتباط با شرکت سرویس‌دهنده');
-          showTopupRawErrorModal(lastErr || 'Provider rejected transaction or connection failed');
+          resetAllOperationForms();
+          collapseServiceForms();
+          await fetchDataFromSupabaseFresh();
+          processDashboard(payload.accId, false);
+          await refreshCreditWalletData(true);
+          updateLastSyncLabel();
+          notifyAccountEvent('ارسال کردیت انجام شد', `کد پیگیری: ${apiRef}`);
+          showReceiptForTransactionData(cwReceiptTx);
           return;
         }
 
-        await ensureCreditWalletRow(payload.accId);
-        const wId = getCurrentCreditWalletId();
-        const curWBal = getCurrentCreditWalletBalanceIqd();
-        if (curWBal < Number(payload.requiredIqd)) {
+        // حالت ۲: شرکت صریحاً خطا داد (مثلاً شماره اشتباه یا موجودی شرکت ناکافی) => وضعیت ناموفق و برگشت فوری پول به کیف پول مشتری
+        if (outcomeResult.outcome === 'failed') {
+          const failReason = outcomeResult.companyMsg || 'Provider rejected transaction';
+          const failedDesc = `ناموفق (وجه برگشت داده شد) — ${failReason} | Wallet: ${wId} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork})`;
+
+          await updateCreditWalletTxRowByTxId(txId, {
+            external_ref: 'FAILED',
+            description: failedDesc
+          });
+
+          // برگشت فوری مبلغ به کیف پول مشتری و ثبت تراکنش برگشت وجه
+          await ensureCreditWalletRow(payload.accId);
+          const latestWBal = getCurrentCreditWalletBalanceIqd();
+          const refundedWBal = latestWBal + requiredIqdNum;
+          await updateCreditWalletBalanceInDb(wId, payload.accId, refundedWBal);
+
+          await insertCreditWalletTxRow({
+            tx_id: `${txId}-REFUND`,
+            wallet_id: wId,
+            account_id: payload.accId,
+            operation_type: 'topup_from_main',
+            direction: 'credit',
+            amount_iqd: requiredIqdNum,
+            amount_afn: Number(payload.afnAmt),
+            exchange_rate: Number(payload.rate),
+            target_phone: String(payload.targetPhone),
+            operator_code: String(resolvedOperatorCode),
+            external_ref: 'REFUND',
+            description: `برگشت وجه خودکار بابت خطای ارسال کردیت (${txId}) — ${failReason}`,
+            created_at: new Date().toISOString()
+          });
+
           hideRealLoading();
-          alert('موجودی کیف پول کردیت کافی نیست.');
-          return;
-        }
-        const nextWBal = Math.max(0, curWBal - Number(payload.requiredIqd));
-        const wUpdateRes = await updateCreditWalletBalanceInDb(wId, payload.accId, nextWBal);
-        if (!wUpdateRes.ok) {
-          hideRealLoading();
-          alert('خطا در کسر مبلغ از کیف پول کردیت: ' + wUpdateRes.error);
+          await fetchDataFromSupabaseFresh();
+          processDashboard(payload.accId, false);
+          await refreshCreditWalletData(true);
+          updateLastSyncLabel();
+          notifyAccountEvent('ارسال کردیت ناموفق — وجه برگشت داده شد', failReason);
+          showTopupRawErrorModal(failReason);
           return;
         }
 
-        const companyRespNote = payload.companyResponse ? ` | Status: ${payload.companyResponse}` : ' | Status: Sent Successfully';
-        const officialAfnDesc = `ارسال کردیت با موفقیت انجام شد — Official Credit Receipt | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | Tracking ID: ${apiRef}${companyRespNote}`;
-
-        const cwInsertRes = await insertCreditWalletTxRow({
-          tx_id: txId,
-          wallet_id: wId,
-          account_id: payload.accId,
-          operation_type: 'credit_topup',
-          direction: 'debit',
-          amount_iqd: Number(payload.requiredIqd),
-          amount_afn: Number(payload.afnAmt),
-          exchange_rate: Number(payload.rate),
-          target_phone: String(payload.targetPhone),
-          operator_code: String(resolvedOperatorCode),
-          external_ref: String(apiRef),
-          description: officialAfnDesc,
-          created_at: nowIso
+        // حالت ۳: قطع نت، تاخیر سرور یا پاسخ نامشخص => پول کسرشده می‌ماند و تراکنش در وضعیت «در حال بررسی» قفل می‌شود
+        const lockedPendingDesc = `در حال بررسی (PENDING — پاسخ نامشخص / تاخیر شبکه) | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | کد پیگیری داخلی: ${txId} | ${outcomeResult.companyMsg || 'در انتظار بررسی مدیریت'}`;
+        await updateCreditWalletTxRowByTxId(txId, {
+          external_ref: 'PENDING',
+          description: lockedPendingDesc
         });
 
-        if (!cwInsertRes || !cwInsertRes.ok) {
-          hideRealLoading();
-          alert('خطا در ثبت تراکنش در جدول تراکنش‌های کیف کردیت: ' + (cwInsertRes && cwInsertRes.error ? cwInsertRes.error : 'خطای نامشخص'));
-          return;
-        }
-
-        const cwReceiptTx = {
+        const pendingReceiptTx = {
           tx_id: txId,
           TransID: txId,
           wallet_id: wId,
           account_id: payload.accId,
           operation_type: 'credit_topup',
-          OperationType: 'ارسال کردیت (کیف پول کردیت)',
+          OperationType: 'ارسال کردیت (در حال بررسی)',
           direction: 'debit',
-          Direction: 'بدهکار (کیف کردیت)',
-          amount_iqd: Number(payload.requiredIqd),
-          Amount: Number(payload.requiredIqd),
+          Direction: 'بدهکار (کیف کردیت — کسر شده)',
+          amount_iqd: requiredIqdNum,
+          Amount: requiredIqdNum,
           amount_afn: Number(payload.afnAmt),
           exchange_rate: Number(payload.rate),
           target_phone: String(payload.targetPhone),
           operator_code: String(resolvedOperatorCode),
-          external_ref: String(apiRef),
+          external_ref: 'PENDING',
           Currency: 'IQD',
-          Status: 'تایید شده',
+          Status: 'در حال بررسی (PENDING)',
           created_at: nowIso,
           Date: nowIso,
-          description: officialAfnDesc,
-          Description: officialAfnDesc,
+          description: lockedPendingDesc,
+          Description: lockedPendingDesc,
           balance_before_iqd: Number(curWBal),
-          balance_after_iqd: Number(nextWBal),
+          balance_after_iqd: Number(nextWBalAfterHold),
           is_credit_wallet_receipt: true
         };
 
@@ -6050,13 +6161,9 @@
         await fetchDataFromSupabaseFresh();
         processDashboard(payload.accId, false);
         await refreshCreditWalletData(true);
-        resetAllOperationForms();
-        collapseServiceForms();
         updateLastSyncLabel();
-        if (cwInsertRes && cwInsertRes.ok) {
-          notifyAccountEvent('ارسال کردیت انجام شد', `کد پیگیری: ${apiRef}`);
-        }
-        showReceiptForTransactionData(cwReceiptTx);
+        notifyAccountEvent('تراکنش در حال بررسی ثبت شد', `مبلغ کسر شد و تراکنش ${txId} در وضعیت در حال بررسی قرار گرفت.`);
+        showReceiptForTransactionData(pendingReceiptTx);
       } else {
         const nowIso = new Date().toISOString();
         const txId = 'IQ-' + Math.floor(100000 + Math.random() * 900000);
