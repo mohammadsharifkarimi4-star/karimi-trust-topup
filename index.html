@@ -6976,6 +6976,118 @@
     line-height: 1.5;
   }
 
+  /* مودال رسید جمع‌وجور، روشن و استاندارد برای اسکرین‌شات مشتری */
+  #afg-clean-receipt-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 2000000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.45);
+    direction: rtl;
+    text-align: right;
+    overscroll-behavior: contain;
+  }
+
+  #afg-clean-receipt-modal.is-open {
+    display: flex;
+  }
+
+  #afg-clean-receipt-card {
+    width: 100%;
+    max-width: 345px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 18px 14px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    box-sizing: border-box;
+  }
+
+  #afg-clean-receipt-card * {
+    box-sizing: border-box;
+    writing-mode: horizontal-tb !important;
+  }
+
+  .afg-rcpt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .afg-rcpt-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #0f172a;
+  }
+
+  .afg-rcpt-badge {
+    border-radius: 7px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .afg-rcpt-badge.is-success {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .afg-rcpt-badge.is-pending {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  .afg-rcpt-badge.is-failed {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .afg-rcpt-body {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    word-break: break-word;
+  }
+
+  .afg-rcpt-body b {
+    color: #0f172a;
+    font-weight: 900;
+  }
+
+  .afg-rcpt-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .afg-rcpt-ok-btn {
+    border: none;
+    background: transparent;
+    color: #0284c7;
+    font-size: 0.88rem;
+    font-weight: 900;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  .afg-rcpt-ok-btn:hover {
+    background: rgba(2, 132, 199, 0.08);
+  }
+
   /* مودال مستقل نمایش وضعیت بدهکاری/غیربدهی و تایید قبل از فعال‌سازی */
   #afg-inquiry-confirm-modal {
     position: fixed;
@@ -7983,6 +8095,20 @@
   </div>
 </div>
 
+<!-- مودال رسید جمع‌وجور و قابل اسکرین‌شات -->
+<div id="afg-clean-receipt-modal" role="dialog" aria-modal="true" aria-label="رسید فعال‌سازی بسته">
+  <div id="afg-clean-receipt-card">
+    <div class="afg-rcpt-head">
+      <h3 id="afg-rcpt-title" class="afg-rcpt-title">رسید فعال‌سازی بسته</h3>
+      <span id="afg-rcpt-status-badge" class="afg-rcpt-badge is-success">موفق</span>
+    </div>
+    <div id="afg-rcpt-body" class="afg-rcpt-body"></div>
+    <div class="afg-rcpt-footer">
+      <button type="button" id="afg-rcpt-ok-btn" class="afg-rcpt-ok-btn">OK</button>
+    </div>
+  </div>
+</div>
+
 <!-- مودال مستقل نمایش وضعیت بدهکاری/غیربدهی و تایید قبل از فعال‌سازی -->
 <div id="afg-inquiry-confirm-modal" role="dialog" aria-modal="true" aria-label="وضعیت استعلام و تایید بسته">
   <div id="afg-inquiry-confirm-card">
@@ -8253,6 +8379,12 @@
     const loaderTitleEl = document.getElementById("afg-loader-title");
     const loaderSubEl = document.getElementById("afg-loader-sub");
 
+    const cleanReceiptModalEl = document.getElementById("afg-clean-receipt-modal");
+    const cleanReceiptTitleEl = document.getElementById("afg-rcpt-title");
+    const cleanReceiptBadgeEl = document.getElementById("afg-rcpt-status-badge");
+    const cleanReceiptBodyEl = document.getElementById("afg-rcpt-body");
+    const cleanReceiptOkBtn = document.getElementById("afg-rcpt-ok-btn");
+
     const inquiryConfirmModalEl = document.getElementById("afg-inquiry-confirm-modal");
     const inquiryBadgeEl = document.getElementById("afg-inq-status-badge");
     const inquiryBodyEl = document.getElementById("afg-inq-body");
@@ -8373,6 +8505,60 @@
     function normalizePinDigits(raw) {
       const en = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw || "")) : String(raw || "");
       return en.trim();
+    }
+
+    function closeCleanReceiptModal() {
+      if (cleanReceiptModalEl) cleanReceiptModalEl.classList.remove("is-open");
+    }
+
+    if (cleanReceiptOkBtn) {
+      cleanReceiptOkBtn.addEventListener("click", closeCleanReceiptModal);
+    }
+
+    if (cleanReceiptModalEl) {
+      cleanReceiptModalEl.addEventListener("click", function (e) {
+        if (e.target === cleanReceiptModalEl) {
+          closeCleanReceiptModal();
+        }
+      });
+    }
+
+    function openCleanBundleReceiptModal(receiptData) {
+      if (!cleanReceiptModalEl) return;
+      const rawStatus = String(receiptData.Status || "").trim();
+      let statusLabel = "موفق";
+      let badgeClass = "afg-rcpt-badge is-success";
+
+      if (rawStatus === "در حال بررسی" || /pending|review|بررسی/i.test(rawStatus)) {
+        statusLabel = "در حال بررسی";
+        badgeClass = "afg-rcpt-badge is-pending";
+      } else if (rawStatus === "ناموفق" || /fail|error|reject|ناموفق/i.test(rawStatus)) {
+        statusLabel = "ناموفق";
+        badgeClass = "afg-rcpt-badge is-failed";
+      }
+
+      if (cleanReceiptTitleEl) {
+        cleanReceiptTitleEl.textContent = receiptData.OperationType || "رسید فعال‌سازی بسته";
+      }
+      if (cleanReceiptBadgeEl) {
+        cleanReceiptBadgeEl.className = badgeClass;
+        cleanReceiptBadgeEl.textContent = statusLabel;
+      }
+
+      const lines = [];
+      lines.push(`وضعیت: <b>${statusLabel}</b>`);
+      if (receiptData.bundleTitle) lines.push(`بسته: <b>${receiptData.bundleTitle}</b>`);
+      if (receiptData.target_phone) lines.push(`شماره: <b dir="ltr">${receiptData.target_phone}</b>`);
+      if (receiptData.Amount) lines.push(`مبلغ: <b>${formatDinar(receiptData.Amount)}</b>`);
+      if (receiptData.wallet_id) lines.push(`کیف پول: <b>${receiptData.wallet_id}</b>`);
+      if (receiptData.external_ref) lines.push(`کد پیگیری: <b>${receiptData.external_ref}</b>`);
+      if (receiptData.Description) lines.push(`شرح: <b>${receiptData.Description}</b>`);
+
+      if (cleanReceiptBodyEl) {
+        cleanReceiptBodyEl.innerHTML = lines.join("<br>");
+      }
+
+      cleanReceiptModalEl.classList.add("is-open");
     }
 
     function closeInquiryConfirmModal(reopenBundlesModal) {
@@ -8727,6 +8913,10 @@
         pushStepToHistory();
         return;
       }
+      if (cleanReceiptModalEl && cleanReceiptModalEl.classList.contains("is-open")) {
+        closeCleanReceiptModal();
+        return;
+      }
       if (adminFsEl && adminFsEl.classList.contains("is-open")) {
         closeAdminFullscreen(false);
         return;
@@ -8893,13 +9083,6 @@
       if (!resp.ok) return null;
       const rows = await resp.json();
       return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
-    }
-
-    async function fetchBundlesRateFromDb() {
-      const row = await fetchAppSettingsRow();
-      if (!row) return 0;
-      const r = parseNum(row.Bundles_afn_to_iqd_rate ?? row.bundles_afn_to_iqd_rate);
-      return (Number.isFinite(r) && r > 0) ? r : 0;
     }
 
     async function saveAppSettingsToDb(fieldsObj) {
@@ -9654,93 +9837,95 @@
         .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
         .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
 
-      s = s.replace(/ (\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G) /gi, "$1 GB ");
-      s = s.replace(/ (\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M) /gi, "$1 مگابایت ");
-      s = s.replace(/ (\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb) /gi, "$1 ترابایت ");
-      s = s.replace(/ (?:GB|Gb|gb) /gi, " GB ");
-      s = s.replace(/ (?:MB|Mb|mb) /gi, " مگابایت ");
-      s = s.replace(/ (?:TB|Tb|tb) /gi, " ترابایت ");
+      s = ` ${s} `
+        .replace(/\s+(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\s+/gi, " $1 GB ")
+        .replace(/\s+(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)\s+/gi, " $1 مگابایت ")
+        .replace(/\s+(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)\s+/gi, " $1 ترابایت ")
+        .replace(/\s+(?:GB|Gb|gb)\s+/gi, " GB ")
+        .replace(/\s+(?:MB|Mb|mb)\s+/gi, " مگابایت ")
+        .replace(/\s+(?:TB|Tb|tb)\s+/gi, " ترابایت ");
 
       const phraseReplacements = [
-        [/ data\s*and\s*voice /gi, " اینترنت و تماس "],
-        [/ voice\s*and\s*data /gi, " تماس و اینترنت "],
-        [/ internet\s*and\s*call /gi, " اینترنت و تماس "],
-        [/ call\s*and\s*internet /gi, " تماس و اینترنت "],
-        [/ on-?net\s*(?:minutes?|mins?|call|voice|sms)? /gi, " تماس هم‌شبکه "],
-        [/ off-?net\s*(?:minutes?|mins?|call|voice|sms)? /gi, " تماس سایر شبکه‌ها "],
-        [/ all-?net\s*(?:minutes?|mins?|call|voice|sms)? /gi, " تماس همه شبکه‌ها "],
-        [/ other\s*networks? /gi, " سایر شبکه‌ها "],
-        [/ same\s*network /gi, " هم‌شبکه "],
-        [/ night\s*(?:time|pack|bundle|data|internet)? /gi, " شبانه "],
-        [/ nightly /gi, " شبانه "],
-        [/ daily\s*(?:pack|bundle|data|internet)? /gi, " روزانه "],
-        [/ weekly\s*(?:pack|bundle|data|internet)? /gi, " هفتگی "],
-        [/ monthly\s*(?:pack|bundle|data|internet)? /gi, " ماهانه "],
-        [/ hourly /gi, " ساعتی "],
-        [/ 3\s*days? /gi, " ۳ روزه "],
-        [/ 7\s*days? /gi, " ۷ روزه "],
-        [/ 10\s*days? /gi, " ۱۰ روزه "],
-        [/ 14\s*days? /gi, " ۱۴ روزه "],
-        [/ 15\s*days? /gi, " ۱۵ روزه "],
-        [/ 30\s*days? /gi, " ۳۰ روزه "],
-        [/ 1\s*day /gi, " ۱ روزه "],
-        [/ data\s*bundle /gi, " بسته اینترنت "],
-        [/ internet\s*bundle /gi, " بسته اینترنت "],
-        [/ voice\s*bundle /gi, " بسته تماس "],
-        [/ call\s*bundle /gi, " بسته تماس "],
-        [/ sms\s*bundle /gi, " بسته پیامک "],
-        [/ combo\s*(?:pack|bundle)? /gi, " بسته ترکیبی "],
-        [/ social\s*(?:media|pack|bundle)? /gi, " شبکه‌های اجتماعی "],
-        [/ whatsapp /gi, " واتساپ "],
-        [/ facebook /gi, " فیسبوک "],
-        [/ youtube /gi, " یوتیوب "],
-        [/ instagram /gi, " اینستاگرام "],
-        [/ tiktok /gi, " تیک‌تاک "],
-        [/ roaming /gi, " رومینگ "],
-        [/ unlimited /gi, " نامحدود "],
-        [/ validity /gi, " اعتبار "],
-        [/ duration /gi, " مدت "],
-        [/ minutes? /gi, " دقیقه "],
-        [/ mins? /gi, " دقیقه "],
-        [/ seconds? /gi, " ثانیه "],
-        [/ secs? /gi, " ثانیه "],
-        [/ sms /gi, " پیامک "],
-        [/ voice /gi, " تماس "],
-        [/ calls? /gi, " تماس "],
-        [/ data /gi, " اینترنت "],
-        [/ internet /gi, " اینترنت "],
-        [/ net /gi, " اینترنت "],
-        [/ combo /gi, " ترکیبی "],
-        [/ mix /gi, " ترکیبی "],
-        [/ pack(?:s|age)? /gi, " بسته "],
-        [/ bundle /gi, " بسته "],
-        [/ days? /gi, " روز "],
-        [/ weeks? /gi, " هفته "],
-        [/ months? /gi, " ماه "],
-        [/ hours? /gi, " ساعت "],
-        [/ hrs? /gi, " ساعت "],
-        [/ for /gi, " برای "],
-        [/ to /gi, " به "],
-        [/ plus /gi, " پلاس "],
-        [/ pro /gi, " پرو "],
-        [/ max /gi, " مکس "],
-        [/ super /gi, " سوپر "],
-        [/ mini /gi, " مینی "],
-        [/ smart /gi, " هوشمند "],
-        [/ free /gi, " رایگان "],
-        [/ bonus /gi, " هدیه "],
-        [/ night /gi, " شبانه "],
-        [/ day /gi, " روزانه "],
-        [/ week /gi, " هفتگی "],
-        [/ month /gi, " ماهانه "],
-        [/ active /gi, " فعال "],
-        [/ success(?:ful)? /gi, " موفق "],
-        [/ failed? /gi, " ناموفق "],
-        [/ error /gi, " خطا "],
-        [/ loan /gi, " وام/قرض "],
-        [/ debt /gi, " بدهی "],
-        [/ due /gi, " باقی‌مانده "],
-        [/ balance /gi, " موجودی "],
+        [/\s+data\s*and\s*voice\s+/gi, " اینترنت و تماس "],
+        [/\s+voice\s*and\s*data\s+/gi, " تماس و اینترنت "],
+        [/\s+internet\s*and\s*call\s+/gi, " اینترنت و تماس "],
+        [/\s+call\s*and\s*internet\s+/gi, " تماس و اینترنت "],
+        [/\s+on-?net\s*(?:minutes?|mins?|call|voice|sms)?\s+/gi, " تماس هم‌شبکه "],
+        [/\s+off-?net\s*(?:minutes?|mins?|call|voice|sms)?\s+/gi, " تماس سایر شبکه‌ها "],
+        [/\s+all-?net\s*(?:minutes?|mins?|call|voice|sms)?\s+/gi, " تماس همه شبکه‌ها "],
+        [/\s+other\s*networks?\s+/gi, " سایر شبکه‌ها "],
+        [/\s+same\s*network\s+/gi, " هم‌شبکه "],
+        [/\s+night\s*(?:time|pack|bundle|data|internet)?\s+/gi, " شبانه "],
+        [/\s+nightly\s+/gi, " شبانه "],
+        [/\s+daily\s*(?:pack|bundle|data|internet)?\s+/gi, " روزانه "],
+        [/\s+weekly\s*(?:pack|bundle|data|internet)?\s+/gi, " هفتگی "],
+        [/\s+monthly\s*(?:pack|bundle|data|internet)?\s+/gi, " ماهانه "],
+        [/\s+hourly\s+/gi, " ساعتی "],
+        [/\s+1\s*months?\s+/gi, " ماهانه "],
+        [/\s+3\s*days?\s+/gi, " ۳ روزه "],
+        [/\s+7\s*days?\s+/gi, " ۷ روزه "],
+        [/\s+10\s*days?\s+/gi, " ۱۰ روزه "],
+        [/\s+14\s*days?\s+/gi, " ۱۴ روزه "],
+        [/\s+15\s*days?\s+/gi, " ۱۵ روزه "],
+        [/\s+30\s*days?\s+/gi, " ۳۰ روزه "],
+        [/\s+1\s*day\s+/gi, " ۱ روزه "],
+        [/\s+data\s*bundle\s+/gi, " بسته اینترنت "],
+        [/\s+internet\s*bundle\s+/gi, " بسته اینترنت "],
+        [/\s+voice\s*bundle\s+/gi, " بسته تماس "],
+        [/\s+call\s*bundle\s+/gi, " بسته تماس "],
+        [/\s+sms\s*bundle\s+/gi, " بسته پیامک "],
+        [/\s+combo\s*(?:pack|bundle)?\s+/gi, " بسته ترکیبی "],
+        [/\s+social\s*(?:media|pack|bundle)?\s+/gi, " شبکه‌های اجتماعی "],
+        [/\s+whatsapp\s+/gi, " واتساپ "],
+        [/\s+facebook\s+/gi, " فیسبوک "],
+        [/\s+youtube\s+/gi, " یوتیوب "],
+        [/\s+instagram\s+/gi, " اینستاگرام "],
+        [/\s+tiktok\s+/gi, " تیک‌تاک "],
+        [/\s+roaming\s+/gi, " رومینگ "],
+        [/\s+unlimited\s+/gi, " نامحدود "],
+        [/\s+validity\s+/gi, " اعتبار "],
+        [/\s+duration\s+/gi, " مدت "],
+        [/\s+minutes?\s+/gi, " دقیقه "],
+        [/\s+mins?\s+/gi, " دقیقه "],
+        [/\s+seconds?\s+/gi, " ثانیه "],
+        [/\s+secs?\s+/gi, " ثانیه "],
+        [/\s+sms\s+/gi, " پیامک "],
+        [/\s+voice\s+/gi, " تماس "],
+        [/\s+calls?\s+/gi, " تماس "],
+        [/\s+data\s+/gi, " اینترنت "],
+        [/\s+internet\s+/gi, " اینترنت "],
+        [/\s+net\s+/gi, " اینترنت "],
+        [/\s+combo\s+/gi, " ترکیبی "],
+        [/\s+mix\s+/gi, " ترکیبی "],
+        [/\s+pack(?:s|age)?\s+/gi, " بسته "],
+        [/\s+bundle\s+/gi, " بسته "],
+        [/\s+days?\s+/gi, " روز "],
+        [/\s+weeks?\s+/gi, " هفته "],
+        [/\s+months?\s+/gi, " ماه "],
+        [/\s+hours?\s+/gi, " ساعت "],
+        [/\s+hrs?\s+/gi, " ساعت "],
+        [/\s+for\s+/gi, " برای "],
+        [/\s+to\s+/gi, " به "],
+        [/\s+plus\s+/gi, " پلاس "],
+        [/\s+pro\s+/gi, " پرو "],
+        [/\s+max\s+/gi, " مکس "],
+        [/\s+super\s+/gi, " سوپر "],
+        [/\s+mini\s+/gi, " مینی "],
+        [/\s+smart\s+/gi, " هوشمند "],
+        [/\s+free\s+/gi, " رایگان "],
+        [/\s+bonus\s+/gi, " هدیه "],
+        [/\s+night\s+/gi, " شبانه "],
+        [/\s+day\s+/gi, " روزانه "],
+        [/\s+week\s+/gi, " هفتگی "],
+        [/\s+month\s+/gi, " ماهانه "],
+        [/\s+active\s+/gi, " فعال "],
+        [/\s+success(?:ful)?\s+/gi, " موفق "],
+        [/\s+failed?\s+/gi, " ناموفق "],
+        [/\s+error\s+/gi, " خطا "],
+        [/\s+loan\s+/gi, " وام/قرض "],
+        [/\s+debt\s+/gi, " بدهی "],
+        [/\s+due\s+/gi, " باقی‌مانده "],
+        [/\s+balance\s+/gi, " موجودی "],
         [/گیگابایت/g, " GB "],
         [/جی‌بی/g, " GB "]
       ];
@@ -9765,8 +9950,9 @@
         s = s.replace(/[0-9]/g, (d) => faDigits[Number(d)]);
       }
 
-      s = s.replace(/[۰-۹0-9]+\s*GB/gi, function (m) {
-        const enNum = typeof toEnglishDigits === "function" ? toEnglishDigits(m.replace(/\s*GB/i, "")) : m.replace(/\s*GB/i, "");
+      s = s.replace(/[۰-۹0-9]+(?:\s*[.,]\s*[۰-۹0-9]+)?\s*GB/gi, function (m) {
+        const cleanNum = m.replace(/\s*GB/i, "").replace(/\s+/g, "");
+        const enNum = typeof toEnglishDigits === "function" ? toEnglishDigits(cleanNum) : cleanNum;
         return `${enNum} GB`;
       });
 
@@ -10319,6 +10505,25 @@
       });
     }
 
+    function presentFinalReceiptImmediately(receiptPayload) {
+      closeAdminFullscreen(false);
+      closeModal(false);
+      hideFullScreenLoader();
+
+      if (typeof showReceiptForTransactionData === "function") {
+        try {
+          showReceiptForTransactionData(receiptPayload);
+          setTimeout(function () {
+            closeModal(false);
+            hideAfnAndRateRowsInReceiptIfBundle();
+          }, 30);
+          return;
+        } catch (_) {}
+      }
+
+      openCleanBundleReceiptModal(receiptPayload);
+    }
+
     async function executeFinalBundleDeductionAndReceipt(ctx) {
       if (isTxCompletedLock) return;
 
@@ -10330,8 +10535,8 @@
       }
 
       showFullScreenLoader(
-        "در حال کسر اولیه و ارسال به شرکت...",
-        "ثبت تراکنش در حالت در حال بررسی و دریافت پاسخ شرکت"
+        "در حال ارسال به شرکت و ثبت نهایی...",
+        "بررسی پاسخ شرکت و ثبت وضعیت تراکنش"
       );
 
       const baseAfn = ctx.baseAfnPrice > 0 ? ctx.baseAfnPrice : ctx.afnPrice;
@@ -10428,24 +10633,29 @@
         const companyRawMsg = String(data.company_message || data.message || data.error || data.rawText || "").trim();
         const companyFaMsg = translateBundleTextToPersian(companyRawMsg);
         const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || idempotencyKey).trim();
+        const statusCodeStr = String(data.status ?? data.data?.status ?? "").trim();
 
         const isExplicitSuccess = Boolean(
           res.ok &&
           data.ok !== false &&
           data.success !== false &&
           !data.error &&
-          (String(data.status ?? data.data?.status ?? "") === "1" || String(data.status ?? data.data?.status ?? "") === "2" || data.ok === true)
+          (statusCodeStr === "1" || statusCodeStr === "2" || data.ok === true || data.success === true)
         );
 
         const isAmbiguousOrTimeout = Boolean(
-          !res.ok && (res.status === 504 || res.status === 502 || res.status === 503 || res.status === 408 || res.status === 0)
-        ) || /تایم‌اوت|timeout|network|قطع|مبهم|زمان‌بر/i.test(companyRawMsg + " " + companyFaMsg);
+          !isExplicitSuccess && (
+            (!res.ok && (res.status === 504 || res.status === 502 || res.status === 503 || res.status === 408 || res.status === 0)) ||
+            /تایم‌اوت|timeout|network|قطع|مبهم|زمان‌بر/i.test(companyRawMsg + " " + companyFaMsg)
+          )
+        );
 
         if (isExplicitSuccess) {
+          const finalCompanyNote = companyFaMsg || "بسته با موفقیت فعال شد.";
           const successDesc =
             `[موفق] بسته با موفقیت فعال گردید (${ctx.bundleTitle}) از کیف پول کردیت ${ctx.walletId} — ` +
             `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
-            `کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyFaMsg || "بسته با موفقیت فعال شد."}`;
+            `کد پیگیری: ${trackingCode} | پاسخ شرکت: ${finalCompanyNote}`;
 
           if (typeof updateCreditWalletTxRow === "function") {
             await updateCreditWalletTxRow(txId, { external_ref: trackingCode, description: successDesc });
@@ -10472,39 +10682,30 @@
           updateWalletBalanceBadge();
           resetFormFieldsCompletely();
 
-          closeAdminFullscreen(false);
-          closeModal(false);
-          hideFullScreenLoader();
-
-          if (typeof showReceiptForTransactionData === "function") {
-            showReceiptForTransactionData({
-              ...txRow,
-              external_ref: trackingCode,
-              TransID: txId,
-              OperationType: "خرید بسته افغانستان",
-              Direction: "بدهکار (کیف کردیت)",
-              Amount: Number(chargeIqd),
-              Currency: "IQD",
-              Date: nowIso,
-              Description: successDesc,
-              Status: "موفق",
-              balance_before_iqd: currentBal,
-              balance_after_iqd: deductedBal,
-              is_credit_wallet_receipt: true
-            });
-            setTimeout(function () {
-              closeModal(false);
-              hideAfnAndRateRowsInReceiptIfBundle();
-            }, 50);
-            setTimeout(function () {
-              closeModal(false);
-              hideAfnAndRateRowsInReceiptIfBundle();
-            }, 220);
-          }
+          presentFinalReceiptImmediately({
+            ...txRow,
+            bundleTitle: ctx.bundleTitle,
+            external_ref: trackingCode,
+            TransID: txId,
+            OperationType: "خرید بسته افغانستان",
+            Direction: "بدهکار (کیف کردیت)",
+            Amount: Number(chargeIqd),
+            Currency: "IQD",
+            Date: nowIso,
+            Description: successDesc,
+            Status: "موفق",
+            balance_before_iqd: currentBal,
+            balance_after_iqd: deductedBal,
+            is_credit_wallet_receipt: true
+          });
           return;
         }
 
         if (isAmbiguousOrTimeout) {
+          const pendingFinalDesc =
+            `[در حال بررسی] پاسخ شرکت مبهم یا زمان‌بر بود (${companyFaMsg || "تایم‌اوت یا قطع ارتباط"}) — ` +
+            `کد: ${txId} | شماره: ${ctx.phone} | بسته: ${ctx.bundleTitle}`;
+
           if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
           updateWalletBalanceBadge();
           hideFullScreenLoader();
@@ -10513,11 +10714,28 @@
             "pending",
             `تراکنش در وضعیت «در حال بررسی» باقی ماند (کد: <b>${txId}</b>). مبلغ ${formatDinar(chargeIqd)} برای جلوگیری از ضرر احتمالی حفظ شده و نیاز به بررسی دستی در پنل مدیریت دارد.`
           );
+          presentFinalReceiptImmediately({
+            ...txRow,
+            bundleTitle: ctx.bundleTitle,
+            external_ref: trackingCode,
+            TransID: txId,
+            OperationType: "خرید بسته افغانستان",
+            Direction: "بدهکار (کیف کردیت)",
+            Amount: Number(chargeIqd),
+            Currency: "IQD",
+            Date: nowIso,
+            Description: pendingFinalDesc,
+            Status: "در حال بررسی",
+            balance_before_iqd: currentBal,
+            balance_after_iqd: deductedBal,
+            is_credit_wallet_receipt: true
+          });
           return;
         }
 
+        const failedCompanyNote = companyFaMsg || "پاسخ ناموفق از شرکت";
         const failedDesc =
-          `[ناموفق] درخواست بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} توسط شرکت رد شد (${companyFaMsg || "پاسخ ناموفق"}) و وجه برگشت داده شد.`;
+          `[ناموفق] درخواست بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} توسط شرکت رد شد (${failedCompanyNote}) و وجه برگشت داده شد.`;
 
         if (typeof updateCreditWalletTxRow === "function") {
           await updateCreditWalletTxRow(txId, { description: failedDesc });
@@ -10552,7 +10770,7 @@
           operator_code: String(ctx.operator),
           external_ref: String(txId),
           main_tx_id: String(txId),
-          description: `[برگشت وجه - Refund خودکار] برگشت مبلغ ${formatDinar(chargeIqd)} بابت ناموفق بودن تراکنش ${txId} (${companyFaMsg || "پاسخ ناموفق"})`,
+          description: `[برگشت وجه - Refund خودکار] برگشت مبلغ ${formatDinar(chargeIqd)} بابت ناموفق بودن تراکنش ${txId} (${failedCompanyNote})`,
           created_at: new Date().toISOString(),
           bundle_id: String(ctx.bundleId)
         };
@@ -10585,8 +10803,24 @@
         await openModal(null, true);
         showStatus(
           "error",
-          `پاسخ شرکت (ناموفق): ${companyFaMsg || "ارسال انجام نشد"}. تراکنش ناموفق ثبت و مبلغ ${formatDinar(chargeIqd)} به کیف پول برگشت داده شد.`
+          `پاسخ شرکت (ناموفق): ${failedCompanyNote}. تراکنش ناموفق ثبت و مبلغ ${formatDinar(chargeIqd)} به کیف پول برگشت داده شد.`
         );
+        presentFinalReceiptImmediately({
+          ...txRow,
+          bundleTitle: ctx.bundleTitle,
+          external_ref: refundTxId,
+          TransID: txId,
+          OperationType: "خرید بسته افغانستان",
+          Direction: "برگشت وجه به کیف کردیت",
+          Amount: Number(chargeIqd),
+          Currency: "IQD",
+          Date: nowIso,
+          Description: failedDesc,
+          Status: "ناموفق",
+          balance_before_iqd: currentBal,
+          balance_after_iqd: currentBal,
+          is_credit_wallet_receipt: true
+        });
       } catch (err) {
         if (initialDeducted && txInserted) {
           if (typeof refreshCreditWalletData === "function") {
