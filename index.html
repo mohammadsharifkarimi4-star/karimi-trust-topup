@@ -6976,7 +6976,7 @@
     line-height: 1.5;
   }
 
-  /* مودال رسید جمع‌وجور، روشن و استاندارد برای اسکرین‌شات مشتری */
+  /* مودال نتیجه جمع‌وجور وسط صفحه (مشابه مودال انتقال بین کیف‌ها) */
   #afg-clean-receipt-modal {
     position: fixed;
     inset: 0;
@@ -8095,11 +8095,11 @@
   </div>
 </div>
 
-<!-- مودال رسید جمع‌وجور و قابل اسکرین‌شات -->
-<div id="afg-clean-receipt-modal" role="dialog" aria-modal="true" aria-label="رسید فعال‌سازی بسته">
+<!-- مودال جمع‌وجور نتیجه تراکنش وسط صفحه -->
+<div id="afg-clean-receipt-modal" role="dialog" aria-modal="true" aria-label="نتیجه فعال‌سازی بسته">
   <div id="afg-clean-receipt-card">
     <div class="afg-rcpt-head">
-      <h3 id="afg-rcpt-title" class="afg-rcpt-title">رسید فعال‌سازی بسته</h3>
+      <h3 id="afg-rcpt-title" class="afg-rcpt-title">نتیجه فعال‌سازی بسته</h3>
       <span id="afg-rcpt-status-badge" class="afg-rcpt-badge is-success">موفق</span>
     </div>
     <div id="afg-rcpt-body" class="afg-rcpt-body"></div>
@@ -8523,30 +8523,31 @@
       });
     }
 
+    function classifyFinalStatus(statusRaw) {
+      const s = String(statusRaw || "").trim();
+      if (s === "ناموفق" || /^(failed|fail|error|rejected|declined)$/i.test(s)) {
+        return { label: "ناموفق", kind: "failed" };
+      }
+      if (s === "در حال بررسی" || /^(pending|review|processing|in_review)$/i.test(s)) {
+        return { label: "در حال بررسی", kind: "pending" };
+      }
+      return { label: "موفق", kind: "success" };
+    }
+
     function openCleanBundleReceiptModal(receiptData) {
       if (!cleanReceiptModalEl) return;
-      const rawStatus = String(receiptData.Status || "").trim();
-      let statusLabel = "موفق";
-      let badgeClass = "afg-rcpt-badge is-success";
-
-      if (rawStatus === "در حال بررسی" || /pending|review|بررسی/i.test(rawStatus)) {
-        statusLabel = "در حال بررسی";
-        badgeClass = "afg-rcpt-badge is-pending";
-      } else if (rawStatus === "ناموفق" || /fail|error|reject|ناموفق/i.test(rawStatus)) {
-        statusLabel = "ناموفق";
-        badgeClass = "afg-rcpt-badge is-failed";
-      }
+      const statusInfo = classifyFinalStatus(receiptData.Status);
 
       if (cleanReceiptTitleEl) {
-        cleanReceiptTitleEl.textContent = receiptData.OperationType || "رسید فعال‌سازی بسته";
+        cleanReceiptTitleEl.textContent = receiptData.OperationType || "نتیجه فعال‌سازی بسته";
       }
       if (cleanReceiptBadgeEl) {
-        cleanReceiptBadgeEl.className = badgeClass;
-        cleanReceiptBadgeEl.textContent = statusLabel;
+        cleanReceiptBadgeEl.className = "afg-rcpt-badge is-" + statusInfo.kind;
+        cleanReceiptBadgeEl.textContent = statusInfo.label;
       }
 
       const lines = [];
-      lines.push(`وضعیت: <b>${statusLabel}</b>`);
+      lines.push(`وضعیت: <b>${statusInfo.label}</b>`);
       if (receiptData.bundleTitle) lines.push(`بسته: <b>${receiptData.bundleTitle}</b>`);
       if (receiptData.target_phone) lines.push(`شماره: <b dir="ltr">${receiptData.target_phone}</b>`);
       if (receiptData.Amount) lines.push(`مبلغ: <b>${formatDinar(receiptData.Amount)}</b>`);
@@ -8559,6 +8560,45 @@
       }
 
       cleanReceiptModalEl.classList.add("is-open");
+    }
+
+    function syncExistingReceiptModalStatus(receiptPayload) {
+      const statusInfo = classifyFinalStatus(receiptPayload.Status);
+      const targets = document.querySelectorAll("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']");
+      targets.forEach((root) => {
+        if (!root || root.id === "afg-clean-receipt-modal") return;
+        const nodes = root.querySelectorAll("div, p, span, td, strong, b");
+        nodes.forEach((node) => {
+          if (node.children && node.children.length > 2) return;
+          const txt = String(node.textContent || "");
+          if (/در حال بررسی|pending/i.test(txt) && txt.length < 180) {
+            node.textContent = txt.replace(/در حال بررسی/g, statusInfo.label).replace(/pending/gi, statusInfo.label);
+          }
+        });
+      });
+    }
+
+    function presentFinalReceiptImmediately(receiptPayload) {
+      closeAdminFullscreen(false);
+      closeModal(false);
+      hideFullScreenLoader();
+
+      openCleanBundleReceiptModal(receiptPayload);
+
+      if (typeof showReceiptForTransactionData === "function") {
+        try {
+          showReceiptForTransactionData({
+            ...receiptPayload,
+            status: receiptPayload.Status,
+            Status: receiptPayload.Status
+          });
+          setTimeout(function () {
+            closeModal(false);
+            hideAfnAndRateRowsInReceiptIfBundle();
+            syncExistingReceiptModalStatus(receiptPayload);
+          }, 30);
+        } catch (_) {}
+      }
     }
 
     function closeInquiryConfirmModal(reopenBundlesModal) {
@@ -10505,25 +10545,6 @@
       });
     }
 
-    function presentFinalReceiptImmediately(receiptPayload) {
-      closeAdminFullscreen(false);
-      closeModal(false);
-      hideFullScreenLoader();
-
-      if (typeof showReceiptForTransactionData === "function") {
-        try {
-          showReceiptForTransactionData(receiptPayload);
-          setTimeout(function () {
-            closeModal(false);
-            hideAfnAndRateRowsInReceiptIfBundle();
-          }, 30);
-          return;
-        } catch (_) {}
-      }
-
-      openCleanBundleReceiptModal(receiptPayload);
-    }
-
     async function executeFinalBundleDeductionAndReceipt(ctx) {
       if (isTxCompletedLock) return;
 
@@ -10833,6 +10854,18 @@
             "pending",
             `تراکنش در وضعیت «در حال بررسی» باقی ماند (کد: <b>${txId}</b>). به دلیل خطای ارتباط یا تایم‌اوت، مبلغ ${formatDinar(chargeIqd)} کسرشده باقی ماند تا در مدیریت استعلام و تسویه شود.`
           );
+          presentFinalReceiptImmediately({
+            tx_id: txId,
+            wallet_id: ctx.walletId,
+            target_phone: ctx.phone,
+            bundleTitle: ctx.bundleTitle,
+            external_ref: txId,
+            OperationType: "خرید بسته افغانستان",
+            Direction: "بدهکار (کیف کردیت)",
+            Amount: Number(chargeIqd),
+            Description: `[در حال بررسی] خطای ارتباط یا تایم‌اوت هنگام دریافت پاسخ شرکت — کد: ${txId}`,
+            Status: "در حال بررسی"
+          });
           return;
         }
 
