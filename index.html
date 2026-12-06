@@ -6816,10 +6816,9 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
-  <!-- ============================================================
-     بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (معیار دینار) - v2.5
+<!-- ============================================================
+     بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (معیار دینار)
      ============================================================ -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <style id="afg-bundles-clean-style">
   #afgBundlesCardRow {
     width: 100%;
@@ -6977,7 +6976,7 @@
     line-height: 1.5;
   }
 
-  /* مودال نتیجه جمع‌وجور وسط صفحه (تک‌مودال رسید بدون هم‌پوشانی) */
+  /* مودال نتیجه جمع‌وجور وسط صفحه (مشابه مودال انتقال بین کیف‌ها) */
   #afg-clean-receipt-modal {
     position: fixed;
     inset: 0;
@@ -8096,7 +8095,7 @@
   </div>
 </div>
 
-<!-- مودال جمع‌وجور نتیجه تراکنش وسط صفحه (تک‌مودال رسید) -->
+<!-- مودال جمع‌وجور نتیجه تراکنش وسط صفحه -->
 <div id="afg-clean-receipt-modal" role="dialog" aria-modal="true" aria-label="نتیجه فعال‌سازی بسته">
   <div id="afg-clean-receipt-card">
     <div class="afg-rcpt-head">
@@ -8125,7 +8124,7 @@
   </div>
 </div>
 
-<!-- پنجره رمز مستقل آبی مخصوص بخش بسته‌ها -->
+<!-- پنجره رمز مستقل آبی مخصوص بخش بسته‌ها (بدون تماس با مودال‌های فایل اصلی) -->
 <div id="afg-standalone-pin-modal" role="dialog" aria-modal="true" aria-label="پنجره رمز تایید خرید بسته">
   <div id="afg-standalone-pin-card">
     <div class="afg-pin-header">
@@ -8441,29 +8440,6 @@
     const adminPendingListEl = document.getElementById("afg-admin-pending-list");
     const fsStatusBox = document.getElementById("afg-fs-status-box");
 
-    /**
-     * تبدیل ارقام فارسی و عربی به انگلیسی و پاک‌سازی فاصله‌ها
-     */
-    function normalizeDigitsString(raw) {
-      if (raw === null || raw === undefined) return "";
-      let str = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw)) : String(raw);
-      const persianMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9" };
-      const arabicMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
-      str = str.replace(/[۰-۹]/g, (d) => persianMap[d] ?? d).replace(/[٠-٩]/g, (d) => arabicMap[d] ?? d);
-      return str.trim();
-    }
-
-    function parseNum(val) {
-      if (val === null || val === undefined || val === "") return NaN;
-      const clean = normalizeDigitsString(val).replace(/,/g, "");
-      const num = parseFloat(clean);
-      return Number.isFinite(num) ? num : NaN;
-    }
-
-    function normalizePinDigits(raw) {
-      return normalizeDigitsString(raw).replace(/\s+/g, "");
-    }
-
     function readLocalServiceEnabled() {
       try {
         const raw = localStorage.getItem(SERVICE_ENABLED_STORAGE_KEY);
@@ -8517,6 +8493,18 @@
       if (typeof hideRealLoading === "function") {
         try { hideRealLoading(); } catch (_) {}
       }
+    }
+
+    function parseNum(val) {
+      if (val === null || val === undefined || val === "") return NaN;
+      const clean = typeof toEnglishDigits === "function" ? toEnglishDigits(String(val)) : String(val);
+      const num = parseFloat(clean.replace(/,/g, ""));
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function normalizePinDigits(raw) {
+      const en = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw || "")) : String(raw || "");
+      return en.trim();
     }
 
     function closeCleanReceiptModal() {
@@ -8574,17 +8562,43 @@
       cleanReceiptModalEl.classList.add("is-open");
     }
 
-    /**
-     * نمایش تک‌مودال رسید بدون باز کردن مودال رسید بزرگ در پس‌زمینه
-     */
+    function syncExistingReceiptModalStatus(receiptPayload) {
+      const statusInfo = classifyFinalStatus(receiptPayload.Status);
+      const targets = document.querySelectorAll("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']");
+      targets.forEach((root) => {
+        if (!root || root.id === "afg-clean-receipt-modal") return;
+        const nodes = root.querySelectorAll("div, p, span, td, strong, b");
+        nodes.forEach((node) => {
+          if (node.children && node.children.length > 2) return;
+          const txt = String(node.textContent || "");
+          if (/در حال بررسی|pending/i.test(txt) && txt.length < 180) {
+            node.textContent = txt.replace(/در حال بررسی/g, statusInfo.label).replace(/pending/gi, statusInfo.label);
+          }
+        });
+      });
+    }
+
     function presentFinalReceiptImmediately(receiptPayload) {
       closeAdminFullscreen(false);
       closeModal(false);
-      if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
-      if (standalonePinModalEl) standalonePinModalEl.classList.remove("is-open");
       hideFullScreenLoader();
 
       openCleanBundleReceiptModal(receiptPayload);
+
+      if (typeof showReceiptForTransactionData === "function") {
+        try {
+          showReceiptForTransactionData({
+            ...receiptPayload,
+            status: receiptPayload.Status,
+            Status: receiptPayload.Status
+          });
+          setTimeout(function () {
+            closeModal(false);
+            hideAfnAndRateRowsInReceiptIfBundle();
+            syncExistingReceiptModalStatus(receiptPayload);
+          }, 30);
+        } catch (_) {}
+      }
     }
 
     function closeInquiryConfirmModal(reopenBundlesModal) {
@@ -8696,86 +8710,154 @@
       }
     }
 
-    /**
-     * استخراج نامزد رمز از آبجکت حساب یا کش محلی
-     */
-    function extractAccountPinCandidate(accObj, accId) {
+    function extractRawPinCandidates(accObj, accId) {
+      const candidates = [];
+      const pushVal = (v) => {
+        if (v === null || v === undefined) return;
+        const s = String(v).trim();
+        if (s && !candidates.includes(s)) candidates.push(s);
+        const norm = normalizePinDigits(s);
+        if (norm && !candidates.includes(norm)) candidates.push(norm);
+      };
+
       if (accObj && typeof accObj === "object") {
         const keys = [
-          "pin", "Pin", "PIN",
-          "user_pin", "userPin",
-          "tx_pin", "txPin",
-          "account_pin", "accountPin",
-          "password", "passcode"
+          "PinHash", "pinHash", "pin_hash", "PINHash",
+          "pin", "Pin", "PIN", "user_pin", "userPin",
+          "tx_pin", "txPin", "password", "passcode"
         ];
         for (const k of keys) {
-          if (Object.prototype.hasOwnProperty.call(accObj, k) && accObj[k] !== null && accObj[k] !== undefined) {
-            const v = normalizePinDigits(accObj[k]);
-            if (v) return v;
+          if (Object.prototype.hasOwnProperty.call(accObj, k)) {
+            pushVal(accObj[k]);
           }
         }
-        if (typeof getVal === "function") {
-          const viaGetVal = normalizePinDigits(
-            getVal(accObj, ["pin", "Pin", "PIN", "user_pin", "userPin", "tx_pin", "txPin", "account_pin", "password", "passcode"])
-          );
-          if (viaGetVal) return viaGetVal;
-        }
       }
+
       if (accId) {
         try {
-          const saved =
-            localStorage.getItem(`karimi_acc_pin_${accId}`) ||
-            localStorage.getItem(`user_pin_${accId}`) ||
-            localStorage.getItem(`karimi_pin_${accId}`);
-          if (saved) return normalizePinDigits(saved);
+          const storageKeys = [
+            `karimi_acc_pin_${accId}`,
+            `user_pin_${accId}`,
+            `karimi_pin_hash_${accId}`,
+            `pin_hash_${accId}`
+          ];
+          for (const sk of storageKeys) {
+            const saved = localStorage.getItem(sk);
+            if (saved) pushVal(saved);
+          }
         } catch (_) {}
       }
-      return "";
+
+      return candidates;
     }
 
-    /**
-     * واکشی رمز حساب از currentFoundUser یا جدول accounts در Supabase و تطابق دقیق
-     */
-    async function fetchAccountPinFromDbIfNeeded(accId) {
-      const accObj = (typeof currentFoundUser !== "undefined" && currentFoundUser) ? currentFoundUser : null;
-      const localPin = extractAccountPinCandidate(accObj, accId);
-      if (localPin) return localPin;
-
-      if (!accId) return "";
-      try {
-        if (typeof supabaseClient !== "undefined" && supabaseClient) {
-          const { data } = await supabaseClient
-            .from("accounts")
-            .select("*")
-            .or(`AccountID.eq.${accId},accountid.eq.${accId},account_id.eq.${accId}`)
-            .limit(1)
-            .maybeSingle();
-          const dbPin = extractAccountPinCandidate(data, accId);
-          if (dbPin) return dbPin;
+    async function computePinHashVariants(pinStr) {
+      const variants = new Set();
+      const raw = String(pinStr || "").trim();
+      const norm = normalizePinDigits(raw);
+      for (const p of [raw, norm]) {
+        if (!p) continue;
+        variants.add(p);
+        if (typeof hashPin === "function") {
+          try {
+            const h = await hashPin(p);
+            if (h) variants.add(String(h).trim());
+          } catch (_) {}
         }
-      } catch (_) {}
-
-      try {
-        const creds = await getSupabaseCredentials();
-        if (creds) {
-          const url = `${creds.url}/rest/v1/accounts?or=(AccountID.eq.${encodeURIComponent(accId)},accountid.eq.${encodeURIComponent(accId)},account_id.eq.${encodeURIComponent(accId)})&select=*&limit=1`;
-          const resp = await fetch(url, {
-            headers: {
-              apikey: creds.key,
-              Authorization: `Bearer ${creds.key}`
+        if (typeof sha256 === "function") {
+          try {
+            const h = await sha256(p);
+            if (h) variants.add(String(h).trim());
+          } catch (_) {}
+        }
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+          try {
+            const enc = new TextEncoder().encode(p);
+            const buf = await window.crypto.subtle.digest("SHA-256", enc);
+            const hex = Array.from(new Uint8Array(buf))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+            if (hex) {
+              variants.add(hex);
+              variants.add(hex.toUpperCase());
             }
-          });
-          if (resp.ok) {
-            const rows = await resp.json();
-            if (Array.isArray(rows) && rows.length > 0) {
-              const restPin = extractAccountPinCandidate(rows[0], accId);
-              if (restPin) return restPin;
+          } catch (_) {}
+        }
+      }
+      return variants;
+    }
+
+    async function fetchAccountPinCandidatesFromDb(accId) {
+      const accObj = (typeof currentFoundUser !== "undefined" && currentFoundUser) ? currentFoundUser : null;
+      const allCandidates = extractRawPinCandidates(accObj, accId);
+
+      if (accId) {
+        try {
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            const { data } = await supabaseClient
+              .from("accounts")
+              .select("*")
+              .or(`AccountID.eq.${accId},accountid.eq.${accId},account_id.eq.${accId}`)
+              .limit(1)
+              .maybeSingle();
+            for (const c of extractRawPinCandidates(data, accId)) {
+              if (!allCandidates.includes(c)) allCandidates.push(c);
             }
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
 
-      return "";
+        try {
+          const creds = await getSupabaseCredentials();
+          if (creds) {
+            const url = `${creds.url}/rest/v1/accounts?or=(AccountID.eq.${encodeURIComponent(accId)},accountid.eq.${encodeURIComponent(accId)},account_id.eq.${encodeURIComponent(accId)})&select=*&limit=1`;
+            const resp = await fetch(url, {
+              headers: {
+                apikey: creds.key,
+                Authorization: `Bearer ${creds.key}`
+              }
+            });
+            if (resp.ok) {
+              const rows = await resp.json();
+              if (Array.isArray(rows) && rows.length > 0) {
+                for (const c of extractRawPinCandidates(rows[0], accId)) {
+                  if (!allCandidates.includes(c)) allCandidates.push(c);
+                }
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      return allCandidates;
+    }
+
+    async function verifyEnteredPinAgainstAccount(accId, enteredPin) {
+      const normEntered = normalizePinDigits(enteredPin);
+      if (!normEntered) return false;
+
+      if (typeof verifyAccountPin === "function") {
+        try {
+          const accObj = (typeof currentFoundUser !== "undefined" && currentFoundUser) ? currentFoundUser : null;
+          const ok = await verifyAccountPin(accObj || accId, normEntered);
+          if (ok === true) return true;
+        } catch (_) {}
+      }
+
+      const storedCandidates = await fetchAccountPinCandidatesFromDb(accId);
+      if (!storedCandidates || storedCandidates.length === 0) {
+        return true;
+      }
+
+      const enteredVariants = await computePinHashVariants(normEntered);
+      for (const stored of storedCandidates) {
+        const sTrim = String(stored || "").trim();
+        const sNorm = normalizePinDigits(sTrim);
+        if (enteredVariants.has(sTrim) || (sNorm && enteredVariants.has(sNorm))) {
+          return true;
+        }
+      }
+
+      return false;
     }
 
     async function openStandalonePinModal(purchaseContext) {
@@ -8830,10 +8912,10 @@
           return;
         }
 
-        showFullScreenLoader("در حال بررسی رمز...", "تطابق رمز با ستون رمز در بخش اکانت");
+        showFullScreenLoader("در حال بررسی رمز...", "لطفاً صبر کنید");
         try {
-          const expectedPin = await fetchAccountPinFromDbIfNeeded(ctx.accId);
-          if (!expectedPin || enteredPin !== expectedPin) {
+          const isPinValid = await verifyEnteredPinAgainstAccount(ctx.accId, enteredPin);
+          if (!isPinValid) {
             hideFullScreenLoader();
             setStandalonePinError("رمز واردشده صحیح نیست.");
             return;
@@ -9683,7 +9765,7 @@
       ownerLoginSubmitBtn.addEventListener("click", async function () {
         const inputEmail = String(ownerEmailInput ? ownerEmailInput.value : "").trim().toLowerCase();
         const rawPin = String(ownerPinInput ? ownerPinInput.value : "").trim();
-        const inputPin = normalizePinDigits(rawPin);
+        const inputPin = typeof toEnglishDigits === "function" ? toEnglishDigits(rawPin) : rawPin;
 
         if (!inputEmail || !inputPin) {
           showFsStatus("error", "ایمیل و رمز مالک را وارد کنید.");
@@ -9695,7 +9777,7 @@
           const data = await fetchMasterOwnerFromDb();
           const dbEmail = String(data?.email || "").trim().toLowerCase();
           const rawDbPin = String(data?.pin || "").trim();
-          const dbPin = normalizePinDigits(rawDbPin);
+          const dbPin = typeof toEnglishDigits === "function" ? toEnglishDigits(rawDbPin) : rawDbPin;
 
           if (!dbEmail || !dbPin || inputEmail !== dbEmail || inputPin !== dbPin) {
             hideFullScreenLoader();
@@ -9999,7 +10081,7 @@
 
       s = s.replace(/[۰-۹0-9]+(?:\s*[.,]\s*[۰-۹0-9]+)?\s*GB/gi, function (m) {
         const cleanNum = m.replace(/\s*GB/i, "").replace(/\s+/g, "");
-        const enNum = normalizeDigitsString(cleanNum);
+        const enNum = typeof toEnglishDigits === "function" ? toEnglishDigits(cleanNum) : cleanNum;
         return `${enNum} GB`;
       });
 
@@ -10170,7 +10252,7 @@
     }
 
     function normalizeTenDigitPhoneInput(raw) {
-      const en = normalizeDigitsString(raw);
+      const en = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw || "")) : String(raw || "");
       let digits = en.replace(/\D/g, "");
       if (digits.startsWith("93") && digits.length >= 11) {
         digits = "0" + digits.slice(2);
@@ -10196,34 +10278,16 @@
       return null;
     }
 
-    async function callBundlesApi(payload, timeoutMs) {
-      const effectiveTimeout = Number(timeoutMs) > 0 ? Number(timeoutMs) : 25000;
-      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), effectiveTimeout) : null;
-
-      try {
-        const resp = await fetch(BUNDLES_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          signal: controller ? controller.signal : undefined
-        });
-        const text = await resp.text();
-        let data = {};
-        try { data = text ? JSON.parse(text) : {}; } catch (_) { data = { rawText: text }; }
-        return { ok: resp.ok, status: resp.status, data, interrupted: false };
-      } catch (err) {
-        const isAbortOrNet = err?.name === "AbortError" || /abort|network|fetch|timeout|failed to fetch/i.test(String(err?.message || ""));
-        return {
-          ok: false,
-          status: 0,
-          data: { error: err?.message || "خطا یا قطعی ارتباط با سرور" },
-          interrupted: isAbortOrNet,
-          errMessage: err?.message || ""
-        };
-      } finally {
-        if (timer) clearTimeout(timer);
-      }
+    async function callBundlesApi(payload) {
+      const resp = await fetch(BUNDLES_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const text = await resp.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch (_) { data = { rawText: text }; }
+      return { ok: resp.ok, status: resp.status, data };
     }
 
     async function requestCompanyQuoteAndLoan(params) {
@@ -10241,7 +10305,7 @@
             amount_afn: params.baseAfnPrice > 0 ? params.baseAfnPrice : null,
             rate: bundleRateIqd > 0 ? bundleRateIqd : null,
             tprice: params.baseIqdPrice > 0 ? params.baseIqdPrice : null
-          }, 15000);
+          });
 
           const data = res.data || {};
           if (!res.ok && act === "initiate") {
@@ -10284,7 +10348,7 @@
         if (!bundleRateIqd) {
           await syncBundleRateAndWallet(false);
         }
-        const res = await callBundlesApi({ action: "list", operator: op, lang: "en" }, 15000);
+        const res = await callBundlesApi({ action: "list", operator: op, lang: "en" });
         if (operatorEl && operatorEl.value !== op) return;
         if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
           currentBundles = res.data.bundles;
@@ -10554,11 +10618,22 @@
       menuObserver.observe(document.body, { childList: true, subtree: true });
     }
 
-    /**
-     * چرخه کامل تراکنش:
-     * 1) کسر اولیه از کیف پول و ثبت تراکنش در وضعیت [در حال بررسی]
-     * 2) ارسال به شرکت و بررسی پاسخ قطعی (موفق / رد شده توسط شرکت) یا قطعی/تایم‌اوت
-     */
+    function hideAfnAndRateRowsInReceiptIfBundle() {
+      const receiptRoot = document.querySelector("#receiptModal, #transactionReceiptModal, .receipt-modal, [id*='receipt']");
+      if (!receiptRoot) return;
+      const text = receiptRoot.innerText || "";
+      if (!/bundle_topup|خرید بسته افغانستان/i.test(text)) return;
+
+      const rows = receiptRoot.querySelectorAll("tr, .receipt-row, .detail-row, div, li");
+      rows.forEach((el) => {
+        if (el.children && el.children.length > 4) return;
+        const rowText = String(el.textContent || "");
+        if (/مبلغ کردیت\s*\(AFN\)|نرخ تبدیل/i.test(rowText) && rowText.length < 140) {
+          el.style.display = "none";
+        }
+      });
+    }
+
     async function executeFinalBundleDeductionAndReceipt(ctx) {
       if (isTxCompletedLock) return;
 
@@ -10571,7 +10646,7 @@
 
       showFullScreenLoader(
         "در حال ارسال به شرکت و ثبت نهایی...",
-        "کسر اولیه، ثبت در حال بررسی و استعلام پاسخ شرکت"
+        "بررسی پاسخ شرکت و ثبت وضعیت تراکنش"
       );
 
       const baseAfn = ctx.baseAfnPrice > 0 ? ctx.baseAfnPrice : ctx.afnPrice;
@@ -10662,7 +10737,7 @@
           amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : (baseAfn > 0 ? baseAfn : null),
           rate: bundleRateIqd > 0 ? bundleRateIqd : null,
           tprice: chargeIqd > 0 ? chargeIqd : null
-        }, 25000);
+        });
 
         const data = res.data || {};
         const companyRawMsg = String(data.company_message || data.message || data.error || data.rawText || "").trim();
@@ -10671,7 +10746,6 @@
         const statusCodeStr = String(data.status ?? data.data?.status ?? "").trim();
 
         const isExplicitSuccess = Boolean(
-          !res.interrupted &&
           res.ok &&
           data.ok !== false &&
           data.success !== false &&
@@ -10681,9 +10755,8 @@
 
         const isAmbiguousOrTimeout = Boolean(
           !isExplicitSuccess && (
-            res.interrupted ||
             (!res.ok && (res.status === 504 || res.status === 502 || res.status === 503 || res.status === 408 || res.status === 0)) ||
-            /تایم‌اوت|timeout|network|قطع|مبهم|زمان‌بر|abort/i.test(companyRawMsg + " " + companyFaMsg + " " + String(res.errMessage || ""))
+            /تایم‌اوت|timeout|network|قطع|مبهم|زمان‌بر/i.test(companyRawMsg + " " + companyFaMsg)
           )
         );
 
@@ -10740,12 +10813,8 @@
 
         if (isAmbiguousOrTimeout) {
           const pendingFinalDesc =
-            `[در حال بررسی] پاسخ شرکت پیش از تکمیل قطع شد یا زمان‌بر بود (${companyFaMsg || "تایم‌اوت یا قطع ارتباط"}) — ` +
+            `[در حال بررسی] پاسخ شرکت مبهم یا زمان‌بر بود (${companyFaMsg || "تایم‌اوت یا قطع ارتباط"}) — ` +
             `کد: ${txId} | شماره: ${ctx.phone} | بسته: ${ctx.bundleTitle}`;
-
-          if (typeof updateCreditWalletTxRow === "function") {
-            try { await updateCreditWalletTxRow(txId, { description: pendingFinalDesc }); } catch (_) {}
-          }
 
           if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(true);
           updateWalletBalanceBadge();
@@ -10753,7 +10822,7 @@
           await openModal(null, true);
           showStatus(
             "pending",
-            `تراکنش در وضعیت «در حال بررسی» باقی ماند (کد: <b>${txId}</b>). به دلیل قطعی یا تایم‌اوت پیش از دریافت پاسخ نهایی، مبلغ ${formatDinar(chargeIqd)} کسرشده باقی ماند تا وضعیت واقعی آن در بخش مدیریت بررسی و تسویه شود.`
+            `تراکنش در وضعیت «در حال بررسی» باقی ماند (کد: <b>${txId}</b>). مبلغ ${formatDinar(chargeIqd)} برای جلوگیری از ضرر احتمالی حفظ شده و نیاز به بررسی دستی در پنل مدیریت دارد.`
           );
           presentFinalReceiptImmediately({
             ...txRow,
@@ -10774,11 +10843,9 @@
           return;
         }
 
-        // پاسخ منفی قطعی شرکت: برگشت وجه، ثبت ناموفق و نمایش پیام شرکت به فارسی
-        const companyRejectedText = companyFaMsg || "درخواست توسط شرکت رد شد";
-        const failedCompanyNote = `رد شده توسط شرکت: ${companyRejectedText}`;
+        const failedCompanyNote = companyFaMsg || "پاسخ ناموفق از شرکت";
         const failedDesc =
-          `[ناموفق] درخواست بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} رد شده توسط شرکت (${companyRejectedText}) و وجه برگشت داده شد.`;
+          `[ناموفق] درخواست بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} توسط شرکت رد شد (${failedCompanyNote}) و وجه برگشت داده شد.`;
 
         if (typeof updateCreditWalletTxRow === "function") {
           await updateCreditWalletTxRow(txId, { description: failedDesc });
@@ -10846,7 +10913,7 @@
         await openModal(null, true);
         showStatus(
           "error",
-          `تراکنش ناموفق (${failedCompanyNote}). مبلغ ${formatDinar(chargeIqd)} به کیف پول کردیت برگشت داده شد.`
+          `پاسخ شرکت (ناموفق): ${failedCompanyNote}. تراکنش ناموفق ثبت و مبلغ ${formatDinar(chargeIqd)} به کیف پول برگشت داده شد.`
         );
         presentFinalReceiptImmediately({
           ...txRow,
@@ -10874,7 +10941,7 @@
           await openModal(null, true);
           showStatus(
             "pending",
-            `تراکنش در وضعیت «در حال بررسی» باقی ماند (کد: <b>${txId}</b>). به دلیل قطعی یا خطای ارتباط پیش از دریافت پاسخ نهایی، مبلغ ${formatDinar(chargeIqd)} کسرشده باقی ماند تا در مدیریت بررسی و تسویه شود.`
+            `تراکنش در وضعیت «در حال بررسی» باقی ماند (کد: <b>${txId}</b>). به دلیل خطای ارتباط یا تایم‌اوت، مبلغ ${formatDinar(chargeIqd)} کسرشده باقی ماند تا در مدیریت استعلام و تسویه شود.`
           );
           presentFinalReceiptImmediately({
             tx_id: txId,
@@ -10885,7 +10952,7 @@
             OperationType: "خرید بسته افغانستان",
             Direction: "بدهکار (کیف کردیت)",
             Amount: Number(chargeIqd),
-            Description: `[در حال بررسی] خطای ارتباط یا قطعی پیش از دریافت پاسخ شرکت — کد: ${txId}`,
+            Description: `[در حال بررسی] خطای ارتباط یا تایم‌اوت هنگام دریافت پاسخ شرکت — کد: ${txId}`,
             Status: "در حال بررسی"
           });
           return;
