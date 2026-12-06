@@ -6817,7 +6817,7 @@
     }
   </script>
 <!-- ============================================================
-     بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (نسخه سبک)
+     بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (نسخه نهایی سبک)
      ============================================================ -->
 <style id="afg-bundles-clean-style">
   #afgBundlesCardRow {
@@ -7385,9 +7385,64 @@
       return null;
     }
 
+    async function sha256Hex(text) {
+      if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === "undefined") return "";
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function fetchPinHashFromAccounts(accId) {
+      if (!accId) return "";
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from("accounts")
+            .select('"AccountID", "PinHash"')
+            .eq("AccountID", accId)
+            .limit(1)
+            .maybeSingle();
+          if (!error && data && data.PinHash) return String(data.PinHash).trim();
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return "";
+      try {
+        const url = `${creds.url}/rest/v1/accounts?AccountID=eq.${encodeURIComponent(accId)}&select=AccountID,PinHash&limit=1`;
+        const resp = await fetch(url, {
+          headers: { apikey: creds.key, Authorization: `Bearer ${creds.key}` }
+        });
+        if (resp.ok) {
+          const rows = await resp.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].PinHash) return String(rows[0].PinHash).trim();
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    async function verifyPinStrictlyAgainstDb(accId, enteredPin) {
+      const cleanPin = normalizePinDigits(enteredPin);
+      if (!cleanPin || !accId) return false;
+
+      const storedHashRaw = await fetchPinHashFromAccounts(accId);
+      if (!storedHashRaw || storedHashRaw.toUpperCase() === "NULL") return false;
+
+      const storedHash = storedHashRaw.toLowerCase();
+      const digestPlain = await sha256Hex(cleanPin);
+      if (digestPlain && digestPlain === storedHash) return true;
+
+      const digestSaltedColon = await sha256Hex(`${accId}:${cleanPin}`);
+      if (digestSaltedColon && digestSaltedColon === storedHash) return true;
+
+      const digestSaltedPlain = await sha256Hex(`${accId}${cleanPin}`);
+      if (digestSaltedPlain && digestSaltedPlain === storedHash) return true;
+
+      return false;
+    }
+
     function readStrictBundlesRateFromState() {
       const st = (typeof appSettingsState !== "undefined" && appSettingsState) ? appSettingsState : {};
-      for (const c of [st.Bundles_afn_to_iqd_rate, st.bundles_afn_to_iqd_rate, st.BUNDLES_AFN_TO_IQD_RATE]) {
+      for (const c of [st.bundles_afn_to_iqd_rate, st.Bundles_afn_to_iqd_rate, st.BUNDLES_AFN_TO_IQD_RATE]) {
         const n = parseNum(c);
         if (Number.isFinite(n) && n > 0) return n;
       }
@@ -7396,21 +7451,20 @@
 
     async function fetchBundlesRateFromDb() {
       if (typeof supabaseClient !== "undefined" && supabaseClient) {
-        const { data, error } = await supabaseClient.from("app_settings").select("*").limit(1).maybeSingle();
+        const { data, error } = await supabaseClient.from("app_settings").select("bundles_afn_to_iqd_rate").limit(1).maybeSingle();
         if (!error && data) {
-          const r = parseNum(data.Bundles_afn_to_iqd_rate ?? data.bundles_afn_to_iqd_rate);
+          const r = parseNum(data.bundles_afn_to_iqd_rate);
           if (Number.isFinite(r) && r > 0) return r;
         }
       }
       const creds = await getSupabaseCredentials();
       if (!creds) return 0;
-      const resp = await fetch(`${creds.url}/rest/v1/app_settings?select=*&limit=1`, {
+      const resp = await fetch(`${creds.url}/rest/v1/app_settings?select=bundles_afn_to_iqd_rate&limit=1`, {
         headers: { apikey: creds.key, Authorization: `Bearer ${creds.key}` }
       });
       if (!resp.ok) return 0;
       const rows = await resp.json();
-      const row = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
-      const r = row ? parseNum(row.Bundles_afn_to_iqd_rate ?? row.bundles_afn_to_iqd_rate) : 0;
+      const r = Array.isArray(rows) && rows.length > 0 ? parseNum(rows[0].bundles_afn_to_iqd_rate) : 0;
       return (Number.isFinite(r) && r > 0) ? r : 0;
     }
 
@@ -7443,7 +7497,7 @@
       if (!rate) rate = readStrictBundlesRateFromState();
       if (rate > 0) {
         bundleRateIqd = rate;
-        if (typeof appSettingsState === "object" && appSettingsState) appSettingsState.Bundles_afn_to_iqd_rate = rate;
+        if (typeof appSettingsState === "object" && appSettingsState) appSettingsState.bundles_afn_to_iqd_rate = rate;
       }
       const { accId } = getActiveAccountInfo();
       try { if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(Boolean(forceRefresh)); } catch (_) {}
@@ -7836,61 +7890,39 @@
       listEl.appendChild(frag);
     }
 
-    async function insertInitialPendingTransaction(ctx, txId, nowIso, chargeIqd) {
-      const pendingDesc =
-        `در حال بررسی ثبت بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId}`;
-      const pendingRow = {
-        tx_id: txId,
-        wallet_id: ctx.walletId,
-        account_id: ctx.accId,
-        target_wallet_id: null,
-        target_account_id: null,
-        operation_type: "bundle_topup",
-        direction: "debit",
-        amount_iqd: Number(chargeIqd),
-        amount_afn: 0,
-        exchange_rate: 0,
-        target_phone: String(ctx.phone),
-        operator_code: String(ctx.operator),
-        external_ref: txId,
-        main_tx_id: null,
-        status: "pending",
-        description: pendingDesc,
-        created_at: nowIso,
-        bundle_id: String(ctx.bundleId)
-      };
-
+    async function insertWalletTransactionRecord(rowObj) {
       if (typeof insertCreditWalletTxRow === "function") {
-        try { await insertCreditWalletTxRow(pendingRow); } catch (_) {}
-      } else {
-        const creds = await getSupabaseCredentials();
-        if (creds) {
-          try {
-            await fetch(`${creds.url}/rest/v1/credit_wallet_transactions`, {
-              method: "POST",
-              headers: {
-                apikey: creds.key,
-                Authorization: `Bearer ${creds.key}`,
-                "Content-Type": "application/json",
-                Prefer: "return=minimal"
-              },
-              body: JSON.stringify(pendingRow)
-            });
-          } catch (_) {}
-        }
+        try {
+          const res = await insertCreditWalletTxRow(rowObj);
+          if (res && res.ok) return true;
+        } catch (_) {}
       }
-      return pendingRow;
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return false;
+      try {
+        const resp = await fetch(`${creds.url}/rest/v1/credit_wallet_transactions`, {
+          method: "POST",
+          headers: {
+            apikey: creds.key,
+            Authorization: `Bearer ${creds.key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(rowObj)
+        });
+        return resp.ok;
+      } catch (_) {
+        return false;
+      }
     }
 
-    async function updateTransactionStatusInDb(txId, nextStatus, description, externalRef) {
-      const payload = { description, status: nextStatus };
-      if (externalRef) payload.external_ref = String(externalRef);
-
+    async function updateWalletTransactionByTxId(txId, patchFields) {
       if (typeof supabaseClient !== "undefined" && supabaseClient) {
         try {
           const { error } = await supabaseClient
             .from("credit_wallet_transactions")
-            .update(payload)
+            .update(patchFields)
             .eq("tx_id", txId);
           if (!error) return true;
         } catch (_) {}
@@ -7907,7 +7939,35 @@
             "Content-Type": "application/json",
             Prefer: "return=minimal"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(patchFields)
+        });
+        return resp.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function setCreditWalletBalance(walletId, accId, nextBalance) {
+      const safeBal = Math.max(0, Number(nextBalance || 0));
+      if (typeof updateCreditWalletBalanceInDb === "function") {
+        try {
+          const res = await updateCreditWalletBalanceInDb(walletId, accId, safeBal);
+          if (res && res.ok) return true;
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return false;
+      try {
+        const resp = await fetch(`${creds.url}/rest/v1/credit_wallets?wallet_id=eq.${encodeURIComponent(walletId)}`, {
+          method: "PATCH",
+          headers: {
+            apikey: creds.key,
+            Authorization: `Bearer ${creds.key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({ balance_iqd: safeBal })
         });
         return resp.ok;
       } catch (_) {
@@ -7920,12 +7980,44 @@
 
       const baseAfn = ctx.baseAfnPrice > 0 ? ctx.baseAfnPrice : ctx.afnPrice;
       const baseIqd = ctx.baseIqdPrice > 0 ? ctx.baseIqdPrice : ctx.iqdPrice;
-      const initialChargeIqd = ctx.iqdPrice > 0 ? ctx.iqdPrice : baseIqd;
+      const chargeIqd = ctx.iqdPrice > 0 ? ctx.iqdPrice : baseIqd;
       const txId = "BND-" + Math.floor(100000 + Math.random() * 900000);
       const nowIso = new Date().toISOString();
+      const appliedRate = (bundleRateIqd > 0 ? bundleRateIqd : readStrictBundlesRateFromState()) || 0;
 
-      showFullScreenLoader("در حال ثبت و ارسال بسته...", "ثبت اولیه در وضعیت در حال بررسی");
-      await insertInitialPendingTransaction(ctx, txId, nowIso, initialChargeIqd);
+      showFullScreenLoader("در حال ثبت تراکنش و کسر موجودی...", "ثبت اولیه در وضعیت در حال بررسی قبل از ارسال به شرکت");
+
+      if (typeof ensureCreditWalletRow === "function") { try { await ensureCreditWalletRow(ctx.accId); } catch (_) {} }
+      const currentBal = typeof getCurrentCreditWalletBalanceIqd === "function"
+        ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0) : 0;
+      const deductedBal = Math.max(0, currentBal - chargeIqd);
+
+      const pendingDesc =
+        `وضعیت: در حال بررسی | خرید بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+        `شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId} | مبلغ کسرشده: ${formatDinar(chargeIqd)}`;
+
+      const initialTxRow = {
+        tx_id: txId,
+        wallet_id: ctx.walletId,
+        account_id: ctx.accId,
+        target_wallet_id: null,
+        target_account_id: null,
+        operation_type: "bundle_topup",
+        direction: "debit",
+        amount_iqd: Number(chargeIqd),
+        amount_afn: Number(ctx.afnPrice > 0 ? ctx.afnPrice : baseAfn || 0),
+        exchange_rate: Number(appliedRate),
+        target_phone: String(ctx.phone),
+        operator_code: String(ctx.operator),
+        external_ref: txId,
+        main_tx_id: null,
+        description: pendingDesc
+      };
+
+      await insertWalletTransactionRecord(initialTxRow);
+      await setCreditWalletBalance(ctx.walletId, ctx.accId, deductedBal);
+      if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
+      updateWalletBalanceBadge();
 
       let apiRes = null;
       let networkOrUnclearError = false;
@@ -7938,23 +8030,22 @@
           phone: ctx.normalizedPhone,
           bundle_id: ctx.bundleId,
           amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : (baseAfn > 0 ? baseAfn : null),
-          rate: bundleRateIqd > 0 ? bundleRateIqd : null,
-          tprice: initialChargeIqd > 0 ? initialChargeIqd : null
+          rate: appliedRate > 0 ? appliedRate : null,
+          tprice: chargeIqd > 0 ? chargeIqd : null
         });
       } catch (_) {
         networkOrUnclearError = true;
       }
 
       if (networkOrUnclearError || !apiRes || typeof apiRes.data !== "object") {
-        await updateTransactionStatusInDb(
-          txId,
-          "pending",
-          `تراکنش ${txId} برای بسته (${ctx.bundleTitle}) و شماره ${ctx.phone} در وضعیت در حال بررسی باقی ماند.`,
-          txId
-        );
+        const unclearDesc =
+          `وضعیت: در حال بررسی | بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+          `شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId} | مبلغ کسرشده: ${formatDinar(chargeIqd)} | ` +
+          `توضیح: پاسخ قطعی از شرکت دریافت نشد و تراکنش در حالت بررسی باقیمانده است.`;
+        await updateWalletTransactionByTxId(txId, { description: unclearDesc });
         hideFullScreenLoader();
         await openModal(null, true);
-        showStatus("info", `تراکنش ${txId} در وضعیت «در حال بررسی» ثبت شد.`);
+        showStatus("info", `تراکنش ${txId} ثبت شد و مبلغ ${formatDinar(chargeIqd)} کسر گردید؛ به دلیل عدم دریافت پاسخ قطعی در وضعیت «در حال بررسی» باقی ماند.`);
         return;
       }
 
@@ -7976,46 +8067,79 @@
       const companyRawMsg = String(data.company_message || data.message || data.error || data.rawText || "").trim();
       const companyFaMsg = translateBundleTextToPersian(companyRawMsg);
 
-      if (hasExplicitFailure && !hasExplicitSuccess) {
-        const failDesc = `غیر موفق — بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | کد: ${txId} | پاسخ شرکت: ${companyFaMsg || "رد درخواست"}`;
-        await updateTransactionStatusInDb(txId, "failed", failDesc, txId);
-        if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
-        updateWalletBalanceBadge();
+      if (!hasExplicitSuccess && !hasExplicitFailure) {
+        const ambiguousDesc =
+          `وضعیت: در حال بررسی | بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+          `شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId} | مبلغ کسرشده: ${formatDinar(chargeIqd)}` +
+          (companyFaMsg ? ` | پاسخ شرکت: ${companyFaMsg}` : "");
+        await updateWalletTransactionByTxId(txId, { description: ambiguousDesc });
         hideFullScreenLoader();
         await openModal(null, true);
-        showStatus("error", `تراکنش ${txId} غیر موفق شد: ${companyFaMsg || "پاسخ منفی از شرکت"}`);
+        showStatus("info", `تراکنش ${txId} در وضعیت «در حال بررسی» باقی ماند.`);
         return;
       }
 
-      if (!hasExplicitSuccess) {
-        const pendingDesc = `در حال بررسی — بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | کد: ${txId}${companyFaMsg ? " | " + companyFaMsg : ""}`;
-        await updateTransactionStatusInDb(txId, "pending", pendingDesc, txId);
+      if (hasExplicitFailure && !hasExplicitSuccess) {
+        const refundTxId = "REF-" + txId;
+        const failReason = companyFaMsg || "رد درخواست توسط شرکت";
+        const updatedFailedDesc =
+          `وضعیت: غیر موفق (برگشت وجه به کیف پول) | بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+          `شبکه: ${ctx.operator} | کد تراکنش: ${txId} | پاسخ شرکت: ${failReason}`;
+
+        await updateWalletTransactionByTxId(txId, {
+          description: updatedFailedDesc,
+          external_ref: refundTxId
+        });
+
+        await setCreditWalletBalance(ctx.walletId, ctx.accId, currentBal);
+
+        await insertWalletTransactionRecord({
+          tx_id: refundTxId,
+          wallet_id: ctx.walletId,
+          account_id: ctx.accId,
+          target_wallet_id: null,
+          target_account_id: null,
+          operation_type: "bundle_topup_refund",
+          direction: "credit",
+          amount_iqd: Number(chargeIqd),
+          amount_afn: 0,
+          exchange_rate: Number(appliedRate),
+          target_phone: String(ctx.phone),
+          operator_code: String(ctx.operator),
+          external_ref: txId,
+          main_tx_id: txId,
+          description: `برگشت وجه کسرشده بابت رد شدن بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | پاسخ شرکت: ${failReason}`
+        });
+
+        if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
+        if (typeof processDashboard === "function" && ctx.accId) { try { processDashboard(ctx.accId, false); } catch (_) {} }
+        updateWalletBalanceBadge();
         hideFullScreenLoader();
         await openModal(null, true);
-        showStatus("info", `تراکنش ${txId} در وضعیت «در حال بررسی» ثبت شد.`);
+        showStatus("error", `پاسخ شرکت منفی بود (${failReason}) و مبلغ ${formatDinar(chargeIqd)} به کیف پول برگشت داده شد.`);
         return;
       }
 
       const calc = extractLoanAndFinalAmount(data, baseAfn, baseIqd);
-      const finalChargeIqd = calc.finalIqd > 0 ? calc.finalIqd : initialChargeIqd;
-      const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || txId).trim();
-      const companyMsg = calc.companyRawNote || companyFaMsg || "بسته با موفقیت فعال شد.";
-
-      if (typeof ensureCreditWalletRow === "function") { try { await ensureCreditWalletRow(ctx.accId); } catch (_) {} }
-      const currentBal = typeof getCurrentCreditWalletBalanceIqd === "function"
-        ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0) : 0;
-      const nextBal = Math.max(0, currentBal - finalChargeIqd);
-
-      if (typeof updateCreditWalletBalanceInDb === "function") {
-        try { await updateCreditWalletBalanceInDb(ctx.walletId, ctx.accId, nextBal); } catch (_) {}
+      const finalChargeIqd = calc.finalIqd > 0 ? calc.finalIqd : chargeIqd;
+      const finalBal = Math.max(0, currentBal - finalChargeIqd);
+      if (finalBal !== deductedBal) {
+        await setCreditWalletBalance(ctx.walletId, ctx.accId, finalBal);
       }
 
-      const officialDesc =
-        `موفق — بسته (${ctx.bundleTitle}) فعال گردید از کیف پول کردیت ${ctx.walletId} — ` +
-        `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
-        `کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyMsg}`;
+      const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || txId).trim();
+      const companyReply = calc.companyRawNote || companyFaMsg || "بسته با موفقیت فعال شد.";
 
-      await updateTransactionStatusInDb(txId, "success", officialDesc, trackingCode);
+      const officialDesc =
+        `وضعیت: موفق | بسته (${ctx.bundleTitle}) فعال گردید از کیف پول کردیت ${ctx.walletId} — ` +
+        `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
+        `کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyReply}`;
+
+      await updateWalletTransactionByTxId(txId, {
+        amount_iqd: Number(finalChargeIqd),
+        external_ref: trackingCode,
+        description: officialDesc
+      });
 
       isTxCompletedLock = true;
       if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
@@ -8043,8 +8167,7 @@
           target_phone: String(ctx.phone),
           operator_code: String(ctx.operator),
           external_ref: String(trackingCode),
-          bundle_id: String(ctx.bundleId),
-          status: "success",
+          description: officialDesc,
           TransID: txId,
           OperationType: "خرید بسته افغانستان",
           Direction: "بدهکار (کیف کردیت)",
@@ -8054,7 +8177,7 @@
           Description: officialDesc,
           Status: "تایید شده",
           balance_before_iqd: currentBal,
-          balance_after_iqd: nextBal,
+          balance_after_iqd: finalBal,
           is_credit_wallet_receipt: true
         });
       }
@@ -8161,15 +8284,11 @@
         pendingInquiryConfirmCtx = null;
         if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
 
-        if (typeof ensureAccountHasPin === "function") {
-          if (typeof isTxBiometricEnabled !== "function" || !isTxBiometricEnabled()) {
-            const hasPin = await ensureAccountHasPin(ctx.accId);
-            if (!hasPin) { await openModal(null, true); return; }
-          }
-          await openStandalonePinModal(ctx);
+        if (typeof isTxBiometricEnabled === "function" && isTxBiometricEnabled()) {
+          await executeFinalBundleDeductionAndReceipt(ctx);
           return;
         }
-        await executeFinalBundleDeductionAndReceipt(ctx);
+        await openStandalonePinModal(ctx);
       });
     }
 
@@ -8186,15 +8305,16 @@
           if (standalonePinErrorEl) { standalonePinErrorEl.className = "afg-msg error show"; standalonePinErrorEl.textContent = "لطفاً رمز حساب را وارد کنید."; }
           return;
         }
-        showFullScreenLoader("در حال بررسی رمز...", "لطفاً صبر کنید");
+        showFullScreenLoader("در حال بررسی رمز...", "مطابقت رمز با اطلاعات ثبت‌شده حساب");
         try {
-          if (typeof verifyAccountPin === "function") {
-            const ver = await verifyAccountPin(ctx.accId, enteredPin);
-            if (!ver || ver === false || ver.ok === false || ver.valid === false) {
-              hideFullScreenLoader();
-              if (standalonePinErrorEl) { standalonePinErrorEl.className = "afg-msg error show"; standalonePinErrorEl.textContent = "رمز واردشده صحیح نیست."; }
-              return;
+          const isValid = await verifyPinStrictlyAgainstDb(ctx.accId, enteredPin);
+          if (!isValid) {
+            hideFullScreenLoader();
+            if (standalonePinErrorEl) {
+              standalonePinErrorEl.className = "afg-msg error show";
+              standalonePinErrorEl.textContent = "رمز واردشده با رمز ثبت‌شده این حساب مطابقت ندارد.";
             }
+            return;
           }
           pendingStandalonePinCtx = null;
           if (standalonePinInputEl) standalonePinInputEl.value = "";
@@ -8202,7 +8322,10 @@
           await executeFinalBundleDeductionAndReceipt(ctx);
         } catch (err) {
           hideFullScreenLoader();
-          if (standalonePinErrorEl) { standalonePinErrorEl.className = "afg-msg error show"; standalonePinErrorEl.textContent = err?.message || "خطا در بررسی رمز."; }
+          if (standalonePinErrorEl) {
+            standalonePinErrorEl.className = "afg-msg error show";
+            standalonePinErrorEl.textContent = err?.message || "خطا در بررسی رمز.";
+          }
         }
       });
     }
@@ -8250,7 +8373,7 @@
           await syncBundleRateAndWallet(false);
           if (!bundleRateIqd || bundleRateIqd <= 0) {
             hideFullScreenLoader();
-            showStatus("error", "نرخ تبدیل بسته (Bundles_afn_to_iqd_rate) تنظیم نشده است.");
+            showStatus("error", "نرخ تبدیل بسته (bundles_afn_to_iqd_rate) تنظیم نشده است.");
             return;
           }
           const { accId, walletId } = getActiveAccountInfo();
