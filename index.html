@@ -6816,7 +6816,7 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
-<!-- ============================================================
+  <!-- ============================================================
      بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (نسخه اصلاح‌شده v2)
      ============================================================ -->
 <style id="afg-bundles-clean-style">
@@ -8330,16 +8330,14 @@
 
     // پرسش و تایید رمز پیش از رفتن به مرحله بعدی (ثبت تراکنش، کسر پول و ارسال به شرکت)
     async function openStandalonePinModal(purchaseContext) {
-      const liveBal = await fetchLiveWalletBalanceFromDb(purchaseContext.accId, purchaseContext.walletId);
-      if (liveBal < (parseNum(purchaseContext.iqdPrice) || 0)) {
-        showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) برای این خرید کافی نیست.`);
-        syncSendButtonsAvailability();
-        return;
-      }
-
       pendingStandalonePinCtx = purchaseContext;
-      if (standalonePinErrorEl) { standalonePinErrorEl.className = "afg-msg error"; standalonePinErrorEl.textContent = ""; }
-      if (standalonePinInputEl) standalonePinInputEl.value = "";
+      if (standalonePinErrorEl) {
+        standalonePinErrorEl.className = "afg-msg error";
+        standalonePinErrorEl.textContent = "";
+      }
+      if (standalonePinInputEl) {
+        standalonePinInputEl.value = "";
+      }
       if (standalonePinSummaryEl) {
         standalonePinSummaryEl.innerHTML =
           `بسته: <b>${purchaseContext.bundleTitle}</b><br>` +
@@ -8350,7 +8348,16 @@
       if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
       if (standalonePinModalEl) standalonePinModalEl.classList.add("is-open");
       pushStepToHistory();
-      setTimeout(() => { if (standalonePinInputEl) standalonePinInputEl.focus(); }, 50);
+      setTimeout(() => { if (standalonePinInputEl) standalonePinInputEl.focus(); }, 60);
+
+      try {
+        const liveBal = await fetchLiveWalletBalanceFromDb(purchaseContext.accId, purchaseContext.walletId);
+        if (liveBal < (parseNum(purchaseContext.iqdPrice) || 0)) {
+          closeStandalonePinModal(true);
+          syncSendButtonsAvailability();
+          showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) برای این خرید کافی نیست.`);
+        }
+      } catch (_) {}
     }
 
     function closeStandalonePinModal(reopen) {
@@ -8434,19 +8441,22 @@
     if (inquiryCancelBtn) inquiryCancelBtn.addEventListener("click", function () { if (!isBusyOperation) closeInquiryConfirmModal(true); });
     if (inquiryConfirmModalEl) inquiryConfirmModalEl.addEventListener("click", function (e) { if (!isBusyOperation && e.target === inquiryConfirmModalEl) closeInquiryConfirmModal(true); });
 
-    // وقتی کاربر استعلام را تایید می‌کند، ابتدا وارد مرحله رمز می‌شود (اگر رمز تایید نشده باشد) و پس از مطابقت رمز به مرحله ثبت و ارسال می‌رود
+    // وقتی کاربر استعلام را تایید می‌کند، بدون هیچ بای‌پسی وارد مرحله ورود و بررسی رمز حساب می‌شود
     if (inquiryConfirmBtn) {
-      inquiryConfirmBtn.addEventListener("click", async function () {
+      inquiryConfirmBtn.addEventListener("click", async function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         if (isBusyOperation || !pendingInquiryConfirmCtx) return;
-        const ctx = pendingInquiryConfirmCtx;
+        const ctx = Object.assign({}, pendingInquiryConfirmCtx);
+        pendingInquiryConfirmCtx = null;
+        if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
+
         const liveBal = await fetchLiveWalletBalanceFromDb(ctx.accId, ctx.walletId);
         if (liveBal < (parseNum(ctx.iqdPrice) || 0)) {
           syncSendButtonsAvailability();
+          await openModal(null, true);
           showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) برای این خرید کافی نیست.`);
           return;
         }
-        pendingInquiryConfirmCtx = null;
-        if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
 
         await openStandalonePinModal(ctx);
       });
@@ -8455,6 +8465,15 @@
     if (standalonePinCancelBtn) standalonePinCancelBtn.addEventListener("click", function () { if (!isBusyOperation) closeStandalonePinModal(true); });
     if (standalonePinHeaderCloseBtn) standalonePinHeaderCloseBtn.addEventListener("click", function () { if (!isBusyOperation) closeStandalonePinModal(true); });
     if (standalonePinModalEl) standalonePinModalEl.addEventListener("click", function (e) { if (!isBusyOperation && e.target === standalonePinModalEl) closeStandalonePinModal(true); });
+
+    if (standalonePinInputEl) {
+      standalonePinInputEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (standalonePinConfirmBtn && !isBusyOperation) standalonePinConfirmBtn.click();
+        }
+      });
+    }
 
     // پس از تایید مطابقت رمز با PinHash، به مرحله بعدی می‌رود
     if (standalonePinConfirmBtn) {
