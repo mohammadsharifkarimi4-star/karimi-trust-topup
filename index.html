@@ -4182,21 +4182,44 @@
       }
     });
 
+    async function fetchAllRowsPaginated(tableName, pageSize = 1000) {
+      if (!_supabase) return { data: [], error: null };
+      let allRows = [];
+      let from = 0;
+      while (true) {
+        const to = from + pageSize - 1;
+        const { data, error } = await _supabase
+          .from(tableName)
+          .select('*')
+          .range(from, to);
+        if (error) {
+          return { data: allRows.length > 0 ? allRows : null, error };
+        }
+        const batch = Array.isArray(data) ? data : [];
+        allRows = allRows.concat(batch);
+        if (batch.length < pageSize) {
+          break;
+        }
+        from += pageSize;
+      }
+      return { data: allRows, error: null };
+    }
+
     async function fetchDataFromSupabaseFresh() {
       const ready = await initSupabaseFromEnv();
       if (!ready || !_supabase) return false;
       try {
         const [accRes, txRes] = await Promise.all([
-          _supabase.from('accounts').select('*'),
-          _supabase.from('transactions').select('*')
+          fetchAllRowsPaginated('accounts', 1000),
+          fetchAllRowsPaginated('transactions', 1000)
         ]);
         if (accRes.data) {
           accountsList = accRes.data;
-          localStorage.setItem('karimi_cache_accounts', JSON.stringify(accRes.data));
+          try { localStorage.setItem('karimi_cache_accounts', JSON.stringify(accRes.data)); } catch (e) {}
         }
         if (txRes.data) {
           transactionsList = txRes.data;
-          localStorage.setItem('karimi_cache_transactions', JSON.stringify(txRes.data));
+          try { localStorage.setItem('karimi_cache_transactions', JSON.stringify(txRes.data)); } catch (e) {}
         }
         return true;
       } catch (e) {
