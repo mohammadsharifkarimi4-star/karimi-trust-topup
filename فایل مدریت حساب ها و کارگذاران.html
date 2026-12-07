@@ -1,0 +1,3540 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>میزکار مدیریتی امانت‌داری کریمی — نسخه پیشرفته v6.3</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       5 DISTINCT THEMES (روشن / میانی / تاریک / اقیانوسی / کهربایی)
+       ===================================================================== */
+    :root,
+    body[data-theme="bright"] {
+      --bg-base: #f4f8fb;
+      --bg-mesh:
+        radial-gradient(circle at 10% 8%, rgba(20, 184, 166, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.13) 0%, transparent 44%),
+        linear-gradient(180deg, #f8fafc 0%, #f1f6f9 100%);
+      --surface-main: #ffffff;
+      --surface-soft: #f1f6f9;
+      --surface-alt: #e8f1f6;
+      --surface-head: #e2ecf3;
+      --border-soft: #cbd5e1;
+      --border-strong: #94a3b8;
+      --ink-main: #0f172a;
+      --ink-sub: #1e293b;
+      --ink-muted: #475569;
+      --accent-primary: #0d9488;
+      --accent-secondary: #2563eb;
+      --accent-warm: #d97706;
+      --accent-danger: #e11d48;
+      --accent-soft-bg: rgba(13, 148, 136, 0.11);
+      --row-odd: #ffffff;
+      --row-even: #f6f9fc;
+      --row-hover: #edf4fa;
+      --day-banner: #e6f0f7;
+      --chip-bg: #eef4f8;
+      --chip-hover: #dde9f2;
+      --text-on-accent: #ffffff;
+      --overlay-bg: rgba(241, 245, 249, 0.82);
+    }
+
+    body[data-theme="mid"] {
+      --bg-base: #dde5ec;
+      --bg-mesh:
+        radial-gradient(circle at 12% 10%, rgba(15, 118, 110, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.15) 0%, transparent 45%),
+        linear-gradient(180deg, #e2e9ef 0%, #d5dfe8 100%);
+      --surface-main: #eef3f7;
+      --surface-soft: #e1e9f0;
+      --surface-alt: #d5e0ea;
+      --surface-head: #c8d5e1;
+      --border-soft: #b2c2d1;
+      --border-strong: #879cb0;
+      --ink-main: #0f1d2a;
+      --ink-sub: #1e3244;
+      --ink-muted: #455c70;
+      --accent-primary: #0f766e;
+      --accent-secondary: #1d4ed8;
+      --accent-warm: #b45309;
+      --accent-danger: #be123c;
+      --accent-soft-bg: rgba(29, 78, 216, 0.12);
+      --row-odd: #eef3f7;
+      --row-even: #e4ebf2;
+      --row-hover: #d7e2ec;
+      --day-banner: #d4e0ea;
+      --chip-bg: #dce6ef;
+      --chip-hover: #cad8e5;
+      --text-on-accent: #ffffff;
+      --overlay-bg: rgba(213, 223, 232, 0.82);
+    }
+
+    body[data-theme="dark"] {
+      --bg-base: #0c1219;
+      --bg-mesh:
+        radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #0b1017 0%, #101822 100%);
+      --surface-main: #151f2b;
+      --surface-soft: #1b2838;
+      --surface-alt: #213144;
+      --surface-head: #24364b;
+      --border-soft: #2d4157;
+      --border-strong: #435e7a;
+      --ink-main: #f1f5f9;
+      --ink-sub: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent-primary: #14b8a6;
+      --accent-secondary: #3b82f6;
+      --accent-warm: #f59e0b;
+      --accent-danger: #f43f5e;
+      --accent-soft-bg: rgba(20, 184, 166, 0.15);
+      --row-odd: #151f2b;
+      --row-even: #192533;
+      --row-hover: #223245;
+      --day-banner: #1d2c3d;
+      --chip-bg: #1e2d3f;
+      --chip-hover: #293d54;
+      --text-on-accent: #ffffff;
+      --overlay-bg: rgba(12, 18, 25, 0.82);
+    }
+
+    body[data-theme="ocean"] {
+      --bg-base: #e3f2f7;
+      --bg-mesh:
+        radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(13, 148, 136, 0.15) 0%, transparent 45%),
+        linear-gradient(180deg, #e9f5f9 0%, #dceef5 100%);
+      --surface-main: #f5fbfd;
+      --surface-soft: #e6f3f8;
+      --surface-alt: #d8ebf3;
+      --surface-head: #cce3ee;
+      --border-soft: #a8cde0;
+      --border-strong: #6fa4c2;
+      --ink-main: #082436;
+      --ink-sub: #123c57;
+      --ink-muted: #3b637d;
+      --accent-primary: #0284c7;
+      --accent-secondary: #0f766e;
+      --accent-warm: #d97706;
+      --accent-danger: #e11d48;
+      --accent-soft-bg: rgba(2, 132, 199, 0.12);
+      --row-odd: #f5fbfd;
+      --row-even: #eaf5f9;
+      --row-hover: #dcf0f7;
+      --day-banner: #d8ecf4;
+      --chip-bg: #e1f1f7;
+      --chip-hover: #cbe6f0;
+      --text-on-accent: #ffffff;
+      --overlay-bg: rgba(220, 238, 245, 0.82);
+    }
+
+    body[data-theme="warm"] {
+      --bg-base: #f7efe2;
+      --bg-mesh:
+        radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(13, 148, 136, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #fbf4e9 0%, #f3e8d6 100%);
+      --surface-main: #fffaf2;
+      --surface-soft: #f7eedf;
+      --surface-alt: #efe2cd;
+      --surface-head: #e7d7be;
+      --border-soft: #d4be9c;
+      --border-strong: #b09266;
+      --ink-main: #29190a;
+      --ink-sub: #472d14;
+      --ink-muted: #755332;
+      --accent-primary: #0f766e;
+      --accent-secondary: #b45309;
+      --accent-warm: #c2410c;
+      --accent-danger: #be123c;
+      --accent-soft-bg: rgba(180, 83, 9, 0.12);
+      --row-odd: #fffaf2;
+      --row-even: #faf1e3;
+      --row-hover: #f2e5d0;
+      --day-banner: #efe1c9;
+      --chip-bg: #f5ead8;
+      --chip-hover: #ead9be;
+      --text-on-accent: #ffffff;
+      --overlay-bg: rgba(243, 232, 214, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      user-select: text;
+    }
+
+    .num-clean {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--ink-main);
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    #workspaceShell {
+      width: 100%;
+      transition: max-width 0.2s ease, margin 0.2s ease;
+    }
+    body.mode-center #workspaceShell { max-width: 1220px; margin: 0 auto; }
+    body.mode-right #workspaceShell { max-width: 1020px; margin: 0 10px 0 auto; }
+    body.mode-left #workspaceShell { max-width: 1020px; margin: 0 auto 0 10px; }
+    body.mode-full #workspaceShell { max-width: 100%; margin: 0; }
+
+    .card-panel {
+      background: var(--surface-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.14);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-on-accent);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.12s ease, transform 0.1s ease;
+    }
+    .btn-action:hover { filter: brightness(1.07); }
+    .btn-action:active { transform: scale(0.98); }
+
+    .bg-pri { background-color: var(--accent-primary); }
+    .bg-sec { background-color: var(--accent-secondary); }
+    .bg-wrm { background-color: var(--accent-warm); }
+    .bg-dng { background-color: var(--accent-danger); }
+
+    .btn-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--chip-bg);
+      color: var(--ink-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease;
+    }
+    .btn-chip:hover { background: var(--chip-hover); }
+    .btn-chip.active-chip {
+      background: var(--accent-secondary);
+      color: var(--text-on-accent);
+      border-color: transparent;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--chip-bg);
+      color: var(--ink-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--chip-hover); color: var(--ink-main); }
+    .copy-btn.copied {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      border-color: transparent;
+    }
+
+    .person-jump-btn {
+      background: var(--accent-soft-bg);
+      color: var(--ink-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: right;
+    }
+    .person-jump-btn:hover {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+
+    .ctrl-inp {
+      width: 100%;
+      background: var(--surface-soft);
+      color: var(--ink-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .ctrl-inp:focus {
+      background: var(--surface-main);
+      border-color: var(--accent-secondary);
+    }
+
+    /* Ledger Table Styling */
+    .ledger-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    .ledger-tbl thead th {
+      background: var(--surface-head);
+      color: var(--ink-main);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 6px;
+      border-bottom: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .ledger-tbl tbody tr.tx-row {
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .ledger-tbl tbody tr.tx-row:nth-child(odd) { background: var(--row-odd); }
+    .ledger-tbl tbody tr.tx-row:nth-child(even) { background: var(--row-even); }
+    .ledger-tbl tbody tr.tx-row:hover { background: var(--row-hover); }
+    .ledger-tbl tbody tr.tx-row td {
+      padding: 5px 6px;
+      font-size: 11.5px;
+      color: var(--ink-main);
+      vertical-align: middle;
+    }
+
+    .day-header-bar {
+      background: var(--day-banner);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .day-header-bar:hover { filter: brightness(0.98); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-main);
+      color: var(--ink-main);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+    }
+
+    #toastBanner {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 12000;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      max-width: 420px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--text-on-accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.28);
+    }
+
+    #loadingOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 11000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--overlay-bg);
+    }
+
+    .spinner-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3.5px solid var(--border-soft);
+      border-top-color: var(--accent-primary);
+      animation: spinR 0.7s linear infinite;
+    }
+    @keyframes spinR { to { transform: rotate(360deg); } }
+
+    #printReportContainer { display: none; }
+    @media print {
+      body > *:not(#printReportContainer) { display: none !important; }
+      #printReportContainer {
+        display: block !important;
+        padding: 10px;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      @page { size: A4 portrait; margin: 9mm; }
+    }
+  </style>
+</head>
+<body data-theme="bright" class="mode-center">
+
+  <div id="loadingOverlay">
+    <div class="spinner-ring"></div>
+    <div id="loadingText" class="px-3 py-1 rounded-full card-panel text-xs font-bold">در حال همگام‌سازی...</div>
+  </div>
+
+  <div id="toastBanner">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <div id="printReportContainer"></div>
+
+  <div id="workspaceShell">
+    <!-- HEADER -->
+    <header class="px-2.5 pt-2 pb-1.5">
+      <div class="card-panel px-3 py-2 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-pri text-white flex items-center justify-center font-extrabold text-sm">ک</div>
+            <div>
+              <h1 class="text-sm font-extrabold leading-tight">میزکار مدیریتی امانت‌داری کریمی (v6.3)</h1>
+              <p class="text-[11px] text-[var(--ink-muted)] font-medium">
+                روزبندی جدید به بالا · شماره‌گذاری سرتاسری · کپی کامل جزئیات · انتقال به مشتری · PDF روزانه / کلی / بازه‌ای
+              </p>
+            </div>
+          </div>
+
+          <!-- Viewport Mode -->
+          <div class="flex flex-wrap items-center gap-1 card-soft p-1">
+            <span class="text-[10.5px] font-bold text-[var(--ink-muted)] px-1">نما:</span>
+            <button type="button" id="layoutBtn_center" onclick="setLayoutMode('center')" class="btn-chip active-chip">◫ وسط</button>
+            <button type="button" id="layoutBtn_right" onclick="setLayoutMode('right')" class="btn-chip">⇥ راست</button>
+            <button type="button" id="layoutBtn_left" onclick="setLayoutMode('left')" class="btn-chip">⇤ چپ</button>
+            <button type="button" id="layoutBtn_full" onclick="setLayoutMode('full')" class="btn-chip">⛶ کامل</button>
+          </div>
+
+          <!-- Connection & Sync -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="connectionBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold card-soft">🔌 اتصال قطع</span>
+            <button type="button" onclick="toggleConnectionDrawer()" class="btn-chip">⚙️ اتصال <span id="connDrawerIcon">▼</span></button>
+            <button type="button" onclick="syncAllTables(true)" class="btn-action bg-sec">🔄 بروزرسانی</button>
+            <button type="button" id="btnSoundToggle" onclick="toggleSound()" class="btn-chip">🔊</button>
+          </div>
+        </div>
+
+        <!-- 5 Themes Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--border-soft)]">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[10.5px] font-bold text-[var(--ink-muted)] px-1">ظاهر:</span>
+            <button type="button" id="themeBtn_bright" onclick="setThemeMode('bright')" class="btn-chip active-chip">☀️ روشن</button>
+            <button type="button" id="themeBtn_mid" onclick="setThemeMode('mid')" class="btn-chip">🌤️ میانی</button>
+            <button type="button" id="themeBtn_dark" onclick="setThemeMode('dark')" class="btn-chip">🌙 تاریک</button>
+            <button type="button" id="themeBtn_ocean" onclick="setThemeMode('ocean')" class="btn-chip">🌊 اقیانوسی</button>
+            <button type="button" id="themeBtn_warm" onclick="setThemeMode('warm')" class="btn-chip">🕯️ کهربایی</button>
+          </div>
+          <div class="text-[11px] font-semibold text-[var(--ink-muted)] num-clean">
+            حساب‌ها: <strong id="hdrAccTotal">0</strong> · بروکرها: <strong id="hdrBrkTotal">0</strong>
+          </div>
+        </div>
+
+        <!-- Connection Drawer -->
+        <div id="connectionDrawer" class="pt-2 border-t border-[var(--border-soft)] hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-end">
+            <div class="lg:col-span-4">
+              <label class="block text-[11px] font-bold mb-0.5">Supabase Project URL</label>
+              <input id="sbUrlInput" type="text" class="ctrl-inp num-clean" placeholder="https://xxxxx.supabase.co" />
+            </div>
+            <div class="lg:col-span-4">
+              <label class="block text-[11px] font-bold mb-0.5">Supabase Anon Key</label>
+              <input id="sbKeyInput" type="password" class="ctrl-inp num-clean" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                <input id="sbSaveLocalCheckbox" type="checkbox" class="w-3.5 h-3.5" />
+                <span>ذخیره در مرورگر</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="connectManualSupabase()" class="btn-action bg-pri">⚡ اتصال دستی</button>
+                <button type="button" onclick="disconnectManualSupabase()" class="btn-action bg-dng">⏏️ قطع</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-2.5 pb-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 0: HOME HUB                                                    -->
+      <!-- =================================================================== -->
+      <section id="viewHomeHub" class="space-y-3 pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button type="button" onclick="openSectionView('dual')" class="card-panel p-3.5 text-right flex flex-col justify-between gap-2 cursor-pointer hover:border-[var(--border-strong)]">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md bg-sec text-white text-xs font-extrabold">⇄ همزمان</span>
+                <span class="text-[11px] font-bold text-[var(--ink-muted)]">باز کردن ⬅️</span>
+              </div>
+              <h2 class="text-sm font-extrabold">نمای همزمان حساب‌ها و بروکرها</h2>
+              <p class="text-[11.5px] text-[var(--ink-muted)]">مقایسه همزمان تراکنش‌ها با فرم جمع‌شونده، کپی کامل و انتقال سریع به مشتری.</p>
+            </div>
+            <div class="pt-1.5 border-t border-[var(--border-soft)] flex justify-between text-[11px] font-bold num-clean">
+              <span>حساب: <strong id="hubDualAccCount">0</strong></span>
+              <span>بروکر: <strong id="hubDualBrkCount">0</strong></span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSectionView('accounts')" class="card-panel p-3.5 text-right flex flex-col justify-between gap-2 cursor-pointer hover:border-[var(--border-strong)]">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md bg-pri text-white text-xs font-extrabold">👥 حساب‌ها</span>
+                <span class="text-[11px] font-bold text-[var(--ink-muted)]">باز کردن ⬅️</span>
+              </div>
+              <h2 class="text-sm font-extrabold">حساب‌ها و تراکنش‌های حساب</h2>
+              <p class="text-[11.5px] text-[var(--ink-muted)]">دفتر روزانه جدید به بالا، شماره‌گذاری سرتاسری، کپی کامل و خروجی PDF.</p>
+            </div>
+            <div class="pt-1.5 border-t border-[var(--border-soft)] flex justify-between text-[11px] font-bold num-clean">
+              <span>حساب‌ها: <strong id="hubAccountsCount">0</strong></span>
+              <span>تراکنش: <strong id="hubAccountTxCount">0</strong></span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSectionView('brokers')" class="card-panel p-3.5 text-right flex flex-col justify-between gap-2 cursor-pointer hover:border-[var(--border-strong)]">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md bg-sec text-white text-xs font-extrabold">🏢 بروکرها</span>
+                <span class="text-[11px] font-bold text-[var(--ink-muted)]">باز کردن ⬅️</span>
+              </div>
+              <h2 class="text-sm font-extrabold">بروکرها و تراکنش‌های بروکر</h2>
+              <p class="text-[11.5px] text-[var(--ink-muted)]">مدیریت بروکرها، نرخ تبدیل، کپی کامل جزئیات و انتقال مستقیم به مشتری.</p>
+            </div>
+            <div class="pt-1.5 border-t border-[var(--border-soft)] flex justify-between text-[11px] font-bold num-clean">
+              <span>بروکرها: <strong id="hubBrokersCount">0</strong></span>
+              <span>تراکنش: <strong id="hubBrokerTxCount">0</strong></span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSectionView('reports')" class="card-panel p-3.5 text-right flex flex-col justify-between gap-2 cursor-pointer hover:border-[var(--border-strong)]">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md bg-wrm text-white text-xs font-extrabold">📄 PDF</span>
+                <span class="text-[11px] font-bold text-[var(--ink-muted)]">باز کردن ⬅️</span>
+              </div>
+              <h2 class="text-sm font-extrabold">گزارش روزانه، بازه‌ای و PDF</h2>
+              <p class="text-[11.5px] text-[var(--ink-muted)]">خروجی PDF روزانه، کلی و بازه زمانی چندروزه با جمع ارزی و شماره‌گذاری پیوسته.</p>
+            </div>
+            <div class="pt-1.5 border-t border-[var(--border-soft)] flex justify-between text-[11px] font-bold num-clean">
+              <span>کل ردیف‌ها: <strong id="hubTotalRowsCount">0</strong></span>
+              <span>خروجی PDF</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: SIMULTANEOUS DUAL VIEW (COLLAPSIBLE FORM + RICH TOOLS)     -->
+      <!-- =================================================================== -->
+      <section id="viewDualSection" class="hidden space-y-2">
+        <div class="card-panel px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="backToHomeHub()" class="btn-chip">← خانه</button>
+            <h2 class="text-xs sm:text-sm font-extrabold">⇄ نمای همزمان: تراکنش‌های حساب‌ها (راست) و بروکرها (چپ)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="toggleDualTxForm()" id="btnToggleDualForm" class="btn-action bg-pri">
+              ➕ ثبت تراکنش (باز/بسته)
+            </button>
+            <button type="button" onclick="openSectionView('accounts')" class="btn-chip">👥 تمام‌صفحه حساب‌ها</button>
+            <button type="button" onclick="openSectionView('brokers')" class="btn-chip">🏢 تمام‌صفحه بروکرها</button>
+            <button type="button" onclick="openSectionView('reports')" class="btn-chip">📄 PDF و بازه زمانی</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Dual Transaction Bar (Closed by default) -->
+        <div id="dualCollapsibleFormPanel" class="card-panel p-2.5 hidden space-y-2">
+          <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-1.5">
+            <span class="text-xs font-extrabold">📝 فرم سریع ثبت و انتقال همزمان</span>
+            <button type="button" onclick="toggleDualTxForm(false)" class="copy-btn">✕ بستن</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+            <!-- Quick Account Tx Form -->
+            <form onsubmit="saveDualQuickAccountTx(event)" class="card-soft p-2 space-y-1.5">
+              <div class="text-[11.5px] font-extrabold">ثبت تراکنش حساب مشتری</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <select id="dualQAccId" required class="ctrl-inp sm:col-span-2"></select>
+                <select id="dualQAccDir" class="ctrl-inp">
+                  <option value="بستانکار">بستانکار (+)</option>
+                  <option value="بدهکار">بدهکار (-)</option>
+                </select>
+                <input id="dualQAccOp" type="text" list="operationSuggestions" class="ctrl-inp" placeholder="نوع عملیات..." />
+                <select id="dualQAccCurr" class="ctrl-inp num-clean">
+                  <option value="AFN">AFN</option>
+                  <option value="USD">USD</option>
+                  <option value="IQD">IQD</option>
+                  <option value="تومان">تومان</option>
+                </select>
+                <input id="dualQAccAmt" type="number" step="any" required class="ctrl-inp num-clean sm:col-span-2" placeholder="مبلغ..." />
+                <button type="submit" class="btn-action bg-pri">💾 ثبت حساب</button>
+              </div>
+              <input id="dualQAccDesc" type="text" class="ctrl-inp" placeholder="شرح تراکنش حساب..." />
+            </form>
+
+            <!-- Quick Broker Tx Form -->
+            <form onsubmit="saveDualQuickBrokerTx(event)" class="card-soft p-2 space-y-1.5">
+              <div class="text-[11.5px] font-extrabold">ثبت تراکنش بروکر / صرافی</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <select id="dualQBrkId" required class="ctrl-inp sm:col-span-2"></select>
+                <select id="dualQBrkDir" class="ctrl-inp">
+                  <option value="بستانکار">بستانکار (+)</option>
+                  <option value="بدهکار">بدهکار (-)</option>
+                </select>
+                <select id="dualQBrkCurr" class="ctrl-inp num-clean">
+                  <option value="USD">USD</option>
+                  <option value="AFN">AFN</option>
+                  <option value="IQD">IQD</option>
+                  <option value="تومان">تومان</option>
+                </select>
+                <input id="dualQBrkOp" type="text" list="operationSuggestions" class="ctrl-inp" placeholder="عملیات..." />
+                <input id="dualQBrkInit" type="number" step="any" oninput="syncDualBrokerCalc()" class="ctrl-inp num-clean" placeholder="اولیه..." />
+                <input id="dualQBrkRate" type="number" step="any" oninput="syncDualBrokerCalc()" class="ctrl-inp num-clean" placeholder="نرخ..." />
+                <input id="dualQBrkAmt" type="number" step="any" required class="ctrl-inp num-clean sm:col-span-2" placeholder="مبلغ نهایی..." />
+                <button type="submit" class="btn-action bg-sec">💾 ثبت بروکر</button>
+              </div>
+              <input id="dualQBrkDesc" type="text" class="ctrl-inp" placeholder="شرح یا نام مشتری/مقصد..." />
+            </form>
+          </div>
+        </div>
+
+        <!-- Dual Panes -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 items-start">
+          <!-- RIGHT PANE: ACCOUNTS -->
+          <div class="card-panel p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-[var(--border-soft)]">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold">👥 تراکنش‌های حساب‌ها</span>
+                <span id="dualAccBadge" class="px-2 py-0.5 rounded-md bg-pri text-white text-[10.5px] font-bold num-clean">همه</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openAccountTxModal()" class="btn-action bg-pri text-[11px] py-1 px-2">+ فرم کامل</button>
+                <button type="button" onclick="printAccountReport('all')" class="btn-chip text-[11px] py-1 px-2">PDF</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <select id="dualAccSelect" onchange="onDualAccountChange(this.value)" class="ctrl-inp">
+                <option value="">همه حساب‌ها</option>
+              </select>
+              <input id="dualAccSearch" type="text" oninput="renderDualView()" class="ctrl-inp" placeholder="جستجو نام، شناسه، مبلغ، شرح..." />
+            </div>
+
+            <div id="dualAccBalances" class="flex flex-wrap gap-1"></div>
+            <div id="dualAccTableBox" class="overflow-x-auto max-h-[600px] overflow-y-auto"></div>
+          </div>
+
+          <!-- LEFT PANE: BROKERS -->
+          <div class="card-panel p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-[var(--border-soft)]">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold">🏢 تراکنش‌های بروکرها</span>
+                <span id="dualBrkBadge" class="px-2 py-0.5 rounded-md bg-sec text-white text-[10.5px] font-bold num-clean">همه</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openBrokerTxModal()" class="btn-action bg-sec text-[11px] py-1 px-2">+ فرم کامل</button>
+                <button type="button" onclick="printBrokerReport('all')" class="btn-chip text-[11px] py-1 px-2">PDF</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <select id="dualBrkSelect" onchange="onDualBrokerChange(this.value)" class="ctrl-inp">
+                <option value="">همه بروکرها</option>
+              </select>
+              <input id="dualBrkSearch" type="text" oninput="renderDualView()" class="ctrl-inp" placeholder="جستجو بروکر، نرخ، مبلغ، شرح..." />
+            </div>
+
+            <div id="dualBrkBalances" class="flex flex-wrap gap-1"></div>
+            <div id="dualBrkTableBox" class="overflow-x-auto max-h-[600px] overflow-y-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: ACCOUNTS & ACCOUNT TRANSACTIONS                             -->
+      <!-- =================================================================== -->
+      <section id="viewAccountsSection" class="hidden space-y-2">
+        <div class="card-panel px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="backToHomeHub()" class="btn-chip">← خانه</button>
+            <h2 class="text-sm font-extrabold">👥 حساب‌ها و تراکنش‌های حساب</h2>
+            <span id="accActiveHeaderInfo" class="text-xs font-bold text-[var(--ink-muted)] num-clean"></span>
+            <button type="button" id="btnCopyAccInfo" onclick="copySelectedAccountInfo()" class="copy-btn hidden">📋 کپی حساب</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="openSectionView('dual')" class="btn-chip">⇄ نمای همزمان</button>
+            <button type="button" onclick="openAccountModal()" class="btn-action bg-pri">+ حساب جدید</button>
+            <button type="button" onclick="openAccountTxModal()" class="btn-action bg-sec">+ فرم کامل</button>
+            <button type="button" onclick="openSettlementModal('account')" class="btn-action bg-wrm">⚖️ تسویه</button>
+            <button type="button" onclick="toggleAllAccountDays(true)" class="btn-chip">باز کردن روزها</button>
+            <button type="button" onclick="toggleAllAccountDays(false)" class="btn-chip">بستن روزها</button>
+            <button type="button" onclick="printAccountReport('all')" class="btn-action bg-pri">📄 PDF کلی</button>
+            <button type="button" onclick="printAccountReport('range')" class="btn-action bg-sec">📆 PDF بازه</button>
+          </div>
+        </div>
+
+        <!-- Account Selector & Balances -->
+        <div class="card-panel p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">انتخاب حساب مشتری و مانده‌های ارزی</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="clearSelectedAccount()" class="copy-btn">همه حساب‌ها</button>
+              <button type="button" onclick="toggleAccountAuditFilter()" id="btnAuditAccountTx" class="copy-btn">🔍 بررسی معلق</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="accountDropdownSelector" onchange="onAccountDropdownChange(this.value)" class="ctrl-inp">
+              <option value="">همه حساب‌ها</option>
+            </select>
+            <input id="accountSearchBox" type="text" oninput="renderAccountQuickStrip()" class="ctrl-inp" placeholder="جستجو نام، تلفن، شناسه یا ایمیل..." />
+          </div>
+
+          <div id="accountQuickStrip" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+          <div id="accountBalancesRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="card-panel p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">🔎 جستجو و فیلتر</span>
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" id="accPreset_ALL" onclick="applyAccountTimePreset('ALL')" class="btn-chip active-chip">همه</button>
+              <button type="button" id="accPreset_TODAY" onclick="applyAccountTimePreset('TODAY')" class="btn-chip">امروز</button>
+              <button type="button" id="accPreset_YESTERDAY" onclick="applyAccountTimePreset('YESTERDAY')" class="btn-chip">دیروز</button>
+              <button type="button" id="accPreset_LAST7" onclick="applyAccountTimePreset('LAST7')" class="btn-chip">۷ روز</button>
+              <button type="button" id="accPreset_LAST30" onclick="applyAccountTimePreset('LAST30')" class="btn-chip">۳۰ روز</button>
+              <button type="button" onclick="resetAccountFilters()" class="btn-chip">↺ ریست</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-1.5">
+            <input id="accAdvText" type="text" oninput="renderAccountDailyGroups()" class="ctrl-inp lg:col-span-2" placeholder="جستجو شرح، شناسه، نام، طرف مقابل..." />
+            <select id="accAdvCurr" onchange="renderAccountDailyGroups()" class="ctrl-inp">
+              <option value="ALL">همه ارزها</option>
+              <option value="AFN">AFN</option>
+              <option value="USD">USD</option>
+              <option value="IQD">IQD</option>
+              <option value="تومان">تومان</option>
+            </select>
+            <select id="accAdvDir" onchange="renderAccountDailyGroups()" class="ctrl-inp">
+              <option value="ALL">همه جهت‌ها</option>
+              <option value="بستانکار">بستانکار (+)</option>
+              <option value="بدهکار">بدهکار (-)</option>
+            </select>
+            <input id="accAdvOp" type="text" oninput="renderAccountDailyGroups()" list="operationSuggestions" class="ctrl-inp" placeholder="عملیات..." />
+            <input id="accAdvStatus" type="text" oninput="renderAccountDailyGroups()" class="ctrl-inp" placeholder="وضعیت..." />
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 items-center">
+            <input id="accAdvWallet" type="text" oninput="renderAccountDailyGroups()" class="ctrl-inp" placeholder="کیف..." />
+            <input id="accAdvMinAmt" type="number" step="any" oninput="renderAccountDailyGroups()" class="ctrl-inp num-clean" placeholder="حداقل مبلغ..." />
+            <input id="accAdvMaxAmt" type="number" step="any" oninput="renderAccountDailyGroups()" class="ctrl-inp num-clean" placeholder="حداکثر مبلغ..." />
+            <input id="accAdvCounterparty" type="text" oninput="renderAccountDailyGroups()" class="ctrl-inp num-clean" placeholder="طرف مقابل..." />
+            <input id="accAdvFromDt" type="datetime-local" step="1" onchange="renderAccountDailyGroups()" class="ctrl-inp num-clean" />
+            <input id="accAdvToDt" type="datetime-local" step="1" onchange="renderAccountDailyGroups()" class="ctrl-inp num-clean" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--ink-muted)] num-clean">
+            <span id="accFilterStats">تراکنش‌های یافت‌شده: 0</span>
+            <span id="accFilterNetSummary"></span>
+          </div>
+        </div>
+
+        <!-- Top Quick Register Bar -->
+        <div class="card-panel p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="accTopRegisterBadge" class="px-2 py-0.5 rounded-md bg-pri text-white text-xs font-extrabold">⚡ ثبت تراکنش جدید</span>
+              <div class="flex items-center gap-1" id="qAccCurrPills">
+                <button type="button" data-curr="AFN" onclick="pickQuickCurr('qAccCurr','qAccCurrPills','AFN')" class="btn-chip num-clean active-chip">AFN</button>
+                <button type="button" data-curr="USD" onclick="pickQuickCurr('qAccCurr','qAccCurrPills','USD')" class="btn-chip num-clean">USD</button>
+                <button type="button" data-curr="IQD" onclick="pickQuickCurr('qAccCurr','qAccCurrPills','IQD')" class="btn-chip num-clean">IQD</button>
+                <button type="button" data-curr="تومان" onclick="pickQuickCurr('qAccCurr','qAccCurrPills','تومان')" class="btn-chip">تومان</button>
+              </div>
+            </div>
+            <button type="button" onclick="openAccountTxModal()" class="btn-chip">📝 فرم کامل</button>
+          </div>
+
+          <form id="quickAccountTxForm" onsubmit="saveQuickAccountTx(event)" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-1.5 items-center">
+            <div class="col-span-2 lg:col-span-3"><select id="qAccSelect" required class="ctrl-inp"></select></div>
+            <div class="lg:col-span-2">
+              <select id="qAccDir" class="ctrl-inp">
+                <option value="بستانکار">بستانکار (+)</option>
+                <option value="بدهکار">بدهکار (-)</option>
+              </select>
+            </div>
+            <div class="lg:col-span-1">
+              <select id="qAccCurr" required class="ctrl-inp num-clean">
+                <option value="AFN">AFN</option>
+                <option value="USD">USD</option>
+                <option value="IQD">IQD</option>
+                <option value="تومان">تومان</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2"><input id="qAccAmt" type="number" step="any" required class="ctrl-inp num-clean" placeholder="مبلغ..." /></div>
+            <div class="lg:col-span-1"><input id="qAccOp" type="text" list="operationSuggestions" class="ctrl-inp" placeholder="عملیات..." /></div>
+            <div class="col-span-2 lg:col-span-2"><input id="qAccDesc" type="text" class="ctrl-inp" placeholder="شرح تراکنش..." /></div>
+            <div class="col-span-2 sm:col-span-1 lg:col-span-1"><button type="submit" class="btn-action bg-pri w-full">💾 ثبت</button></div>
+          </form>
+        </div>
+
+        <div id="accountDailyGroupsContainer" class="space-y-2"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: BROKERS & BROKER TRANSACTIONS                               -->
+      <!-- =================================================================== -->
+      <section id="viewBrokersSection" class="hidden space-y-2">
+        <div class="card-panel px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="backToHomeHub()" class="btn-chip">← خانه</button>
+            <h2 class="text-sm font-extrabold">🏢 بروکرها و تراکنش‌های بروکر</h2>
+            <span id="brkActiveHeaderInfo" class="text-xs font-bold text-[var(--ink-muted)] num-clean"></span>
+            <button type="button" id="btnCopyBrkInfo" onclick="copySelectedBrokerInfo()" class="copy-btn hidden">📋 کپی بروکر</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="openSectionView('dual')" class="btn-chip">⇄ نمای همزمان</button>
+            <button type="button" onclick="openBrokerModal()" class="btn-action bg-sec">+ بروکر جدید</button>
+            <button type="button" onclick="openBrokerTxModal()" class="btn-action bg-pri">+ فرم کامل</button>
+            <button type="button" onclick="openSettlementModal('broker')" class="btn-action bg-wrm">⚖️ تسویه</button>
+            <button type="button" onclick="toggleAllBrokerDays(true)" class="btn-chip">باز کردن روزها</button>
+            <button type="button" onclick="toggleAllBrokerDays(false)" class="btn-chip">بستن روزها</button>
+            <button type="button" onclick="printBrokerReport('all')" class="btn-action bg-sec">📄 PDF کلی</button>
+            <button type="button" onclick="printBrokerReport('range')" class="btn-action bg-pri">📆 PDF بازه</button>
+          </div>
+        </div>
+
+        <div class="card-panel p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">انتخاب بروکر و مانده‌های ارزی</span>
+            <button type="button" onclick="clearSelectedBroker()" class="copy-btn">همه بروکرها</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="brokerDropdownSelector" onchange="onBrokerDropdownChange(this.value)" class="ctrl-inp">
+              <option value="">همه بروکرها</option>
+            </select>
+            <input id="brokerSearchBox" type="text" oninput="renderBrokerQuickStrip()" class="ctrl-inp" placeholder="جستجو نام بروکر، شهر، تلفن یا شناسه..." />
+          </div>
+
+          <div id="brokerQuickStrip" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+          <div id="brokerBalancesRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div class="card-panel p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">🔎 جستجو و فیلتر بروکر</span>
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" id="brkPreset_ALL" onclick="applyBrokerTimePreset('ALL')" class="btn-chip active-chip">همه</button>
+              <button type="button" id="brkPreset_TODAY" onclick="applyBrokerTimePreset('TODAY')" class="btn-chip">امروز</button>
+              <button type="button" id="brkPreset_YESTERDAY" onclick="applyBrokerTimePreset('YESTERDAY')" class="btn-chip">دیروز</button>
+              <button type="button" id="brkPreset_LAST7" onclick="applyBrokerTimePreset('LAST7')" class="btn-chip">۷ روز</button>
+              <button type="button" id="brkPreset_LAST30" onclick="applyBrokerTimePreset('LAST30')" class="btn-chip">۳۰ روز</button>
+              <button type="button" onclick="resetBrokerFilters()" class="btn-chip">↺ ریست</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-1.5">
+            <input id="brkAdvText" type="text" oninput="renderBrokerDailyGroups()" class="ctrl-inp lg:col-span-2" placeholder="جستجو شرح، شناسه، بروکر، نرخ، آدرس..." />
+            <select id="brkAdvCurr" onchange="renderBrokerDailyGroups()" class="ctrl-inp">
+              <option value="ALL">همه ارزها</option>
+              <option value="AFN">AFN</option>
+              <option value="USD">USD</option>
+              <option value="IQD">IQD</option>
+              <option value="تومان">تومان</option>
+            </select>
+            <select id="brkAdvDir" onchange="renderBrokerDailyGroups()" class="ctrl-inp">
+              <option value="ALL">همه جهت‌ها</option>
+              <option value="بستانکار">بستانکار (+)</option>
+              <option value="بدهکار">بدهکار (-)</option>
+            </select>
+            <input id="brkAdvOp" type="text" oninput="renderBrokerDailyGroups()" list="operationSuggestions" class="ctrl-inp" placeholder="عملیات..." />
+            <input id="brkAdvAddr" type="text" oninput="renderBrokerDailyGroups()" class="ctrl-inp" placeholder="آدرس..." />
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 items-center">
+            <input id="brkAdvMinAmt" type="number" step="any" oninput="renderBrokerDailyGroups()" class="ctrl-inp num-clean" placeholder="حداقل نهایی..." />
+            <input id="brkAdvMaxAmt" type="number" step="any" oninput="renderBrokerDailyGroups()" class="ctrl-inp num-clean" placeholder="حداکثر نهایی..." />
+            <input id="brkAdvRate" type="text" oninput="renderBrokerDailyGroups()" class="ctrl-inp num-clean" placeholder="نرخ تبدیل..." />
+            <input id="brkAdvInitAmt" type="text" oninput="renderBrokerDailyGroups()" class="ctrl-inp num-clean" placeholder="مبلغ اولیه..." />
+            <input id="brkAdvFromDt" type="datetime-local" step="1" onchange="renderBrokerDailyGroups()" class="ctrl-inp num-clean" />
+            <input id="brkAdvToDt" type="datetime-local" step="1" onchange="renderBrokerDailyGroups()" class="ctrl-inp num-clean" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--ink-muted)] num-clean">
+            <span id="brkFilterStats">تراکنش‌های بروکر: 0</span>
+            <span id="brkFilterNetSummary"></span>
+          </div>
+        </div>
+
+        <div class="card-panel p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="brkTopRegisterBadge" class="px-2 py-0.5 rounded-md bg-sec text-white text-xs font-extrabold">⚡ ثبت تراکنش بروکر</span>
+              <div class="flex items-center gap-1" id="qBrkCurrPills">
+                <button type="button" data-curr="USD" onclick="pickQuickCurr('qBrkCurr','qBrkCurrPills','USD')" class="btn-chip num-clean active-chip">USD</button>
+                <button type="button" data-curr="AFN" onclick="pickQuickCurr('qBrkCurr','qBrkCurrPills','AFN')" class="btn-chip num-clean">AFN</button>
+                <button type="button" data-curr="IQD" onclick="pickQuickCurr('qBrkCurr','qBrkCurrPills','IQD')" class="btn-chip num-clean">IQD</button>
+                <button type="button" data-curr="تومان" onclick="pickQuickCurr('qBrkCurr','qBrkCurrPills','تومان')" class="btn-chip">تومان</button>
+              </div>
+              <label class="inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer">
+                <input id="qBrkAutoCalc" type="checkbox" checked class="w-3.5 h-3.5" />
+                <span>محاسبه خودکار</span>
+              </label>
+            </div>
+            <button type="button" onclick="openBrokerTxModal()" class="btn-chip">📝 فرم کامل</button>
+          </div>
+
+          <form id="quickBrokerTxForm" onsubmit="saveQuickBrokerTx(event)" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-1.5 items-center">
+            <div class="col-span-2 lg:col-span-2"><select id="qBrkSelect" required class="ctrl-inp"></select></div>
+            <div class="lg:col-span-1">
+              <select id="qBrkDir" class="ctrl-inp">
+                <option value="بستانکار">بستانکار (+)</option>
+                <option value="بدهکار">بدهکار (-)</option>
+              </select>
+            </div>
+            <div class="lg:col-span-1">
+              <select id="qBrkCurr" required class="ctrl-inp num-clean">
+                <option value="USD">USD</option>
+                <option value="AFN">AFN</option>
+                <option value="IQD">IQD</option>
+                <option value="تومان">تومان</option>
+              </select>
+            </div>
+            <div class="lg:col-span-1"><input id="qBrkInit" type="number" step="any" oninput="syncQuickBrokerCalc()" class="ctrl-inp num-clean" placeholder="اولیه..." /></div>
+            <div class="lg:col-span-1"><input id="qBrkRate" type="number" step="any" oninput="syncQuickBrokerCalc()" class="ctrl-inp num-clean" placeholder="نرخ..." /></div>
+            <div class="lg:col-span-2"><input id="qBrkFinal" type="number" step="any" required class="ctrl-inp num-clean" placeholder="مبلغ نهایی..." /></div>
+            <div class="lg:col-span-1"><input id="qBrkOp" type="text" list="operationSuggestions" class="ctrl-inp" placeholder="عملیات..." /></div>
+            <div class="col-span-2 lg:col-span-2"><input id="qBrkDesc" type="text" class="ctrl-inp" placeholder="شرح تراکنش..." /></div>
+            <div class="col-span-2 sm:col-span-1 lg:col-span-1"><button type="submit" class="btn-action bg-sec w-full">💾 ثبت</button></div>
+          </form>
+        </div>
+
+        <div id="brokerDailyGroupsContainer" class="space-y-2"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: DAILY / RANGE / FULL REPORT & PDF EXPORT                    -->
+      <!-- =================================================================== -->
+      <section id="viewReportsSection" class="hidden space-y-2">
+        <div class="card-panel px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="backToHomeHub()" class="btn-chip">← خانه</button>
+            <h2 class="text-sm font-extrabold">📄 گزارش روزانه، بازه زمانی و خروجی PDF</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="reportSourceSelect" onchange="renderDailyReportSection()" class="ctrl-inp w-auto">
+              <option value="accounts">تراکنش‌های حساب‌ها</option>
+              <option value="brokers">تراکنش‌های بروکرها</option>
+            </select>
+            <span class="text-[11px] font-bold">روز:</span>
+            <input id="reportDateFilter" type="date" onchange="renderDailyReportSection()" class="ctrl-inp num-clean w-auto" />
+            <span class="text-[11px] font-bold">از:</span>
+            <input id="reportFromDate" type="date" onchange="renderDailyReportSection()" class="ctrl-inp num-clean w-auto" />
+            <span class="text-[11px] font-bold">تا:</span>
+            <input id="reportToDate" type="date" onchange="renderDailyReportSection()" class="ctrl-inp num-clean w-auto" />
+            <button type="button" onclick="clearReportDates()" class="btn-chip">همه روزها</button>
+            <button type="button" onclick="printCurrentDailyReport('filtered')" class="btn-action bg-wrm">🖨️ PDF گزارش فعلی / بازه</button>
+            <button type="button" onclick="printCurrentDailyReport('all')" class="btn-action bg-sec">📚 PDF کل</button>
+          </div>
+        </div>
+
+        <div id="dailyReportCardsContainer" class="space-y-2"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Transfer to Customer Modal -->
+  <div id="transferCustomerModal" class="modal-backdrop" onclick="if(event.target.id==='transferCustomerModal') closeModal('transferCustomerModal')">
+    <div class="modal-box max-w-lg" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-soft)]">
+        <h3 class="text-sm font-extrabold">↪️ انتقال / ثبت تراکنش در حساب مشتری</h3>
+        <button type="button" onclick="closeModal('transferCustomerModal')" class="btn-chip">✕</button>
+      </div>
+      <form id="transferCustomerForm" onsubmit="submitTransferToCustomer(event)" class="space-y-2">
+        <div id="transferSourceSummary" class="card-soft p-2 text-xs font-semibold num-clean"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold mb-1">حساب مشتری موجود</label>
+            <select id="trfExistingAccountSelect" onchange="onTransferAccountPick()" class="ctrl-inp"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">یا ثبت مشتری جدید (اگر در لیست نیست)</label>
+            <input id="trfNewCustomerName" type="text" class="ctrl-inp" placeholder="نام مشتری جدید..." />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">تلفن مشتری جدید (اختیاری)</label>
+            <input id="trfNewCustomerPhone" type="text" class="ctrl-inp num-clean" placeholder="شماره تماس..." />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">جهت در حساب مشتری</label>
+            <select id="trfDirection" class="ctrl-inp">
+              <option value="بستانکار">بستانکار (+)</option>
+              <option value="بدهکار">بدهکار (-)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ارز</label>
+            <input id="trfCurrency" type="text" list="currencySuggestions" required class="ctrl-inp num-clean" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">مبلغ</label>
+            <input id="trfAmount" type="number" step="any" required class="ctrl-inp num-clean" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">نوع عملیات</label>
+            <input id="trfOperation" type="text" list="operationSuggestions" class="ctrl-inp" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">شناسه مرتبط (linked_trans_id)</label>
+            <input id="trfLinkedId" type="text" class="ctrl-inp num-clean" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">شرح</label>
+          <textarea id="trfDescription" rows="2" class="ctrl-inp"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('transferCustomerModal')" class="btn-chip">انصراف</button>
+          <button type="submit" class="btn-action bg-pri">✅ ثبت در حساب مشتری</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Broker Modal -->
+  <div id="brokerModal" class="modal-backdrop" onclick="if(event.target.id==='brokerModal') closeModal('brokerModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-soft)]">
+        <h3 id="brokerModalTitle" class="text-sm font-extrabold">ثبت بروکر جدید</h3>
+        <button type="button" onclick="closeModal('brokerModal')" class="btn-chip">✕</button>
+      </div>
+      <form id="brokerForm" onsubmit="saveBrokerForm(event)" class="space-y-2">
+        <input type="hidden" id="brokerEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold mb-1">شناسه بروکر (broker_id) *</label><input id="brokerIdInput" type="text" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">نام بروکر (name) *</label><input id="brokerNameInput" type="text" required class="ctrl-inp" /></div>
+          <div><label class="block text-xs font-bold mb-1">تلفن (phone)</label><input id="brokerPhoneInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">شهر (city)</label><input id="brokerCityInput" type="text" class="ctrl-inp" /></div>
+          <div><label class="block text-xs font-bold mb-1">چت‌آیدی (chatid)</label><input id="brokerChatIdInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">ایجادکننده (CreatedBy)</label><input id="brokerCreatedByInput" type="text" class="ctrl-inp num-clean" value="master_owner" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">آدرس‌ها (addresses)</label><textarea id="brokerAddressesInput" rows="2" class="ctrl-inp"></textarea></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('brokerModal')" class="btn-chip">انصراف</button>
+          <button type="submit" class="btn-action bg-sec">💾 ذخیره بروکر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Broker Transaction Modal -->
+  <div id="brokerTxModal" class="modal-backdrop" onclick="if(event.target.id==='brokerTxModal') closeModal('brokerTxModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-soft)]">
+        <h3 id="brokerTxModalTitle" class="text-sm font-extrabold">ثبت تراکنش بروکر</h3>
+        <button type="button" onclick="closeModal('brokerTxModal')" class="btn-chip">✕</button>
+      </div>
+      <form id="brokerTxForm" onsubmit="saveBrokerTxForm(event)" class="space-y-2">
+        <input type="hidden" id="brokerTxEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold mb-1">بروکر (broker_id) *</label><select id="btxBrokerSelect" required class="ctrl-inp num-clean"></select></div>
+          <div><label class="block text-xs font-bold mb-1">شناسه تراکنش (broker_tx_id) *</label><input id="btxIdInput" type="text" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">تاریخ و ساعت (date)</label><input id="btxDateInput" type="datetime-local" step="1" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">نوع عملیات (operation_type)</label><input id="btxOpInput" type="text" list="operationSuggestions" class="ctrl-inp" /></div>
+          <div>
+            <label class="block text-xs font-bold mb-1">جهت (direction) *</label>
+            <select id="btxDirSelect" required class="ctrl-inp">
+              <option value="بستانکار">بستانکار (+)</option>
+              <option value="بدهکار">بدهکار (-)</option>
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">ارز (currency) *</label><input id="btxCurrInput" type="text" list="currencySuggestions" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">مبلغ اولیه (amount_initial)</label><input id="btxInitAmtInput" type="number" step="any" oninput="recalcBrokerModalFinal()" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">نرخ تبدیل (exchange_rate)</label><input id="btxRateInput" type="number" step="any" oninput="recalcBrokerModalFinal()" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">مبلغ نهایی (amount_final) *</label><input id="btxFinalAmtInput" type="number" step="any" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">آدرس داشبورد (address_dashboard)</label><input id="btxAddrInput" type="text" class="ctrl-inp" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">شرح تراکنش (description)</label><textarea id="btxDescInput" rows="2" class="ctrl-inp"></textarea></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('brokerTxModal')" class="btn-chip">انصراف</button>
+          <button type="submit" class="btn-action bg-pri">💾 ذخیره تراکنش بروکر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div id="accountModal" class="modal-backdrop" onclick="if(event.target.id==='accountModal') closeModal('accountModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-soft)]">
+        <h3 id="accountModalTitle" class="text-sm font-extrabold">ثبت حساب جدید</h3>
+        <button type="button" onclick="closeModal('accountModal')" class="btn-chip">✕</button>
+      </div>
+      <form id="accountForm" onsubmit="saveAccountForm(event)" class="space-y-2">
+        <input type="hidden" id="accountEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold mb-1">شناسه حساب (AccountID) *</label><input id="accIdInput" type="text" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">نام حساب / مشتری (Name) *</label><input id="accNameInput" type="text" required class="ctrl-inp" /></div>
+          <div><label class="block text-xs font-bold mb-1">تلفن (Phone)</label><input id="accPhoneInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">چت‌آیدی (ChatID)</label><input id="accChatIdInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">ایمیل کاربر (AssignedUserEmail)</label><input id="accEmailInput" type="email" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">ایجادکننده (CreatedBy)</label><input id="accCreatedByInput" type="text" class="ctrl-inp num-clean" value="master_owner" /></div>
+          <div><label class="block text-xs font-bold mb-1">لینک عکس (Photo)</label><input id="accPhotoInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">تصاویر حساب (Accounts_Images)</label><input id="accImagesInput" type="text" class="ctrl-inp num-clean" /></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('accountModal')" class="btn-chip">انصراف</button>
+          <button type="submit" class="btn-action bg-pri">💾 ذخیره حساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account Transaction Modal -->
+  <div id="accountTxModal" class="modal-backdrop" onclick="if(event.target.id==='accountTxModal') closeModal('accountTxModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-soft)]">
+        <h3 id="accountTxModalTitle" class="text-sm font-extrabold">ثبت تراکنش حساب</h3>
+        <button type="button" onclick="closeModal('accountTxModal')" class="btn-chip">✕</button>
+      </div>
+      <form id="accountTxForm" onsubmit="saveAccountTxForm(event)" class="space-y-2">
+        <input type="hidden" id="atxEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold mb-1">حساب مشتری (AccountID) *</label><select id="atxAccountSelect" required class="ctrl-inp num-clean"></select></div>
+          <div><label class="block text-xs font-bold mb-1">شناسه تراکنش (TransID) *</label><input id="atxIdInput" type="text" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">تاریخ و ساعت (Date)</label><input id="atxDateInput" type="datetime-local" step="1" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">نوع عملیات (OperationType)</label><input id="atxOpInput" type="text" list="operationSuggestions" class="ctrl-inp" /></div>
+          <div>
+            <label class="block text-xs font-bold mb-1">جهت (Direction) *</label>
+            <select id="atxDirSelect" required class="ctrl-inp">
+              <option value="بستانکار">بستانکار (+)</option>
+              <option value="بدهکار">بدهکار (-)</option>
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">ارز (Currency) *</label><input id="atxCurrInput" type="text" list="currencySuggestions" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">مبلغ (Amount) *</label><input id="atxAmtInput" type="number" step="any" required class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">وضعیت (Status)</label><input id="atxStatusInput" type="text" class="ctrl-inp" placeholder="تایید شده" /></div>
+          <div><label class="block text-xs font-bold mb-1">نوع کیف (wallet_type)</label><input id="atxWalletInput" type="text" class="ctrl-inp num-clean" value="main_account" /></div>
+          <div><label class="block text-xs font-bold mb-1">حساب طرف مقابل</label><input id="atxCounterpartyInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">تراکنش مرتبط</label><input id="atxLinkedInput" type="text" class="ctrl-inp num-clean" /></div>
+          <div><label class="block text-xs font-bold mb-1">لینک رسید</label><input id="atxReceiptInput" type="text" class="ctrl-inp num-clean" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">شرح تراکنش (Description)</label><textarea id="atxDescInput" rows="2" class="ctrl-inp"></textarea></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('accountTxModal')" class="btn-chip">انصراف</button>
+          <button type="submit" class="btn-action bg-pri">💾 ذخیره تراکنش حساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settlement Modal -->
+  <div id="settlementModal" class="modal-backdrop" onclick="if(event.target.id==='settlementModal') closeModal('settlementModal')">
+    <div class="modal-box max-w-md" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-soft)]">
+        <h3 id="settlementTitle" class="text-sm font-extrabold">⚖️ تسویه حساب</h3>
+        <button type="button" onclick="closeModal('settlementModal')" class="btn-chip">✕</button>
+      </div>
+      <form id="settlementForm" onsubmit="submitSettlementForm(event)" class="space-y-2">
+        <input type="hidden" id="settleKind" />
+        <input type="hidden" id="settleTargetId" />
+        <div id="settleBalanceBanner" class="p-2 rounded-lg card-soft text-xs font-bold"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold mb-1">نوع تسویه</label>
+            <select id="settleModeSelect" onchange="syncSettlementAmount()" class="ctrl-inp">
+              <option value="full">تسویه کامل مانده</option>
+              <option value="partial">تسویه جزئی</option>
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">ارز</label><select id="settleCurrencySelect" onchange="syncSettlementAmount()" class="ctrl-inp num-clean"></select></div>
+          <div>
+            <label class="block text-xs font-bold mb-1">جهت</label>
+            <select id="settleDirectionSelect" class="ctrl-inp">
+              <option value="بدهکار">بدهکار (-)</option>
+              <option value="بستانکار">بستانکار (+)</option>
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">مبلغ تسویه *</label><input id="settleAmountInput" type="number" step="any" required class="ctrl-inp num-clean" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">شرح تسویه</label><input id="settleDescInput" type="text" class="ctrl-inp" value="تسویه حساب" /></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('settlementModal')" class="btn-chip">انصراف</button>
+          <button type="submit" class="btn-action bg-wrm">✅ ثبت تسویه</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="operationSuggestions">
+    <option value="امانت"></option>
+    <option value="حواله"></option>
+    <option value="معامله"></option>
+    <option value="انتقال"></option>
+    <option value="دریافت"></option>
+    <option value="پرداخت"></option>
+    <option value="تبدیل ارز"></option>
+    <option value="تسویه"></option>
+  </datalist>
+  <datalist id="currencySuggestions">
+    <option value="AFN"></option>
+    <option value="USD"></option>
+    <option value="IQD"></option>
+    <option value="تومان"></option>
+  </datalist>
+
+  <script>
+    const CONN_STORAGE_KEY   = 'karimi_desktop_admin_sb_v3';
+    const LAYOUT_STORAGE_KEY = 'karimi_desktop_layout_mode_v5';
+    const THEME_STORAGE_KEY  = 'karimi_desktop_theme_mode_v63';
+    const FETCH_BATCH_SIZE   = 1000;
+
+    let sbClient = null;
+    let soundOn = true;
+    let audioCtx = null;
+
+    let drawerOpen = false;
+    let dualFormOpen = false;
+    let activeView = 'home';
+
+    let accountsRows = [];
+    let accountTxRows = [];
+    let brokersRows = [];
+    let brokerTxRows = [];
+
+    let selectedAccountId = null;
+    let selectedBrokerId = null;
+    let accountAuditMode = false;
+
+    const expandedAccountDays = new Set();
+    const expandedBrokerDays = new Set();
+
+    function setThemeMode(theme) {
+      const valid = ['bright', 'mid', 'dark', 'ocean', 'warm'];
+      const chosen = valid.includes(theme) ? theme : 'bright';
+      document.body.setAttribute('data-theme', chosen);
+      valid.forEach(t => document.getElementById('themeBtn_' + t)?.classList.toggle('active-chip', t === chosen));
+      try { localStorage.setItem(THEME_STORAGE_KEY, chosen); } catch (_) {}
+      playTone('tap');
+    }
+
+    function initThemeMode() {
+      let saved = 'bright';
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'bright'; } catch (_) {}
+      setThemeMode(saved);
+    }
+
+    function setLayoutMode(mode) {
+      const valid = ['center', 'right', 'left', 'full'];
+      const chosen = valid.includes(mode) ? mode : 'center';
+      document.body.classList.remove('mode-center', 'mode-right', 'mode-left', 'mode-full');
+      document.body.classList.add('mode-' + chosen);
+      valid.forEach(m => document.getElementById('layoutBtn_' + m)?.classList.toggle('active-chip', m === chosen));
+      try { localStorage.setItem(LAYOUT_STORAGE_KEY, chosen); } catch (_) {}
+      playTone('tap');
+    }
+
+    function initLayoutMode() {
+      let saved = 'center';
+      try { saved = localStorage.getItem(LAYOUT_STORAGE_KEY) || 'center'; } catch (_) {}
+      setLayoutMode(saved);
+    }
+
+    function toggleDualTxForm(forceState = null) {
+      playTone('tap');
+      dualFormOpen = typeof forceState === 'boolean' ? forceState : !dualFormOpen;
+      document.getElementById('dualCollapsibleFormPanel')?.classList.toggle('hidden', !dualFormOpen);
+    }
+
+    function playTone(kind = 'tap') {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const t = audioCtx.currentTime;
+        if (kind === 'success') {
+          osc.frequency.setValueAtTime(520, t);
+          osc.frequency.exponentialRampToValueAtTime(790, t + 0.08);
+        } else if (kind === 'warn') {
+          osc.frequency.setValueAtTime(340, t);
+          osc.frequency.exponentialRampToValueAtTime(220, t + 0.09);
+        } else {
+          osc.frequency.setValueAtTime(620, t);
+          osc.frequency.exponentialRampToValueAtTime(460, t + 0.04);
+        }
+        gain.gain.setValueAtTime(0.03, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.095);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      const btn = document.getElementById('btnSoundToggle');
+      if (btn) btn.textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playTone('tap');
+    }
+
+    function toWestern(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/[۰-۹]/g, ch => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)))
+        .replace(/[٠-٩]/g, ch => String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
+    }
+
+    function fmtNumber(val) {
+      const n = Number(toWestern(val));
+      if (Number.isNaN(n)) return '0';
+      return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+    }
+
+    function fmtSigned(val) {
+      const n = Number(toWestern(val)) || 0;
+      if (n > 0) return '+' + fmtNumber(n);
+      if (n < 0) return '-' + fmtNumber(Math.abs(n));
+      return '0';
+    }
+
+    function normalizeCurrency(curr) {
+      const s = String(curr || '').trim();
+      if (!s) return 'AFN';
+      if (s === 'تومان' || s.toLowerCase() === 'irt' || s.toLowerCase() === 'toman') return 'تومان';
+      return s.toUpperCase();
+    }
+
+    function normalizeDirection(dir) {
+      const s = String(dir || '').trim();
+      if (s.includes('بده') || s.toLowerCase().includes('debit') || s.startsWith('-')) return 'بدهکار';
+      return 'بستانکار';
+    }
+
+    function parseTimestampMs(raw) {
+      if (!raw) return 0;
+      const ms = new Date(toWestern(String(raw))).getTime();
+      return Number.isNaN(ms) ? 0 : ms;
+    }
+
+    function getDayKey(raw) {
+      if (!raw) return 'بدون تاریخ';
+      const d = new Date(toWestern(String(raw)));
+      if (Number.isNaN(d.getTime())) return toWestern(String(raw)).slice(0, 10) || 'بدون تاریخ';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTimeSec(raw) {
+      if (!raw) return '--:--:--';
+      const d = new Date(toWestern(String(raw)));
+      if (Number.isNaN(d.getTime())) return '--:--:--';
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+    }
+
+    function getDayLabel(dayKey) {
+      if (!dayKey || dayKey === 'بدون تاریخ') return 'بدون تاریخ';
+      const todayKey = getDayKey(new Date().toISOString());
+      const yObj = new Date();
+      yObj.setDate(yObj.getDate() - 1);
+      const yesterdayKey = getDayKey(yObj.toISOString());
+      const [y, m, d] = dayKey.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      const weekDay = Number.isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('fa-IR', { weekday: 'long' });
+      if (dayKey === todayKey) return `امروز (${dayKey}${weekDay ? ' · ' + weekDay : ''})`;
+      if (dayKey === yesterdayKey) return `دیروز (${dayKey}${weekDay ? ' · ' + weekDay : ''})`;
+      return `${dayKey}${weekDay ? ' · ' + weekDay : ''}`;
+    }
+
+    function offsetDayKey(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return getDayKey(d.toISOString());
+    }
+
+    function toInputDatetimeSec(raw) {
+      const d = raw ? new Date(toWestern(String(raw))) : new Date();
+      const target = Number.isNaN(d.getTime()) ? new Date() : d;
+      return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}T${String(target.getHours()).padStart(2, '0')}:${String(target.getMinutes()).padStart(2, '0')}:${String(target.getSeconds()).padStart(2, '0')}`;
+    }
+
+    function copyTextValue(text, btnEl = null, label = 'کپی شد') {
+      const val = String(text ?? '');
+      if (!val) return showToast('مقداری برای کپی وجود ندارد.', 'warn');
+      playTone('tap');
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (btnEl) {
+          const prev = btnEl.dataset.origHtml || btnEl.innerHTML;
+          btnEl.dataset.origHtml = prev;
+          btnEl.classList.add('copied');
+          btnEl.innerHTML = `✓ ${label}`;
+          clearTimeout(btnEl._t);
+          btnEl._t = setTimeout(() => {
+            btnEl.classList.remove('copied');
+            btnEl.innerHTML = prev;
+          }, 1200);
+        }
+        showToast(`${label}`, 'success');
+      } catch (_) {
+        showToast('خطا در کپی کردن متن.', 'error');
+      }
+    }
+
+    function showToast(msg, kind = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastMessage');
+      if (!banner || !text) return;
+      banner.style.background =
+        kind === 'error' ? 'var(--accent-danger)' :
+        kind === 'warn' ? 'var(--accent-warm)' :
+        'var(--accent-primary)';
+      if (icon) icon.textContent = kind === 'error' ? '❌' : kind === 'warn' ? '⚠️' : '✅';
+      text.textContent = msg;
+      banner.style.display = 'flex';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { banner.style.display = 'none'; }, 2800);
+    }
+
+    function setBusy(busy, msg = 'در حال دریافت اطلاعات...') {
+      const ov = document.getElementById('loadingOverlay');
+      const txt = document.getElementById('loadingText');
+      if (txt) txt.textContent = msg;
+      if (ov) ov.style.display = busy ? 'flex' : 'none';
+    }
+
+    function openModal(id) { playTone('tap'); document.getElementById(id)?.classList.add('open'); }
+    function closeModal(id) { playTone('tap'); document.getElementById(id)?.classList.remove('open'); }
+
+    function openSectionView(name) {
+      playTone('tap');
+      activeView = name;
+      document.getElementById('viewHomeHub').classList.toggle('hidden', name !== 'home');
+      document.getElementById('viewDualSection').classList.toggle('hidden', name !== 'dual');
+      document.getElementById('viewAccountsSection').classList.toggle('hidden', name !== 'accounts');
+      document.getElementById('viewBrokersSection').classList.toggle('hidden', name !== 'brokers');
+      document.getElementById('viewReportsSection').classList.toggle('hidden', name !== 'reports');
+
+      if (name === 'dual') renderDualView();
+      else if (name === 'accounts') { renderAccountQuickStrip(); renderAccountDailyGroups(); }
+      else if (name === 'brokers') { renderBrokerQuickStrip(); renderBrokerDailyGroups(); }
+      else if (name === 'reports') renderDailyReportSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToHomeHub() { openSectionView('home'); }
+
+    function jumpToCustomerAccount(accId) {
+      if (!accId) return;
+      const found = accountsRows.find(a => String(a.AccountID) === String(accId));
+      selectedAccountId = String(accId);
+      const drop = document.getElementById('accountDropdownSelector');
+      if (drop) drop.value = selectedAccountId;
+      openSectionView('accounts');
+      showToast(found ? `رفت به حساب: ${found.Name}` : `رفت به حساب: ${accId}`, 'success');
+    }
+
+    // =====================================================================
+    // TRANSFER / REGISTER TO CUSTOMER (EXISTING OR NEW)
+    // =====================================================================
+    function openTransferToCustomerModal({ sourceKind, txId, amount, currency, direction, operation, description, suggestedName }) {
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      const sel = document.getElementById('trfExistingAccountSelect');
+      sel.innerHTML = `<option value="">-- انتخاب حساب موجود --</option>` + accountsRows.map(a =>
+        `<option value="${escapeHtml(a.AccountID)}">${escapeHtml(a.Name)} (${escapeHtml(a.AccountID)})</option>`
+      ).join('');
+
+      document.getElementById('trfNewCustomerName').value = suggestedName || '';
+      document.getElementById('trfNewCustomerPhone').value = '';
+      document.getElementById('trfDirection').value = normalizeDirection(direction || 'بستانکار');
+      document.getElementById('trfCurrency').value = normalizeCurrency(currency || 'USD');
+      document.getElementById('trfAmount').value = Math.abs(Number(toWestern(amount)) || 0) || '';
+      document.getElementById('trfOperation').value = operation || 'انتقال';
+      document.getElementById('trfLinkedId').value = txId || '';
+      document.getElementById('trfDescription').value = description || '';
+
+      if (suggestedName) {
+        const match = accountsRows.find(a => String(a.Name || '').trim().includes(String(suggestedName).trim()));
+        if (match) {
+          sel.value = match.AccountID;
+          document.getElementById('trfNewCustomerName').value = '';
+        }
+      } else if (selectedAccountId) {
+        sel.value = selectedAccountId;
+      }
+
+      document.getElementById('transferSourceSummary').textContent =
+        `مبدأ: ${sourceKind === 'broker' ? 'تراکنش بروکر' : 'تراکنش حساب'} · شناسه: ${txId || '-'} · مبلغ: ${fmtNumber(amount)} ${normalizeCurrency(currency)}`;
+
+      openModal('transferCustomerModal');
+    }
+
+    function onTransferAccountPick() {
+      const picked = document.getElementById('trfExistingAccountSelect').value;
+      if (picked) document.getElementById('trfNewCustomerName').value = '';
+    }
+
+    async function submitTransferToCustomer(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+
+      let targetAccId = document.getElementById('trfExistingAccountSelect').value.trim();
+      const newName = document.getElementById('trfNewCustomerName').value.trim();
+      const newPhone = toWestern(document.getElementById('trfNewCustomerPhone').value).trim();
+
+      const amt = Number(toWestern(document.getElementById('trfAmount').value)) || 0;
+      if (amt <= 0) return showToast('مبلغ معتبر وارد کنید.', 'warn');
+      if (!targetAccId && !newName) return showToast('یک حساب موجود انتخاب کنید یا نام مشتری جدید وارد کنید.', 'warn');
+
+      setBusy(true, 'در حال انتقال و ثبت در حساب مشتری...');
+      try {
+        if (!targetAccId && newName) {
+          targetAccId = 'ACC-' + Math.floor(100000 + Math.random() * 900000);
+          const { error: accErr } = await sbClient.from('accounts').insert([{
+            AccountID: targetAccId,
+            Name: newName,
+            Phone: newPhone || null,
+            CreatedBy: 'master_owner',
+            registered_at: new Date().toISOString()
+          }]);
+          if (accErr) throw accErr;
+        }
+
+        const nowIso = new Date().toISOString();
+        const payload = {
+          TransID: 'TX-TRF-' + Date.now().toString().slice(-7),
+          AccountID: targetAccId,
+          Date: nowIso,
+          OperationType: document.getElementById('trfOperation').value.trim() || 'انتقال',
+          Direction: document.getElementById('trfDirection').value,
+          Currency: normalizeCurrency(document.getElementById('trfCurrency').value),
+          Amount: amt,
+          Description: document.getElementById('trfDescription').value.trim() || null,
+          Status: 'تایید شده',
+          wallet_type: 'main_account',
+          linked_trans_id: toWestern(document.getElementById('trfLinkedId').value).trim() || null
+        };
+
+        const { error: txErr } = await sbClient.from('transactions').insert([payload]);
+        if (txErr) throw txErr;
+
+        expandedAccountDays.add(getDayKey(nowIso));
+        closeModal('transferCustomerModal');
+        await syncAllTables(false);
+        showToast('تراکنش در حساب مشتری ثبت شد.', 'success');
+      } catch (err) {
+        showToast('خطا در انتقال به مشتری: ' + (err.message || err), 'error');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // =====================================================================
+    // SUPABASE CONNECTION & SYNC
+    // =====================================================================
+    function loadSavedConfig() {
+      try {
+        const raw = localStorage.getItem(CONN_STORAGE_KEY);
+        if (!raw) { setDrawer(true); return; }
+        const cfg = JSON.parse(raw);
+        if (cfg.url) document.getElementById('sbUrlInput').value = cfg.url;
+        if (cfg.key) document.getElementById('sbKeyInput').value = cfg.key;
+        if (cfg.url && cfg.key) {
+          document.getElementById('sbSaveLocalCheckbox').checked = true;
+          setDrawer(false);
+        } else { setDrawer(true); }
+      } catch (_) { setDrawer(true); }
+    }
+
+    function setDrawer(open) {
+      drawerOpen = Boolean(open);
+      document.getElementById('connectionDrawer')?.classList.toggle('hidden', !drawerOpen);
+      const ic = document.getElementById('connDrawerIcon');
+      if (ic) ic.textContent = drawerOpen ? '▲' : '▼';
+    }
+
+    function toggleConnectionDrawer() { playTone('tap'); setDrawer(!drawerOpen); }
+
+    function setConnectionBadge(connected, label) {
+      const b = document.getElementById('connectionBadge');
+      if (!b) return;
+      b.textContent = label || (connected ? '🟢 متصل' : '🔌 اتصال قطع');
+    }
+
+    async function connectManualSupabase() {
+      playTone('tap');
+      const url = toWestern(document.getElementById('sbUrlInput').value).trim();
+      const key = toWestern(document.getElementById('sbKeyInput').value).trim();
+      const save = document.getElementById('sbSaveLocalCheckbox').checked;
+      if (!url || !key) return showToast('لطفاً URL و Anon Key را وارد کنید.', 'warn');
+      if (!window.supabase?.createClient) return showToast('کتابخانه Supabase در دسترس نیست.', 'error');
+      try {
+        sbClient = window.supabase.createClient(url, key);
+        if (save) localStorage.setItem(CONN_STORAGE_KEY, JSON.stringify({ url, key }));
+        else localStorage.removeItem(CONN_STORAGE_KEY);
+        setConnectionBadge(true, '🟢 متصل');
+        setDrawer(false);
+        await syncAllTables(true);
+      } catch (err) {
+        showToast('خطای اتصال: ' + (err.message || err), 'error');
+      }
+    }
+
+    function disconnectManualSupabase() {
+      playTone('warn');
+      sbClient = null;
+      accountsRows = [];
+      accountTxRows = [];
+      brokersRows = [];
+      brokerTxRows = [];
+      selectedAccountId = null;
+      selectedBrokerId = null;
+      setConnectionBadge(false, '🔌 اتصال قطع');
+      refreshAll();
+      showToast('ارتباط قطع شد.', 'warn');
+    }
+
+    async function fetchAllRows(tableName, orderCol = null, ascending = false) {
+      if (!sbClient) return [];
+      let all = [];
+      let from = 0;
+      while (true) {
+        let q = sbClient.from(tableName).select('*');
+        if (orderCol) q = q.order(orderCol, { ascending });
+        const { data, error } = await q.range(from, from + FETCH_BATCH_SIZE - 1);
+        if (error) throw new Error(`${tableName}: ${error.message}`);
+        if (!data || data.length === 0) break;
+        all = all.concat(data);
+        if (data.length < FETCH_BATCH_SIZE) break;
+        from += FETCH_BATCH_SIZE;
+      }
+      return all;
+    }
+
+    async function syncAllTables(showLoader = true) {
+      if (!sbClient) return showToast('ابتدا اتصال دستی را انجام دهید.', 'warn');
+      if (showLoader) setBusy(true, 'در حال دریافت اطلاعات...');
+      try {
+        const [acc, atx, brk, btx] = await Promise.all([
+          fetchAllRows('accounts', 'Name', true),
+          fetchAllRows('transactions', 'Date', false),
+          fetchAllRows('brokers', 'name', true),
+          fetchAllRows('broker_transactions', 'date', false)
+        ]);
+        accountsRows = acc || [];
+        accountTxRows = atx || [];
+        brokersRows = brk || [];
+        brokerTxRows = btx || [];
+
+        const aDays = groupByDayNewestFirst(accountTxRows, 'Date');
+        if (aDays.length > 0 && expandedAccountDays.size === 0) expandedAccountDays.add(aDays[0].dayKey);
+        const bDays = groupByDayNewestFirst(brokerTxRows, 'date');
+        if (bDays.length > 0 && expandedBrokerDays.size === 0) expandedBrokerDays.add(bDays[0].dayKey);
+
+        refreshAll();
+        playTone('success');
+        showToast('همگام‌سازی انجام شد.', 'success');
+      } catch (err) {
+        playTone('error');
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally {
+        if (showLoader) setBusy(false);
+      }
+    }
+
+    function refreshAll() {
+      document.getElementById('hdrAccTotal').textContent = fmtNumber(accountsRows.length);
+      document.getElementById('hdrBrkTotal').textContent = fmtNumber(brokersRows.length);
+      document.getElementById('hubAccountsCount').textContent = fmtNumber(accountsRows.length);
+      document.getElementById('hubAccountTxCount').textContent = fmtNumber(accountTxRows.length);
+      document.getElementById('hubBrokersCount').textContent = fmtNumber(brokersRows.length);
+      document.getElementById('hubBrokerTxCount').textContent = fmtNumber(brokerTxRows.length);
+      document.getElementById('hubDualAccCount').textContent = fmtNumber(accountTxRows.length);
+      document.getElementById('hubDualBrkCount').textContent = fmtNumber(brokerTxRows.length);
+      document.getElementById('hubTotalRowsCount').textContent = fmtNumber(
+        accountsRows.length + accountTxRows.length + brokersRows.length + brokerTxRows.length
+      );
+
+      populateSelectors();
+      renderDualView();
+      renderAccountQuickStrip();
+      renderAccountDailyGroups();
+      renderBrokerQuickStrip();
+      renderBrokerDailyGroups();
+      renderDailyReportSection();
+    }
+
+    function populateSelectors() {
+      const accOpts = accountsRows.map(a =>
+        `<option value="${escapeHtml(a.AccountID)}">${escapeHtml(a.Name)} (${escapeHtml(a.AccountID)})</option>`
+      ).join('');
+      ['accountDropdownSelector', 'dualAccSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = `<option value="">همه حساب‌ها (${fmtNumber(accountsRows.length)})</option>` + accOpts;
+          el.value = selectedAccountId || '';
+        }
+      });
+      ['qAccSelect', 'dualQAccId'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = accOpts || `<option value="">حسابی ثبت نشده</option>`;
+          if (selectedAccountId) el.value = selectedAccountId;
+        }
+      });
+
+      const brkOpts = brokersRows.map(b =>
+        `<option value="${escapeHtml(b.broker_id)}">${escapeHtml(b.name)} (${escapeHtml(b.broker_id)})</option>`
+      ).join('');
+      ['brokerDropdownSelector', 'dualBrkSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = `<option value="">همه بروکرها (${fmtNumber(brokersRows.length)})</option>` + brkOpts;
+          el.value = selectedBrokerId || '';
+        }
+      });
+      ['qBrkSelect', 'dualQBrkId'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = brkOpts || `<option value="">بروکری ثبت نشده</option>`;
+          if (selectedBrokerId) el.value = selectedBrokerId;
+        }
+      });
+    }
+
+    // Newest day at top, oldest at bottom; newest tx at top of each day
+    function groupByDayNewestFirst(rows, dateCol) {
+      const map = new Map();
+      (rows || []).forEach(r => {
+        const key = getDayKey(r[dateCol]);
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(r);
+      });
+
+      return Array.from(map.entries())
+        .sort((a, b) => {
+          if (a[0] === 'بدون تاریخ') return 1;
+          if (b[0] === 'بدون تاریخ') return -1;
+          return b[0].localeCompare(a[0]);
+        })
+        .map(([dayKey, list]) => {
+          const sorted = list.slice().sort((x, y) => {
+            const diff = parseTimestampMs(y[dateCol]) - parseTimestampMs(x[dateCol]);
+            if (diff !== 0) return diff;
+            return String(y.TransID || y.broker_tx_id || '').localeCompare(String(x.TransID || x.broker_tx_id || ''));
+          });
+          return { dayKey, items: sorted };
+        });
+    }
+
+    function summarizeCurrencies(rows, currCol, dirCol, amtCol) {
+      const map = {};
+      (rows || []).forEach(r => {
+        const c = normalizeCurrency(r[currCol]);
+        const d = normalizeDirection(r[dirCol]);
+        const a = Number(toWestern(r[amtCol])) || 0;
+        if (!map[c]) map[c] = { credit: 0, debit: 0, net: 0 };
+        if (d === 'بستانکار') { map[c].credit += a; map[c].net += a; }
+        else { map[c].debit += a; map[c].net -= a; }
+      });
+      return map;
+    }
+
+    function renderBalanceTiles(containerId, sumMap) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const entries = Object.entries(sumMap || {});
+      if (entries.length === 0) {
+        el.innerHTML = `<div class="p-2 rounded-lg card-soft text-xs text-[var(--ink-muted)] col-span-full">مانده‌ای برای نمایش نیست.</div>`;
+        return;
+      }
+      el.innerHTML = entries.map(([curr, st]) => {
+        const statusTxt = st.net > 0 ? 'بستانکار' : st.net < 0 ? 'بدهکار' : 'تسویه';
+        return `
+          <div class="p-2 rounded-lg card-soft">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="num-clean">${escapeHtml(curr)}</span>
+              <span>${statusTxt}</span>
+            </div>
+            <div class="text-xs font-extrabold mt-0.5 num-clean">${fmtNumber(Math.abs(st.net))}</div>
+            <div class="text-[10.5px] text-[var(--ink-muted)] num-clean">+${fmtNumber(st.credit)} / -${fmtNumber(st.debit)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // DUAL VIEW (GLOBAL NUMBERING + JUMP TO PERSON + COPY + TRANSFER)
+    // =====================================================================
+    function onDualAccountChange(val) {
+      selectedAccountId = val || null;
+      const d1 = document.getElementById('accountDropdownSelector');
+      if (d1) d1.value = selectedAccountId || '';
+      const q1 = document.getElementById('dualQAccId');
+      if (q1 && selectedAccountId) q1.value = selectedAccountId;
+      renderDualView();
+    }
+
+    function onDualBrokerChange(val) {
+      selectedBrokerId = val || null;
+      const d1 = document.getElementById('brokerDropdownSelector');
+      if (d1) d1.value = selectedBrokerId || '';
+      const q1 = document.getElementById('dualQBrkId');
+      if (q1 && selectedBrokerId) q1.value = selectedBrokerId;
+      renderDualView();
+    }
+
+    function syncDualBrokerCalc() {
+      const initV = Number(toWestern(document.getElementById('dualQBrkInit').value));
+      const rateV = Number(toWestern(document.getElementById('dualQBrkRate').value));
+      if (!Number.isNaN(initV) && initV > 0 && !Number.isNaN(rateV) && rateV > 0) {
+        document.getElementById('dualQBrkAmt').value = Math.round((initV * rateV + Number.EPSILON) * 10000) / 10000;
+      }
+    }
+
+    function renderDualView() {
+      // Accounts pane (newest day -> oldest day, continuous global number)
+      const accQ = toWestern(document.getElementById('dualAccSearch')?.value || '').trim().toLowerCase();
+      const accNameMap = new Map(accountsRows.map(a => [String(a.AccountID), String(a.Name || '')]));
+      const accObj = selectedAccountId ? accountsRows.find(a => String(a.AccountID) === String(selectedAccountId)) : null;
+      const accBadge = document.getElementById('dualAccBadge');
+      if (accBadge) accBadge.textContent = accObj ? accObj.Name : `همه (${fmtNumber(accountsRows.length)})`;
+
+      const filteredAcc = accountTxRows.filter(tx => {
+        if (selectedAccountId && String(tx.AccountID) !== String(selectedAccountId)) return false;
+        if (!accQ) return true;
+        const hay = [tx.TransID, tx.AccountID, accNameMap.get(String(tx.AccountID)) || '', tx.Description, tx.OperationType, tx.Currency, tx.Amount, getDayKey(tx.Date)]
+          .map(v => toWestern(v || '').toLowerCase()).join(' ');
+        return hay.includes(accQ);
+      });
+
+      const accSum = summarizeCurrencies(filteredAcc, 'Currency', 'Direction', 'Amount');
+      const accBalEl = document.getElementById('dualAccBalances');
+      if (accBalEl) {
+        accBalEl.innerHTML = Object.entries(accSum).map(([c, s]) =>
+          `<span class="px-2 py-0.5 rounded-md card-soft text-[11px] font-bold num-clean">${escapeHtml(c)}: <strong>${fmtSigned(s.net)}</strong></span>`
+        ).join('') || `<span class="text-[11px] text-[var(--ink-muted)]">بدون مانده</span>`;
+      }
+
+      const accBox = document.getElementById('dualAccTableBox');
+      if (accBox) {
+        const days = groupByDayNewestFirst(filteredAcc, 'Date');
+        if (days.length === 0) {
+          accBox.innerHTML = `<div class="p-4 text-center text-xs text-[var(--ink-muted)]">تراکنش حسابی یافت نشد.</div>`;
+        } else {
+          let globalNo = 0;
+          accBox.innerHTML = days.map(day => `
+            <div class="mb-2 border border-[var(--border-soft)] rounded-lg overflow-hidden">
+              <div class="day-header-bar flex items-center justify-between text-[11px] font-extrabold num-clean">
+                <span>📅 ${escapeHtml(getDayLabel(day.dayKey))}</span>
+                <span>${fmtNumber(day.items.length)} تراکنش</span>
+              </div>
+              <table class="ledger-tbl">
+                <thead>
+                  <tr>
+                    <th class="text-center num-clean">#</th>
+                    <th>ساعت / کد</th>
+                    <th>حساب</th>
+                    <th>مبلغ</th>
+                    <th>شرح و کپی</th>
+                    <th class="text-center">ابزار</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${day.items.map(tx => {
+                    globalNo += 1;
+                    const isCred = normalizeDirection(tx.Direction) === 'بستانکار';
+                    const accId = String(tx.AccountID || '');
+                    const accName = accNameMap.get(accId) || accId;
+                    const amtStr = `${isCred ? '+' : '-'}${fmtNumber(tx.Amount)} ${normalizeCurrency(tx.Currency)}`;
+                    const detailsTxt = `شماره #${globalNo} | کد: ${tx.TransID} | حساب: ${accName} (${accId}) | تاریخ: ${getDayKey(tx.Date)} ${getTimeSec(tx.Date)} | جهت: ${normalizeDirection(tx.Direction)} | مبلغ: ${amtStr} | عملیات: ${tx.OperationType || '-'} | شرح: ${tx.Description || '-'}`;
+                    return `
+                      <tr class="tx-row">
+                        <td class="text-center font-extrabold num-clean">#${globalNo}</td>
+                        <td class="num-clean whitespace-nowrap">
+                          <div class="font-bold">${getTimeSec(tx.Date)}</div>
+                          <div class="text-[10px] text-[var(--ink-muted)]">${escapeHtml(tx.TransID || '')}</div>
+                        </td>
+                        <td>
+                          <button type="button" onclick="jumpToCustomerAccount('${escapeJs(accId)}')" class="person-jump-btn" title="رفتن به حساب شخص">
+                            ${escapeHtml(accName)} ↗
+                          </button>
+                        </td>
+                        <td class="num-clean font-extrabold whitespace-nowrap">${escapeHtml(amtStr)}</td>
+                        <td>
+                          <div class="flex items-center justify-between gap-1">
+                            <span class="break-words">${escapeHtml(tx.Description || tx.OperationType || '-')}</span>
+                            <button type="button" onclick="copyTextValue('${escapeJs(detailsTxt)}', this, 'کپی شد')" class="copy-btn">📋</button>
+                          </div>
+                        </td>
+                        <td class="text-center whitespace-nowrap">
+                          <button type="button" onclick="openAccountTxModal('${escapeJs(tx.TransID)}')" class="copy-btn">✏️</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Brokers pane (newest day -> oldest day, continuous global number + transfer to customer)
+      const brkQ = toWestern(document.getElementById('dualBrkSearch')?.value || '').trim().toLowerCase();
+      const brkNameMap = new Map(brokersRows.map(b => [String(b.broker_id), String(b.name || '')]));
+      const brkObj = selectedBrokerId ? brokersRows.find(b => String(b.broker_id) === String(selectedBrokerId)) : null;
+      const brkBadge = document.getElementById('dualBrkBadge');
+      if (brkBadge) brkBadge.textContent = brkObj ? brkObj.name : `همه (${fmtNumber(brokersRows.length)})`;
+
+      const filteredBrk = brokerTxRows.filter(tx => {
+        if (selectedBrokerId && String(tx.broker_id) !== String(selectedBrokerId)) return false;
+        if (!brkQ) return true;
+        const hay = [tx.broker_tx_id, tx.broker_id, brkNameMap.get(String(tx.broker_id)) || '', tx.description, tx.operation_type, tx.currency, tx.amount_final, tx.exchange_rate, getDayKey(tx.date)]
+          .map(v => toWestern(v || '').toLowerCase()).join(' ');
+        return hay.includes(brkQ);
+      });
+
+      const brkSum = summarizeCurrencies(filteredBrk, 'currency', 'direction', 'amount_final');
+      const brkBalEl = document.getElementById('dualBrkBalances');
+      if (brkBalEl) {
+        brkBalEl.innerHTML = Object.entries(brkSum).map(([c, s]) =>
+          `<span class="px-2 py-0.5 rounded-md card-soft text-[11px] font-bold num-clean">${escapeHtml(c)}: <strong>${fmtSigned(s.net)}</strong></span>`
+        ).join('') || `<span class="text-[11px] text-[var(--ink-muted)]">بدون مانده</span>`;
+      }
+
+      const brkBox = document.getElementById('dualBrkTableBox');
+      if (brkBox) {
+        const days = groupByDayNewestFirst(filteredBrk, 'date');
+        if (days.length === 0) {
+          brkBox.innerHTML = `<div class="p-4 text-center text-xs text-[var(--ink-muted)]">تراکنش بروکری یافت نشد.</div>`;
+        } else {
+          let globalNo = 0;
+          brkBox.innerHTML = days.map(day => `
+            <div class="mb-2 border border-[var(--border-soft)] rounded-lg overflow-hidden">
+              <div class="day-header-bar flex items-center justify-between text-[11px] font-extrabold num-clean">
+                <span>📅 ${escapeHtml(getDayLabel(day.dayKey))}</span>
+                <span>${fmtNumber(day.items.length)} تراکنش</span>
+              </div>
+              <table class="ledger-tbl">
+                <thead>
+                  <tr>
+                    <th class="text-center num-clean">#</th>
+                    <th>ساعت / کد</th>
+                    <th>بروکر</th>
+                    <th>مبلغ نهایی</th>
+                    <th>شرح و کپی</th>
+                    <th class="text-center">ابزار</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${day.items.map(tx => {
+                    globalNo += 1;
+                    const isCred = normalizeDirection(tx.direction) === 'بستانکار';
+                    const brkName = brkNameMap.get(String(tx.broker_id)) || tx.broker_id;
+                    const finalStr = `${isCred ? '+' : '-'}${fmtNumber(tx.amount_final)} ${normalizeCurrency(tx.currency)}`;
+                    const detailsTxt = `شماره #${globalNo} | کد: ${tx.broker_tx_id} | بروکر: ${brkName} (${tx.broker_id}) | تاریخ: ${getDayKey(tx.date)} ${getTimeSec(tx.date)} | اولیه: ${tx.amount_initial ?? '-'} | نرخ: ${tx.exchange_rate ?? '-'} | نهایی: ${finalStr} | شرح: ${tx.description || '-'}`;
+                    return `
+                      <tr class="tx-row">
+                        <td class="text-center font-extrabold num-clean">#${globalNo}</td>
+                        <td class="num-clean whitespace-nowrap">
+                          <div class="font-bold">${getTimeSec(tx.date)}</div>
+                          <div class="text-[10px] text-[var(--ink-muted)]">${escapeHtml(tx.broker_tx_id || '')}</div>
+                        </td>
+                        <td class="font-bold">${escapeHtml(brkName)}</td>
+                        <td class="num-clean font-extrabold whitespace-nowrap">
+                          <div>${escapeHtml(finalStr)}</div>
+                          <div class="text-[10px] text-[var(--ink-muted)]">${tx.amount_initial != null ? fmtNumber(tx.amount_initial) : '-'} × ${tx.exchange_rate != null ? fmtNumber(tx.exchange_rate) : '-'}</div>
+                        </td>
+                        <td>
+                          <div class="flex items-center justify-between gap-1">
+                            <span class="break-words">${escapeHtml(tx.description || tx.operation_type || '-')}</span>
+                            <button type="button" onclick="copyTextValue('${escapeJs(detailsTxt)}', this, 'کپی شد')" class="copy-btn">📋</button>
+                          </div>
+                        </td>
+                        <td class="text-center whitespace-nowrap">
+                          <button type="button" onclick="openTransferToCustomerModal({
+                            sourceKind: 'broker',
+                            txId: '${escapeJs(tx.broker_tx_id)}',
+                            amount: '${escapeJs(tx.amount_final)}',
+                            currency: '${escapeJs(tx.currency)}',
+                            direction: '${escapeJs(tx.direction)}',
+                            operation: '${escapeJs(tx.operation_type || 'انتقال')}',
+                            description: '${escapeJs(tx.description || '')}'
+                          })" class="copy-btn" title="انتقال به مشتری">↪️</button>
+                          <button type="button" onclick="openBrokerTxModal('${escapeJs(tx.broker_tx_id)}')" class="copy-btn">✏️</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    async function saveDualQuickAccountTx(e) {
+      e.preventDefault();
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      const accId = document.getElementById('dualQAccId').value;
+      const amt = Number(toWestern(document.getElementById('dualQAccAmt').value)) || 0;
+      if (!accId || amt <= 0) return showToast('حساب و مبلغ معتبر را وارد کنید.', 'warn');
+      const nowIso = new Date().toISOString();
+      const payload = {
+        TransID: 'TX-' + Date.now().toString().slice(-8),
+        AccountID: accId,
+        Date: nowIso,
+        OperationType: document.getElementById('dualQAccOp').value.trim() || 'امانت',
+        Direction: document.getElementById('dualQAccDir').value,
+        Currency: normalizeCurrency(document.getElementById('dualQAccCurr').value),
+        Amount: amt,
+        Description: document.getElementById('dualQAccDesc').value.trim() || null,
+        Status: 'تایید شده',
+        wallet_type: 'main_account'
+      };
+      setBusy(true, 'در حال ثبت تراکنش حساب...');
+      try {
+        const { error } = await sbClient.from('transactions').insert([payload]);
+        if (error) throw error;
+        document.getElementById('dualQAccAmt').value = '';
+        document.getElementById('dualQAccDesc').value = '';
+        expandedAccountDays.add(getDayKey(nowIso));
+        await syncAllTables(false);
+        showToast('تراکنش حساب ثبت شد.', 'success');
+      } catch (err) {
+        showToast('خطا در ثبت: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    async function saveDualQuickBrokerTx(e) {
+      e.preventDefault();
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      const brkId = document.getElementById('dualQBrkId').value;
+      const amt = Number(toWestern(document.getElementById('dualQBrkAmt').value)) || 0;
+      if (!brkId || amt <= 0) return showToast('بروکر و مبلغ نهایی معتبر را وارد کنید.', 'warn');
+      const initRaw = toWestern(document.getElementById('dualQBrkInit').value).trim();
+      const rateRaw = toWestern(document.getElementById('dualQBrkRate').value).trim();
+      const nowIso = new Date().toISOString();
+      const payload = {
+        broker_tx_id: 'BTX-' + Date.now().toString().slice(-8),
+        broker_id: brkId,
+        date: nowIso,
+        operation_type: document.getElementById('dualQBrkOp').value.trim() || 'حواله',
+        direction: document.getElementById('dualQBrkDir').value,
+        currency: normalizeCurrency(document.getElementById('dualQBrkCurr').value),
+        amount_initial: initRaw === '' ? null : Number(initRaw),
+        exchange_rate: rateRaw === '' ? null : Number(rateRaw),
+        amount_final: amt,
+        description: document.getElementById('dualQBrkDesc').value.trim() || null,
+        address_dashboard: null
+      };
+      setBusy(true, 'در حال ثبت تراکنش بروکر...');
+      try {
+        const { error } = await sbClient.from('broker_transactions').insert([payload]);
+        if (error) throw error;
+        ['dualQBrkInit', 'dualQBrkRate', 'dualQBrkAmt', 'dualQBrkDesc'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        expandedBrokerDays.add(getDayKey(nowIso));
+        await syncAllTables(false);
+        showToast('تراکنش بروکر ثبت شد.', 'success');
+      } catch (err) {
+        showToast('خطا در ثبت: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    // =====================================================================
+    // ACCOUNTS & ACCOUNT TRANSACTIONS
+    // =====================================================================
+    function selectAccount(accId) {
+      playTone('tap');
+      selectedAccountId = selectedAccountId === accId ? null : accId;
+      const drop = document.getElementById('accountDropdownSelector');
+      if (drop) drop.value = selectedAccountId || '';
+      const qAcc = document.getElementById('qAccSelect');
+      if (qAcc && selectedAccountId) qAcc.value = selectedAccountId;
+      renderAccountQuickStrip();
+      renderAccountDailyGroups();
+    }
+
+    function clearSelectedAccount() {
+      playTone('tap');
+      selectedAccountId = null;
+      const drop = document.getElementById('accountDropdownSelector');
+      if (drop) drop.value = '';
+      renderAccountQuickStrip();
+      renderAccountDailyGroups();
+    }
+
+    function onAccountDropdownChange(val) {
+      playTone('tap');
+      selectedAccountId = val || null;
+      const qAcc = document.getElementById('qAccSelect');
+      if (qAcc && selectedAccountId) qAcc.value = selectedAccountId;
+      renderAccountQuickStrip();
+      renderAccountDailyGroups();
+    }
+
+    function toggleAccountAuditFilter() {
+      playTone('tap');
+      accountAuditMode = !accountAuditMode;
+      document.getElementById('btnAuditAccountTx')?.classList.toggle('active-chip', accountAuditMode);
+      renderAccountDailyGroups();
+    }
+
+    function copySelectedAccountInfo() {
+      if (!selectedAccountId) return;
+      const a = accountsRows.find(x => String(x.AccountID) === String(selectedAccountId));
+      if (!a) return;
+      copyTextValue(`حساب: ${a.Name} | ID: ${a.AccountID} | تلفن: ${a.Phone || '-'}`, document.getElementById('btnCopyAccInfo'), 'کپی شد');
+    }
+
+    function renderAccountQuickStrip() {
+      const strip = document.getElementById('accountQuickStrip');
+      if (!strip) return;
+      const q = toWestern(document.getElementById('accountSearchBox')?.value || '').trim().toLowerCase();
+      const txCountByAcc = new Map();
+      accountTxRows.forEach(t => {
+        const k = String(t.AccountID || '');
+        txCountByAcc.set(k, (txCountByAcc.get(k) || 0) + 1);
+      });
+      const list = accountsRows.filter(a => !q || String(a.Name || '').toLowerCase().includes(q)
+        || toWestern(a.Phone || '').toLowerCase().includes(q)
+        || toWestern(a.AccountID || '').toLowerCase().includes(q)
+        || String(a.AssignedUserEmail || '').toLowerCase().includes(q));
+      if (list.length === 0) {
+        strip.innerHTML = `<div class="text-xs text-[var(--ink-muted)] py-1">حسابی یافت نشد.</div>`;
+        return;
+      }
+      strip.innerHTML = list.map(a => {
+        const aid = String(a.AccountID);
+        const active = selectedAccountId === aid;
+        const cnt = txCountByAcc.get(aid) || 0;
+        return `
+          <div onclick="selectAccount('${escapeJs(aid)}')" class="shrink-0 min-w-[165px] p-1.5 rounded-lg border cursor-pointer ${active ? 'bg-pri text-white border-transparent' : 'card-soft'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-xs truncate">${escapeHtml(a.Name || 'بدون نام')}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold num-clean ${active ? 'bg-white/20' : 'bg-[var(--chip-bg)]'}">${fmtNumber(cnt)} ت</span>
+            </div>
+            <div class="flex items-center justify-between gap-1 mt-0.5">
+              <span class="text-[10px] num-clean truncate ${active ? 'text-white/90' : 'text-[var(--ink-muted)]'}">${escapeHtml(aid)}</span>
+              <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                <button type="button" onclick="openAccountModal('${escapeJs(aid)}')" class="copy-btn">✏️</button>
+                <button type="button" onclick="deleteAccount('${escapeJs(aid)}')" class="copy-btn">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getFilteredAccountTxs() {
+      const txtQ = toWestern(document.getElementById('accAdvText')?.value || '').trim().toLowerCase();
+      const currF = document.getElementById('accAdvCurr')?.value || 'ALL';
+      const dirF = document.getElementById('accAdvDir')?.value || 'ALL';
+      const opF = toWestern(document.getElementById('accAdvOp')?.value || '').trim().toLowerCase();
+      const statusF = toWestern(document.getElementById('accAdvStatus')?.value || '').trim().toLowerCase();
+      const walletF = toWestern(document.getElementById('accAdvWallet')?.value || '').trim().toLowerCase();
+      const minRaw = toWestern(document.getElementById('accAdvMinAmt')?.value || '').trim();
+      const maxRaw = toWestern(document.getElementById('accAdvMaxAmt')?.value || '').trim();
+      const cpF = toWestern(document.getElementById('accAdvCounterparty')?.value || '').trim().toLowerCase();
+      const fromVal = document.getElementById('accAdvFromDt')?.value || '';
+      const toVal = document.getElementById('accAdvToDt')?.value || '';
+
+      const minAmt = minRaw === '' ? null : Number(minRaw);
+      const maxAmt = maxRaw === '' ? null : Number(maxRaw);
+      const fromMs = fromVal ? new Date(fromVal).getTime() : null;
+      const toMs = toVal ? new Date(toVal).getTime() : null;
+
+      const knownAccounts = new Set(accountsRows.map(a => String(a.AccountID)));
+      const nameMap = new Map(accountsRows.map(a => [String(a.AccountID), String(a.Name || '')]));
+
+      return accountTxRows.filter(tx => {
+        if (selectedAccountId && String(tx.AccountID) !== String(selectedAccountId)) return false;
+        if (accountAuditMode) {
+          const st = String(tx.Status || '').toLowerCase();
+          if (knownAccounts.has(String(tx.AccountID || '')) && tx.Date && !st.includes('pend') && !st.includes('معلق')) return false;
+        }
+        if (currF !== 'ALL' && normalizeCurrency(tx.Currency) !== currF) return false;
+        if (dirF !== 'ALL' && normalizeDirection(tx.Direction) !== dirF) return false;
+        if (opF && !toWestern(tx.OperationType || '').toLowerCase().includes(opF)) return false;
+        if (statusF && !toWestern(tx.Status || '').toLowerCase().includes(statusF)) return false;
+        if (walletF && !toWestern(tx.wallet_type || '').toLowerCase().includes(walletF)) return false;
+        const amt = Number(toWestern(tx.Amount)) || 0;
+        if (minAmt !== null && !Number.isNaN(minAmt) && amt < minAmt) return false;
+        if (maxAmt !== null && !Number.isNaN(maxAmt) && amt > maxAmt) return false;
+        if (cpF) {
+          const cpHay = [tx.counterparty_account_id, tx.counterparty_wallet_id, tx.linked_trans_id, tx.receipt_url]
+            .map(v => toWestern(v || '').toLowerCase()).join(' ');
+          if (!cpHay.includes(cpF)) return false;
+        }
+        const txMs = parseTimestampMs(tx.Date);
+        if (fromMs !== null && !Number.isNaN(fromMs) && txMs < fromMs) return false;
+        if (toMs !== null && !Number.isNaN(toMs) && txMs > toMs) return false;
+        if (!txtQ) return true;
+        const accName = nameMap.get(String(tx.AccountID)) || '';
+        const hay = [tx.TransID, tx.AccountID, accName, tx.Description, tx.OperationType, tx.Direction, tx.Currency, tx.Amount, tx.Status, tx.wallet_type, tx.counterparty_account_id, tx.linked_trans_id, getDayKey(tx.Date), getTimeSec(tx.Date)]
+          .map(v => toWestern(v || '').toLowerCase()).join(' ');
+        return hay.includes(txtQ);
+      });
+    }
+
+    function applyAccountTimePreset(preset) {
+      playTone('tap');
+      ['ALL', 'TODAY', 'YESTERDAY', 'LAST7', 'LAST30'].forEach(p => document.getElementById('accPreset_' + p)?.classList.toggle('active-chip', p === preset));
+      const fromEl = document.getElementById('accAdvFromDt');
+      const toEl = document.getElementById('accAdvToDt');
+      const today = offsetDayKey(0);
+      if (preset === 'ALL') { fromEl.value = ''; toEl.value = ''; }
+      else if (preset === 'TODAY') { fromEl.value = `${today}T00:00:00`; toEl.value = `${today}T23:59:59`; }
+      else if (preset === 'YESTERDAY') { const y = offsetDayKey(-1); fromEl.value = `${y}T00:00:00`; toEl.value = `${y}T23:59:59`; }
+      else if (preset === 'LAST7') { fromEl.value = `${offsetDayKey(-6)}T00:00:00`; toEl.value = `${today}T23:59:59`; }
+      else if (preset === 'LAST30') { fromEl.value = `${offsetDayKey(-29)}T00:00:00`; toEl.value = `${today}T23:59:59`; }
+      renderAccountDailyGroups();
+    }
+
+    function resetAccountFilters() {
+      playTone('tap');
+      ['accAdvText', 'accAdvOp', 'accAdvStatus', 'accAdvWallet', 'accAdvMinAmt', 'accAdvMaxAmt', 'accAdvCounterparty', 'accAdvFromDt', 'accAdvToDt']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      document.getElementById('accAdvCurr').value = 'ALL';
+      document.getElementById('accAdvDir').value = 'ALL';
+      if (accountAuditMode) { accountAuditMode = false; document.getElementById('btnAuditAccountTx')?.classList.remove('active-chip'); }
+      ['ALL', 'TODAY', 'YESTERDAY', 'LAST7', 'LAST30'].forEach(p => document.getElementById('accPreset_' + p)?.classList.toggle('active-chip', p === 'ALL'));
+      renderAccountDailyGroups();
+    }
+
+    function toggleAccountDay(dayKey) {
+      playTone('tap');
+      if (expandedAccountDays.has(dayKey)) expandedAccountDays.delete(dayKey);
+      else expandedAccountDays.add(dayKey);
+      renderAccountDailyGroups();
+    }
+
+    function toggleAllAccountDays(expand) {
+      playTone('tap');
+      const days = groupByDayNewestFirst(getFilteredAccountTxs(), 'Date');
+      expandedAccountDays.clear();
+      if (expand) days.forEach(d => expandedAccountDays.add(d.dayKey));
+      renderAccountDailyGroups();
+    }
+
+    function renderAccountDailyGroups() {
+      const infoEl = document.getElementById('accActiveHeaderInfo');
+      const copyBtn = document.getElementById('btnCopyAccInfo');
+      const topBadge = document.getElementById('accTopRegisterBadge');
+      const acc = selectedAccountId ? accountsRows.find(a => String(a.AccountID) === String(selectedAccountId)) : null;
+
+      if (acc) {
+        infoEl.textContent = `حساب: ${acc.Name} (${acc.AccountID})`;
+        copyBtn?.classList.remove('hidden');
+        if (topBadge) topBadge.textContent = `⚡ ثبت تراکنش برای: ${acc.Name}`;
+      } else {
+        infoEl.textContent = `همه حساب‌ها (${fmtNumber(accountsRows.length)})`;
+        copyBtn?.classList.add('hidden');
+        if (topBadge) topBadge.textContent = `⚡ ثبت تراکنش جدید (بالای همه تراکنش‌ها)`;
+      }
+
+      const filtered = getFilteredAccountTxs();
+      const sumMap = summarizeCurrencies(filtered, 'Currency', 'Direction', 'Amount');
+      renderBalanceTiles('accountBalancesRow', sumMap);
+
+      const days = groupByDayNewestFirst(filtered, 'Date');
+      document.getElementById('accFilterStats').textContent = `تراکنش‌ها: ${fmtNumber(filtered.length)} در ${fmtNumber(days.length)} روز`;
+      document.getElementById('accFilterNetSummary').textContent = Object.entries(sumMap).map(([c, s]) => `${c}: ${fmtSigned(s.net)}`).join(' | ');
+
+      const container = document.getElementById('accountDailyGroupsContainer');
+      if (days.length === 0) {
+        container.innerHTML = `<div class="card-panel p-5 text-center text-xs text-[var(--ink-muted)]">تراکنشی یافت نشد.</div>`;
+        return;
+      }
+
+      const nameMap = new Map(accountsRows.map(a => [String(a.AccountID), a.Name]));
+      let globalCounter = 0;
+
+      container.innerHTML = days.map(day => {
+        const isOpen = expandedAccountDays.has(day.dayKey);
+        const daySum = summarizeCurrencies(day.items, 'Currency', 'Direction', 'Amount');
+        const chips = Object.entries(daySum).map(([c, s]) =>
+          `<span class="px-2 py-0.5 rounded-md card-soft text-[11px] font-bold num-clean">${escapeHtml(c)}: +${fmtNumber(s.credit)} / -${fmtNumber(s.debit)} (${fmtSigned(s.net)})</span>`
+        ).join('');
+
+        const tableHtml = isOpen ? `
+          <div class="overflow-x-auto">
+            <table class="ledger-tbl">
+              <thead>
+                <tr>
+                  <th class="text-center num-clean">#</th>
+                  <th>ساعت / کد</th>
+                  <th>حساب مشتری</th>
+                  <th>عملیات / جهت</th>
+                  <th>مبلغ</th>
+                  <th>شرح و کپی کامل</th>
+                  <th class="text-center">ابزار</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${day.items.map(tx => {
+                  globalCounter += 1;
+                  const isCred = normalizeDirection(tx.Direction) === 'بستانکار';
+                  const accId = String(tx.AccountID || '');
+                  const accName = nameMap.get(accId) || accId;
+                  const txId = String(tx.TransID || '');
+                  const desc = String(tx.Description || '');
+                  const amtStr = `${isCred ? '+' : '-'}${fmtNumber(tx.Amount)} ${normalizeCurrency(tx.Currency)}`;
+                  const fullDetails = `شماره #${globalCounter} | کد: ${txId} | حساب: ${accName} (${accId}) | تاریخ: ${getDayKey(tx.Date)} ${getTimeSec(tx.Date)} | جهت: ${normalizeDirection(tx.Direction)} | مبلغ: ${amtStr} | عملیات: ${tx.OperationType || '-'} | وضعیت: ${tx.Status || '-'} | شرح: ${desc || '-'}`;
+
+                  return `
+                    <tr class="tx-row">
+                      <td class="text-center font-extrabold num-clean whitespace-nowrap">#${globalCounter}</td>
+                      <td class="num-clean whitespace-nowrap">
+                        <span class="font-bold">${getTimeSec(tx.Date)}</span>
+                        <span class="text-[10.5px] text-[var(--ink-muted)] mr-1">${escapeHtml(txId)}</span>
+                        <button type="button" onclick="copyTextValue('${escapeJs(txId)}', this, 'کد کپی شد')" class="copy-btn mr-1">📋 کد</button>
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <button type="button" onclick="jumpToCustomerAccount('${escapeJs(accId)}')" class="person-jump-btn" title="رفتن به حساب شخص">
+                          ${escapeHtml(accName)} ↗
+                        </button>
+                        <span class="text-[10.5px] text-[var(--ink-muted)] num-clean mr-1">(${escapeHtml(accId)})</span>
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <span class="font-bold">${normalizeDirection(tx.Direction)}</span>
+                        <span class="text-[var(--ink-muted)] mr-1">· ${escapeHtml(tx.OperationType || '-')}</span>
+                      </td>
+                      <td class="num-clean whitespace-nowrap font-extrabold">
+                        ${escapeHtml(amtStr)}
+                        <button type="button" onclick="copyTextValue('${escapeJs(amtStr)}', this, 'مبلغ کپی شد')" class="copy-btn mr-1">📋</button>
+                      </td>
+                      <td>
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="break-words">${escapeHtml(desc || '-')}</span>
+                          <button type="button" onclick="copyTextValue('${escapeJs(fullDetails)}', this, 'کامل کپی شد')" class="copy-btn">📋 کامل</button>
+                        </div>
+                      </td>
+                      <td class="text-center whitespace-nowrap">
+                        <button type="button" onclick="openAccountTxModal('${escapeJs(txId)}')" class="copy-btn">✏️</button>
+                        <button type="button" onclick="deleteAccountTx('${escapeJs(txId)}')" class="copy-btn">🗑️</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        return `
+          <div class="card-panel overflow-hidden">
+            <div onclick="toggleAccountDay('${escapeJs(day.dayKey)}')" class="day-header-bar flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold num-clean">📅 ${escapeHtml(getDayLabel(day.dayKey))}</span>
+                <span class="px-2 py-0.5 rounded-md bg-pri text-white text-[10.5px] font-bold num-clean">${fmtNumber(day.items.length)} تراکنش</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${chips}
+                <span class="text-xs font-bold mr-1">${isOpen ? '▲' : '▼'}</span>
+              </div>
+            </div>
+            ${tableHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveQuickAccountTx(e) {
+      e.preventDefault();
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      const accId = document.getElementById('qAccSelect').value;
+      const amt = Number(toWestern(document.getElementById('qAccAmt').value)) || 0;
+      if (!accId || amt <= 0) return showToast('حساب و مبلغ معتبر را وارد کنید.', 'warn');
+      const nowIso = new Date().toISOString();
+      const payload = {
+        TransID: 'TX-' + Date.now().toString().slice(-8),
+        AccountID: accId,
+        Date: nowIso,
+        OperationType: document.getElementById('qAccOp').value.trim() || 'امانت',
+        Direction: document.getElementById('qAccDir').value,
+        Currency: normalizeCurrency(document.getElementById('qAccCurr').value),
+        Amount: amt,
+        Description: document.getElementById('qAccDesc').value.trim() || null,
+        Status: 'تایید شده',
+        wallet_type: 'main_account'
+      };
+      setBusy(true, 'در حال ثبت تراکنش...');
+      try {
+        const { error } = await sbClient.from('transactions').insert([payload]);
+        if (error) throw error;
+        document.getElementById('qAccAmt').value = '';
+        document.getElementById('qAccDesc').value = '';
+        expandedAccountDays.add(getDayKey(nowIso));
+        await syncAllTables(false);
+        showToast('تراکنش ثبت شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    function openAccountModal(editId = null) {
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      document.getElementById('accountForm').reset();
+      if (editId) {
+        const a = accountsRows.find(x => String(x.AccountID) === String(editId));
+        if (!a) return;
+        document.getElementById('accountModalTitle').textContent = 'ویرایش حساب مشتری';
+        document.getElementById('accountEditId').value = a.AccountID;
+        document.getElementById('accIdInput').value = a.AccountID;
+        document.getElementById('accIdInput').readOnly = true;
+        document.getElementById('accNameInput').value = a.Name || '';
+        document.getElementById('accPhoneInput').value = a.Phone || '';
+        document.getElementById('accChatIdInput').value = a.ChatID || '';
+        document.getElementById('accEmailInput').value = a.AssignedUserEmail || '';
+        document.getElementById('accCreatedByInput').value = a.CreatedBy || 'master_owner';
+        document.getElementById('accPhotoInput').value = a.Photo || '';
+        document.getElementById('accImagesInput').value = a.Accounts_Images || '';
+      } else {
+        document.getElementById('accountModalTitle').textContent = 'ثبت حساب جدید';
+        document.getElementById('accountEditId').value = '';
+        document.getElementById('accIdInput').value = 'ACC-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('accIdInput').readOnly = false;
+        document.getElementById('accCreatedByInput').value = 'master_owner';
+      }
+      openModal('accountModal');
+    }
+
+    async function saveAccountForm(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const editId = document.getElementById('accountEditId').value.trim();
+      const payload = {
+        AccountID: toWestern(document.getElementById('accIdInput').value).trim(),
+        Name: document.getElementById('accNameInput').value.trim(),
+        Phone: toWestern(document.getElementById('accPhoneInput').value).trim() || null,
+        ChatID: toWestern(document.getElementById('accChatIdInput').value).trim() || null,
+        AssignedUserEmail: document.getElementById('accEmailInput').value.trim() || null,
+        CreatedBy: toWestern(document.getElementById('accCreatedByInput').value).trim() || 'master_owner',
+        Photo: document.getElementById('accPhotoInput').value.trim() || null,
+        Accounts_Images: document.getElementById('accImagesInput').value.trim() || null
+      };
+      if (!editId) payload.registered_at = new Date().toISOString();
+      setBusy(true, 'در حال ذخیره حساب...');
+      try {
+        const res = editId
+          ? await sbClient.from('accounts').update(payload).eq('AccountID', editId)
+          : await sbClient.from('accounts').insert([payload]);
+        if (res.error) throw res.error;
+        closeModal('accountModal');
+        await syncAllTables(false);
+        showToast('حساب ذخیره شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    async function deleteAccount(accId) {
+      if (!sbClient || !confirm(`حساب (${accId}) حذف شود؟`)) return;
+      playTone('warn');
+      setBusy(true, 'در حال حذف حساب...');
+      try {
+        const { error } = await sbClient.from('accounts').delete().eq('AccountID', accId);
+        if (error) throw error;
+        if (selectedAccountId === accId) selectedAccountId = null;
+        await syncAllTables(false);
+        showToast('حساب حذف شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    function openAccountTxModal(editTxId = null) {
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      if (accountsRows.length === 0) return showToast('ابتدا یک حساب ثبت کنید.', 'warn');
+      document.getElementById('accountTxForm').reset();
+      const sel = document.getElementById('atxAccountSelect');
+      sel.innerHTML = accountsRows.map(a => `<option value="${escapeHtml(a.AccountID)}">${escapeHtml(a.Name)} (${escapeHtml(a.AccountID)})</option>`).join('');
+      sel.value = selectedAccountId || accountsRows[0].AccountID;
+
+      if (editTxId) {
+        const tx = accountTxRows.find(x => String(x.TransID) === String(editTxId));
+        if (!tx) return;
+        document.getElementById('accountTxModalTitle').textContent = 'ویرایش تراکنش حساب';
+        document.getElementById('atxEditId').value = tx.TransID;
+        sel.value = tx.AccountID;
+        document.getElementById('atxIdInput').value = tx.TransID;
+        document.getElementById('atxIdInput').readOnly = true;
+        document.getElementById('atxDateInput').value = toInputDatetimeSec(tx.Date);
+        document.getElementById('atxOpInput').value = tx.OperationType || '';
+        document.getElementById('atxDirSelect').value = normalizeDirection(tx.Direction);
+        document.getElementById('atxCurrInput').value = normalizeCurrency(tx.Currency);
+        document.getElementById('atxAmtInput').value = tx.Amount ?? '';
+        document.getElementById('atxStatusInput').value = tx.Status || '';
+        document.getElementById('atxWalletInput').value = tx.wallet_type || 'main_account';
+        document.getElementById('atxCounterpartyInput').value = tx.counterparty_account_id || '';
+        document.getElementById('atxLinkedInput').value = tx.linked_trans_id || '';
+        document.getElementById('atxReceiptInput').value = tx.receipt_url || '';
+        document.getElementById('atxDescInput').value = tx.Description || '';
+      } else {
+        document.getElementById('accountTxModalTitle').textContent = 'ثبت تراکنش حساب';
+        document.getElementById('atxEditId').value = '';
+        document.getElementById('atxIdInput').value = 'TX-' + Date.now().toString().slice(-8);
+        document.getElementById('atxIdInput').readOnly = false;
+        document.getElementById('atxDateInput').value = toInputDatetimeSec(new Date().toISOString());
+        document.getElementById('atxOpInput').value = 'امانت';
+        document.getElementById('atxCurrInput').value = 'AFN';
+        document.getElementById('atxWalletInput').value = 'main_account';
+      }
+      openModal('accountTxModal');
+    }
+
+    async function saveAccountTxForm(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const editId = document.getElementById('atxEditId').value.trim();
+      const dtVal = document.getElementById('atxDateInput').value;
+      const isoDate = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+      const payload = {
+        TransID: toWestern(document.getElementById('atxIdInput').value).trim(),
+        AccountID: toWestern(document.getElementById('atxAccountSelect').value).trim(),
+        Date: isoDate,
+        OperationType: document.getElementById('atxOpInput').value.trim() || null,
+        Direction: document.getElementById('atxDirSelect').value,
+        Currency: normalizeCurrency(document.getElementById('atxCurrInput').value),
+        Amount: Number(toWestern(document.getElementById('atxAmtInput').value)) || 0,
+        Status: document.getElementById('atxStatusInput').value.trim() || null,
+        wallet_type: document.getElementById('atxWalletInput').value.trim() || 'main_account',
+        counterparty_account_id: toWestern(document.getElementById('atxCounterpartyInput').value).trim() || null,
+        linked_trans_id: toWestern(document.getElementById('atxLinkedInput').value).trim() || null,
+        receipt_url: document.getElementById('atxReceiptInput').value.trim() || null,
+        Description: document.getElementById('atxDescInput').value.trim() || null
+      };
+      setBusy(true, 'در حال ذخیره تراکنش...');
+      try {
+        const res = editId
+          ? await sbClient.from('transactions').update(payload).eq('TransID', editId)
+          : await sbClient.from('transactions').insert([payload]);
+        if (res.error) throw res.error;
+        expandedAccountDays.add(getDayKey(isoDate));
+        closeModal('accountTxModal');
+        await syncAllTables(false);
+        showToast('تراکنش ذخیره شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    async function deleteAccountTx(txId) {
+      if (!sbClient || !confirm(`تراکنش (${txId}) حذف شود؟`)) return;
+      playTone('warn');
+      setBusy(true, 'در حال حذف تراکنش...');
+      try {
+        const { error } = await sbClient.from('transactions').delete().eq('TransID', txId);
+        if (error) throw error;
+        await syncAllTables(false);
+        showToast('تراکنش حذف شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    // =====================================================================
+    // BROKERS & BROKER TRANSACTIONS
+    // =====================================================================
+    function selectBroker(brkId) {
+      playTone('tap');
+      selectedBrokerId = selectedBrokerId === brkId ? null : brkId;
+      const drop = document.getElementById('brokerDropdownSelector');
+      if (drop) drop.value = selectedBrokerId || '';
+      const qBrk = document.getElementById('qBrkSelect');
+      if (qBrk && selectedBrokerId) qBrk.value = selectedBrokerId;
+      renderBrokerQuickStrip();
+      renderBrokerDailyGroups();
+    }
+
+    function clearSelectedBroker() {
+      playTone('tap');
+      selectedBrokerId = null;
+      const drop = document.getElementById('brokerDropdownSelector');
+      if (drop) drop.value = '';
+      renderBrokerQuickStrip();
+      renderBrokerDailyGroups();
+    }
+
+    function onBrokerDropdownChange(val) {
+      playTone('tap');
+      selectedBrokerId = val || null;
+      const qBrk = document.getElementById('qBrkSelect');
+      if (qBrk && selectedBrokerId) qBrk.value = selectedBrokerId;
+      renderBrokerQuickStrip();
+      renderBrokerDailyGroups();
+    }
+
+    function copySelectedBrokerInfo() {
+      if (!selectedBrokerId) return;
+      const b = brokersRows.find(x => String(x.broker_id) === String(selectedBrokerId));
+      if (!b) return;
+      copyTextValue(`بروکر: ${b.name} | ID: ${b.broker_id} | شهر: ${b.city || '-'}`, document.getElementById('btnCopyBrkInfo'), 'کپی شد');
+    }
+
+    function renderBrokerQuickStrip() {
+      const strip = document.getElementById('brokerQuickStrip');
+      if (!strip) return;
+      const q = toWestern(document.getElementById('brokerSearchBox')?.value || '').trim().toLowerCase();
+      const txCountByBrk = new Map();
+      brokerTxRows.forEach(t => {
+        const k = String(t.broker_id || '');
+        txCountByBrk.set(k, (txCountByBrk.get(k) || 0) + 1);
+      });
+      const list = brokersRows.filter(b => !q || String(b.name || '').toLowerCase().includes(q)
+        || String(b.city || '').toLowerCase().includes(q)
+        || toWestern(b.phone || '').toLowerCase().includes(q)
+        || toWestern(b.broker_id || '').toLowerCase().includes(q));
+      if (list.length === 0) {
+        strip.innerHTML = `<div class="text-xs text-[var(--ink-muted)] py-1">بروکری یافت نشد.</div>`;
+        return;
+      }
+      strip.innerHTML = list.map(b => {
+        const bid = String(b.broker_id);
+        const active = selectedBrokerId === bid;
+        const cnt = txCountByBrk.get(bid) || 0;
+        return `
+          <div onclick="selectBroker('${escapeJs(bid)}')" class="shrink-0 min-w-[165px] p-1.5 rounded-lg border cursor-pointer ${active ? 'bg-sec text-white border-transparent' : 'card-soft'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-xs truncate">${escapeHtml(b.name || 'بدون نام')}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold num-clean ${active ? 'bg-white/20' : 'bg-[var(--chip-bg)]'}">${fmtNumber(cnt)} ت</span>
+            </div>
+            <div class="flex items-center justify-between gap-1 mt-0.5">
+              <span class="text-[10px] num-clean truncate ${active ? 'text-white/90' : 'text-[var(--ink-muted)]'}">${escapeHtml(bid)}${b.city ? ' · ' + escapeHtml(b.city) : ''}</span>
+              <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                <button type="button" onclick="openBrokerModal('${escapeJs(bid)}')" class="copy-btn">✏️</button>
+                <button type="button" onclick="deleteBroker('${escapeJs(bid)}')" class="copy-btn">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getFilteredBrokerTxs() {
+      const txtQ = toWestern(document.getElementById('brkAdvText')?.value || '').trim().toLowerCase();
+      const currF = document.getElementById('brkAdvCurr')?.value || 'ALL';
+      const dirF = document.getElementById('brkAdvDir')?.value || 'ALL';
+      const opF = toWestern(document.getElementById('brkAdvOp')?.value || '').trim().toLowerCase();
+      const addrF = toWestern(document.getElementById('brkAdvAddr')?.value || '').trim().toLowerCase();
+      const minRaw = toWestern(document.getElementById('brkAdvMinAmt')?.value || '').trim();
+      const maxRaw = toWestern(document.getElementById('brkAdvMaxAmt')?.value || '').trim();
+      const rateF = toWestern(document.getElementById('brkAdvRate')?.value || '').trim().toLowerCase();
+      const initF = toWestern(document.getElementById('brkAdvInitAmt')?.value || '').trim().toLowerCase();
+      const fromVal = document.getElementById('brkAdvFromDt')?.value || '';
+      const toVal = document.getElementById('brkAdvToDt')?.value || '';
+
+      const minAmt = minRaw === '' ? null : Number(minRaw);
+      const maxAmt = maxRaw === '' ? null : Number(maxRaw);
+      const fromMs = fromVal ? new Date(fromVal).getTime() : null;
+      const toMs = toVal ? new Date(toVal).getTime() : null;
+      const nameMap = new Map(brokersRows.map(b => [String(b.broker_id), String(b.name || '')]));
+
+      return brokerTxRows.filter(tx => {
+        if (selectedBrokerId && String(tx.broker_id) !== String(selectedBrokerId)) return false;
+        if (currF !== 'ALL' && normalizeCurrency(tx.currency) !== currF) return false;
+        if (dirF !== 'ALL' && normalizeDirection(tx.direction) !== dirF) return false;
+        if (opF && !toWestern(tx.operation_type || '').toLowerCase().includes(opF)) return false;
+        if (addrF && !toWestern(tx.address_dashboard || '').toLowerCase().includes(addrF)) return false;
+        if (rateF && !toWestern(tx.exchange_rate ?? '').toLowerCase().includes(rateF)) return false;
+        if (initF && !toWestern(tx.amount_initial ?? '').toLowerCase().includes(initF)) return false;
+        const amt = Number(toWestern(tx.amount_final)) || 0;
+        if (minAmt !== null && !Number.isNaN(minAmt) && amt < minAmt) return false;
+        if (maxAmt !== null && !Number.isNaN(maxAmt) && amt > maxAmt) return false;
+        const txMs = parseTimestampMs(tx.date);
+        if (fromMs !== null && !Number.isNaN(fromMs) && txMs < fromMs) return false;
+        if (toMs !== null && !Number.isNaN(toMs) && txMs > toMs) return false;
+        if (!txtQ) return true;
+        const brkName = nameMap.get(String(tx.broker_id)) || '';
+        const hay = [tx.broker_tx_id, tx.broker_id, brkName, tx.description, tx.operation_type, tx.direction, tx.currency, tx.amount_initial, tx.exchange_rate, tx.amount_final, tx.address_dashboard, getDayKey(tx.date), getTimeSec(tx.date)]
+          .map(v => toWestern(v || '').toLowerCase()).join(' ');
+        return hay.includes(txtQ);
+      });
+    }
+
+    function applyBrokerTimePreset(preset) {
+      playTone('tap');
+      ['ALL', 'TODAY', 'YESTERDAY', 'LAST7', 'LAST30'].forEach(p => document.getElementById('brkPreset_' + p)?.classList.toggle('active-chip', p === preset));
+      const fromEl = document.getElementById('brkAdvFromDt');
+      const toEl = document.getElementById('brkAdvToDt');
+      const today = offsetDayKey(0);
+      if (preset === 'ALL') { fromEl.value = ''; toEl.value = ''; }
+      else if (preset === 'TODAY') { fromEl.value = `${today}T00:00:00`; toEl.value = `${today}T23:59:59`; }
+      else if (preset === 'YESTERDAY') { const y = offsetDayKey(-1); fromEl.value = `${y}T00:00:00`; toEl.value = `${y}T23:59:59`; }
+      else if (preset === 'LAST7') { fromEl.value = `${offsetDayKey(-6)}T00:00:00`; toEl.value = `${today}T23:59:59`; }
+      else if (preset === 'LAST30') { fromEl.value = `${offsetDayKey(-29)}T00:00:00`; toEl.value = `${today}T23:59:59`; }
+      renderBrokerDailyGroups();
+    }
+
+    function resetBrokerFilters() {
+      playTone('tap');
+      ['brkAdvText', 'brkAdvOp', 'brkAdvAddr', 'brkAdvMinAmt', 'brkAdvMaxAmt', 'brkAdvRate', 'brkAdvInitAmt', 'brkAdvFromDt', 'brkAdvToDt']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      document.getElementById('brkAdvCurr').value = 'ALL';
+      document.getElementById('brkAdvDir').value = 'ALL';
+      ['ALL', 'TODAY', 'YESTERDAY', 'LAST7', 'LAST30'].forEach(p => document.getElementById('brkPreset_' + p)?.classList.toggle('active-chip', p === 'ALL'));
+      renderBrokerDailyGroups();
+    }
+
+    function toggleBrokerDay(dayKey) {
+      playTone('tap');
+      if (expandedBrokerDays.has(dayKey)) expandedBrokerDays.delete(dayKey);
+      else expandedBrokerDays.add(dayKey);
+      renderBrokerDailyGroups();
+    }
+
+    function toggleAllBrokerDays(expand) {
+      playTone('tap');
+      const days = groupByDayNewestFirst(getFilteredBrokerTxs(), 'date');
+      expandedBrokerDays.clear();
+      if (expand) days.forEach(d => expandedBrokerDays.add(d.dayKey));
+      renderBrokerDailyGroups();
+    }
+
+    function renderBrokerDailyGroups() {
+      const infoEl = document.getElementById('brkActiveHeaderInfo');
+      const copyBtn = document.getElementById('btnCopyBrkInfo');
+      const topBadge = document.getElementById('brkTopRegisterBadge');
+      const brk = selectedBrokerId ? brokersRows.find(b => String(b.broker_id) === String(selectedBrokerId)) : null;
+
+      if (brk) {
+        infoEl.textContent = `بروکر: ${brk.name} (${brk.broker_id})`;
+        copyBtn?.classList.remove('hidden');
+        if (topBadge) topBadge.textContent = `⚡ ثبت تراکنش برای بروکر: ${brk.name}`;
+      } else {
+        infoEl.textContent = `همه بروکرها (${fmtNumber(brokersRows.length)})`;
+        copyBtn?.classList.add('hidden');
+        if (topBadge) topBadge.textContent = `⚡ ثبت تراکنش بروکر (بالای همه تراکنش‌ها)`;
+      }
+
+      const filtered = getFilteredBrokerTxs();
+      const sumMap = summarizeCurrencies(filtered, 'currency', 'direction', 'amount_final');
+      renderBalanceTiles('brokerBalancesRow', sumMap);
+
+      const days = groupByDayNewestFirst(filtered, 'date');
+      document.getElementById('brkFilterStats').textContent = `تراکنش‌های بروکر: ${fmtNumber(filtered.length)} در ${fmtNumber(days.length)} روز`;
+      document.getElementById('brkFilterNetSummary').textContent = Object.entries(sumMap).map(([c, s]) => `${c}: ${fmtSigned(s.net)}`).join(' | ');
+
+      const container = document.getElementById('brokerDailyGroupsContainer');
+      if (days.length === 0) {
+        container.innerHTML = `<div class="card-panel p-5 text-center text-xs text-[var(--ink-muted)]">تراکنش بروکری یافت نشد.</div>`;
+        return;
+      }
+
+      const nameMap = new Map(brokersRows.map(b => [String(b.broker_id), b.name]));
+      let globalCounter = 0;
+
+      container.innerHTML = days.map(day => {
+        const isOpen = expandedBrokerDays.has(day.dayKey);
+        const daySum = summarizeCurrencies(day.items, 'currency', 'direction', 'amount_final');
+        const chips = Object.entries(daySum).map(([c, s]) =>
+          `<span class="px-2 py-0.5 rounded-md card-soft text-[11px] font-bold num-clean">${escapeHtml(c)}: +${fmtNumber(s.credit)} / -${fmtNumber(s.debit)} (${fmtSigned(s.net)})</span>`
+        ).join('');
+
+        const tableHtml = isOpen ? `
+          <div class="overflow-x-auto">
+            <table class="ledger-tbl">
+              <thead>
+                <tr>
+                  <th class="text-center num-clean">#</th>
+                  <th>ساعت / کد</th>
+                  <th>بروکر</th>
+                  <th>عملیات / جهت</th>
+                  <th>اولیه · نرخ · نهایی</th>
+                  <th>شرح و کپی کامل</th>
+                  <th class="text-center">ابزار</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${day.items.map(tx => {
+                  globalCounter += 1;
+                  const isCred = normalizeDirection(tx.direction) === 'بستانکار';
+                  const brkName = nameMap.get(String(tx.broker_id)) || tx.broker_id;
+                  const btxId = String(tx.broker_tx_id || '');
+                  const desc = String(tx.description || '');
+                  const finalStr = `${isCred ? '+' : '-'}${fmtNumber(tx.amount_final)} ${normalizeCurrency(tx.currency)}`;
+                  const initStr = tx.amount_initial != null ? fmtNumber(tx.amount_initial) : '-';
+                  const rateStr = tx.exchange_rate != null ? fmtNumber(tx.exchange_rate) : '-';
+                  const fullDetails = `شماره #${globalCounter} | کد: ${btxId} | بروکر: ${brkName} (${tx.broker_id}) | تاریخ: ${getDayKey(tx.date)} ${getTimeSec(tx.date)} | جهت: ${normalizeDirection(tx.direction)} | اولیه: ${initStr} | نرخ: ${rateStr} | نهایی: ${finalStr} | عملیات: ${tx.operation_type || '-'} | شرح: ${desc || '-'}`;
+
+                  return `
+                    <tr class="tx-row">
+                      <td class="text-center font-extrabold num-clean whitespace-nowrap">#${globalCounter}</td>
+                      <td class="num-clean whitespace-nowrap">
+                        <span class="font-bold">${getTimeSec(tx.date)}</span>
+                        <span class="text-[10.5px] text-[var(--ink-muted)] mr-1">${escapeHtml(btxId)}</span>
+                        <button type="button" onclick="copyTextValue('${escapeJs(btxId)}', this, 'کد کپی شد')" class="copy-btn mr-1">📋 کد</button>
+                      </td>
+                      <td class="font-bold whitespace-nowrap">${escapeHtml(brkName)}</td>
+                      <td class="whitespace-nowrap">
+                        <span class="font-bold">${normalizeDirection(tx.direction)}</span>
+                        <span class="text-[var(--ink-muted)] mr-1">· ${escapeHtml(tx.operation_type || '-')}</span>
+                      </td>
+                      <td class="num-clean whitespace-nowrap font-extrabold">
+                        ${escapeHtml(finalStr)}
+                        <span class="text-[10.5px] text-[var(--ink-muted)] font-semibold mr-1">(${escapeHtml(initStr)} × ${escapeHtml(rateStr)})</span>
+                        <button type="button" onclick="copyTextValue('${escapeJs(finalStr)}', this, 'مبلغ کپی شد')" class="copy-btn mr-1">📋</button>
+                      </td>
+                      <td>
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="break-words">${escapeHtml(desc || '-')}</span>
+                          <button type="button" onclick="copyTextValue('${escapeJs(fullDetails)}', this, 'کامل کپی شد')" class="copy-btn">📋 کامل</button>
+                        </div>
+                      </td>
+                      <td class="text-center whitespace-nowrap">
+                        <button type="button" onclick="openTransferToCustomerModal({
+                          sourceKind: 'broker',
+                          txId: '${escapeJs(btxId)}',
+                          amount: '${escapeJs(tx.amount_final)}',
+                          currency: '${escapeJs(tx.currency)}',
+                          direction: '${escapeJs(tx.direction)}',
+                          operation: '${escapeJs(tx.operation_type || 'انتقال')}',
+                          description: '${escapeJs(desc)}'
+                        })" class="copy-btn" title="انتقال به مشتری">↪️</button>
+                        <button type="button" onclick="openBrokerTxModal('${escapeJs(btxId)}')" class="copy-btn">✏️</button>
+                        <button type="button" onclick="deleteBrokerTx('${escapeJs(btxId)}')" class="copy-btn">🗑️</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        return `
+          <div class="card-panel overflow-hidden">
+            <div onclick="toggleBrokerDay('${escapeJs(day.dayKey)}')" class="day-header-bar flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold num-clean">📅 ${escapeHtml(getDayLabel(day.dayKey))}</span>
+                <span class="px-2 py-0.5 rounded-md bg-sec text-white text-[10.5px] font-bold num-clean">${fmtNumber(day.items.length)} تراکنش</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${chips}
+                <span class="text-xs font-bold mr-1">${isOpen ? '▲' : '▼'}</span>
+              </div>
+            </div>
+            ${tableHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncQuickBrokerCalc() {
+      if (!document.getElementById('qBrkAutoCalc')?.checked) return;
+      const initV = Number(toWestern(document.getElementById('qBrkInit').value));
+      const rateV = Number(toWestern(document.getElementById('qBrkRate').value));
+      if (!Number.isNaN(initV) && initV > 0 && !Number.isNaN(rateV) && rateV > 0) {
+        document.getElementById('qBrkFinal').value = Math.round((initV * rateV + Number.EPSILON) * 10000) / 10000;
+      }
+    }
+
+    async function saveQuickBrokerTx(e) {
+      e.preventDefault();
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      const brkId = document.getElementById('qBrkSelect').value;
+      const finalAmt = Number(toWestern(document.getElementById('qBrkFinal').value)) || 0;
+      if (!brkId || finalAmt <= 0) return showToast('بروکر و مبلغ نهایی معتبر را وارد کنید.', 'warn');
+      const initRaw = toWestern(document.getElementById('qBrkInit').value).trim();
+      const rateRaw = toWestern(document.getElementById('qBrkRate').value).trim();
+      const nowIso = new Date().toISOString();
+      const payload = {
+        broker_tx_id: 'BTX-' + Date.now().toString().slice(-8),
+        broker_id: brkId,
+        date: nowIso,
+        operation_type: document.getElementById('qBrkOp').value.trim() || 'حواله',
+        direction: document.getElementById('qBrkDir').value,
+        currency: normalizeCurrency(document.getElementById('qBrkCurr').value),
+        amount_initial: initRaw === '' ? null : Number(initRaw),
+        exchange_rate: rateRaw === '' ? null : Number(rateRaw),
+        amount_final: finalAmt,
+        description: document.getElementById('qBrkDesc').value.trim() || null,
+        address_dashboard: null
+      };
+      setBusy(true, 'در حال ثبت تراکنش بروکر...');
+      try {
+        const { error } = await sbClient.from('broker_transactions').insert([payload]);
+        if (error) throw error;
+        ['qBrkInit', 'qBrkRate', 'qBrkFinal', 'qBrkDesc'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        expandedBrokerDays.add(getDayKey(nowIso));
+        await syncAllTables(false);
+        showToast('تراکنش بروکر ثبت شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    function openBrokerModal(editId = null) {
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      document.getElementById('brokerForm').reset();
+      if (editId) {
+        const b = brokersRows.find(x => String(x.broker_id) === String(editId));
+        if (!b) return;
+        document.getElementById('brokerModalTitle').textContent = 'ویرایش بروکر';
+        document.getElementById('brokerEditId').value = b.broker_id;
+        document.getElementById('brokerIdInput').value = b.broker_id;
+        document.getElementById('brokerIdInput').readOnly = true;
+        document.getElementById('brokerNameInput').value = b.name || '';
+        document.getElementById('brokerPhoneInput').value = b.phone || '';
+        document.getElementById('brokerCityInput').value = b.city || '';
+        document.getElementById('brokerChatIdInput').value = b.chatid || '';
+        document.getElementById('brokerCreatedByInput').value = b.CreatedBy || 'master_owner';
+        document.getElementById('brokerAddressesInput').value = b.addresses || '';
+      } else {
+        document.getElementById('brokerModalTitle').textContent = 'ثبت بروکر جدید';
+        document.getElementById('brokerEditId').value = '';
+        document.getElementById('brokerIdInput').value = 'BRK-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('brokerIdInput').readOnly = false;
+        document.getElementById('brokerCreatedByInput').value = 'master_owner';
+      }
+      openModal('brokerModal');
+    }
+
+    async function saveBrokerForm(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const editId = document.getElementById('brokerEditId').value.trim();
+      const payload = {
+        broker_id: toWestern(document.getElementById('brokerIdInput').value).trim(),
+        name: document.getElementById('brokerNameInput').value.trim(),
+        phone: toWestern(document.getElementById('brokerPhoneInput').value).trim() || null,
+        city: document.getElementById('brokerCityInput').value.trim() || null,
+        chatid: toWestern(document.getElementById('brokerChatIdInput').value).trim() || null,
+        CreatedBy: toWestern(document.getElementById('brokerCreatedByInput').value).trim() || 'master_owner',
+        addresses: document.getElementById('brokerAddressesInput').value.trim() || null
+      };
+      setBusy(true, 'در حال ذخیره بروکر...');
+      try {
+        const res = editId
+          ? await sbClient.from('brokers').update(payload).eq('broker_id', editId)
+          : await sbClient.from('brokers').insert([payload]);
+        if (res.error) throw res.error;
+        closeModal('brokerModal');
+        await syncAllTables(false);
+        showToast('بروکر ذخیره شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    async function deleteBroker(brkId) {
+      if (!sbClient || !confirm(`بروکر (${brkId}) حذف شود؟`)) return;
+      playTone('warn');
+      setBusy(true, 'در حال حذف بروکر...');
+      try {
+        const { error } = await sbClient.from('brokers').delete().eq('broker_id', brkId);
+        if (error) throw error;
+        if (selectedBrokerId === brkId) selectedBrokerId = null;
+        await syncAllTables(false);
+        showToast('بروکر حذف شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    function recalcBrokerModalFinal() {
+      const initV = Number(toWestern(document.getElementById('btxInitAmtInput').value));
+      const rateV = Number(toWestern(document.getElementById('btxRateInput').value));
+      if (!Number.isNaN(initV) && initV > 0 && !Number.isNaN(rateV) && rateV > 0) {
+        document.getElementById('btxFinalAmtInput').value = Math.round((initV * rateV + Number.EPSILON) * 10000) / 10000;
+      }
+    }
+
+    function openBrokerTxModal(editTxId = null) {
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      if (brokersRows.length === 0) return showToast('ابتدا یک بروکر ثبت کنید.', 'warn');
+      document.getElementById('brokerTxForm').reset();
+      const sel = document.getElementById('btxBrokerSelect');
+      sel.innerHTML = brokersRows.map(b => `<option value="${escapeHtml(b.broker_id)}">${escapeHtml(b.name)} (${escapeHtml(b.broker_id)})</option>`).join('');
+      sel.value = selectedBrokerId || brokersRows[0].broker_id;
+
+      if (editTxId) {
+        const tx = brokerTxRows.find(x => String(x.broker_tx_id) === String(editTxId));
+        if (!tx) return;
+        document.getElementById('brokerTxModalTitle').textContent = 'ویرایش تراکنش بروکر';
+        document.getElementById('brokerTxEditId').value = tx.broker_tx_id;
+        sel.value = tx.broker_id;
+        document.getElementById('btxIdInput').value = tx.broker_tx_id;
+        document.getElementById('btxIdInput').readOnly = true;
+        document.getElementById('btxDateInput').value = toInputDatetimeSec(tx.date);
+        document.getElementById('btxOpInput').value = tx.operation_type || '';
+        document.getElementById('btxDirSelect').value = normalizeDirection(tx.direction);
+        document.getElementById('btxCurrInput').value = normalizeCurrency(tx.currency);
+        document.getElementById('btxInitAmtInput').value = tx.amount_initial ?? '';
+        document.getElementById('btxRateInput').value = tx.exchange_rate ?? '';
+        document.getElementById('btxFinalAmtInput').value = tx.amount_final ?? '';
+        document.getElementById('btxAddrInput').value = tx.address_dashboard || '';
+        document.getElementById('btxDescInput').value = tx.description || '';
+      } else {
+        document.getElementById('brokerTxModalTitle').textContent = 'ثبت تراکنش بروکر';
+        document.getElementById('brokerTxEditId').value = '';
+        document.getElementById('btxIdInput').value = 'BTX-' + Date.now().toString().slice(-8);
+        document.getElementById('btxIdInput').readOnly = false;
+        document.getElementById('btxDateInput').value = toInputDatetimeSec(new Date().toISOString());
+        document.getElementById('btxOpInput').value = 'حواله';
+        document.getElementById('btxCurrInput').value = 'USD';
+      }
+      openModal('brokerTxModal');
+    }
+
+    async function saveBrokerTxForm(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const editId = document.getElementById('brokerTxEditId').value.trim();
+      const dtVal = document.getElementById('btxDateInput').value;
+      const isoDate = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+      const initRaw = toWestern(document.getElementById('btxInitAmtInput').value).trim();
+      const rateRaw = toWestern(document.getElementById('btxRateInput').value).trim();
+      const finalRaw = toWestern(document.getElementById('btxFinalAmtInput').value).trim();
+      const payload = {
+        broker_tx_id: toWestern(document.getElementById('btxIdInput').value).trim(),
+        broker_id: toWestern(document.getElementById('btxBrokerSelect').value).trim(),
+        date: isoDate,
+        operation_type: document.getElementById('btxOpInput').value.trim() || null,
+        direction: document.getElementById('btxDirSelect').value,
+        currency: normalizeCurrency(document.getElementById('btxCurrInput').value),
+        amount_initial: initRaw === '' ? null : Number(initRaw),
+        exchange_rate: rateRaw === '' ? null : Number(rateRaw),
+        amount_final: Number(finalRaw) || 0,
+        address_dashboard: document.getElementById('btxAddrInput').value.trim() || null,
+        description: document.getElementById('btxDescInput').value.trim() || null
+      };
+      setBusy(true, 'در حال ذخیره تراکنش بروکر...');
+      try {
+        const res = editId
+          ? await sbClient.from('broker_transactions').update(payload).eq('broker_tx_id', editId)
+          : await sbClient.from('broker_transactions').insert([payload]);
+        if (res.error) throw res.error;
+        expandedBrokerDays.add(getDayKey(isoDate));
+        closeModal('brokerTxModal');
+        await syncAllTables(false);
+        showToast('تراکنش بروکر ذخیره شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    async function deleteBrokerTx(txId) {
+      if (!sbClient || !confirm(`تراکنش بروکر (${txId}) حذف شود؟`)) return;
+      playTone('warn');
+      setBusy(true, 'در حال حذف...');
+      try {
+        const { error } = await sbClient.from('broker_transactions').delete().eq('broker_tx_id', txId);
+        if (error) throw error;
+        await syncAllTables(false);
+        showToast('حذف شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    // =====================================================================
+    // SETTLEMENT
+    // =====================================================================
+    let settleMapCache = {};
+
+    function openSettlementModal(kind) {
+      if (!sbClient) return showToast('ابتدا به Supabase متصل شوید.', 'warn');
+      if (kind === 'account') {
+        const targetId = selectedAccountId || (accountsRows[0] && accountsRows[0].AccountID);
+        if (!targetId) return showToast('حسابی انتخاب نشده است.', 'warn');
+        const acc = accountsRows.find(a => String(a.AccountID) === String(targetId));
+        settleMapCache = summarizeCurrencies(accountTxRows.filter(t => String(t.AccountID) === String(targetId)), 'Currency', 'Direction', 'Amount');
+        setupSettlementModal('account', targetId, `حساب: ${acc?.Name || targetId} (${targetId})`);
+      } else {
+        const targetId = selectedBrokerId || (brokersRows[0] && brokersRows[0].broker_id);
+        if (!targetId) return showToast('بروکری انتخاب نشده است.', 'warn');
+        const brk = brokersRows.find(b => String(b.broker_id) === String(targetId));
+        settleMapCache = summarizeCurrencies(brokerTxRows.filter(t => String(t.broker_id) === String(targetId)), 'currency', 'direction', 'amount_final');
+        setupSettlementModal('broker', targetId, `بروکر: ${brk?.name || targetId} (${targetId})`);
+      }
+    }
+
+    function setupSettlementModal(kind, targetId, label) {
+      document.getElementById('settleKind').value = kind;
+      document.getElementById('settleTargetId').value = targetId;
+      document.getElementById('settlementTitle').textContent = `⚖️ تسویه — ${label}`;
+      const currencies = Array.from(new Set(['AFN', 'USD', 'IQD', 'تومان', ...Object.keys(settleMapCache)]));
+      const sel = document.getElementById('settleCurrencySelect');
+      sel.innerHTML = currencies.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      const nonZero = Object.entries(settleMapCache).find(([, st]) => Math.abs(st.net) > 0);
+      sel.value = nonZero ? nonZero[0] : 'AFN';
+      document.getElementById('settleModeSelect').value = 'full';
+      document.getElementById('settleDescInput').value = 'تسویه حساب';
+      syncSettlementAmount();
+      openModal('settlementModal');
+    }
+
+    function syncSettlementAmount() {
+      const curr = document.getElementById('settleCurrencySelect').value;
+      const mode = document.getElementById('settleModeSelect').value;
+      const st = settleMapCache[curr] || { credit: 0, debit: 0, net: 0 };
+      const lbl = st.net > 0 ? `بستانکار (${fmtNumber(st.net)})` : st.net < 0 ? `بدهکار (${fmtNumber(Math.abs(st.net))})` : 'تسویه (0)';
+      document.getElementById('settleBalanceBanner').innerHTML = `مانده <span class="num-clean">${escapeHtml(curr)}</span>: <span class="num-clean font-extrabold">${lbl}</span>`;
+      if (mode === 'full') {
+        document.getElementById('settleAmountInput').value = Math.abs(st.net) || 0;
+        document.getElementById('settleDirectionSelect').value = st.net > 0 ? 'بدهکار' : 'بستانکار';
+      } else {
+        document.getElementById('settleAmountInput').value = '';
+      }
+    }
+
+    async function submitSettlementForm(e) {
+      e.preventDefault();
+      if (!sbClient) return;
+      const kind = document.getElementById('settleKind').value;
+      const targetId = document.getElementById('settleTargetId').value;
+      const curr = normalizeCurrency(document.getElementById('settleCurrencySelect').value);
+      const dir = document.getElementById('settleDirectionSelect').value;
+      const amt = Number(toWestern(document.getElementById('settleAmountInput').value)) || 0;
+      const desc = document.getElementById('settleDescInput').value.trim() || 'تسویه حساب';
+      const nowIso = new Date().toISOString();
+      if (amt <= 0) return showToast('مبلغ تسویه باید بیشتر از صفر باشد.', 'warn');
+
+      setBusy(true, 'در حال ثبت تسویه...');
+      try {
+        if (kind === 'broker') {
+          const { error } = await sbClient.from('broker_transactions').insert([{
+            broker_tx_id: 'BTX-SET-' + Date.now().toString().slice(-7),
+            broker_id: targetId,
+            date: nowIso,
+            operation_type: 'تسویه',
+            direction: dir,
+            currency: curr,
+            amount_initial: amt,
+            exchange_rate: 1,
+            amount_final: amt,
+            description: desc,
+            address_dashboard: null
+          }]);
+          if (error) throw error;
+          expandedBrokerDays.add(getDayKey(nowIso));
+        } else {
+          const { error } = await sbClient.from('transactions').insert([{
+            TransID: 'TX-SET-' + Date.now().toString().slice(-8),
+            AccountID: targetId,
+            Date: nowIso,
+            OperationType: 'تسویه',
+            Direction: dir,
+            Currency: curr,
+            Amount: amt,
+            Description: desc,
+            Status: 'تایید شده',
+            wallet_type: 'main_account'
+          }]);
+          if (error) throw error;
+          expandedAccountDays.add(getDayKey(nowIso));
+        }
+        closeModal('settlementModal');
+        await syncAllTables(false);
+        showToast('تسویه ثبت شد.', 'success');
+      } catch (err) {
+        showToast('خطا: ' + (err.message || err), 'error');
+      } finally { setBusy(false); }
+    }
+
+    // =====================================================================
+    // DAILY / RANGE / FULL REPORT & PDF EXPORT
+    // =====================================================================
+    function clearReportDates() {
+      playTone('tap');
+      document.getElementById('reportDateFilter').value = '';
+      document.getElementById('reportFromDate').value = '';
+      document.getElementById('reportToDate').value = '';
+      renderDailyReportSection();
+    }
+
+    function filterDaysByReportInputs(days) {
+      const exactDay = document.getElementById('reportDateFilter')?.value || '';
+      const fromDay = document.getElementById('reportFromDate')?.value || '';
+      const toDay = document.getElementById('reportToDate')?.value || '';
+
+      return days.filter(d => {
+        if (d.dayKey === 'بدون تاریخ') return !(exactDay || fromDay || toDay);
+        if (exactDay && d.dayKey !== exactDay) return false;
+        if (fromDay && d.dayKey < fromDay) return false;
+        if (toDay && d.dayKey > toDay) return false;
+        return true;
+      });
+    }
+
+    function renderDailyReportSection() {
+      const container = document.getElementById('dailyReportCardsContainer');
+      if (!container) return;
+
+      const src = document.getElementById('reportSourceSelect')?.value || 'accounts';
+      const isBroker = src === 'brokers';
+      const rows = isBroker ? brokerTxRows : accountTxRows;
+      const dateCol = isBroker ? 'date' : 'Date';
+      const currCol = isBroker ? 'currency' : 'Currency';
+      const dirCol = isBroker ? 'direction' : 'Direction';
+      const amtCol = isBroker ? 'amount_final' : 'Amount';
+      const descCol = isBroker ? 'description' : 'Description';
+      const nameMap = isBroker
+        ? new Map(brokersRows.map(b => [String(b.broker_id), b.name]))
+        : new Map(accountsRows.map(a => [String(a.AccountID), a.Name]));
+
+      const days = filterDaysByReportInputs(groupByDayNewestFirst(rows, dateCol));
+      if (days.length === 0) {
+        container.innerHTML = `<div class="card-panel p-5 text-center text-xs text-[var(--ink-muted)]">گزارشی برای نمایش وجود ندارد.</div>`;
+        return;
+      }
+
+      let globalCounter = 0;
+      container.innerHTML = days.map(day => {
+        const daySum = summarizeCurrencies(day.items, currCol, dirCol, amtCol);
+        const badges = Object.entries(daySum).map(([c, s]) =>
+          `<span class="px-2 py-0.5 rounded-md card-soft text-[11px] font-bold num-clean">${escapeHtml(c)}: +${fmtNumber(s.credit)} / -${fmtNumber(s.debit)} (${fmtSigned(s.net)})</span>`
+        ).join('');
+
+        return `
+          <div class="card-panel overflow-hidden">
+            <div class="day-header-bar flex flex-wrap items-center justify-between gap-2" onclick="toggleReportDayBody('${escapeJs(day.dayKey)}')">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold num-clean">📅 ${escapeHtml(getDayLabel(day.dayKey))} · ${fmtNumber(day.items.length)} تراکنش</span>
+                <button type="button" onclick="event.stopPropagation(); printSingleDayReport('${escapeJs(src)}', '${escapeJs(day.dayKey)}')" class="copy-btn">🖨️ PDF این روز</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">${badges}</div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="ledger-tbl">
+                <thead>
+                  <tr>
+                    <th class="text-center num-clean">#</th>
+                    <th>ساعت</th>
+                    <th>${isBroker ? 'بروکر' : 'حساب مشتری'}</th>
+                    <th>عملیات / جهت</th>
+                    <th>مبلغ</th>
+                    <th>شرح</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${day.items.map(tx => {
+                    globalCounter += 1;
+                    const partyId = String(isBroker ? tx.broker_id : tx.AccountID);
+                    const partyName = nameMap.get(partyId) || partyId;
+                    const isCred = normalizeDirection(tx[dirCol]) === 'بستانکار';
+                    return `
+                      <tr class="tx-row">
+                        <td class="text-center font-extrabold num-clean">#${globalCounter}</td>
+                        <td class="num-clean font-bold whitespace-nowrap">${getTimeSec(tx[dateCol])}</td>
+                        <td class="font-bold whitespace-nowrap">${escapeHtml(partyName)} <span class="text-[10.5px] text-[var(--ink-muted)] num-clean">(${escapeHtml(partyId)})</span></td>
+                        <td class="whitespace-nowrap">${escapeHtml((isBroker ? tx.operation_type : tx.OperationType) || '-')} · <strong>${normalizeDirection(tx[dirCol])}</strong></td>
+                        <td class="num-clean font-extrabold whitespace-nowrap">${isCred ? '+' : '-'}${fmtNumber(tx[amtCol])} ${escapeHtml(normalizeCurrency(tx[currCol]))}</td>
+                        <td>${escapeHtml(tx[descCol] || '-')}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function printSingleDayReport(src, dayKey) {
+      playTone('tap');
+      const isBroker = src === 'brokers';
+      const rows = (isBroker ? brokerTxRows : accountTxRows).filter(r => getDayKey(r[isBroker ? 'date' : 'Date']) === dayKey);
+      buildAndPrintPdf({
+        source: src,
+        title: `گزارش روزانه (${dayKey}) — ${isBroker ? 'بروکرها' : 'حساب‌ها'}`,
+        rows
+      });
+    }
+
+    function printCurrentDailyReport(mode = 'filtered') {
+      playTone('tap');
+      const src = document.getElementById('reportSourceSelect')?.value || 'accounts';
+      const isBroker = src === 'brokers';
+      const allRows = isBroker ? brokerTxRows : accountTxRows;
+      const dateCol = isBroker ? 'date' : 'Date';
+      const days = mode === 'all'
+        ? groupByDayNewestFirst(allRows, dateCol)
+        : filterDaysByReportInputs(groupByDayNewestFirst(allRows, dateCol));
+      const rows = days.flatMap(d => d.items);
+      const fromDay = document.getElementById('reportFromDate')?.value || '';
+      const toDay = document.getElementById('reportToDate')?.value || '';
+      const exactDay = document.getElementById('reportDateFilter')?.value || '';
+
+      let subtitle = mode === 'all' ? 'همه سوابق' : 'گزارش فیلترشده';
+      if (mode !== 'all') {
+        if (exactDay) subtitle = `روز: ${exactDay}`;
+        else if (fromDay || toDay) subtitle = `بازه: ${fromDay || 'ابتدا'} تا ${toDay || 'اکنون'}`;
+      }
+
+      buildAndPrintPdf({
+        source: src,
+        title: `گزارش ${isBroker ? 'بروکرها' : 'حساب‌ها'} — ${subtitle}`,
+        rows
+      });
+    }
+
+    function printAccountReport(mode = 'all') {
+      playTone('tap');
+      const acc = selectedAccountId ? accountsRows.find(a => String(a.AccountID) === String(selectedAccountId)) : null;
+      let rows = getFilteredAccountTxs();
+      if (mode === 'range') {
+        const fromVal = document.getElementById('accAdvFromDt')?.value || '';
+        const toVal = document.getElementById('accAdvToDt')?.value || '';
+        const fromMs = fromVal ? new Date(fromVal).getTime() : null;
+        const toMs = toVal ? new Date(toVal).getTime() : null;
+        rows = rows.filter(tx => {
+          const ms = parseTimestampMs(tx.Date);
+          if (fromMs !== null && !Number.isNaN(fromMs) && ms < fromMs) return false;
+          if (toMs !== null && !Number.isNaN(toMs) && ms > toMs) return false;
+          return true;
+        });
+      }
+      buildAndPrintPdf({
+        source: 'accounts',
+        title: acc ? `گزارش حساب: ${acc.Name} (${acc.AccountID})` : 'گزارش تراکنش‌های حساب‌ها',
+        rows
+      });
+    }
+
+    function printBrokerReport(mode = 'all') {
+      playTone('tap');
+      const brk = selectedBrokerId ? brokersRows.find(b => String(b.broker_id) === String(selectedBrokerId)) : null;
+      let rows = getFilteredBrokerTxs();
+      if (mode === 'range') {
+        const fromVal = document.getElementById('brkAdvFromDt')?.value || '';
+        const toVal = document.getElementById('brkAdvToDt')?.value || '';
+        const fromMs = fromVal ? new Date(fromVal).getTime() : null;
+        const toMs = toVal ? new Date(toVal).getTime() : null;
+        rows = rows.filter(tx => {
+          const ms = parseTimestampMs(tx.date);
+          if (fromMs !== null && !Number.isNaN(fromMs) && ms < fromMs) return false;
+          if (toMs !== null && !Number.isNaN(toMs) && ms > toMs) return false;
+          return true;
+        });
+      }
+      buildAndPrintPdf({
+        source: 'brokers',
+        title: brk ? `گزارش بروکر: ${brk.name} (${brk.broker_id})` : 'گزارش تراکنش‌های بروکرها',
+        rows
+      });
+    }
+
+    function buildAndPrintPdf({ source, title, rows }) {
+      const isBroker = source === 'brokers';
+      const dateCol = isBroker ? 'date' : 'Date';
+      const currCol = isBroker ? 'currency' : 'Currency';
+      const dirCol = isBroker ? 'direction' : 'Direction';
+      const amtCol = isBroker ? 'amount_final' : 'Amount';
+      const descCol = isBroker ? 'description' : 'Description';
+      const nameMap = isBroker
+        ? new Map(brokersRows.map(b => [String(b.broker_id), b.name]))
+        : new Map(accountsRows.map(a => [String(a.AccountID), a.Name]));
+
+      const netMap = summarizeCurrencies(rows, currCol, dirCol, amtCol);
+      const days = groupByDayNewestFirst(rows, dateCol);
+      const nowStr = `${getDayKey(new Date().toISOString())} ${getTimeSec(new Date().toISOString())}`;
+
+      const sumLine = Object.entries(netMap).map(([c, s]) =>
+        `<span style="display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #64748b;border-radius:6px;font-weight:700;" class="num-clean">${escapeHtml(c)}: ${fmtSigned(s.net)} (+${fmtNumber(s.credit)} / -${fmtNumber(s.debit)})</span>`
+      ).join('') || '<span>بدون مانده</span>';
+
+      let counter = 0;
+      const blocks = days.map(day => `
+        <div style="margin-bottom:9px;border:1px solid #64748b;border-radius:7px;overflow:hidden;">
+          <div style="background:#e2e8f0;padding:4px 8px;font-weight:800;font-size:11px;" class="num-clean">
+            📅 ${escapeHtml(getDayLabel(day.dayKey))} (${fmtNumber(day.items.length)} تراکنش)
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="padding:4px;border:1px solid #64748b;text-align:center;">#</th>
+                <th style="padding:4px;border:1px solid #64748b;text-align:right;">تاریخ / ساعت</th>
+                <th style="padding:4px;border:1px solid #64748b;text-align:right;">${isBroker ? 'بروکر' : 'حساب'}</th>
+                <th style="padding:4px;border:1px solid #64748b;text-align:right;">عملیات / جهت</th>
+                <th style="padding:4px;border:1px solid #64748b;text-align:right;">مبلغ</th>
+                <th style="padding:4px;border:1px solid #64748b;text-align:right;">شرح</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${day.items.map(tx => {
+                counter += 1;
+                const partyId = String(isBroker ? tx.broker_id : tx.AccountID);
+                const partyName = nameMap.get(partyId) || partyId;
+                const isCred = normalizeDirection(tx[dirCol]) === 'بستانکار';
+                return `
+                  <tr>
+                    <td style="padding:4px;border:1px solid #64748b;text-align:center;font-weight:700;" class="num-clean">#${counter}</td>
+                    <td style="padding:4px;border:1px solid #64748b;" class="num-clean">${getDayKey(tx[dateCol])} ${getTimeSec(tx[dateCol])}</td>
+                    <td style="padding:4px;border:1px solid #64748b;">${escapeHtml(partyName)}</td>
+                    <td style="padding:4px;border:1px solid #64748b;">${escapeHtml((isBroker ? tx.operation_type : tx.OperationType) || '-')} / ${normalizeDirection(tx[dirCol])}</td>
+                    <td style="padding:4px;border:1px solid #64748b;font-weight:700;" class="num-clean">${isCred ? '+' : '-'}${fmtNumber(tx[amtCol])} ${escapeHtml(normalizeCurrency(tx[currCol]))}</td>
+                    <td style="padding:4px;border:1px solid #64748b;">${escapeHtml(tx[descCol] || '-')}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+
+      document.getElementById('printReportContainer').innerHTML = `
+        <div dir="rtl">
+          <div style="border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;">
+            <div>
+              <h2 style="margin:0;font-size:14px;font-weight:800;">${escapeHtml(title)}</h2>
+              <div style="font-size:11px;color:#334155;" class="num-clean">تعداد کل تراکنش‌ها: ${fmtNumber(rows.length)}</div>
+            </div>
+            <div style="text-align:left;font-size:11px;" class="num-clean">
+              <div>امانت‌داری کریمی</div>
+              <div>چاپ: ${nowStr}</div>
+            </div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #64748b;border-radius:7px;padding:6px 8px;margin-bottom:8px;font-size:11px;">
+            <strong>جمع ارزی:</strong> ${sumLine}
+          </div>
+          ${blocks || '<p style="text-align:center;">موردی یافت نشد.</p>'}
+        </div>
+      `;
+      window.print();
+    }
+
+    function pickQuickCurr(selectId, pillsId, currVal) {
+      playTone('tap');
+      const sel = document.getElementById(selectId);
+      if (sel) {
+        sel.value = currVal;
+        if (sel.value !== currVal) {
+          const opt = document.createElement('option');
+          opt.value = currVal;
+          opt.textContent = currVal;
+          sel.appendChild(opt);
+          sel.value = currVal;
+        }
+      }
+      const box = document.getElementById(pillsId);
+      if (box) {
+        box.querySelectorAll('.btn-chip').forEach(btn => btn.classList.toggle('active-chip', btn.dataset.curr === currVal));
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initThemeMode();
+      initLayoutMode();
+      loadSavedConfig();
+      openSectionView('home');
+      refreshAll();
+    });
+  </script>
+</body>
+</html>
