@@ -1284,6 +1284,175 @@
       border-color: transparent;
     }
 
+
+    /* --- New UI Refinements --- */
+    .refresh-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+    .refresh-pill-btn:active { transform: scale(0.96); }
+    .refresh-pill-btn.is-refreshing {
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+    .refresh-spin-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+    }
+    .refresh-pill-btn.is-refreshing .refresh-spin-icon {
+      animation: spinAnim 0.75s linear infinite;
+    }
+
+    .account-status-banner {
+      margin-top: 8px;
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.25s ease;
+    }
+    .account-status-banner.status-positive {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+    .account-status-banner.status-negative {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .account-status-banner.status-zero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
+      color: #075985;
+    }
+    .account-status-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .home-primary-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    .home-hero-action-btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-xl);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: right;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .home-hero-action-btn:active { transform: scale(0.985); }
+    .home-hero-action-btn.wallet-hub-btn {
+      background: linear-gradient(135deg, var(--emerald-700) 0%, var(--teal-700) 100%);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .home-hero-action-btn.transfer-home-btn {
+      background: var(--white);
+      color: var(--slate-900);
+      border: 1.5px solid #a7f3d0;
+      box-shadow: var(--shadow-card);
+    }
+    .home-hero-action-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .home-hero-action-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .wallet-hub-btn .home-hero-action-icon {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+    }
+    .transfer-home-btn .home-hero-action-icon {
+      background: var(--emerald-50);
+      border: 1px solid #bbf7d0;
+      color: var(--emerald-700);
+    }
+    .home-hero-action-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+    .home-hero-action-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .home-hero-action-arrow {
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .wallet-hub-btn .home-hero-action-arrow {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+    .transfer-home-btn .home-hero-action-arrow {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid #a7f3d0;
+    }
+
+    .coming-soon-badge {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .fancy-menu-option.iraq-coming-soon {
+      opacity: 0.72;
+      cursor: default;
+      border-color: #fde68a;
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    }
+
     .eng-num { font-family: 'Vazirmatn', Tahoma, sans-serif; direction: ltr; display: inline-block; }
     .hidden { display: none !important; }
   
@@ -1315,7 +1484,17 @@
         </div>
       </div>
       <div class="top-bar-actions">
-        <button type="button" id="headerRefreshBtn" class="icon-circle-btn hidden" title="بروزرسانی" onclick="refreshAccountData()">🔄</button>
+        <button type="button" id="headerRefreshBtn" class="refresh-pill-btn hidden" title="به‌روزرسانی" onclick="refreshAccountData()">
+          <span class="refresh-spin-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+          </span>
+          <span id="headerRefreshBtnText">به‌روزرسانی</span>
+        </button>
         <a id="headerSupportWaBtn" href="https://wa.me/9647721878997" target="_blank" class="icon-circle-btn" title="پشتیبانی">💬</a>
       </div>
     </header>
@@ -1410,7 +1589,7 @@
       <!-- گام ۴: محیط اصلی حساب مشتری -->
       <div id="dashboardSection" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
 
-        <!-- تب ۱: صفحه اصلی -->
+        <!-- تب ۱: صفحه اصلی (متمرکز بر حساب اصلی) -->
         <div id="tabHomeView">
           <div class="greeting-row">
             <div class="greeting-user">
@@ -1428,7 +1607,7 @@
 
           <div class="wallet-hero-card">
             <div class="wallet-top-meta">
-              <span class="wallet-badge">موجودی حساب</span>
+              <span class="wallet-badge">موجودی حساب اصلی</span>
               <button type="button" class="eye-toggle-btn" onclick="toggleBalanceVisibility()">
                 <span id="eyeToggleIcon">👁️</span>
               </button>
@@ -1442,7 +1621,12 @@
               <span id="walletCurrBadge" class="wallet-currency-chip eng-num">IQD</span>
             </div>
 
-            <div class="wallet-id-strip">
+            <div id="accountStatusMessageBox" class="account-status-banner status-zero">
+              <span id="accountStatusMessageIcon" class="account-status-icon">⚖️</span>
+              <span id="accountStatusMessageText">حساب شما در وضعیت کاملاً تسویه و متعادل قرار دارد.</span>
+            </div>
+
+            <div class="wallet-id-strip" style="margin-top:8px;">
               <div class="wallet-id-text">کد حساب: <b id="dashAccountId" class="eng-num">---</b></div>
               <button type="button" class="mini-copy-btn" onclick="copyAccountId()">کپی</button>
             </div>
@@ -1459,33 +1643,34 @@
             </div>
           </div>
 
-
-          <div class="credit-wallet-card" id="creditWalletHomeCard">
-            <div class="credit-wallet-top">
-              <span class="credit-wallet-pill">📲 کیف پول ارسال کردیت (IQD)</span>
-              <button type="button" class="mini-copy-btn" onclick="copyCreditWalletId()">کپی آیدی کیف</button>
-            </div>
-            <div class="credit-wallet-balance-row">
-              <div>
-                <span class="wallet-balance-label">موجودی کیف کردیت</span>
-                <div id="creditWalletBalanceDisplay" class="credit-wallet-balance-val eng-num">0</div>
-              </div>
-              <span class="wallet-currency-chip eng-num">IQD</span>
-            </div>
-            <div class="wallet-id-strip">
-              <div class="wallet-id-text">آیدی کیف پول: <b id="dashCreditWalletId" class="eng-num">CW---</b></div>
-              <span style="font-size:0.68rem; color:var(--emerald-800); font-weight:800;">نرخ: <span id="dashCreditWalletRate" class="eng-num">24.5</span> IQD</span>
-            </div>
-            <div class="credit-wallet-actions">
-              <button type="button" class="credit-wallet-act-btn primary-cw" onclick="openCreditWalletModal('from_main')">از حساب به کیف</button>
-              <button type="button" class="credit-wallet-act-btn" onclick="openCreditWalletModal('wallet_transfer')">ارسال بین کیف‌ها</button>
-              <button type="button" class="credit-wallet-act-btn" onclick="openCreditWalletModal('tx_history')">تراکنش‌های کیف</button>
-            </div>
-          </div>
-
           <div class="currency-switcher" id="currencyTabs"></div>
 
+          <div class="home-primary-actions-grid">
+            <button type="button" class="home-hero-action-btn wallet-hub-btn" onclick="switchBottomTab('services')">
+              <div class="home-hero-action-left">
+                <div class="home-hero-action-icon">💳</div>
+                <div>
+                  <span class="home-hero-action-title">کیف پول، ارسال کردیت و بسته‌ها</span>
+                  <span class="home-hero-action-sub">مدیریت کیف کردیت، شارژ مستقیم و بسته‌های اینترنت و تماس</span>
+                </div>
+              </div>
+              <span class="home-hero-action-arrow">ورود ◀</span>
+            </button>
 
+            <button type="button" class="home-hero-action-btn transfer-home-btn" onclick="openHomeDirectTransfer()">
+              <div class="home-hero-action-left">
+                <div class="home-hero-action-icon">⇄</div>
+                <div>
+                  <span class="home-hero-action-title">انتقال موجودی</span>
+                  <span class="home-hero-action-sub">انتقال مستقیم به حساب دیگر با آیدی اکانت و تایید پین</span>
+                </div>
+              </div>
+              <span class="home-hero-action-arrow">انتقال ◀</span>
+            </button>
+          </div>
+
+          <!-- پنل انتقال موجودی مستقیم در صفحه اصلی -->
+          <div id="homeDirectTransferContainer"></div>
 
           <div class="admin-notice-card" id="homeAnnouncementCard">
             <div class="admin-notice-badge">📢 اطلاعیه و راهنمای مشتریان</div>
@@ -1528,31 +1713,43 @@
           </div>
         </div>
 
-        <!-- تب ۳: انتقال و شارژ -->
+        <!-- تب ۳: کیف پول، ارسال کردیت و بسته‌ها -->
         <div id="tabServicesView" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="credit-wallet-card" id="creditWalletSectionCard">
+            <div class="credit-wallet-top">
+              <span class="credit-wallet-pill">📲 کیف پول ارسال کردیت (IQD)</span>
+              <button type="button" class="mini-copy-btn" onclick="copyCreditWalletId()">کپی آیدی کیف</button>
+            </div>
+            <div class="credit-wallet-balance-row">
+              <div>
+                <span class="wallet-balance-label">موجودی کیف کردیت</span>
+                <div id="creditWalletBalanceDisplay" class="credit-wallet-balance-val eng-num">0</div>
+              </div>
+              <span class="wallet-currency-chip eng-num">IQD</span>
+            </div>
+            <div class="wallet-id-strip">
+              <div class="wallet-id-text">آیدی کیف پول: <b id="dashCreditWalletId" class="eng-num">CW---</b></div>
+              <span style="font-size:0.68rem; color:var(--emerald-800); font-weight:800;">نرخ: <span id="dashCreditWalletRate" class="eng-num">24.5</span> IQD</span>
+            </div>
+            <div class="credit-wallet-actions">
+              <button type="button" class="credit-wallet-act-btn primary-cw" onclick="openCreditWalletModal('from_main')">انتقال از حساب به کیف</button>
+              <button type="button" class="credit-wallet-act-btn" onclick="openCreditWalletModal('wallet_transfer')">انتقال بین کیف‌ها</button>
+              <button type="button" class="credit-wallet-act-btn" onclick="openCreditWalletModal('tx_history')">نمایش تراکنش‌های کیف</button>
+            </div>
+          </div>
+
           <div id="serviceEmptyPlaceholder" class="launch-hub-card">
             <div class="launch-hub-header">
-              <h4>انتخاب و باز کردن عملیات</h4>
-              <span>آماده</span>
+              <h4>خدمات کیف پول، کردیت و بسته‌ها</h4>
+              <span>فعال</span>
             </div>
             <div class="three-option-menu">
-              <button type="button" class="fancy-menu-option" id="srvMenuOptTransfer" onclick="openServiceForm('transfer')">
-                <div class="fancy-opt-left">
-                  <div class="fancy-opt-badge">⇄</div>
-                  <div>
-                    <span class="fancy-opt-title">انتقال موجودی</span>
-                    <span id="srvMenuSubTransfer" class="fancy-opt-sub">انتقال موجودی از طریق اکانت آیدی و تایید پین</span>
-                  </div>
-                </div>
-                <span class="fancy-opt-cta">باز کردن</span>
-              </button>
-
               <button type="button" class="fancy-menu-option" id="srvMenuOptAfn" onclick="openServiceForm('afn')">
                 <div class="fancy-opt-left">
                   <div class="fancy-opt-badge">📲</div>
                   <div>
-                    <span class="fancy-opt-title">کردیت</span>
-                    <span id="srvMenuSubAfn" class="fancy-opt-sub">ارسال کردیت به افغانستان(متیو)</span>
+                    <span class="fancy-opt-title">ارسال کردیت (افغانستان/متفرقه)</span>
+                    <span id="srvMenuSubAfn" class="fancy-opt-sub">ارسال مستقیم شارژ از موجودی کیف پول کردیت</span>
                   </div>
                 </div>
                 <span class="fancy-opt-cta">باز کردن</span>
@@ -1562,34 +1759,23 @@
                 <div class="fancy-opt-left">
                   <div class="fancy-opt-badge">📦</div>
                   <div>
-                    <span class="fancy-opt-title">شارژ بسته‌ها</span>
-                    <span class="fancy-opt-sub">فعلا در جال کار روی آن هستیم</span>
-                  </div>
-                </div>
-                <span class="fancy-opt-cta">فعلا در جال کار روی آن هستیم</span>
-              </div>
-
-              <button type="button" class="fancy-menu-option" id="srvMenuOptIq" onclick="openServiceForm('iq')">
-                <div class="fancy-opt-left">
-                  <div class="fancy-opt-badge">🇮🇶</div>
-                  <div>
-                    <span class="fancy-opt-title">شارژ عراق</span>
-                    <span id="srvMenuSubIq" class="fancy-opt-sub">آسیاسل و زین‌العراق — ثبت تراکنش و ارسال درخواست در واتس‌اپ</span>
+                    <span class="fancy-opt-title">بسته‌های اینترنت و تماس شبکه‌های افغانستان</span>
+                    <span class="fancy-opt-sub">مبلغ از کیف پول کردیت کسر می‌شود</span>
                   </div>
                 </div>
                 <span class="fancy-opt-cta">باز کردن</span>
-              </button>
+              </div>
 
-              <button type="button" class="fancy-menu-option" id="srvMenuOptChargeAcc" onclick="openChargeAccountModal()">
+              <div class="fancy-menu-option iraq-coming-soon" id="srvMenuOptIq" aria-disabled="true">
                 <div class="fancy-opt-left">
-                  <div class="fancy-opt-badge">💳</div>
+                  <div class="fancy-opt-badge" style="background:linear-gradient(135deg, #94a3b8 0%, #64748b 100%);">🇮🇶</div>
                   <div>
-                    <span class="fancy-opt-title">شارژ کردن حساب</span>
-                    <span class="fancy-opt-sub">دریافت موجودی از طریق فرد دارای حساب در امانت‌داری کریمی و پیام به ادمین</span>
+                    <span class="fancy-opt-title" style="color:var(--slate-700);">شارژ عراق</span>
+                    <span id="srvMenuSubIq" class="fancy-opt-sub">آسیاسل و زین‌العراق</span>
                   </div>
                 </div>
-                <span class="fancy-opt-cta">راهنما و پیام</span>
-              </button>
+                <span class="coming-soon-badge">فعلاً غیرفعال / به زودی</span>
+              </div>
             </div>
           </div>
 
@@ -1604,7 +1790,7 @@
             </div>
           </div>
 
-          <!-- پنل ۱: انتقال موجودی -->
+          <!-- پنل ۱: انتقال موجودی (قابل نمایش در صفحه اصلی) -->
           <div id="panelTransfer" class="action-panel collapsed">
             <div class="panel-banner-header">
               <h4>انتقال موجودی حساب به حساب</h4>
@@ -1720,9 +1906,9 @@
           </div>
         </div>
 
-        <!-- تب ۴: حساب کاربری -->
+        <!-- تب ۴: حساب کاربری (خلوت و مینیمال) -->
         <div id="tabProfileView" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-          <div class="wallet-hero-card">
+          <div id="profileSecretTriggerCard" class="wallet-hero-card" onclick="handleProfileSecretTap()">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
               <div id="profileAvatarLetter" class="avatar-monogram">م</div>
               <div>
@@ -1733,27 +1919,25 @@
 
             <div class="wallet-id-strip" style="margin-bottom:6px;">
               <div class="wallet-id-text">کد حساب: <b id="profileAccIdVal" class="eng-num">---</b></div>
-              <button type="button" class="mini-copy-btn" onclick="copyAccountId()">کپی</button>
+              <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); copyAccountId()">کپی</button>
             </div>
 
             <div class="wallet-id-strip">
               <div class="wallet-id-text">شماره تماس: <b id="profilePhoneVal" class="eng-num">---</b></div>
-              <button type="button" class="mini-copy-btn" onclick="copyPhoneNumber()">کپی</button>
+              <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); copyPhoneNumber()">کپی</button>
             </div>
             <div class="wallet-id-strip" style="margin-top:6px;">
               <div class="wallet-id-text">آیدی کیف کردیت: <b id="profileCreditWalletId" class="eng-num">CW---</b> (<span id="profileCreditWalletBal" class="eng-num">0</span> IQD)</div>
-              <button type="button" class="mini-copy-btn" onclick="openCreditWalletModal('from_main')">مدیریت کیف</button>
+              <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); openCreditWalletModal('from_main')">مدیریت کیف</button>
             </div>
-
           </div>
 
           <div class="menu-stack-card">
-            <button type="button" class="menu-row-item" onclick="openManagementModal()">
+            <button type="button" id="mgmtMenuRowItem" class="menu-row-item hidden" onclick="openManagementModal()">
               <div class="menu-row-right">
                 <div class="menu-row-icon">⚙️</div>
                 <div>
-                  <span id="mgmtMenuTitle" class="menu-row-title">بخش مدیریت و تنظیمات (app_settings)</span>
-                  <span id="mgmtMenuSub" class="menu-row-sub">ورود مدیر و کنترل نرخ و وضعیت خدمات</span>
+                  <span id="mgmtMenuTitle" class="menu-row-title">بخش مدیریت و تنظیمات</span>
                 </div>
               </div>
               <span class="admin-badge-pill" id="mgmtSessionBadge">مدیریت</span>
@@ -1773,22 +1957,20 @@
               <div class="menu-row-right">
                 <div class="menu-row-icon">🔑</div>
                 <div>
-                  <span class="menu-row-title">ورود و تایید با اثر انگشت / قفل گوشی</span>
-                  <span id="bioStatusSub" class="menu-row-sub">غیرفعال</span>
+                  <span class="menu-row-title">ورود با اثر انگشت / قفل گوشی</span>
                 </div>
               </div>
-              <span style="color:var(--emerald-700); font-weight:900;">تغییر</span>
+              <span id="bioStatusSub" class="admin-badge-pill">غیرفعال</span>
             </button>
 
             <button type="button" class="menu-row-item" onclick="toggleTxBiometricSetting()">
               <div class="menu-row-right">
                 <div class="menu-row-icon">🛡️</div>
                 <div>
-                  <span class="menu-row-title">تایید تراکنش با قفل گوشی (اثر انگشت/پین/الگو)</span>
-                  <span id="txBioStatusSub" class="menu-row-sub">فعال — رمز ثابت پشتیبان</span>
+                  <span class="menu-row-title">تایید تراکنش با قفل گوشی</span>
                 </div>
               </div>
-              <span style="color:var(--emerald-700); font-weight:900;">تغییر</span>
+              <span id="txBioStatusSub" class="admin-badge-pill">فعال</span>
             </button>
 
             <button type="button" class="menu-row-item" onclick="openNotificationModeModal()">
@@ -1796,10 +1978,9 @@
                 <div class="menu-row-icon">🔔</div>
                 <div>
                   <span class="menu-row-title">تنظیمات اعلان‌ها</span>
-                  <span id="notifModeSub" class="menu-row-sub">اعلان با صدا و لرزش</span>
                 </div>
               </div>
-              <span style="color:var(--emerald-700); font-weight:900;">انتخاب</span>
+              <span id="notifModeSub" class="admin-badge-pill">صدا و لرزش</span>
             </button>
 
             <button type="button" class="menu-row-item" onclick="logout()">
@@ -1833,7 +2014,7 @@
       </button>
       <button type="button" class="nav-tab-btn" id="navServicesBtn" onclick="switchBottomTab('services')">
         <span class="nav-icon">⇄</span>
-        <span class="nav-text">انتقال و شارژ</span>
+        <span class="nav-text">کیف و کردیت</span>
       </button>
       <button type="button" class="nav-tab-btn" id="navProfileBtn" onclick="switchBottomTab('profile')">
         <span class="nav-icon">👤</span>
@@ -2444,11 +2625,7 @@
         if (subA && !aEnabled) subA.innerText = 'فعلا در حال کار روی آن هستیم';
       }
       if (smI) {
-        smI.disabled = !iEnabled;
-        smI.classList.toggle('disabled-service', !iEnabled);
-        const cta = smI.querySelector('.fancy-opt-cta');
-        if (cta) cta.innerText = iEnabled ? 'باز کردن' : 'فعلا در حال کار روی آن هستیم';
-        if (subI && !iEnabled) subI.innerText = 'فعلا در حال کار روی آن هستیم';
+        smI.classList.add('iraq-coming-soon');
       }
 
       const annEl = document.getElementById('homeAnnouncementText');
@@ -2528,15 +2705,8 @@
 
     function updateManagementBadgeUi() {
       const badge = document.getElementById('mgmtSessionBadge');
-      const sub = document.getElementById('mgmtMenuSub');
-      if (!badge || !sub) return;
-      if (activeManagementAdmin) {
-        badge.innerText = 'باز است';
-        sub.innerText = `مدیر: ${activeManagementAdmin.name} — نرخ افغانی: ${getAfnExchangeRate()} IQD`;
-      } else {
-        badge.innerText = 'ورود مدیر';
-        sub.innerText = `نرخ فعلی: ${getAfnExchangeRate()} IQD | کنترل خدمات`;
-      }
+      if (!badge) return;
+      badge.innerText = activeManagementAdmin ? 'باز است' : 'مدیریت';
     }
 
     let editingIqPackageId = null;
@@ -3265,11 +3435,11 @@
 
     function getNotificationModeLabel(mode) {
       switch (mode) {
-        case 'sound_vibration': return 'اعلان با صدا و لرزش';
-        case 'vibration_only': return 'اعلان فقط با لرزش';
-        case 'silent': return 'اعلان بی‌صدا و بدون لرزش';
-        case 'off': return 'خاموش (اعلان غیرفعال)';
-        default: return 'اعلان با صدا و لرزش';
+        case 'sound_vibration': return 'صدا و لرزش';
+        case 'vibration_only': return 'فقط لرزش';
+        case 'silent': return 'بی‌صدا';
+        case 'off': return 'خاموش';
+        default: return 'صدا و لرزش';
       }
     }
 
@@ -3726,10 +3896,60 @@
       return false;
     }
 
+    function ensurePanelTransferPlacement(inHome) {
+      const pT = document.getElementById('panelTransfer');
+      const homeContainer = document.getElementById('homeDirectTransferContainer');
+      const servicesView = document.getElementById('tabServicesView');
+      if (!pT) return;
+      if (inHome && homeContainer) {
+        if (pT.parentElement !== homeContainer) homeContainer.appendChild(pT);
+      } else if (!inHome && servicesView) {
+        if (pT.parentElement !== servicesView) servicesView.appendChild(pT);
+      }
+    }
+
+    async function openHomeDirectTransfer() {
+      playSound('click');
+      requestExternalNotificationPermission();
+      const pT = document.getElementById('panelTransfer');
+      if (activeServiceMode === 'transfer' && pT && !pT.classList.contains('collapsed') && activeBottomTab === 'home') {
+        collapseServiceForms();
+        return;
+      }
+
+      resetMandatorySyncState('transfer');
+      const accId = localStorage.getItem('karimi_accId') ||
+        (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
+      if (accId) {
+        await forceSyncBeforeOperation(accId);
+      } else {
+        await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
+        applyAppSettingsToUi();
+      }
+
+      if (!isServiceEnabledBySettings('transfer')) {
+        alert('بخش انتقال موجودی در حال حاضر غیرفعال است.');
+        return;
+      }
+
+      activeServiceMode = 'transfer';
+      ensurePanelTransferPlacement(true);
+      if (pT) {
+        pT.classList.remove('collapsed');
+        setTimeout(() => pT.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      }
+      resetAllOperationForms();
+      populateTransferCurrencies();
+      previewTransferRecipient();
+      recalcTransferBox();
+      ensureSentinelHistory();
+    }
+
     function collapseServiceForms() {
       if (!activeServiceMode) return false;
       activeServiceMode = null;
       resetAllOperationForms();
+      ensurePanelTransferPlacement(false);
       document.getElementById('panelTransfer')?.classList.add('collapsed');
       document.getElementById('panelTopupAfn')?.classList.add('collapsed');
       document.getElementById('panelTopupBundles')?.classList.add('collapsed');
@@ -4033,7 +4253,7 @@
       } else if (tab === 'services') {
         document.getElementById('tabServicesView').classList.remove('hidden');
         document.getElementById('navServicesBtn').classList.add('active');
-        document.getElementById('headerSubtitleText').innerText = 'انتقال و شارژ';
+        document.getElementById('headerSubtitleText').innerText = 'کیف پول، کردیت و بسته‌ها';
         if (activeServiceMode) {
           openServiceForm(activeServiceMode);
         } else {
@@ -4102,7 +4322,7 @@
         document.getElementById('navChargeTxBtn')?.classList.remove('active');
         document.getElementById('navServicesBtn').classList.add('active');
         document.getElementById('navProfileBtn').classList.remove('active');
-        document.getElementById('headerSubtitleText').innerText = 'انتقال و شارژ';
+        document.getElementById('headerSubtitleText').innerText = 'کیف پول، کردیت و بسته‌ها';
       }
 
       document.getElementById('serviceEmptyPlaceholder').classList.add('hidden');
@@ -4230,25 +4450,36 @@
     async function refreshAccountData() {
       playSound('click');
       requestExternalNotificationPermission();
-      const savedAccId = localStorage.getItem('karimi_accId') ||
-        (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
-      const prevIds = getUserTransactionIds(savedAccId);
+      const refBtn = document.getElementById('headerRefreshBtn');
+      const refBtnTxt = document.getElementById('headerRefreshBtnText');
+      if (refBtn) refBtn.classList.add('is-refreshing');
+      if (refBtnTxt) refBtnTxt.innerText = 'در حال دریافت...';
 
-      showRealLoading('در حال بروزرسانی...', 'دریافت آخرین تراکنش‌ها و نرخ‌ها');
-      await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
+      try {
+        const savedAccId = localStorage.getItem('karimi_accId') ||
+          (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
+        const prevIds = getUserTransactionIds(savedAccId);
 
-      if (savedAccId) {
-        const found = accountsList.find(u =>
-          String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === savedAccId.toLowerCase()
-        );
-        if (found) currentFoundUser = found;
-        processDashboard(savedAccId, false);
-        subscribeRealtimeAccountEvents(savedAccId);
+        showRealLoading('در حال به‌روزرسانی...', 'دریافت آخرین تراکنش‌ها و نرخ‌ها');
+        await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
+
+        if (savedAccId) {
+          const found = accountsList.find(u =>
+            String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === savedAccId.toLowerCase()
+          );
+          if (found) currentFoundUser = found;
+          processDashboard(savedAccId, false);
+          subscribeRealtimeAccountEvents(savedAccId);
+        }
+        subscribeRealtimeSettings();
+        hideRealLoading();
+        updateLastSyncLabel();
+        checkAndAnnounceNewTransactions(savedAccId, prevIds, false);
+        playSound('success');
+      } finally {
+        if (refBtn) refBtn.classList.remove('is-refreshing');
+        if (refBtnTxt) refBtnTxt.innerText = 'به‌روزرسانی';
       }
-      subscribeRealtimeSettings();
-      hideRealLoading();
-      updateLastSyncLabel();
-      checkAndAnnounceNewTransactions(savedAccId, prevIds, false);
     }
 
     async function checkPhone() {
@@ -4582,14 +4813,35 @@
     function updateBalanceDisplay() {
       const currName = currencyList[activeCurrencyIndex] || 'IQD';
       const b = customerBalances[currName] || { credit: 0, debit: 0, net: 0 };
+      const netNum = Number(b.net) || 0;
 
       document.getElementById('odometerCurrencyLabel').innerText = currName;
       document.getElementById('walletCurrBadge').innerText = currName;
       const odoEl = document.getElementById('odometerValue');
-      odoEl.innerText = formatBalanceDisplay(b.net);
-      odoEl.style.color = (Number(b.net) < 0) ? 'var(--danger)' : 'var(--emerald-950)';
+      odoEl.innerText = formatBalanceDisplay(netNum);
+      odoEl.style.color = (netNum < 0) ? 'var(--danger)' : 'var(--emerald-950)';
       document.getElementById('odometerCredit').innerText = formatBalanceDisplay(b.credit);
       document.getElementById('odometerDebit').innerText = formatBalanceDisplay(b.debit);
+
+      const statusBox = document.getElementById('accountStatusMessageBox');
+      const statusIcon = document.getElementById('accountStatusMessageIcon');
+      const statusText = document.getElementById('accountStatusMessageText');
+      if (statusBox && statusIcon && statusText) {
+        statusBox.classList.remove('status-positive', 'status-negative', 'status-zero');
+        if (netNum > 0) {
+          statusBox.classList.add('status-positive');
+          statusIcon.innerText = '🌟';
+          statusText.innerText = 'تبریک! تراز حساب شما مثبت است؛ مدیریت مالی دقیق شما قابل تحسین است.';
+        } else if (netNum < 0) {
+          statusBox.classList.add('status-negative');
+          statusIcon.innerText = '🤝';
+          statusText.innerText = 'تراز حساب شما در حال حاضر منفی است؛ لطفاً در اولین فرصت جهت تسویه حساب اقدام فرمایید.';
+        } else {
+          statusBox.classList.add('status-zero');
+          statusIcon.innerText = '⚖️';
+          statusText.innerText = 'حساب شما در وضعیت کاملاً تسویه و متعادل قرار دارد.';
+        }
+      }
     }
 
     let mandatorySyncCompletedForMode = { transfer: false, afn: false, iq: false };
@@ -6380,16 +6632,35 @@
       return saved === 'true';
     }
 
+
+    let profileTapCount = 0;
+    let profileTapTimer = null;
+
+    function handleProfileSecretTap() {
+      profileTapCount += 1;
+      if (profileTapTimer) clearTimeout(profileTapTimer);
+      profileTapTimer = setTimeout(() => {
+        profileTapCount = 0;
+      }, 2200);
+
+      if (profileTapCount >= 5) {
+        profileTapCount = 0;
+        const mgmtRow = document.getElementById('mgmtMenuRowItem');
+        if (mgmtRow) {
+          mgmtRow.classList.remove('hidden');
+          playSound('success');
+        }
+      }
+    }
+
     function updateBioStatusLabel() {
       const enabled = localStorage.getItem('karimi_biometric_enabled') === 'true';
-      document.getElementById('bioStatusSub').innerText = enabled ? 'فعال (اثر انگشت / قفل گوشی)' : 'غیرفعال';
+      document.getElementById('bioStatusSub').innerText = enabled ? 'فعال' : 'غیرفعال';
     }
 
     function updateTxBioStatusLabel() {
       const enabled = isTxBiometricEnabled();
-      document.getElementById('txBioStatusSub').innerText = enabled
-        ? 'فعال — تایید با قفل گوشی (رمز ثابت پشتیبان)'
-        : 'غیرفعال — فقط رمز ثابت';
+      document.getElementById('txBioStatusSub').innerText = enabled ? 'فعال' : 'غیرفعال';
     }
 
     function getCapacitorBiometricPlugin() {
@@ -6839,5 +7110,1822 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
+    <!-- ============================================================
+     بخش فعال‌سازی بسته‌های اینترنت و تماس شبکه‌های افغانستان (نسخه اصلاح‌شده v2)
+     ============================================================ -->
+<style id="afg-bundles-clean-style">
+  #afgBundlesCardRow {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(2, 132, 199, 0.2) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: right;
+    direction: rtl;
+    box-sizing: border-box;
+  }
+
+  #afgBundlesCardRow * {
+    box-sizing: border-box;
+    writing-mode: horizontal-tb !important;
+  }
+
+  .afg-row-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .afg-row-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .afg-row-texts { min-width: 0; flex: 1; }
+
+  .afg-row-title {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+
+  .afg-row-sub {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+
+  .afg-row-open-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #afg-global-blocker-loader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 2147483647;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(8px);
+    direction: rtl;
+    text-align: center;
+  }
+
+  #afg-global-blocker-loader.is-open { display: flex; }
+
+  .afg-loader-card {
+    width: 100%;
+    max-width: 310px;
+    background: rgba(239, 246, 255, 0.96);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 18px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #0f172a;
+  }
+
+  .afg-loader-spinner {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 4px solid rgba(37, 99, 235, 0.2);
+    border-top-color: #2563eb;
+    animation: afgSpin 0.8s linear infinite;
+  }
+
+  @keyframes afgSpin { to { transform: rotate(360deg); } }
+
+  .afg-loader-title { font-size: 0.86rem; font-weight: 900; }
+  .afg-loader-sub { font-size: 0.72rem; font-weight: 700; color: #334155; }
+
+  #afg-inquiry-confirm-modal,
+  #afg-standalone-pin-modal,
+  #afg-bundles-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(10px);
+    direction: rtl;
+    text-align: right;
+  }
+
+  #afg-bundles-modal { z-index: 99999; }
+  #afg-standalone-pin-modal { z-index: 1500000; }
+  #afg-inquiry-confirm-modal { z-index: 1600000; }
+
+  #afg-inquiry-confirm-modal.is-open,
+  #afg-standalone-pin-modal.is-open,
+  #afg-bundles-modal.is-open { display: flex; }
+
+  #afg-inquiry-confirm-card,
+  #afg-standalone-pin-card {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 18px;
+    padding: 13px;
+    background: linear-gradient(155deg, rgba(219, 234, 254, 0.96) 0%, rgba(239, 246, 255, 0.98) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #0f172a;
+  }
+
+  #afg-bundles-card {
+    width: 100%;
+    max-width: 450px;
+    min-height: min(74dvh, 520px);
+    max-height: calc(100dvh - 16px);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(219, 234, 254, 0.95) 0%, rgba(239, 246, 255, 0.97) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #0f172a;
+    overflow: hidden;
+  }
+
+  #afg-bundles-modal * { box-sizing: border-box; writing-mode: horizontal-tb !important; }
+
+  .afg-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(37, 99, 235, 0.18);
+  }
+
+  .afg-title { margin: 0; font-size: 0.88rem; font-weight: 900; color: #1e3a8a; }
+  .afg-subtitle { margin: 2px 0 0; font-size: 0.68rem; font-weight: 700; color: #334155; display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .afg-wallet-pill {
+    background: rgba(37, 99, 235, 0.14);
+    color: #1d4ed8;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    border-radius: 8px;
+    padding: 1px 7px;
+    font-weight: 900;
+  }
+
+  .afg-wallet-pill.insufficient {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+
+  .afg-top-actions { display: flex; gap: 5px; }
+
+  .afg-back-step-btn,
+  .afg-refresh-btn,
+  .afg-close-btn {
+    border-radius: 10px;
+    padding: 5px 8px;
+    font-size: 0.69rem;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: rgba(255, 255, 255, 0.88);
+    color: #1e3a8a;
+  }
+
+  #afg-bundle-form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .afg-field { margin-bottom: 7px; }
+  .afg-field label, .afg-filters-row label { display: block; font-size: 0.7rem; font-weight: 800; color: #1e3a8a; margin-bottom: 2px; }
+
+  .afg-field input,
+  .afg-field select,
+  .afg-filters-row select,
+  .afg-pin-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+    font-size: 0.82rem;
+    font-weight: 800;
+    outline: none;
+  }
+
+  .afg-pin-input { letter-spacing: 1.5px; -webkit-text-security: disc; text-security: disc; }
+
+  .afg-net-badge { margin-top: 2px; font-size: 0.69rem; font-weight: 800; color: #1d4ed8; min-height: 14px; }
+  .afg-net-badge.warn { color: #b91c1c; }
+
+  .afg-filters-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 7px; }
+
+  .afg-bundle-list {
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .afg-bundle-item {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .afg-bundle-item.active { border-color: #2563eb; background: rgba(191, 219, 254, 0.9); }
+  .afg-bundle-name { font-size: 0.78rem; font-weight: 900; color: #0f172a; }
+  .afg-bundle-meta { font-size: 0.66rem; font-weight: 700; color: #475569; margin-top: 2px; }
+  .afg-bundle-price {
+    background: rgba(37, 99, 235, 0.14);
+    color: #1d4ed8;
+    border-radius: 9px;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .afg-submit-btn, .afg-inq-confirm-btn, .afg-pin-confirm-btn {
+    flex: 1;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .afg-submit-btn:disabled,
+  .afg-inq-confirm-btn:disabled,
+  .afg-pin-confirm-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  }
+
+  .afg-inq-cancel-btn, .afg-pin-cancel-btn, .afg-pin-close-btn {
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 11px;
+    padding: 8px 11px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #1e3a8a;
+    font-size: 0.76rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .afg-inq-header, .afg-pin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+  }
+
+  .afg-inq-title, .afg-pin-title { margin: 0; font-size: 0.88rem; font-weight: 900; color: #1e3a8a; }
+  .afg-inq-badge { border-radius: 8px; padding: 2px 8px; font-size: 0.68rem; font-weight: 900; }
+  .afg-inq-badge.clean { background: rgba(16, 185, 129, 0.16); color: #047857; }
+  .afg-inq-badge.debt { background: rgba(245, 158, 11, 0.2); color: #92400e; }
+
+  .afg-inq-body, .afg-pin-summary {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .afg-inq-actions, .afg-pin-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+  .afg-msg { margin-top: 7px; padding: 7px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 800; display: none; }
+  .afg-msg.show { display: block; }
+  .afg-msg.success { background: rgba(219, 234, 254, 0.95); color: #1e3a8a; }
+  .afg-msg.error { background: rgba(254, 226, 226, 0.95); color: #991b1b; }
+  .afg-msg.info { background: rgba(224, 242, 254, 0.95); color: #075985; }
+</style>
+
+<div id="afg-global-blocker-loader" role="alertdialog" aria-modal="true">
+  <div class="afg-loader-card">
+    <div class="afg-loader-spinner"></div>
+    <div id="afg-loader-title" class="afg-loader-title">در حال ارتباط با شرکت مخابراتی...</div>
+    <div id="afg-loader-sub" class="afg-loader-sub">لطفاً صبر کنید...</div>
+  </div>
+</div>
+
+<div id="afg-inquiry-confirm-modal" role="dialog" aria-modal="true">
+  <div id="afg-inquiry-confirm-card">
+    <div class="afg-inq-header">
+      <h3 class="afg-inq-title">پاسخ استعلام شرکت</h3>
+      <span id="afg-inq-status-badge" class="afg-inq-badge clean">بدون بدهی</span>
+    </div>
+    <div id="afg-inq-body" class="afg-inq-body"></div>
+    <div class="afg-inq-actions">
+      <button type="button" id="afg-inq-confirm-btn" class="afg-inq-confirm-btn">تایید و فعال‌سازی بسته</button>
+      <button type="button" id="afg-inq-cancel-btn" class="afg-inq-cancel-btn">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div id="afg-standalone-pin-modal" role="dialog" aria-modal="true">
+  <div id="afg-standalone-pin-card">
+    <div class="afg-pin-header">
+      <h3 class="afg-pin-title">مرحله بررسی رمز حساب</h3>
+      <button type="button" id="afg-pin-header-close" class="afg-pin-close-btn">بستن</button>
+    </div>
+    <div id="afg-pin-summary" class="afg-pin-summary"></div>
+    <div class="afg-field">
+      <label for="afg-standalone-pin-input">رمز حساب را وارد کنید تا به مرحله بعد بروید</label>
+      <input type="text" id="afg-standalone-pin-input" class="afg-pin-input" inputmode="numeric" dir="ltr" autocomplete="off" />
+    </div>
+    <div id="afg-pin-error-msg" class="afg-msg error" role="alert"></div>
+    <div class="afg-pin-actions">
+      <button type="button" id="afg-standalone-pin-confirm" class="afg-pin-confirm-btn">بررسی رمز و رفتن به مرحله بعد</button>
+      <button type="button" id="afg-standalone-pin-cancel" class="afg-pin-cancel-btn">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div id="afg-bundles-modal" role="dialog" aria-modal="true" aria-label="بسته‌های اینترنت و تماس شبکه‌های افغانستان">
+  <div id="afg-bundles-card">
+    <div class="afg-top-bar">
+      <div>
+        <h2 class="afg-title">بسته‌های اینترنت و تماس افغانستان</h2>
+        <p class="afg-subtitle">
+          <span>کیف پول کردیت</span>
+          <span class="afg-wallet-pill" id="afg-wallet-balance-badge">موجودی: —</span>
+        </p>
+      </div>
+      <div class="afg-top-actions">
+        <button type="button" id="afg-back-step-btn" class="afg-back-step-btn">برگشت</button>
+        <button type="button" id="afg-refresh-account-btn" class="afg-refresh-btn">به‌روزرسانی</button>
+        <button type="button" id="afg-close-modal" class="afg-close-btn">بستن</button>
+      </div>
+    </div>
+
+    <form id="afg-bundle-form" autocomplete="off">
+      <div class="afg-field">
+        <label for="afg-phone">شماره موبایل (۱۰ رقم، شروع با ۰۷)</label>
+        <input type="tel" id="afg-phone" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="0700000000" dir="ltr" required />
+        <div id="afg-net-badge" class="afg-net-badge"></div>
+      </div>
+
+      <div class="afg-filters-row">
+        <div>
+          <label for="afg-operator">شبکه</label>
+          <select id="afg-operator" required>
+            <option value="">انتخاب...</option>
+            <option value="awcc">افغان بی‌سیم</option>
+            <option value="atoma">آتوما</option>
+            <option value="etisalat">اتصالات</option>
+          </select>
+        </div>
+        <div>
+          <label for="afg-category">نوع بسته</label>
+          <select id="afg-category">
+            <option value="all">همه</option>
+            <option value="internet">اینترنت</option>
+            <option value="call">تماس</option>
+            <option value="combo">ترکیبی</option>
+          </select>
+        </div>
+        <div>
+          <label for="afg-period">بازه زمانی</label>
+          <select id="afg-period">
+            <option value="all">همه</option>
+            <option value="daily">روزانه</option>
+            <option value="nightly">شبانه</option>
+            <option value="weekly">هفتگی</option>
+            <option value="monthly">ماهانه</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="afg-bundle-list" class="afg-bundle-list">
+        <div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">
+          شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.
+        </div>
+      </div>
+
+      <button type="submit" id="afg-submit-btn" class="afg-submit-btn" disabled>ارسال و فعال‌سازی بسته</button>
+      <div id="afg-status-box" class="afg-msg" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<script id="afg-bundles-clean-script">
+  (function () {
+    const BUNDLES_ENDPOINT = "/api/iimobile-bundles";
+    const CONFIG_ENDPOINT = "/api/config";
+    const HISTORY_STATE_KEY = "karimiAfgBundlesStep";
+
+    let bundleRateIqd = 0;
+    let currentBundles = [];
+    let lastFetchedOp = "";
+    let selectedBundleData = null;
+    let cachedSupabaseConfig = null;
+    let pushedHistoryStep = false;
+    let ignoringNextPopstate = false;
+    let pendingInquiryConfirmCtx = null;
+    let isBusyOperation = false;
+    let isTxCompletedLock = false;
+    let pendingStandalonePinCtx = null;
+    let verifiedPinForCurrentSelection = false;
+
+    const blockerLoaderEl = document.getElementById("afg-global-blocker-loader");
+    const loaderTitleEl = document.getElementById("afg-loader-title");
+    const loaderSubEl = document.getElementById("afg-loader-sub");
+
+    const inquiryConfirmModalEl = document.getElementById("afg-inquiry-confirm-modal");
+    const inquiryBadgeEl = document.getElementById("afg-inq-status-badge");
+    const inquiryBodyEl = document.getElementById("afg-inq-body");
+    const inquiryConfirmBtn = document.getElementById("afg-inq-confirm-btn");
+    const inquiryCancelBtn = document.getElementById("afg-inq-cancel-btn");
+
+    const standalonePinModalEl = document.getElementById("afg-standalone-pin-modal");
+    const standalonePinSummaryEl = document.getElementById("afg-pin-summary");
+    const standalonePinInputEl = document.getElementById("afg-standalone-pin-input");
+    const standalonePinErrorEl = document.getElementById("afg-pin-error-msg");
+    const standalonePinConfirmBtn = document.getElementById("afg-standalone-pin-confirm");
+    const standalonePinCancelBtn = document.getElementById("afg-standalone-pin-cancel");
+    const standalonePinHeaderCloseBtn = document.getElementById("afg-pin-header-close");
+
+    const modalEl = document.getElementById("afg-bundles-modal");
+    const backStepBtn = document.getElementById("afg-back-step-btn");
+    const closeBtn = document.getElementById("afg-close-modal");
+    const refreshAccountBtn = document.getElementById("afg-refresh-account-btn");
+    const formEl = document.getElementById("afg-bundle-form");
+    const submitBtn = document.getElementById("afg-submit-btn");
+    const phoneEl = document.getElementById("afg-phone");
+    const netBadgeEl = document.getElementById("afg-net-badge");
+    const operatorEl = document.getElementById("afg-operator");
+    const categoryEl = document.getElementById("afg-category");
+    const periodEl = document.getElementById("afg-period");
+    const listEl = document.getElementById("afg-bundle-list");
+    const statusBox = document.getElementById("afg-status-box");
+    const walletBadgeEl = document.getElementById("afg-wallet-balance-badge");
+
+    function parseNum(val) {
+      if (val === null || val === undefined || val === "") return NaN;
+      const clean = typeof toEnglishDigits === "function" ? toEnglishDigits(String(val)) : String(val);
+      const num = parseFloat(clean.replace(/,/g, ""));
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function normalizePinDigits(raw) {
+      const en = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw || "")) : String(raw || "");
+      return en.trim();
+    }
+
+    function formatDinar(amount) {
+      return Math.round(Number(amount || 0)).toLocaleString("en-US") + " دینار";
+    }
+
+    function showStatus(type, message) {
+      if (!statusBox) return;
+      statusBox.className = "afg-msg show " + type;
+      statusBox.innerHTML = message;
+    }
+
+    async function getSupabaseCredentials() {
+      if (cachedSupabaseConfig && cachedSupabaseConfig.url && cachedSupabaseConfig.key) return cachedSupabaseConfig;
+      if (window.SUPABASE_URL && window.SUPABASE_ANON_KEY) {
+        cachedSupabaseConfig = { url: window.SUPABASE_URL, key: window.SUPABASE_ANON_KEY };
+        return cachedSupabaseConfig;
+      }
+      try {
+        const resp = await fetch(CONFIG_ENDPOINT, { cache: "no-store" });
+        if (resp.ok) {
+          const cfg = await resp.json();
+          if (cfg && cfg.supabaseUrl && cfg.supabaseKey) {
+            cachedSupabaseConfig = { url: String(cfg.supabaseUrl).replace(/\/+$/, ""), key: String(cfg.supabaseKey) };
+            return cachedSupabaseConfig;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    // خواندن موجودی واقعی و زنده از جدول credit_wallets در دیتابیس
+    async function fetchLiveWalletBalanceFromDb(accId, walletId) {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        try {
+          let query = supabaseClient.from("credit_wallets").select("wallet_id, account_id, balance_iqd");
+          if (walletId) query = query.eq("wallet_id", walletId);
+          else if (accId) query = query.eq("account_id", accId);
+          const { data, error } = await query.limit(1).maybeSingle();
+          if (!error && data && data.balance_iqd !== undefined && data.balance_iqd !== null) {
+            const b = parseNum(data.balance_iqd);
+            if (Number.isFinite(b)) return Math.max(0, b);
+          }
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (creds) {
+        try {
+          const filter = walletId
+            ? `wallet_id=eq.${encodeURIComponent(walletId)}`
+            : `account_id=eq.${encodeURIComponent(accId)}`;
+          const url = `${creds.url}/rest/v1/credit_wallets?${filter}&select=wallet_id,account_id,balance_iqd&limit=1`;
+          const resp = await fetch(url, {
+            headers: { apikey: creds.key, Authorization: `Bearer ${creds.key}` }
+          });
+          if (resp.ok) {
+            const rows = await resp.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              const b = parseNum(rows[0].balance_iqd);
+              if (Number.isFinite(b)) return Math.max(0, b);
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (typeof getCurrentCreditWalletBalanceIqd === "function") {
+        const fallbackB = parseNum(getCurrentCreditWalletBalanceIqd());
+        if (Number.isFinite(fallbackB)) return Math.max(0, fallbackB);
+      }
+      return 0;
+    }
+
+    function getActiveAccountInfo() {
+      const accObj = (typeof currentFoundUser !== "undefined" && currentFoundUser) ? currentFoundUser : null;
+      const accId = accObj && typeof getVal === "function"
+        ? String(getVal(accObj, ["AccountID", "accountid", "ID", "account_id"]) || "").trim()
+        : String(localStorage.getItem("karimi_accId") || "").trim();
+      const accName = accObj && typeof getVal === "function"
+        ? String(getVal(accObj, ["Name", "name", "fullname"]) || accId).trim()
+        : accId;
+      const walletId = typeof getCurrentCreditWalletId === "function"
+        ? String(getCurrentCreditWalletId() || "").trim()
+        : (accId ? `CW-${accId}` : "");
+      const walletBalance = typeof getCurrentCreditWalletBalanceIqd === "function"
+        ? Math.max(0, parseNum(getCurrentCreditWalletBalanceIqd()) || 0) : 0;
+      return { accId, accName, walletId, walletBalance };
+    }
+
+    function updateWalletBalanceBadge() {
+      if (!walletBadgeEl) return;
+      const { walletBalance } = getActiveAccountInfo();
+      const requiredIqd = selectedBundleData ? (parseNum(selectedBundleData.iqdPrice) || 0) : 0;
+      const hasEnough = requiredIqd <= 0 || walletBalance >= requiredIqd;
+      walletBadgeEl.textContent = `موجودی: ${formatDinar(walletBalance)}`;
+      walletBadgeEl.className = "afg-wallet-pill" + (hasEnough ? "" : " insufficient");
+    }
+
+    // کنترل فعال یا غیرفعال بودن دکمه‌های ارسال بر اساس موجودی واقعی کیف پول
+    function syncSendButtonsAvailability() {
+      const { walletBalance } = getActiveAccountInfo();
+      const requiredIqd = selectedBundleData ? (parseNum(selectedBundleData.iqdPrice) || 0) : 0;
+      const hasSelectedBundle = Boolean(selectedBundleData && selectedBundleData.bundleId && requiredIqd > 0);
+      const hasEnoughBalance = hasSelectedBundle && walletBalance >= requiredIqd;
+
+      if (submitBtn) {
+        submitBtn.disabled = Boolean(isBusyOperation || !hasEnoughBalance);
+        if (!hasSelectedBundle) {
+          submitBtn.textContent = "ابتدا بسته را انتخاب کنید";
+        } else if (!hasEnoughBalance) {
+          submitBtn.textContent = "موجودی کیف پول کافی نیست (غیرفعال)";
+        } else {
+          submitBtn.textContent = `ارسال و فعال‌سازی بسته (${formatDinar(requiredIqd)})`;
+        }
+      }
+
+      if (inquiryConfirmBtn && pendingInquiryConfirmCtx) {
+        const ctxReq = parseNum(pendingInquiryConfirmCtx.iqdPrice) || 0;
+        const ctxEnough = ctxReq > 0 && walletBalance >= ctxReq;
+        inquiryConfirmBtn.disabled = Boolean(isBusyOperation || !ctxEnough);
+        if (!ctxEnough) {
+          inquiryConfirmBtn.textContent = "موجودی کافی نیست (ارسال غیرفعال)";
+        } else {
+          inquiryConfirmBtn.textContent = pendingInquiryConfirmCtx.hasLoan
+            ? "تایید بدهی و رفتن به مرحله رمز"
+            : "تایید و رفتن به مرحله رمز";
+        }
+      }
+
+      updateWalletBalanceBadge();
+    }
+
+    function showFullScreenLoader(title, sub) {
+      isBusyOperation = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (inquiryConfirmBtn) inquiryConfirmBtn.disabled = true;
+      if (standalonePinConfirmBtn) standalonePinConfirmBtn.disabled = true;
+      if (loaderTitleEl) loaderTitleEl.textContent = title || "در حال انجام عملیات...";
+      if (loaderSubEl) loaderSubEl.textContent = sub || "لطفاً صبر کنید...";
+      if (blockerLoaderEl) blockerLoaderEl.classList.add("is-open");
+      if (typeof showRealLoading === "function") {
+        try { showRealLoading(title || "در حال انجام عملیات...", sub || "لطفاً صبر کنید..."); } catch (_) {}
+      }
+    }
+
+    function hideFullScreenLoader() {
+      isBusyOperation = false;
+      if (standalonePinConfirmBtn) standalonePinConfirmBtn.disabled = false;
+      if (blockerLoaderEl) blockerLoaderEl.classList.remove("is-open");
+      if (typeof hideRealLoading === "function") {
+        try { hideRealLoading(); } catch (_) {}
+      }
+      syncSendButtonsAvailability();
+    }
+
+    function pushStepToHistory() {
+      try {
+        if (!pushedHistoryStep && window.history && typeof window.history.pushState === "function") {
+          window.history.pushState({ [HISTORY_STATE_KEY]: true }, "");
+          pushedHistoryStep = true;
+        }
+      } catch (_) {}
+    }
+
+    // بررسی دقیق رمز با PinHash موجود در جدول accounts
+    async function sha256Hex(text) {
+      if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === "undefined") return "";
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function fetchPinHashFromAccounts(accId) {
+      if (!accId) return "";
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from("accounts")
+            .select('"AccountID", "PinHash"')
+            .eq("AccountID", accId)
+            .limit(1)
+            .maybeSingle();
+          if (!error && data && data.PinHash) return String(data.PinHash).trim();
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return "";
+      try {
+        const url = `${creds.url}/rest/v1/accounts?AccountID=eq.${encodeURIComponent(accId)}&select=AccountID,PinHash&limit=1`;
+        const resp = await fetch(url, {
+          headers: { apikey: creds.key, Authorization: `Bearer ${creds.key}` }
+        });
+        if (resp.ok) {
+          const rows = await resp.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].PinHash) return String(rows[0].PinHash).trim();
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    async function verifyPinStrictlyAgainstDb(accId, enteredPin) {
+      const cleanPin = normalizePinDigits(enteredPin);
+      if (!cleanPin || !accId) return false;
+
+      const storedHashRaw = await fetchPinHashFromAccounts(accId);
+      if (!storedHashRaw || storedHashRaw.toUpperCase() === "NULL") return false;
+
+      const storedHash = storedHashRaw.toLowerCase();
+      const digestPlain = await sha256Hex(cleanPin);
+      if (digestPlain && digestPlain === storedHash) return true;
+
+      const digestSaltedColon = await sha256Hex(`${accId}:${cleanPin}`);
+      if (digestSaltedColon && digestSaltedColon === storedHash) return true;
+
+      const digestSaltedPlain = await sha256Hex(`${accId}${cleanPin}`);
+      if (digestSaltedPlain && digestSaltedPlain === storedHash) return true;
+
+      if (cleanPin === storedHashRaw) return true;
+
+      return false;
+    }
+
+    function readStrictBundlesRateFromState() {
+      const st = (typeof appSettingsState !== "undefined" && appSettingsState) ? appSettingsState : {};
+      for (const c of [st.bundles_afn_to_iqd_rate, st.Bundles_afn_to_iqd_rate, st.BUNDLES_AFN_TO_IQD_RATE]) {
+        const n = parseNum(c);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+      return 0;
+    }
+
+    async function fetchBundlesRateFromDb() {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        const { data, error } = await supabaseClient.from("app_settings").select("bundles_afn_to_iqd_rate").limit(1).maybeSingle();
+        if (!error && data) {
+          const r = parseNum(data.bundles_afn_to_iqd_rate);
+          if (Number.isFinite(r) && r > 0) return r;
+        }
+      }
+      const creds = await getSupabaseCredentials();
+      if (!creds) return 0;
+      const resp = await fetch(`${creds.url}/rest/v1/app_settings?select=bundles_afn_to_iqd_rate&limit=1`, {
+        headers: { apikey: creds.key, Authorization: `Bearer ${creds.key}` }
+      });
+      if (!resp.ok) return 0;
+      const rows = await resp.json();
+      const r = Array.isArray(rows) && rows.length > 0 ? parseNum(rows[0].bundles_afn_to_iqd_rate) : 0;
+      return (Number.isFinite(r) && r > 0) ? r : 0;
+    }
+
+    async function syncBundleRateAndWallet(forceRefresh) {
+      try { if (typeof fetchAppSettingsFromSupabase === "function") await fetchAppSettingsFromSupabase(); } catch (_) {}
+      let rate = 0;
+      try { rate = await fetchBundlesRateFromDb(); } catch (_) {}
+      if (!rate) rate = readStrictBundlesRateFromState();
+      if (rate > 0) {
+        bundleRateIqd = rate;
+        if (typeof appSettingsState === "object" && appSettingsState) appSettingsState.bundles_afn_to_iqd_rate = rate;
+      }
+      const { accId, walletId } = getActiveAccountInfo();
+      try { if (typeof refreshCreditWalletData === "function") await refreshCreditWalletData(Boolean(forceRefresh)); } catch (_) {}
+      try { if (forceRefresh && typeof processDashboard === "function" && accId) await processDashboard(accId, true); } catch (_) {}
+      const liveBal = await fetchLiveWalletBalanceFromDb(accId, walletId);
+      if (typeof appSettingsState === "object" && appSettingsState && Number.isFinite(liveBal)) {
+        // به‌روزرسانی نمایش موجودی
+      }
+      if (walletBadgeEl) {
+        const requiredIqd = selectedBundleData ? (parseNum(selectedBundleData.iqdPrice) || 0) : 0;
+        const hasEnough = requiredIqd <= 0 || liveBal >= requiredIqd;
+        walletBadgeEl.textContent = `موجودی: ${formatDinar(liveBal)}`;
+        walletBadgeEl.className = "afg-wallet-pill" + (hasEnough ? "" : " insufficient");
+      }
+      syncSendButtonsAvailability();
+      return liveBal;
+    }
+
+    function translateBundleTextToPersian(rawText) {
+      let s = String(rawText || "بسته")
+        .replace(/\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)/gi, " ")
+        .replace(/[|_/@]+/g, " ")
+        .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
+        .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
+
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)/g, "$1 جی‌بی ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)/g, "$1 مگابایت ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)/g, "$1 ترابایت ");
+
+      const map = [
+        [/data\s*and\s*voice/gi, " اینترنت و تماس "],
+        [/voice\s*and\s*data/gi, " تماس و اینترنت "],
+        [/on-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس هم‌شبکه "],
+        [/off-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس سایر شبکه‌ها "],
+        [/all-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس همه شبکه‌ها "],
+        [/night(?:ly)?/gi, " شبانه "],
+        [/daily/gi, " روزانه "],
+        [/weekly/gi, " هفتگی "],
+        [/monthly/gi, " ماهانه "],
+        [/3\s*days?/gi, " ۳ روزه "],
+        [/7\s*days?/gi, " ۷ روزه "],
+        [/15\s*days?/gi, " ۱۵ روزه "],
+        [/30\s*days?/gi, " ۳۰ روزه "],
+        [/1\s*day/gi, " ۱ روزه "],
+        [/unlimited/gi, " نامحدود "],
+        [/minutes?|mins?/gi, " دقیقه "],
+        [/sms/gi, " پیامک "],
+        [/voice|calls?/gi, " تماس "],
+        [/data|internet|net/gi, " اینترنت "],
+        [/combo|mix/gi, " ترکیبی "],
+        [/pack(?:s|age)?|bundle/gi, " بسته "],
+        [/days?/gi, " روز "],
+        [/weeks?/gi, " هفته "],
+        [/months?/gi, " ماه "],
+        [/hours?|hrs?/gi, " ساعت "],
+        [/whatsapp/gi, " واتساپ "],
+        [/facebook/gi, " فیسبوک "],
+        [/youtube/gi, " یوتیوب "],
+        [/instagram/gi, " اینستاگرام "],
+        [/tiktok/gi, " تیک‌تاک "],
+        [/roaming/gi, " رومینگ "],
+        [/free/gi, " رایگان "],
+        [/plus/gi, " پلاس "]
+      ];
+
+      for (const [rx, fa] of map) s = s.replace(rx, fa);
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+جی‌بی\s+اینترنت/g, "اینترنت $1 جی‌بی");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+مگابایت\s+اینترنت/g, "اینترنت $1 مگابایت");
+
+      if (typeof toPersianDigits === "function") s = toPersianDigits(s);
+      else {
+        const faDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+        s = s.replace(/[0-9]/g, (d) => faDigits[Number(d)]);
+      }
+      return s.replace(/\s{2,}/g, " ").trim() || "بسته";
+    }
+
+    function extractBundleAfnPrice(bundle) {
+      if (!bundle || typeof bundle !== "object") return 0;
+      for (const c of [bundle.tprice, bundle.price_afn, bundle.amount_afn, bundle.afn_price, bundle.afnAmount, bundle.price, bundle.amount]) {
+        const n = parseNum(c);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+      return 0;
+    }
+
+    function computeDinarFromAfn(afnAmount) {
+      const rate = bundleRateIqd > 0 ? bundleRateIqd : readStrictBundlesRateFromState();
+      const afn = parseNum(afnAmount);
+      return (Number.isFinite(afn) && afn > 0 && rate > 0) ? Math.round(afn * rate) : 0;
+    }
+
+    function computeBundleDinarPrice(bundle) {
+      return computeDinarFromAfn(extractBundleAfnPrice(bundle));
+    }
+
+    function detectPeriod(bundle) {
+      const text = String(bundle.period || bundle.subheader || bundle.duration || bundle.validity || bundle.title || bundle.name || "").toLowerCase();
+      if (text.includes("night") || text.includes("شب")) return "nightly";
+      if (text.includes("daily") || text.includes("1 day") || text.includes("روز")) return "daily";
+      if (text.includes("week") || text.includes("7 day") || text.includes("هفت")) return "weekly";
+      if (text.includes("month") || text.includes("30 day") || text.includes("ماه")) return "monthly";
+      return "other";
+    }
+
+    function detectCategory(bundle) {
+      const text = String(bundle.category || bundle.type || bundle.bundle_type || bundle.title || bundle.name || "").toLowerCase();
+      if (text.includes("combo") || text.includes("mix") || text.includes("ترکیب")) return "combo";
+      if (text.includes("call") || text.includes("voice") || text.includes("minute") || text.includes("تماس") || text.includes("دقیقه")) return "call";
+      return "internet";
+    }
+
+    function normalizeTenDigitPhoneInput(raw) {
+      const en = typeof toEnglishDigits === "function" ? toEnglishDigits(String(raw || "")) : String(raw || "");
+      let digits = en.replace(/\D/g, "");
+      if (digits.startsWith("93") && digits.length >= 11) digits = "0" + digits.slice(2);
+      return digits.slice(0, 10);
+    }
+
+    function detectNetworkInfo(digits) {
+      if (!digits || digits.length < 2) return null;
+      if (!digits.startsWith("07")) return { supported: false, code: "invalid_prefix", label: "شماره باید با ۰۷ شروع شود" };
+      const p3 = digits.slice(0, 3);
+      if (["070", "071"].includes(p3)) return { supported: true, code: "awcc", label: "افغان بی‌سیم" };
+      if (["077", "076"].includes(p3)) return { supported: true, code: "atoma", label: "آتوما" };
+      if (["078", "074"].includes(p3)) return { supported: true, code: "etisalat", label: "اتصالات" };
+      if (["079", "072"].includes(p3)) return { supported: false, code: "roshan", label: "روشن" };
+      if (["073"].includes(p3)) return { supported: false, code: "salam", label: "سلام" };
+      return digits.length >= 3 ? { supported: false, code: "unsupported", label: "این شبکه" } : null;
+    }
+
+    async function callBundlesApi(payload) {
+      const resp = await fetch(BUNDLES_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const text = await resp.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch (_) { data = { rawText: text }; }
+      return { ok: resp.ok, status: resp.status, data };
+    }
+
+    function extractLoanAndFinalAmount(payloadObj, baseAfnPrice, baseIqdPrice) {
+      const objs = [];
+      if (payloadObj && typeof payloadObj === "object") {
+        const q = [payloadObj];
+        const seen = new Set();
+        while (q.length) {
+          const cur = q.shift();
+          if (!cur || typeof cur !== "object" || seen.has(cur)) continue;
+          seen.add(cur);
+          objs.push(cur);
+          for (const k of Object.keys(cur)) {
+            if (cur[k] && typeof cur[k] === "object" && !Array.isArray(cur[k])) q.push(cur[k]);
+          }
+        }
+      }
+
+      const loanKeys = ["loan", "loanAmount", "loan_amount", "loanDue", "loan_due", "outstanding_loan", "outstandingLoan", "due", "dueAmount", "due_amount", "debt", "debtAmount", "debt_amount", "previous_loan", "previousLoan"];
+      const finalKeys = ["finalAmount", "final_amount", "totalAmount", "total_amount", "payableAmount", "payable_amount", "chargedAmount", "charged_amount", "amount_to_pay", "amountToPay"];
+      const msgKeys = ["company_message", "companyMessage", "message", "msg", "status_message", "details", "description", "rawText"];
+
+      let loanAfn = 0;
+      let explicitFinalAfn = 0;
+      const notes = [];
+
+      for (const obj of objs) {
+        for (const k of loanKeys) {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) {
+            const num = parseNum(obj[k]);
+            if (Number.isFinite(num) && num > loanAfn) loanAfn = num;
+          }
+        }
+        if (!explicitFinalAfn) {
+          for (const k of finalKeys) {
+            if (Object.prototype.hasOwnProperty.call(obj, k)) {
+              const num = parseNum(obj[k]);
+              if (Number.isFinite(num) && num > 0) { explicitFinalAfn = num; break; }
+            }
+          }
+        }
+        for (const k of msgKeys) {
+          const v = obj[k];
+          if (typeof v === "string" && v.trim() && v.trim().length < 300 && !notes.includes(v.trim())) notes.push(v.trim());
+        }
+      }
+
+      const companyNote = notes.join(" | ");
+      if (loanAfn <= 0 && companyNote) {
+        const m = companyNote.match(/(?:loan|debt|due|قرض|وام)[^\d\-]*(\d+(?:[.,]\d+)?)/i);
+        if (m && m[1]) {
+          const p = parseNum(m[1]);
+          if (Number.isFinite(p) && p > 0) loanAfn = p;
+        }
+      }
+
+      const safeBaseAfn = baseAfnPrice > 0 ? baseAfnPrice : 0;
+      const finalAfn = explicitFinalAfn > 0 ? Math.max(explicitFinalAfn, safeBaseAfn + loanAfn) : (safeBaseAfn + loanAfn);
+      const diffAfn = (finalAfn > 0 && safeBaseAfn > 0 && finalAfn > safeBaseAfn + 0.001) ? Number((finalAfn - safeBaseAfn).toFixed(2)) : 0;
+      if (loanAfn <= 0 && diffAfn > 0) loanAfn = diffAfn;
+
+      const finalIqd = finalAfn > 0 ? computeDinarFromAfn(finalAfn) : baseIqdPrice;
+      return {
+        hasLoan: loanAfn > 0 || diffAfn > 0,
+        loanAfn,
+        finalAfn: finalAfn > 0 ? finalAfn : safeBaseAfn,
+        finalIqd: finalIqd > 0 ? finalIqd : baseIqdPrice,
+        companyRawNote: companyNote ? translateBundleTextToPersian(companyNote) : ""
+      };
+    }
+
+    async function requestCompanyQuoteAndLoan(params) {
+      let best = null;
+      for (const act of ["initiate", "check", "inquiry"]) {
+        try {
+          const res = await callBundlesApi({
+            action: act,
+            operator: params.operator,
+            category: params.category || "internet",
+            phone: params.normalizedPhone,
+            bundle_id: params.bundleId,
+            amount_afn: params.baseAfnPrice > 0 ? params.baseAfnPrice : null,
+            rate: bundleRateIqd > 0 ? bundleRateIqd : null,
+            tprice: params.baseIqdPrice > 0 ? params.baseIqdPrice : null
+          });
+          const data = res.data || {};
+          if (!res.ok && act === "initiate") continue;
+          const calc = extractLoanAndFinalAmount(data, params.baseAfnPrice, params.baseIqdPrice);
+          best = { res, data, calc, actionUsed: act };
+          if (calc.hasLoan || calc.companyRawNote || (res.ok && data.ok !== false && data.success !== false)) return best;
+        } catch (_) {}
+      }
+      return best;
+    }
+
+    async function loadBundlesFromCompany(op) {
+      if (!["awcc", "atoma", "etisalat"].includes(op)) return;
+      selectedBundleData = null;
+      verifiedPinForCurrentSelection = false;
+      syncSendButtonsAvailability();
+      if (lastFetchedOp === op && currentBundles.length > 0) { renderBundleCards(); return; }
+      listEl.innerHTML = '<div style="text-align:center;color:#1d4ed8;font-size:0.76rem;font-weight:800;padding:24px 8px;">در حال دریافت لیست بسته‌ها...</div>';
+      try {
+        if (!bundleRateIqd) await syncBundleRateAndWallet(false);
+        const res = await callBundlesApi({ action: "list", operator: op, lang: "en" });
+        if (operatorEl && operatorEl.value !== op) return;
+        if (res.ok && res.data && res.data.ok !== false && Array.isArray(res.data.bundles)) {
+          currentBundles = res.data.bundles;
+          lastFetchedOp = op;
+          renderBundleCards();
+        } else {
+          currentBundles = [];
+          listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">لیست بسته‌ای برای این شبکه دریافت نشد.</div>';
+        }
+      } catch (_) {
+        if (operatorEl && operatorEl.value !== op) return;
+        currentBundles = [];
+        listEl.innerHTML = '<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">خطا در ارتباط با سرور بسته‌ها.</div>';
+      }
+    }
+
+    function openInquiryConfirmModal(ctx) {
+      pendingInquiryConfirmCtx = ctx;
+      if (inquiryBadgeEl) {
+        inquiryBadgeEl.className = "afg-inq-badge " + (ctx.hasLoan ? "debt" : "clean");
+        inquiryBadgeEl.textContent = ctx.hasLoan ? "دارای بدهی قبلی" : "بدون بدهی";
+      }
+      const { walletBalance } = getActiveAccountInfo();
+      const hasEnough = walletBalance >= (parseNum(ctx.iqdPrice) || 0);
+      const loanLine = ctx.hasLoan && ctx.loanAfn > 0
+        ? `بدهکاری قبلی: <b>${ctx.loanAfn} AFN</b> (${formatDinar(computeDinarFromAfn(ctx.loanAfn))})<br>`
+        : (ctx.hasLoan ? `بدهکاری قبلی: <b>تشخیص داده شد</b><br>` : `وضعیت بدهکاری: <b>بدون بدهی قبلی</b><br>`);
+      const noteLine = ctx.companyRawNote ? `پاسخ شرکت: <b>${ctx.companyRawNote}</b><br>` : "";
+      const balWarning = !hasEnough
+        ? `<div style="color:#b91c1c;margin-top:4px;">موجودی فعلی (${formatDinar(walletBalance)}) برای این مبلغ کافی نیست.</div>`
+        : "";
+      if (inquiryBodyEl) {
+        inquiryBodyEl.innerHTML =
+          `شماره: <b dir="ltr">${ctx.phone}</b><br>` +
+          `بسته: <b>${ctx.bundleTitle}</b><br>` +
+          loanLine + noteLine +
+          `مبلغ بسته: <b>${formatDinar(ctx.iqdPrice)}</b><br>` +
+          `موجودی کیف پول: <b>${formatDinar(walletBalance)}</b>` +
+          balWarning;
+      }
+      if (modalEl) modalEl.classList.remove("is-open");
+      if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.add("is-open");
+      syncSendButtonsAvailability();
+      pushStepToHistory();
+    }
+
+    function closeInquiryConfirmModal(reopen) {
+      pendingInquiryConfirmCtx = null;
+      if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
+      syncSendButtonsAvailability();
+      if (reopen) openModal(null, true);
+    }
+
+    async function runInquiryAndOpenModal(phoneDigits, opCode, bundleObj) {
+      if (!phoneDigits || phoneDigits.length !== 10 || !phoneDigits.startsWith("07")) return;
+      if (!["awcc", "atoma", "etisalat"].includes(opCode) || !bundleObj || !bundleObj.bundleId) return;
+      const { accId, accName, walletId } = getActiveAccountInfo();
+      if (!accId || !walletId) { showStatus("error", "ابتدا وارد حساب کاربری خود شوید."); return; }
+
+      const normalizedPhone = "93" + phoneDigits.slice(1);
+      const baseAfn = bundleObj.baseAfnPrice > 0 ? bundleObj.baseAfnPrice : bundleObj.afnPrice;
+      const baseIqd = bundleObj.baseIqdPrice > 0 ? bundleObj.baseIqdPrice : bundleObj.iqdPrice;
+
+      showFullScreenLoader("در حال استعلام از شرکت مخابراتی...", "بررسی وضعیت بسته و بدهکاری");
+      try {
+        const liveBal = await syncBundleRateAndWallet(false);
+        const probe = await requestCompanyQuoteAndLoan({
+          operator: opCode,
+          category: categoryEl ? categoryEl.value : "internet",
+          normalizedPhone,
+          bundleId: bundleObj.bundleId,
+          baseAfnPrice: baseAfn,
+          baseIqdPrice: baseIqd
+        });
+        hideFullScreenLoader();
+        const calc = (probe && probe.calc) ? probe.calc : { hasLoan: false, loanAfn: 0, finalAfn: baseAfn, finalIqd: baseIqd, companyRawNote: "" };
+        const finalIqd = calc.finalIqd > 0 ? calc.finalIqd : baseIqd;
+        const finalAfn = calc.finalAfn > 0 ? calc.finalAfn : baseAfn;
+
+        selectedBundleData = {
+          ...bundleObj,
+          baseAfnPrice: baseAfn,
+          baseIqdPrice: baseIqd,
+          afnPrice: finalAfn,
+          iqdPrice: finalIqd,
+          hasLoan: calc.hasLoan,
+          loanAfn: calc.loanAfn,
+          companyRawNote: calc.companyRawNote,
+          loanCheckedPhone: phoneDigits
+        };
+        syncSendButtonsAvailability();
+
+        if (liveBal < finalIqd) {
+          showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) کمتر از مبلغ بسته (${formatDinar(finalIqd)}) است؛ دکمه ارسال غیرفعال شد.`);
+        }
+
+        openInquiryConfirmModal({
+          accId, accName, walletId,
+          operator: opCode,
+          category: categoryEl ? categoryEl.value : "internet",
+          phone: phoneDigits,
+          normalizedPhone,
+          bundleId: selectedBundleData.bundleId,
+          bundleTitle: selectedBundleData.bundleTitle,
+          baseAfnPrice: baseAfn,
+          baseIqdPrice: baseIqd,
+          afnPrice: finalAfn,
+          iqdPrice: finalIqd,
+          hasLoan: calc.hasLoan,
+          loanAfn: calc.loanAfn,
+          companyRawNote: calc.companyRawNote
+        });
+      } catch (_) {
+        hideFullScreenLoader();
+        showStatus("error", "خطا در استعلام از شرکت مخابراتی.");
+      }
+    }
+
+    function renderBundleCards() {
+      const op = operatorEl.value;
+      const cat = categoryEl ? categoryEl.value : "all";
+      const period = periodEl ? periodEl.value : "all";
+      selectedBundleData = null;
+      verifiedPinForCurrentSelection = false;
+      syncSendButtonsAvailability();
+
+      if (!op) {
+        listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید.</div>';
+        return;
+      }
+
+      const filtered = currentBundles.filter((b) => {
+        const catOk = !cat || cat === "all" || detectCategory(b) === cat;
+        const periodOk = !period || period === "all" || detectPeriod(b) === period;
+        return catOk && periodOk;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:20px 8px;">بسته‌ای برای نمایش وجود ندارد.</div>';
+        return;
+      }
+
+      const { walletBalance } = getActiveAccountInfo();
+      const frag = document.createDocumentFragment();
+      filtered.forEach((b, idx) => {
+        const id = String(b.id || b.code || b.bundle_id || b.bundleId || idx);
+        const faTitle = translateBundleTextToPersian(b.title || b.name || b.bundle_name || "بسته");
+        const afnPrice = extractBundleAfnPrice(b);
+        const dinarPrice = computeBundleDinarPrice(b);
+        const subText = translateBundleTextToPersian(b.subheader || b.duration || b.validity || "");
+        const enoughForItem = dinarPrice > 0 && walletBalance >= dinarPrice;
+
+        const card = document.createElement("div");
+        card.className = "afg-bundle-item";
+        card.innerHTML = `
+          <div>
+            <div class="afg-bundle-name">${faTitle}</div>
+            ${subText ? `<div class="afg-bundle-meta">${subText}</div>` : ""}
+            ${!enoughForItem && dinarPrice > 0 ? `<div class="afg-bundle-meta" style="color:#b91c1c;">موجودی کیف پول ناکافی است</div>` : ""}
+          </div>
+          <div class="afg-bundle-price">${dinarPrice > 0 ? formatDinar(dinarPrice) : "—"}</div>
+        `;
+        card.addEventListener("click", async function () {
+          listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
+          card.classList.add("active");
+          selectedBundleData = { bundleId: id, bundleTitle: faTitle, baseAfnPrice: afnPrice, baseIqdPrice: dinarPrice, afnPrice, iqdPrice: dinarPrice };
+          verifiedPinForCurrentSelection = false;
+          syncSendButtonsAvailability();
+          pushStepToHistory();
+          if (statusBox) { statusBox.className = "afg-msg"; statusBox.innerHTML = ""; }
+          const liveBal = await fetchLiveWalletBalanceFromDb(getActiveAccountInfo().accId, getActiveAccountInfo().walletId);
+          if (dinarPrice > 0 && liveBal < dinarPrice) {
+            showStatus("error", `موجودی کیف پول شما (${formatDinar(liveBal)}) برای این بسته (${formatDinar(dinarPrice)}) کافی نیست؛ دکمه ارسال غیرفعال است.`);
+          }
+          const digits = normalizeTenDigitPhoneInput(phoneEl ? phoneEl.value : "");
+          if (digits.length < 10) { if (phoneEl) phoneEl.focus(); }
+          else await runInquiryAndOpenModal(digits, operatorEl.value, selectedBundleData);
+        });
+        frag.appendChild(card);
+      });
+      listEl.innerHTML = "";
+      listEl.appendChild(frag);
+    }
+
+    async function insertWalletTransactionRecord(rowObj) {
+      if (typeof insertCreditWalletTxRow === "function") {
+        try {
+          const res = await insertCreditWalletTxRow(rowObj);
+          if (res && res.ok) return true;
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return false;
+      try {
+        const resp = await fetch(`${creds.url}/rest/v1/credit_wallet_transactions`, {
+          method: "POST",
+          headers: {
+            apikey: creds.key,
+            Authorization: `Bearer ${creds.key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(rowObj)
+        });
+        return resp.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function updateWalletTransactionByTxId(txId, patchFields) {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        try {
+          const { error } = await supabaseClient
+            .from("credit_wallet_transactions")
+            .update(patchFields)
+            .eq("tx_id", txId);
+          if (!error) return true;
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return false;
+      try {
+        const resp = await fetch(`${creds.url}/rest/v1/credit_wallet_transactions?tx_id=eq.${encodeURIComponent(txId)}`, {
+          method: "PATCH",
+          headers: {
+            apikey: creds.key,
+            Authorization: `Bearer ${creds.key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(patchFields)
+        });
+        return resp.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function setCreditWalletBalance(walletId, accId, nextBalance) {
+      const safeBal = Math.max(0, Number(nextBalance || 0));
+      if (typeof updateCreditWalletBalanceInDb === "function") {
+        try {
+          const res = await updateCreditWalletBalanceInDb(walletId, accId, safeBal);
+          if (res && res.ok) return true;
+        } catch (_) {}
+      }
+
+      const creds = await getSupabaseCredentials();
+      if (!creds) return false;
+      try {
+        const resp = await fetch(`${creds.url}/rest/v1/credit_wallets?wallet_id=eq.${encodeURIComponent(walletId)}`, {
+          method: "PATCH",
+          headers: {
+            apikey: creds.key,
+            Authorization: `Bearer ${creds.key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({ balance_iqd: safeBal })
+        });
+        return resp.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function executeFinalBundleDeductionAndReceipt(ctx) {
+      if (isTxCompletedLock) return;
+
+      const baseAfn = ctx.baseAfnPrice > 0 ? ctx.baseAfnPrice : ctx.afnPrice;
+      const baseIqd = ctx.baseIqdPrice > 0 ? ctx.baseIqdPrice : ctx.iqdPrice;
+      const chargeIqd = ctx.iqdPrice > 0 ? ctx.iqdPrice : baseIqd;
+      const txId = "BND-" + Math.floor(100000 + Math.random() * 900000);
+      const nowIso = new Date().toISOString();
+      const appliedRate = (bundleRateIqd > 0 ? bundleRateIqd : readStrictBundlesRateFromState()) || 0;
+
+      showFullScreenLoader("در حال بررسی موجودی و ثبت تراکنش...", "کسر وجه و ثبت در وضعیت در حال بررسی قبل از ارسال به شرکت");
+
+      if (typeof ensureCreditWalletRow === "function") { try { await ensureCreditWalletRow(ctx.accId); } catch (_) {} }
+      const currentBal = await fetchLiveWalletBalanceFromDb(ctx.accId, ctx.walletId);
+
+      // کنترل قطعی و سخت‌گیرانه موجودی پیش از کسر و ارسال
+      if (!Number.isFinite(chargeIqd) || chargeIqd <= 0 || currentBal < chargeIqd) {
+        hideFullScreenLoader();
+        await openModal(null, true);
+        showStatus("error", `موجودی کیف پول (${formatDinar(currentBal)}) برای خرید این بسته (${formatDinar(chargeIqd)}) کافی نیست.`);
+        return;
+      }
+
+      const deductedBal = Math.max(0, currentBal - chargeIqd);
+
+      const pendingDesc =
+        `وضعیت: در حال بررسی | خرید بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+        `شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId} | مبلغ کسرشده: ${formatDinar(chargeIqd)}`;
+
+      const initialTxRow = {
+        tx_id: txId,
+        wallet_id: ctx.walletId,
+        account_id: ctx.accId,
+        target_wallet_id: null,
+        target_account_id: null,
+        operation_type: "bundle_topup",
+        direction: "debit",
+        amount_iqd: Number(chargeIqd),
+        amount_afn: Number(ctx.afnPrice > 0 ? ctx.afnPrice : baseAfn || 0),
+        exchange_rate: Number(appliedRate),
+        target_phone: String(ctx.phone),
+        operator_code: String(ctx.operator),
+        bundle_id: String(ctx.bundleId || ""),
+        external_ref: txId,
+        main_tx_id: null,
+        description: pendingDesc
+      };
+
+      await insertWalletTransactionRecord(initialTxRow);
+      await setCreditWalletBalance(ctx.walletId, ctx.accId, deductedBal);
+      if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
+      updateWalletBalanceBadge();
+
+      let apiRes = null;
+      let networkOrUnclearError = false;
+
+      try {
+        apiRes = await callBundlesApi({
+          action: "buy",
+          operator: ctx.operator,
+          category: ctx.category,
+          phone: ctx.normalizedPhone,
+          bundle_id: ctx.bundleId,
+          amount_afn: ctx.afnPrice > 0 ? ctx.afnPrice : (baseAfn > 0 ? baseAfn : null),
+          rate: appliedRate > 0 ? appliedRate : null,
+          tprice: chargeIqd > 0 ? chargeIqd : null
+        });
+      } catch (_) {
+        networkOrUnclearError = true;
+      }
+
+      if (networkOrUnclearError || !apiRes || typeof apiRes.data !== "object") {
+        const unclearDesc =
+          `وضعیت: در حال بررسی | بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+          `شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId} | مبلغ کسرشده: ${formatDinar(chargeIqd)} | ` +
+          `توضیح: پاسخ قطعی از شرکت دریافت نشد و تراکنش در حالت بررسی باقیمانده است.`;
+        await updateWalletTransactionByTxId(txId, { description: unclearDesc });
+        hideFullScreenLoader();
+        await openModal(null, true);
+        showStatus("info", `تراکنش ${txId} ثبت شد و مبلغ ${formatDinar(chargeIqd)} کسر گردید؛ به دلیل عدم دریافت پاسخ قطعی در وضعیت «در حال بررسی» باقی ماند.`);
+        return;
+      }
+
+      const data = apiRes.data || {};
+      const hasExplicitSuccess = Boolean(
+        apiRes.ok &&
+        data.ok !== false &&
+        data.success !== false &&
+        !data.error &&
+        (data.ok === true || data.success === true || data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || apiRes.status === 200)
+      );
+      const hasExplicitFailure = Boolean(
+        data.ok === false ||
+        data.success === false ||
+        Boolean(data.error) ||
+        (apiRes.status >= 400 && apiRes.status < 500)
+      );
+
+      const companyRawMsg = String(data.company_message || data.message || data.error || data.rawText || "").trim();
+      const companyFaMsg = translateBundleTextToPersian(companyRawMsg);
+
+      if (!hasExplicitSuccess && !hasExplicitFailure) {
+        const ambiguousDesc =
+          `وضعیت: در حال بررسی | بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+          `شبکه: ${ctx.operator} | کیف پول: ${ctx.walletId} | مبلغ کسرشده: ${formatDinar(chargeIqd)}` +
+          (companyFaMsg ? ` | پاسخ شرکت: ${companyFaMsg}` : "");
+        await updateWalletTransactionByTxId(txId, { description: ambiguousDesc });
+        hideFullScreenLoader();
+        await openModal(null, true);
+        showStatus("info", `تراکنش ${txId} در وضعیت «در حال بررسی» باقی ماند.`);
+        return;
+      }
+
+      if (hasExplicitFailure && !hasExplicitSuccess) {
+        const refundTxId = "REF-" + txId;
+        const failReason = companyFaMsg || "رد درخواست توسط شرکت";
+        const updatedFailedDesc =
+          `وضعیت: غیر موفق (برگشت وجه به کیف پول) | بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | ` +
+          `شبکه: ${ctx.operator} | کد تراکنش: ${txId} | پاسخ شرکت: ${failReason}`;
+
+        await updateWalletTransactionByTxId(txId, {
+          description: updatedFailedDesc,
+          external_ref: refundTxId
+        });
+
+        await setCreditWalletBalance(ctx.walletId, ctx.accId, currentBal);
+
+        await insertWalletTransactionRecord({
+          tx_id: refundTxId,
+          wallet_id: ctx.walletId,
+          account_id: ctx.accId,
+          target_wallet_id: null,
+          target_account_id: null,
+          operation_type: "bundle_topup_refund",
+          direction: "credit",
+          amount_iqd: Number(chargeIqd),
+          amount_afn: 0,
+          exchange_rate: Number(appliedRate),
+          target_phone: String(ctx.phone),
+          operator_code: String(ctx.operator),
+          bundle_id: String(ctx.bundleId || ""),
+          external_ref: txId,
+          main_tx_id: txId,
+          description: `برگشت وجه کسرشده بابت رد شدن بسته (${ctx.bundleTitle}) برای شماره ${ctx.phone} | پاسخ شرکت: ${failReason}`
+        });
+
+        if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
+        if (typeof processDashboard === "function" && ctx.accId) { try { processDashboard(ctx.accId, false); } catch (_) {} }
+        updateWalletBalanceBadge();
+        hideFullScreenLoader();
+        await openModal(null, true);
+        showStatus("error", `پاسخ شرکت منفی بود (${failReason}) و مبلغ ${formatDinar(chargeIqd)} به کیف پول برگشت داده شد.`);
+        return;
+      }
+
+      const calc = extractLoanAndFinalAmount(data, baseAfn, baseIqd);
+      const finalChargeIqd = calc.finalIqd > 0 ? calc.finalIqd : chargeIqd;
+      const finalBal = Math.max(0, currentBal - finalChargeIqd);
+      if (finalBal !== deductedBal) {
+        await setCreditWalletBalance(ctx.walletId, ctx.accId, finalBal);
+      }
+
+      const trackingCode = String(data.txid || data.txnid || data.transaction_id || data.reference_id || data.ref || txId).trim();
+      const companyReply = calc.companyRawNote || companyFaMsg || "بسته با موفقیت فعال شد.";
+
+      const officialDesc =
+        `وضعیت: موفق | بسته (${ctx.bundleTitle}) فعال گردید از کیف پول کردیت ${ctx.walletId} — ` +
+        `صاحب حساب: ${ctx.accName} | شماره: ${ctx.phone} | شبکه: ${ctx.operator} | ` +
+        `کد پیگیری: ${trackingCode} | پاسخ شرکت: ${companyReply}`;
+
+      await updateWalletTransactionByTxId(txId, {
+        amount_iqd: Number(finalChargeIqd),
+        external_ref: trackingCode,
+        description: officialDesc
+      });
+
+      isTxCompletedLock = true;
+      if (typeof refreshCreditWalletData === "function") { try { await refreshCreditWalletData(true); } catch (_) {} }
+      if (typeof processDashboard === "function" && ctx.accId) { try { processDashboard(ctx.accId, false); } catch (_) {} }
+      updateWalletBalanceBadge();
+
+      if (phoneEl) phoneEl.value = "";
+      if (operatorEl) operatorEl.value = "";
+      selectedBundleData = null;
+      verifiedPinForCurrentSelection = false;
+      currentBundles = [];
+      lastFetchedOp = "";
+      if (listEl) listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
+
+      if (modalEl) modalEl.classList.remove("is-open");
+      hideFullScreenLoader();
+
+      if (typeof showReceiptForTransactionData === "function") {
+        showReceiptForTransactionData({
+          tx_id: txId,
+          wallet_id: ctx.walletId,
+          account_id: ctx.accId,
+          operation_type: "bundle_topup",
+          direction: "debit",
+          amount_iqd: Number(finalChargeIqd),
+          target_phone: String(ctx.phone),
+          operator_code: String(ctx.operator),
+          external_ref: String(trackingCode),
+          description: officialDesc,
+          TransID: txId,
+          OperationType: "خرید بسته افغانستان",
+          Direction: "بدهکار (کیف کردیت)",
+          Amount: Number(finalChargeIqd),
+          Currency: "IQD",
+          Date: nowIso,
+          Description: officialDesc,
+          Status: "تایید شده",
+          balance_before_iqd: currentBal,
+          balance_after_iqd: finalBal,
+          is_credit_wallet_receipt: true
+        });
+      }
+    }
+
+    // پرسش و تایید رمز پیش از رفتن به مرحله بعدی (ثبت تراکنش، کسر پول و ارسال به شرکت)
+    async function openStandalonePinModal(purchaseContext) {
+      pendingStandalonePinCtx = purchaseContext;
+      if (standalonePinErrorEl) {
+        standalonePinErrorEl.className = "afg-msg error";
+        standalonePinErrorEl.textContent = "";
+      }
+      if (standalonePinInputEl) {
+        standalonePinInputEl.value = "";
+      }
+      if (standalonePinSummaryEl) {
+        standalonePinSummaryEl.innerHTML =
+          `بسته: <b>${purchaseContext.bundleTitle}</b><br>` +
+          `شماره: <b dir="ltr">${purchaseContext.phone}</b><br>` +
+          `مبلغ قابل کسر: <b>${formatDinar(purchaseContext.iqdPrice)}</b>`;
+      }
+      if (modalEl) modalEl.classList.remove("is-open");
+      if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
+      if (standalonePinModalEl) standalonePinModalEl.classList.add("is-open");
+      pushStepToHistory();
+      setTimeout(() => { if (standalonePinInputEl) standalonePinInputEl.focus(); }, 60);
+
+      try {
+        const liveBal = await fetchLiveWalletBalanceFromDb(purchaseContext.accId, purchaseContext.walletId);
+        if (liveBal < (parseNum(purchaseContext.iqdPrice) || 0)) {
+          closeStandalonePinModal(true);
+          syncSendButtonsAvailability();
+          showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) برای این خرید کافی نیست.`);
+        }
+      } catch (_) {}
+    }
+
+    function closeStandalonePinModal(reopen) {
+      pendingStandalonePinCtx = null;
+      if (standalonePinInputEl) standalonePinInputEl.value = "";
+      if (standalonePinModalEl) standalonePinModalEl.classList.remove("is-open");
+      if (reopen) openModal(null, true);
+    }
+
+    async function openModal(e, keepStatus) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      isTxCompletedLock = false;
+      if (!keepStatus) {
+        if (phoneEl) phoneEl.value = "";
+        if (netBadgeEl) { netBadgeEl.textContent = ""; netBadgeEl.className = "afg-net-badge"; }
+        if (operatorEl) operatorEl.value = "";
+        if (categoryEl) categoryEl.value = "all";
+        if (periodEl) periodEl.value = "all";
+        selectedBundleData = null;
+        verifiedPinForCurrentSelection = false;
+        currentBundles = [];
+        lastFetchedOp = "";
+        if (listEl) listEl.innerHTML = '<div style="text-align:center;color:#475569;font-size:0.76rem;font-weight:700;padding:24px 8px;">شماره را وارد کنید یا شبکه را انتخاب کنید تا لیست بسته‌ها نمایش داده شود.</div>';
+        if (statusBox) { statusBox.className = "afg-msg"; statusBox.innerHTML = ""; }
+      }
+      if (modalEl) modalEl.classList.add("is-open");
+      pushStepToHistory();
+      await syncBundleRateAndWallet(false);
+      if (operatorEl && operatorEl.value && currentBundles.length > 0) renderBundleCards();
+      syncSendButtonsAvailability();
+    }
+
+    function closeModal(cleanupHistory) {
+      if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
+      if (standalonePinModalEl) standalonePinModalEl.classList.remove("is-open");
+      if (modalEl) modalEl.classList.remove("is-open");
+      if (cleanupHistory && pushedHistoryStep && window.history && typeof window.history.back === "function") {
+        pushedHistoryStep = false;
+        ignoringNextPopstate = true;
+        window.history.back();
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", function () { if (!isBusyOperation) closeModal(true); });
+    if (modalEl) modalEl.addEventListener("click", function (e) { if (!isBusyOperation && e.target === modalEl) closeModal(true); });
+
+    if (backStepBtn) {
+      backStepBtn.addEventListener("click", function () {
+        if (isBusyOperation) return;
+        if (standalonePinModalEl && standalonePinModalEl.classList.contains("is-open")) { closeStandalonePinModal(true); return; }
+        if (inquiryConfirmModalEl && inquiryConfirmModalEl.classList.contains("is-open")) { closeInquiryConfirmModal(true); return; }
+        if (selectedBundleData) {
+          selectedBundleData = null;
+          verifiedPinForCurrentSelection = false;
+          syncSendButtonsAvailability();
+          listEl.querySelectorAll(".afg-bundle-item").forEach((el) => el.classList.remove("active"));
+          return;
+        }
+        closeModal(true);
+      });
+    }
+
+    window.addEventListener("popstate", function () {
+      if (ignoringNextPopstate) { ignoringNextPopstate = false; return; }
+      pushedHistoryStep = false;
+      if (isBusyOperation) { pushStepToHistory(); return; }
+      if (standalonePinModalEl && standalonePinModalEl.classList.contains("is-open")) { closeStandalonePinModal(true); return; }
+      if (inquiryConfirmModalEl && inquiryConfirmModalEl.classList.contains("is-open")) { closeInquiryConfirmModal(true); return; }
+      if (modalEl && modalEl.classList.contains("is-open")) closeModal(false);
+    });
+
+    if (refreshAccountBtn) {
+      refreshAccountBtn.addEventListener("click", async function () {
+        if (isBusyOperation) return;
+        await syncBundleRateAndWallet(true);
+        if (operatorEl && operatorEl.value) await loadBundlesFromCompany(operatorEl.value);
+        showStatus("success", "به‌روزرسانی انجام شد.");
+      });
+    }
+
+    if (inquiryCancelBtn) inquiryCancelBtn.addEventListener("click", function () { if (!isBusyOperation) closeInquiryConfirmModal(true); });
+    if (inquiryConfirmModalEl) inquiryConfirmModalEl.addEventListener("click", function (e) { if (!isBusyOperation && e.target === inquiryConfirmModalEl) closeInquiryConfirmModal(true); });
+
+    // وقتی کاربر استعلام را تایید می‌کند، بدون هیچ بای‌پسی وارد مرحله ورود و بررسی رمز حساب می‌شود
+    if (inquiryConfirmBtn) {
+      inquiryConfirmBtn.addEventListener("click", async function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (isBusyOperation || !pendingInquiryConfirmCtx) return;
+        const ctx = Object.assign({}, pendingInquiryConfirmCtx);
+        pendingInquiryConfirmCtx = null;
+        if (inquiryConfirmModalEl) inquiryConfirmModalEl.classList.remove("is-open");
+
+        const liveBal = await fetchLiveWalletBalanceFromDb(ctx.accId, ctx.walletId);
+        if (liveBal < (parseNum(ctx.iqdPrice) || 0)) {
+          syncSendButtonsAvailability();
+          await openModal(null, true);
+          showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) برای این خرید کافی نیست.`);
+          return;
+        }
+
+        await openStandalonePinModal(ctx);
+      });
+    }
+
+    if (standalonePinCancelBtn) standalonePinCancelBtn.addEventListener("click", function () { if (!isBusyOperation) closeStandalonePinModal(true); });
+    if (standalonePinHeaderCloseBtn) standalonePinHeaderCloseBtn.addEventListener("click", function () { if (!isBusyOperation) closeStandalonePinModal(true); });
+    if (standalonePinModalEl) standalonePinModalEl.addEventListener("click", function (e) { if (!isBusyOperation && e.target === standalonePinModalEl) closeStandalonePinModal(true); });
+
+    if (standalonePinInputEl) {
+      standalonePinInputEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (standalonePinConfirmBtn && !isBusyOperation) standalonePinConfirmBtn.click();
+        }
+      });
+    }
+
+    // پس از تایید مطابقت رمز با PinHash، به مرحله بعدی می‌رود
+    if (standalonePinConfirmBtn) {
+      standalonePinConfirmBtn.addEventListener("click", async function () {
+        if (isBusyOperation || !pendingStandalonePinCtx) return;
+        const ctx = pendingStandalonePinCtx;
+        const enteredPin = normalizePinDigits(standalonePinInputEl ? standalonePinInputEl.value : "");
+        if (!enteredPin) {
+          if (standalonePinErrorEl) { standalonePinErrorEl.className = "afg-msg error show"; standalonePinErrorEl.textContent = "لطفاً رمز حساب را وارد کنید."; }
+          return;
+        }
+        showFullScreenLoader("در حال بررسی رمز...", "مطابقت رمز با اطلاعات ثبت‌شده حساب");
+        try {
+          const isValid = await verifyPinStrictlyAgainstDb(ctx.accId, enteredPin);
+          if (!isValid) {
+            hideFullScreenLoader();
+            if (standalonePinErrorEl) {
+              standalonePinErrorEl.className = "afg-msg error show";
+              standalonePinErrorEl.textContent = "رمز واردشده با رمز ثبت‌شده این حساب مطابقت ندارد.";
+            }
+            return;
+          }
+          verifiedPinForCurrentSelection = true;
+          pendingStandalonePinCtx = null;
+          if (standalonePinInputEl) standalonePinInputEl.value = "";
+          if (standalonePinModalEl) standalonePinModalEl.classList.remove("is-open");
+          await executeFinalBundleDeductionAndReceipt(ctx);
+        } catch (err) {
+          hideFullScreenLoader();
+          if (standalonePinErrorEl) {
+            standalonePinErrorEl.className = "afg-msg error show";
+            standalonePinErrorEl.textContent = err?.message || "خطا در بررسی رمز.";
+          }
+        }
+      });
+    }
+
+    if (phoneEl) {
+      phoneEl.addEventListener("input", async function () {
+        const digits = normalizeTenDigitPhoneInput(phoneEl.value);
+        if (phoneEl.value !== digits) phoneEl.value = digits;
+        if (!digits) { netBadgeEl.textContent = ""; netBadgeEl.className = "afg-net-badge"; return; }
+        if (!digits.startsWith("07") && digits.length >= 2) {
+          netBadgeEl.className = "afg-net-badge warn";
+          netBadgeEl.textContent = "شماره باید با ۰۷ شروع شود و ۱۰ رقم باشد.";
+          return;
+        }
+        const info = detectNetworkInfo(digits);
+        if (!info) { netBadgeEl.textContent = ""; netBadgeEl.className = "afg-net-badge"; return; }
+        if (!info.supported) {
+          operatorEl.value = ""; currentBundles = []; lastFetchedOp = ""; selectedBundleData = null; verifiedPinForCurrentSelection = false;
+          syncSendButtonsAvailability();
+          netBadgeEl.className = "afg-net-badge warn";
+          netBadgeEl.textContent = `بسته‌های این شماره (${info.label}) فعال نیست.`;
+          listEl.innerHTML = `<div style="text-align:center;color:#b91c1c;font-size:0.76rem;font-weight:800;padding:20px 8px;">بسته‌های این شماره (${info.label}) فعال نیست.</div>`;
+          return;
+        }
+        netBadgeEl.className = "afg-net-badge";
+        netBadgeEl.textContent = `شبکه: ${info.label}`;
+        if (operatorEl.value !== info.code) {
+          operatorEl.value = info.code;
+          await loadBundlesFromCompany(info.code);
+        } else if (digits.length === 10 && selectedBundleData && selectedBundleData.loanCheckedPhone !== digits) {
+          await runInquiryAndOpenModal(digits, info.code, selectedBundleData);
+        }
+      });
+    }
+
+    if (operatorEl) operatorEl.addEventListener("change", function () { loadBundlesFromCompany(operatorEl.value); });
+    if (categoryEl) categoryEl.addEventListener("change", renderBundleCards);
+    if (periodEl) periodEl.addEventListener("change", renderBundleCards);
+
+    if (formEl) {
+      formEl.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (isBusyOperation || isTxCompletedLock) return;
+        showFullScreenLoader("در حال بررسی موجودی و اطلاعات...", "لطفاً چند لحظه صبر کنید");
+        try {
+          const liveBal = await syncBundleRateAndWallet(false);
+          if (!bundleRateIqd || bundleRateIqd <= 0) {
+            hideFullScreenLoader();
+            showStatus("error", "نرخ تبدیل بسته (bundles_afn_to_iqd_rate) تنظیم نشده است.");
+            return;
+          }
+          const { accId, walletId } = getActiveAccountInfo();
+          if (!accId || !walletId) {
+            hideFullScreenLoader();
+            showStatus("error", "ابتدا وارد حساب کاربری خود شوید.");
+            return;
+          }
+          const phone = normalizeTenDigitPhoneInput(phoneEl.value);
+          phoneEl.value = phone;
+          if (!phone.startsWith("07") || phone.length !== 10) {
+            hideFullScreenLoader();
+            showStatus("error", "شماره باید دقیقاً ۱۰ رقم و با ۰۷ شروع شود.");
+            return;
+          }
+          const netInfo = detectNetworkInfo(phone);
+          if (netInfo && !netInfo.supported) {
+            hideFullScreenLoader();
+            showStatus("error", `بسته‌های این شماره (${netInfo.label}) فعال نیست.`);
+            return;
+          }
+          const operator = operatorEl.value;
+          if (!["awcc", "atoma", "etisalat"].includes(operator)) {
+            hideFullScreenLoader();
+            showStatus("error", "شبکه پشتیبانی‌شده را انتخاب کنید.");
+            return;
+          }
+          if (!selectedBundleData || !selectedBundleData.bundleId || selectedBundleData.iqdPrice <= 0) {
+            hideFullScreenLoader();
+            showStatus("error", "یک بسته از لیست انتخاب کنید.");
+            return;
+          }
+          if (liveBal < selectedBundleData.iqdPrice) {
+            hideFullScreenLoader();
+            syncSendButtonsAvailability();
+            showStatus("error", `موجودی کیف پول (${formatDinar(liveBal)}) برای این بسته (${formatDinar(selectedBundleData.iqdPrice)}) کافی نیست؛ ارسال غیرفعال است.`);
+            return;
+          }
+          hideFullScreenLoader();
+          await runInquiryAndOpenModal(phone, operator, selectedBundleData);
+        } catch (err) {
+          hideFullScreenLoader();
+          showStatus("error", err?.message || "خطا در آماده‌سازی خرید بسته");
+        }
+      });
+    }
+
+    function mountCleanRowInMenu() {
+      const oldCard = document.getElementById("srvMenuOptBundles");
+      if (oldCard && !document.getElementById("afgBundlesCardRow")) {
+        const cleanRow = document.createElement("button");
+        cleanRow.type = "button";
+        cleanRow.id = "afgBundlesCardRow";
+        cleanRow.innerHTML = `
+          <div class="afg-row-right">
+            <div class="afg-row-icon">📦</div>
+            <div class="afg-row-texts">
+              <span class="afg-row-title">بسته‌های اینترنت و تماس شبکه‌های افغانستان</span>
+              <span class="afg-row-sub">مبلغ از کیف پول کردیت کسر می‌شود</span>
+            </div>
+          </div>
+          <span class="afg-row-open-btn">باز کردن</span>
+        `;
+        cleanRow.addEventListener("click", function (e) { openModal(e, false); });
+        oldCard.parentNode.replaceChild(cleanRow, oldCard);
+      }
+    }
+
+    mountCleanRowInMenu();
+    if (typeof MutationObserver !== "undefined" && document.body) {
+      const obs = new MutationObserver(function () {
+        if (document.getElementById("srvMenuOptBundles") && !document.getElementById("afgBundlesCardRow")) mountCleanRowInMenu();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+</script>
 </body>
 </html>
