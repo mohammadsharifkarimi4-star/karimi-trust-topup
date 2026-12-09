@@ -9347,11 +9347,17 @@
     }
   })();
 </script>
-  <!-- =====================================================================
+<!-- =====================================================================
      بخش مستقل صورتحساب جامع، آمار تفکیکی و خروجی PDF / Excel (نسخه کامل)
      ===================================================================== -->
-<section id="karimi-full-statement-section" dir="rtl" style="margin:28px auto;max-width:1160px;padding:22px;border-radius:22px;background:linear-gradient(135deg,rgba(18,56,82,0.94),rgba(17,76,68,0.94));border:1px solid rgba(110,231,183,0.32);box-shadow:0 18px 40px rgba(6,24,36,0.42),inset 0 1px 0 rgba(255,255,255,0.18);color:#ecfdf5;font-family:Vazirmatn,Tahoma,sans-serif;">
+<section id="karimi-full-statement-section" dir="rtl" style="grid-column:1 / -1;flex-basis:100%;width:100%;max-width:1160px;margin:24px auto;padding:22px;border-radius:22px;background:linear-gradient(135deg,rgba(18,56,82,0.95),rgba(17,76,68,0.95));border:1px solid rgba(110,231,183,0.34);box-shadow:0 18px 40px rgba(6,24,36,0.42),inset 0 1px 0 rgba(255,255,255,0.18);color:#ecfdf5;font-family:Vazirmatn,Tahoma,sans-serif;">
   <style>
+    #karimi-full-statement-section {
+      grid-column: 1 / -1 !important;
+      flex-basis: 100% !important;
+      width: 100% !important;
+      clear: both !important;
+    }
     #karimi-full-statement-section,
     #karimi-full-statement-section * {
       box-sizing: border-box;
@@ -9371,11 +9377,13 @@
       font-size: 20px;
       font-weight: 800;
       color: #d1fae5;
+      line-height: 1.5;
     }
     .kfs-subtitle {
       margin: 4px 0 0;
       font-size: 13px;
       color: #a7f3d0;
+      line-height: 1.6;
     }
     .kfs-status-pill {
       padding: 7px 14px;
@@ -9430,7 +9438,7 @@
       padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid rgba(125,211,252,0.35);
-      background: rgba(11,36,52,0.82);
+      background: rgba(11,36,52,0.85);
       color: #f0fdf4;
       font-size: 14px;
       outline: none;
@@ -9581,6 +9589,28 @@
       border: 1px solid rgba(110,231,183,0.48);
       color: #a7f3d0;
     }
+    @media (max-width: 640px) {
+      #karimi-full-statement-section {
+        padding: 14px !important;
+        margin: 14px 0 !important;
+        border-radius: 16px !important;
+      }
+      #karimi-full-statement-section .kfs-title {
+        font-size: 16px !important;
+      }
+      #karimi-full-statement-section .kfs-panel {
+        padding: 12px !important;
+      }
+      #karimi-full-statement-section .kfs-grid-auth,
+      #karimi-full-statement-section .kfs-grid-filters,
+      #karimi-full-statement-section .kfs-grid-stats {
+        grid-template-columns: 1fr !important;
+      }
+      #karimi-full-statement-section .kfs-control {
+        font-size: 13px !important;
+        padding: 10px 11px !important;
+      }
+    }
   </style>
 
   <div class="kfs-top">
@@ -9698,6 +9728,11 @@
 
   <script>
   (function () {
+    const section = document.getElementById('karimi-full-statement-section');
+    if (section && section.parentElement && section.parentElement !== document.body) {
+      document.body.appendChild(section);
+    }
+
     const app = {
       sb: null,
       account: null,
