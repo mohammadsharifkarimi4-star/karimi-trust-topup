@@ -9347,5 +9347,1035 @@
     }
   })();
 </script>
+  <!-- =====================================================================
+     بخش مستقل صورتحساب جامع، آمار تفکیکی و خروجی PDF / Excel (نسخه کامل)
+     ===================================================================== -->
+<section id="karimi-full-statement-section" dir="rtl" style="margin:28px auto;max-width:1160px;padding:22px;border-radius:22px;background:linear-gradient(135deg,rgba(18,56,82,0.94),rgba(17,76,68,0.94));border:1px solid rgba(110,231,183,0.32);box-shadow:0 18px 40px rgba(6,24,36,0.42),inset 0 1px 0 rgba(255,255,255,0.18);color:#ecfdf5;font-family:Vazirmatn,Tahoma,sans-serif;">
+  <style>
+    #karimi-full-statement-section,
+    #karimi-full-statement-section * {
+      box-sizing: border-box;
+    }
+    .kfs-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(167,243,208,0.22);
+    }
+    .kfs-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #d1fae5;
+    }
+    .kfs-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #a7f3d0;
+    }
+    .kfs-status-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(20,184,166,0.18);
+      border: 1px solid rgba(94,234,212,0.4);
+      color: #99f6e4;
+    }
+    .kfs-panel {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(186,230,253,0.22);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .kfs-section-heading {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #bae6fd;
+    }
+    .kfs-grid-auth {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .kfs-grid-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .kfs-grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kfs-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #bae6fd;
+      margin-bottom: 6px;
+    }
+    .kfs-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(125,211,252,0.35);
+      background: rgba(11,36,52,0.82);
+      color: #f0fdf4;
+      font-size: 14px;
+      outline: none;
+    }
+    .kfs-control:focus {
+      border-color: #5eead4;
+      box-shadow: 0 0 0 3px rgba(45,212,191,0.22);
+    }
+    .kfs-btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .kfs-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+    .kfs-btn:active {
+      transform: translateY(2px);
+    }
+    .kfs-btn-teal {
+      background: linear-gradient(180deg, #2dd4bf, #0d9488);
+      color: #052622;
+      box-shadow: 0 4px 0 #065f46, 0 8px 18px rgba(13,148,136,0.35);
+    }
+    .kfs-btn-sky {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      color: #052033;
+      box-shadow: 0 4px 0 #075985, 0 8px 18px rgba(2,132,199,0.32);
+    }
+    .kfs-btn-green {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #052912;
+      box-shadow: 0 4px 0 #166534, 0 8px 18px rgba(22,163,74,0.32);
+    }
+    .kfs-btn-ghost {
+      background: rgba(255,255,255,0.14);
+      color: #e6fffa;
+      border: 1px solid rgba(186,230,253,0.3);
+      box-shadow: 0 3px 0 rgba(9,28,40,0.6);
+    }
+    .kfs-stat {
+      background: linear-gradient(160deg, rgba(14,116,144,0.36), rgba(15,118,110,0.34));
+      border: 1px solid rgba(153,246,228,0.26);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .kfs-stat-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #bae6fd;
+      margin-bottom: 6px;
+    }
+    .kfs-stat-main {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .kfs-stat-detail {
+      font-size: 12px;
+      color: #a7f3d0;
+      margin-top: 7px;
+      line-height: 1.65;
+    }
+    .kfs-badge-cr {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(74,222,128,0.2);
+      color: #86efac;
+      border: 1px solid rgba(74,222,128,0.38);
+    }
+    .kfs-badge-dr {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(251,146,60,0.22);
+      color: #fdba74;
+      border: 1px solid rgba(251,146,60,0.4);
+    }
+    .kfs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+    .kfs-table-box {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(186,230,253,0.22);
+      background: rgba(8,26,38,0.72);
+    }
+    table.kfs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: right;
+    }
+    table.kfs-table th {
+      background: rgba(15,118,110,0.5);
+      color: #ccfbf1;
+      padding: 11px 10px;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(153,246,228,0.24);
+      white-space: nowrap;
+    }
+    table.kfs-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(186,230,253,0.1);
+      color: #f0fdf4;
+      vertical-align: top;
+    }
+    table.kfs-table tr:hover td {
+      background: rgba(255,255,255,0.04);
+    }
+    .kfs-alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .kfs-alert.err {
+      display: block;
+      background: rgba(239,68,68,0.22);
+      border: 1px solid rgba(252,165,165,0.48);
+      color: #fecaca;
+    }
+    .kfs-alert.ok {
+      display: block;
+      background: rgba(16,185,129,0.22);
+      border: 1px solid rgba(110,231,183,0.48);
+      color: #a7f3d0;
+    }
+  </style>
+
+  <div class="kfs-top">
+    <div>
+      <h2 class="kfs-title">📑 مرکز آمار دقیق حساب، مانده تفکیکی و صدور PDF / Excel</h2>
+      <p class="kfs-subtitle">ورود با رمز شخصی کاربر، مشاهده مانده‌ها و بستانکار/بدهکار به تفکیک ارز و تاریخ، و خروجی کامل</p>
+    </div>
+    <span class="kfs-status-pill" id="kfs-status-badge">🔒 قفل‌شده — نیاز به رمز حساب</span>
+  </div>
+
+  <!-- بخش احراز هویت با رمز خود کاربر -->
+  <div class="kfs-panel" id="kfs-auth-panel">
+    <div class="kfs-grid-auth">
+      <div class="kfs-field">
+        <label for="kfs-acc-input">کد حساب (مثلاً ACC-983244) یا شماره تماس</label>
+        <input id="kfs-acc-input" class="kfs-control" type="text" placeholder="ACC-983244 یا 077..." autocomplete="username" />
+      </div>
+      <div class="kfs-field">
+        <label for="kfs-pin-input">رمز عبور حساب</label>
+        <input id="kfs-pin-input" class="kfs-control" type="password" placeholder="رمز خود را وارد کنید" autocomplete="current-password" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="kfs-login-btn" class="kfs-btn kfs-btn-teal" type="button" style="flex:1;">🔓 ورود و نمایش آمار</button>
+        <button id="kfs-logout-btn" class="kfs-btn kfs-btn-ghost" type="button" style="display:none;">🚪 خروج</button>
+      </div>
+    </div>
+    <div id="kfs-alert" class="kfs-alert"></div>
+  </div>
+
+  <!-- بخش گزارش پس از احراز هویت -->
+  <div id="kfs-dashboard" style="display:none;">
+    <div class="kfs-panel" id="kfs-account-banner"></div>
+
+    <div class="kfs-panel">
+      <h3 class="kfs-section-heading">📊 آمار مانده، بستانکار و بدهکار به تفکیک ارز (بر اساس فیلتر فعلی)</h3>
+      <div class="kfs-grid-stats" id="kfs-stats-grid"></div>
+      <div class="kfs-grid-stats" id="kfs-alltime-grid" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="kfs-panel">
+      <h3 class="kfs-section-heading">🎛️ فیلترهای تاریخ، بستانکار/بدهکار، ارز و جستجو</h3>
+      <div class="kfs-grid-filters">
+        <div class="kfs-field">
+          <label for="kfs-date-from">از تاریخ</label>
+          <input id="kfs-date-from" class="kfs-control" type="date" />
+        </div>
+        <div class="kfs-field">
+          <label for="kfs-date-to">تا تاریخ</label>
+          <input id="kfs-date-to" class="kfs-control" type="date" />
+        </div>
+        <div class="kfs-field">
+          <label for="kfs-dir-select">وضعیت مالی</label>
+          <select id="kfs-dir-select" class="kfs-control">
+            <option value="all">همه (بستانکار و بدهکار)</option>
+            <option value="credit">بستانکار / واریز (credit)</option>
+            <option value="debit">بدهکار / برداشت و شارژ (debit)</option>
+          </select>
+        </div>
+        <div class="kfs-field">
+          <label for="kfs-cur-select">تفکیک ارز</label>
+          <select id="kfs-cur-select" class="kfs-control">
+            <option value="all">همه ارزها</option>
+            <option value="IQD">دینار عراق (IQD)</option>
+            <option value="AFN">افغانی (AFN)</option>
+            <option value="OTHER">سایر ارزها</option>
+          </select>
+        </div>
+        <div class="kfs-field">
+          <label for="kfs-source-select">بخش / کیف پول</label>
+          <select id="kfs-source-select" class="kfs-control">
+            <option value="all">همه بخش‌ها</option>
+            <option value="کیف پول کردیت">کیف پول کردیت</option>
+            <option value="حساب اصلی">حساب اصلی</option>
+          </select>
+        </div>
+        <div class="kfs-field">
+          <label for="kfs-search-input">جستجو</label>
+          <input id="kfs-search-input" class="kfs-control" type="text" placeholder="کد، شماره، اپراتور، شرح..." />
+        </div>
+      </div>
+
+      <div class="kfs-toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="kfs-filter-btn" class="kfs-btn kfs-btn-sky" type="button">🔎 اعمال فیلتر</button>
+          <button id="kfs-reset-btn" class="kfs-btn kfs-btn-ghost" type="button">♻️ نمایش همه</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="kfs-excel-btn" class="kfs-btn kfs-btn-green" type="button">📊 خروجی Excel (.xls)</button>
+          <button id="kfs-pdf-btn" class="kfs-btn kfs-btn-teal" type="button">📄 خروجی PDF / چاپ</button>
+        </div>
+      </div>
+
+      <div class="kfs-table-box">
+        <table class="kfs-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>تاریخ و ساعت</th>
+              <th>کد تراکنش</th>
+              <th>بخش</th>
+              <th>نوع عملیات</th>
+              <th>بستانکار / بدهکار</th>
+              <th>مبلغ IQD</th>
+              <th>مبلغ AFN</th>
+              <th>نرخ ارز</th>
+              <th>شماره / اپراتور</th>
+              <th>شرح تراکنش</th>
+            </tr>
+          </thead>
+          <tbody id="kfs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const app = {
+      sb: null,
+      account: null,
+      wallets: [],
+      allRows: [],
+      filteredRows: []
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showAlert(type, msg) {
+      const box = el('kfs-alert');
+      box.className = 'kfs-alert ' + type;
+      box.textContent = msg;
+    }
+
+    function clearAlert() {
+      const box = el('kfs-alert');
+      box.className = 'kfs-alert';
+      box.textContent = '';
+    }
+
+    function fmtNum(val) {
+      const n = Number(val || 0);
+      if (!Number.isFinite(n)) return '0';
+      return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function fmtDateTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString('fa-IR', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function getSupabase() {
+      if (app.sb) return app.sb;
+      if (window.supabaseClient && typeof window.supabaseClient.from === 'function') {
+        app.sb = window.supabaseClient;
+        return app.sb;
+      }
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        throw new Error('اسکریپت Supabase در صفحه لود نشده است.');
+      }
+      const resp = await fetch('/api/config', { cache: 'no-store' });
+      if (!resp.ok) {
+        throw new Error('پاسخ نامعتبر از /api/config دریافت شد.');
+      }
+      const cfg = await resp.json();
+      if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) {
+        throw new Error('مقادیر SUPABASE_URL و SUPABASE_ANON_KEY در /api/config خالی هستند.');
+      }
+      app.sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+      return app.sb;
+    }
+
+    async function fetchAllPaginated(sb, tableName, filterCol, filterVal, orderCol) {
+      const pageSize = 1000;
+      let from = 0;
+      const out = [];
+      while (true) {
+        let q = sb.from(tableName).select('*');
+        if (filterCol && filterVal !== undefined && filterVal !== null) {
+          q = q.eq(filterCol, filterVal);
+        }
+        if (orderCol) {
+          q = q.order(orderCol, { ascending: false });
+        }
+        const { data, error } = await q.range(from, from + pageSize - 1);
+        if (error) throw error;
+        if (!Array.isArray(data) || data.length === 0) break;
+        out.push(...data);
+        if (data.length < pageSize) break;
+        from += pageSize;
+      }
+      return out;
+    }
+
+    async function findUserAccount(sb, inputStr) {
+      const raw = String(inputStr || '').trim();
+      const digits = raw.replace(/\D/g, '');
+      const last9 = digits.length >= 9 ? digits.slice(-9) : '';
+
+      const accounts = await fetchAllPaginated(sb, 'accounts', null, null, null);
+      if (!accounts.length) return null;
+
+      return accounts.find((acc) => {
+        const candidates = [
+          acc.account_id, acc.id, acc.phone, acc.mobile,
+          acc.username, acc.name, acc.full_name
+        ].filter(Boolean).map(v => String(v).trim().toLowerCase());
+
+        if (candidates.includes(raw.toLowerCase())) return true;
+
+        if (last9) {
+          const numCandidates = [acc.phone, acc.mobile, acc.account_id]
+            .filter(Boolean)
+            .map(v => String(v).replace(/\D/g, ''));
+          if (numCandidates.some(d => d.endsWith(last9))) return true;
+        }
+        return false;
+      }) || null;
+    }
+
+    async function checkPin(sb, acc, rawPin) {
+      const pin = String(rawPin || '').trim();
+      if (!pin) return false;
+
+      const accId = acc.account_id || acc.id;
+      try {
+        const { data, error } = await sb.rpc('verify_account_pin', {
+          p_account_id: accId,
+          p_pin: pin
+        });
+        if (!error && data === true) return true;
+      } catch (_) {}
+
+      const stored =
+        acc.PinHash ?? acc.pin_hash ?? acc.pin ?? acc.password ?? acc.passcode ?? null;
+
+      if (stored === null || stored === undefined || String(stored).trim() === '') {
+        return false;
+      }
+
+      if (String(stored).trim() === pin) return true;
+
+      try {
+        const bytes = new TextEncoder().encode(pin);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const hex = Array.from(new Uint8Array(digest))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+        if (String(stored).trim().toLowerCase() === hex.toLowerCase()) return true;
+      } catch (_) {}
+
+      return false;
+    }
+
+    async function loadDataForAccount(sb, acc) {
+      const accId = acc.account_id || acc.id;
+
+      let wallets = [];
+      try {
+        wallets = await fetchAllPaginated(sb, 'credit_wallets', 'account_id', accId, null);
+      } catch (_) {
+        wallets = [];
+      }
+
+      let cwTx = [];
+      try {
+        cwTx = await fetchAllPaginated(sb, 'credit_wallet_transactions', 'account_id', accId, 'created_at');
+      } catch (_) {
+        cwTx = [];
+      }
+
+      let mainTx = [];
+      try {
+        mainTx = await fetchAllPaginated(sb, 'transactions', 'account_id', accId, 'created_at');
+      } catch (_) {
+        mainTx = [];
+      }
+
+      const unified = [];
+
+      for (const t of cwTx) {
+        const dir = String(t.direction || '').toLowerCase() === 'debit' ? 'debit' : 'credit';
+        const iqd = Number(t.amount_iqd || 0);
+        const afn = Number(t.amount_afn || 0);
+        const otherCur = (t.currency && !['IQD', 'AFN'].includes(String(t.currency).toUpperCase()))
+          ? String(t.currency).toUpperCase()
+          : '';
+        const otherAmt = otherCur ? Math.abs(Number(t.amount || 0)) : 0;
+
+        unified.push({
+          tx_id: t.tx_id || t.id || '—',
+          created_at: t.created_at || '',
+          source: 'کیف پول کردیت',
+          wallet_id: t.wallet_id || '—',
+          operation_type: t.operation_type || '—',
+          direction: dir,
+          amount_iqd: iqd,
+          amount_afn: afn,
+          other_currency: otherCur,
+          other_amount: otherAmt,
+          exchange_rate: t.exchange_rate ?? '—',
+          target_phone: t.target_phone || '—',
+          operator_code: t.operator_code || '—',
+          description: t.description || ''
+        });
+      }
+
+      for (const t of mainTx) {
+        const rawType = String(t.direction || t.type || '').toLowerCase();
+        const rawAmt = Number(t.amount_iqd ?? t.amount ?? 0);
+        const isDebit =
+          rawType.includes('debit') ||
+          rawType.includes('withdraw') ||
+          rawType.includes('out') ||
+          rawAmt < 0;
+
+        const curUpper = String(t.currency || '').toUpperCase();
+        const iqd = t.amount_iqd !== undefined && t.amount_iqd !== null
+          ? Math.abs(Number(t.amount_iqd || 0))
+          : (curUpper === 'IQD' ? Math.abs(Number(t.amount || 0)) : 0);
+
+        const afn = t.amount_afn !== undefined && t.amount_afn !== null
+          ? Math.abs(Number(t.amount_afn || 0))
+          : (curUpper === 'AFN' ? Math.abs(Number(t.amount || 0)) : 0);
+
+        const hasOther = curUpper && curUpper !== 'IQD' && curUpper !== 'AFN';
+        const otherAmt = hasOther ? Math.abs(Number(t.amount || 0)) : 0;
+
+        unified.push({
+          tx_id: t.tx_id || t.id || '—',
+          created_at: t.created_at || '',
+          source: 'حساب اصلی',
+          wallet_id: t.wallet_id || 'MAIN',
+          operation_type: t.operation_type || t.type || 'main_tx',
+          direction: isDebit ? 'debit' : 'credit',
+          amount_iqd: iqd,
+          amount_afn: afn,
+          other_currency: hasOther ? curUpper : '',
+          other_amount: otherAmt,
+          exchange_rate: t.exchange_rate ?? '—',
+          target_phone: t.target_phone || '—',
+          operator_code: t.operator_code || '—',
+          description: t.description || t.note || ''
+        });
+      }
+
+      unified.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+      app.wallets = wallets;
+      app.allRows = unified;
+      app.filteredRows = unified.slice();
+    }
+
+    function calcBreakdown(rows) {
+      let crIqd = 0, drIqd = 0, crIqdCount = 0, drIqdCount = 0;
+      let crAfn = 0, drAfn = 0, crAfnCount = 0, drAfnCount = 0;
+      let crOther = 0, drOther = 0, crOtherCount = 0, drOtherCount = 0;
+      const otherCurrencies = new Set();
+
+      for (const r of rows) {
+        const isCr = r.direction === 'credit';
+        const iqd = Number(r.amount_iqd || 0);
+        const afn = Number(r.amount_afn || 0);
+        const oth = Number(r.other_amount || 0);
+
+        if (iqd > 0) {
+          if (isCr) { crIqd += iqd; crIqdCount++; }
+          else { drIqd += iqd; drIqdCount++; }
+        }
+        if (afn > 0) {
+          if (isCr) { crAfn += afn; crAfnCount++; }
+          else { drAfn += afn; drAfnCount++; }
+        }
+        if (oth > 0) {
+          if (r.other_currency) otherCurrencies.add(r.other_currency);
+          if (isCr) { crOther += oth; crOtherCount++; }
+          else { drOther += oth; drOtherCount++; }
+        }
+      }
+
+      return {
+        iqd: { credit: crIqd, debit: drIqd, net: crIqd - drIqd, crCount: crIqdCount, drCount: drIqdCount },
+        afn: { credit: crAfn, debit: drAfn, net: crAfn - drAfn, crCount: crAfnCount, drCount: drAfnCount },
+        other: {
+          credit: crOther,
+          debit: drOther,
+          net: crOther - drOther,
+          crCount: crOtherCount,
+          drCount: drOtherCount,
+          labels: Array.from(otherCurrencies).join(' / ') || 'سایر ارز'
+        }
+      };
+    }
+
+    function renderBanner() {
+      const acc = app.account || {};
+      const name = acc.full_name || acc.name || acc.username || 'کاربر';
+      const accId = acc.account_id || acc.id || '—';
+      const phone = acc.phone || acc.mobile || '—';
+
+      const walletsText = app.wallets.length
+        ? app.wallets.map(w =>
+            `${escapeHtml(w.wallet_id || 'کیف پول')}: IQD ${fmtNum(w.balance_iqd ?? w.iqd_balance ?? 0)} | AFN ${fmtNum(w.balance_afn ?? w.afn_balance ?? 0)}`
+          ).join(' • ')
+        : 'محاسبه مستقیم از ردیف‌های تراکنش';
+
+      el('kfs-account-banner').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#d1fae5;">👤 ${escapeHtml(name)}</div>
+            <div style="font-size:12px;color:#bae6fd;margin-top:4px;">
+              شناسه حساب: <b>${escapeHtml(accId)}</b> &nbsp;|&nbsp; شماره تماس: <b>${escapeHtml(phone)}</b>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#99f6e4;">💼 ${walletsText}</div>
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const fStats = calcBreakdown(app.filteredRows);
+      const aStats = calcBreakdown(app.allRows);
+
+      el('kfs-stats-grid').innerHTML = `
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">مانده دینار عراق (IQD) — فیلتر فعلی</div>
+          <div class="kfs-stat-main">${fmtNum(fStats.iqd.net)} IQD</div>
+          <div class="kfs-stat-detail">
+            بستانکار: <b>${fmtNum(fStats.iqd.credit)}</b> (${fStats.iqd.crCount})<br/>
+            بدهکار: <b>${fmtNum(fStats.iqd.debit)}</b> (${fStats.iqd.drCount})
+          </div>
+        </div>
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">مانده افغانی (AFN) — فیلتر فعلی</div>
+          <div class="kfs-stat-main">${fmtNum(fStats.afn.net)} AFN</div>
+          <div class="kfs-stat-detail">
+            بستانکار: <b>${fmtNum(fStats.afn.credit)}</b> (${fStats.afn.crCount})<br/>
+            بدهکار: <b>${fmtNum(fStats.afn.debit)}</b> (${fStats.afn.drCount})
+          </div>
+        </div>
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">سایر ارزها (${escapeHtml(fStats.other.labels)}) — فیلتر فعلی</div>
+          <div class="kfs-stat-main">${fmtNum(fStats.other.net)}</div>
+          <div class="kfs-stat-detail">
+            بستانکار: <b>${fmtNum(fStats.other.credit)}</b> (${fStats.other.crCount})<br/>
+            بدهکار: <b>${fmtNum(fStats.other.debit)}</b> (${fStats.other.drCount})
+          </div>
+        </div>
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">تعداد تراکنش‌های نمایش‌داده‌شده</div>
+          <div class="kfs-stat-main">${app.filteredRows.length} از ${app.allRows.length}</div>
+          <div class="kfs-stat-detail">
+            بستانکار: <b>${app.filteredRows.filter(r => r.direction === 'credit').length}</b><br/>
+            بدهکار: <b>${app.filteredRows.filter(r => r.direction === 'debit').length}</b>
+          </div>
+        </div>
+      `;
+
+      el('kfs-alltime-grid').innerHTML = `
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">کل مانده IQD حساب (بدون فیلتر)</div>
+          <div class="kfs-stat-main">${fmtNum(aStats.iqd.net)} IQD</div>
+          <div class="kfs-stat-detail">جمع بستانکار: ${fmtNum(aStats.iqd.credit)} | جمع بدهکار: ${fmtNum(aStats.iqd.debit)}</div>
+        </div>
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">کل مانده AFN حساب (بدون فیلتر)</div>
+          <div class="kfs-stat-main">${fmtNum(aStats.afn.net)} AFN</div>
+          <div class="kfs-stat-detail">جمع بستانکار: ${fmtNum(aStats.afn.credit)} | جمع بدهکار: ${fmtNum(aStats.afn.debit)}</div>
+        </div>
+        <div class="kfs-stat">
+          <div class="kfs-stat-title">کل سایر ارزها (${escapeHtml(aStats.other.labels)})</div>
+          <div class="kfs-stat-main">${fmtNum(aStats.other.net)}</div>
+          <div class="kfs-stat-detail">جمع بستانکار: ${fmtNum(aStats.other.credit)} | جمع بدهکار: ${fmtNum(aStats.other.debit)}</div>
+        </div>
+      `;
+    }
+
+    function renderTable() {
+      const tbody = el('kfs-tbody');
+      if (!app.filteredRows.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:22px;color:#bae6fd;">هیچ تراکنشی مطابق با فیلترهای انتخاب‌شده یافت نشد.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = app.filteredRows.map((r, idx) => {
+        const badge = r.direction === 'credit'
+          ? `<span class="kfs-badge-cr">بستانکار (+)</span>`
+          : `<span class="kfs-badge-dr">بدهکار (-)</span>`;
+        const targetInfo = [r.target_phone, r.operator_code]
+          .filter(v => v && v !== '—')
+          .join(' / ') || '—';
+
+        const otherText = r.other_amount > 0
+          ? `<div style="font-size:11px;color:#fde68a;">${fmtNum(r.other_amount)} ${escapeHtml(r.other_currency)}</div>`
+          : '';
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(fmtDateTime(r.created_at))}</td>
+            <td style="font-family:monospace;">${escapeHtml(r.tx_id)}</td>
+            <td>${escapeHtml(r.source)}</td>
+            <td>${escapeHtml(r.operation_type)}</td>
+            <td>${badge}</td>
+            <td>${fmtNum(r.amount_iqd)}</td>
+            <td>${fmtNum(r.amount_afn)}${otherText}</td>
+            <td>${escapeHtml(r.exchange_rate)}</td>
+            <td>${escapeHtml(targetInfo)}</td>
+            <td style="min-width:220px;">${escapeHtml(r.description || '—')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function applyFilters() {
+      const fromStr = el('kfs-date-from').value;
+      const toStr = el('kfs-date-to').value;
+      const dirVal = el('kfs-dir-select').value;
+      const curVal = el('kfs-cur-select').value;
+      const srcVal = el('kfs-source-select').value;
+      const kw = String(el('kfs-search-input').value || '').trim().toLowerCase();
+
+      const fromMs = fromStr ? new Date(fromStr + 'T00:00:00').getTime() : null;
+      const toMs = toStr ? new Date(toStr + 'T23:59:59.999').getTime() : null;
+
+      app.filteredRows = app.allRows.filter((r) => {
+        if (dirVal !== 'all' && r.direction !== dirVal) return false;
+        if (srcVal !== 'all' && r.source !== srcVal) return false;
+
+        if (curVal === 'IQD' && Number(r.amount_iqd || 0) <= 0) return false;
+        if (curVal === 'AFN' && Number(r.amount_afn || 0) <= 0) return false;
+        if (curVal === 'OTHER' && Number(r.other_amount || 0) <= 0) return false;
+
+        if (fromMs !== null || toMs !== null) {
+          const ts = new Date(r.created_at || 0).getTime();
+          if (fromMs !== null && ts < fromMs) return false;
+          if (toMs !== null && ts > toMs) return false;
+        }
+
+        if (kw) {
+          const hay = [
+            r.tx_id, r.source, r.wallet_id, r.operation_type,
+            r.target_phone, r.operator_code, r.description, r.other_currency
+          ].join(' ').toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+
+        return true;
+      });
+
+      renderStats();
+      renderTable();
+    }
+
+    function resetFilters() {
+      el('kfs-date-from').value = '';
+      el('kfs-date-to').value = '';
+      el('kfs-dir-select').value = 'all';
+      el('kfs-cur-select').value = 'all';
+      el('kfs-source-select').value = 'all';
+      el('kfs-search-input').value = '';
+      applyFilters();
+    }
+
+    function exportToExcel() {
+      if (!app.filteredRows.length) {
+        showAlert('err', 'هیچ ردیفی برای خروجی Excel وجود ندارد.');
+        return;
+      }
+
+      const st = calcBreakdown(app.filteredRows);
+      const accId = (app.account && (app.account.account_id || app.account.id)) || 'account';
+      const accName = (app.account && (app.account.full_name || app.account.name || app.account.username)) || 'کاربر';
+
+      const headers = [
+        'ردیف', 'تاریخ و ساعت', 'کد تراکنش', 'بخش', 'نوع عملیات',
+        'وضعیت', 'مبلغ IQD', 'مبلغ AFN', 'سایر ارز', 'مبلغ سایر ارز',
+        'نرخ ارز', 'شماره مقصد', 'اپراتور', 'شرح'
+      ];
+
+      const bodyRows = app.filteredRows.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(fmtDateTime(r.created_at))}</td>
+          <td>${escapeHtml(r.tx_id)}</td>
+          <td>${escapeHtml(r.source)}</td>
+          <td>${escapeHtml(r.operation_type)}</td>
+          <td>${r.direction === 'credit' ? 'بستانکار' : 'بدهکار'}</td>
+          <td>${Number(r.amount_iqd || 0)}</td>
+          <td>${Number(r.amount_afn || 0)}</td>
+          <td>${escapeHtml(r.other_currency || '')}</td>
+          <td>${Number(r.other_amount || 0)}</td>
+          <td>${escapeHtml(r.exchange_rate)}</td>
+          <td>${escapeHtml(r.target_phone)}</td>
+          <td>${escapeHtml(r.operator_code)}</td>
+          <td>${escapeHtml(r.description)}</td>
+        </tr>
+      `).join('');
+
+      const htmlContent = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"></head>
+        <body dir="rtl">
+          <h3>صورتحساب ${escapeHtml(accName)} (${escapeHtml(accId)})</h3>
+          <p>
+            مانده IQD: ${st.iqd.net} (بستانکار: ${st.iqd.credit} | بدهکار: ${st.iqd.debit}) —
+            مانده AFN: ${st.afn.net} (بستانکار: ${st.afn.credit} | بدهکار: ${st.afn.debit})
+          </p>
+          <table border="1">
+            <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([htmlContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `statement-${accId}-${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showAlert('ok', 'فایل Excel با موفقیت دانلود شد.');
+    }
+
+    function exportToPdf() {
+      if (!app.filteredRows.length) {
+        showAlert('err', 'هیچ ردیفی برای خروجی PDF وجود ندارد.');
+        return;
+      }
+
+      const acc = app.account || {};
+      const accName = acc.full_name || acc.name || acc.username || 'کاربر';
+      const accId = acc.account_id || acc.id || '—';
+      const st = calcBreakdown(app.filteredRows);
+
+      const trHtml = app.filteredRows.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(fmtDateTime(r.created_at))}</td>
+          <td>${escapeHtml(r.tx_id)}</td>
+          <td>${escapeHtml(r.source)}</td>
+          <td>${escapeHtml(r.operation_type)}</td>
+          <td>${r.direction === 'credit' ? 'بستانکار' : 'بدهکار'}</td>
+          <td>${fmtNum(r.amount_iqd)}</td>
+          <td>${fmtNum(r.amount_afn)}</td>
+          <td>${escapeHtml(r.description || '—')}</td>
+        </tr>
+      `).join('');
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        showAlert('err', 'پنجره پاپ‌آپ توسط مرورگر مسدود شد؛ لطفاً پاپ‌آپ را فعال کنید.');
+        return;
+      }
+
+      win.document.write(`
+        <html dir="rtl" lang="fa">
+        <head>
+          <meta charset="UTF-8" />
+          <title>صورتحساب PDF — ${escapeHtml(accId)}</title>
+          <style>
+            body { font-family: Tahoma, sans-serif; margin: 22px; color: #0f172a; }
+            h2 { margin: 0 0 6px; font-size: 18px; }
+            .meta { font-size: 12px; color: #334155; margin-bottom: 12px; }
+            .boxes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+            .box { flex: 1 1 220px; border: 1px solid #94a3b8; border-radius: 8px; padding: 10px; background: #f8fafc; font-size: 12px; }
+            table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+            th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: right; }
+            th { background: #e2e8f0; }
+            @media print { .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:12px;">
+            <button onclick="window.print()" style="padding:8px 16px;cursor:pointer;font-weight:bold;">چاپ / ذخیره PDF</button>
+          </div>
+          <h2>صورتحساب حساب: ${escapeHtml(accName)} (${escapeHtml(accId)})</h2>
+          <div class="meta">تاریخ تولید گزارش: ${escapeHtml(new Date().toLocaleString('fa-IR'))} | تعداد تراکنش: ${app.filteredRows.length}</div>
+          <div class="boxes">
+            <div class="box">
+              <b>مانده IQD:</b> ${fmtNum(st.iqd.net)} IQD<br/>
+              بستانکار: ${fmtNum(st.iqd.credit)} | بدهکار: ${fmtNum(st.iqd.debit)}
+            </div>
+            <div class="box">
+              <b>مانده AFN:</b> ${fmtNum(st.afn.net)} AFN<br/>
+              بستانکار: ${fmtNum(st.afn.credit)} | بدهکار: ${fmtNum(st.afn.debit)}
+            </div>
+            <div class="box">
+              <b>سایر ارزها (${escapeHtml(st.other.labels)}):</b> ${fmtNum(st.other.net)}<br/>
+              بستانکار: ${fmtNum(st.other.credit)} | بدهکار: ${fmtNum(st.other.debit)}
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>تاریخ</th><th>کد تراکنش</th><th>بخش</th><th>عملیات</th>
+                <th>وضعیت</th><th>مبلغ IQD</th><th>مبلغ AFN</th><th>شرح</th>
+              </tr>
+            </thead>
+            <tbody>${trHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
+    }
+
+    async function handleLogin() {
+      clearAlert();
+      const accInput = el('kfs-acc-input').value.trim();
+      const pinInput = el('kfs-pin-input').value;
+
+      if (!accInput || !pinInput) {
+        showAlert('err', 'لطفاً شماره حساب یا تماس و رمز عبور را وارد کنید.');
+        return;
+      }
+
+      try {
+        showAlert('ok', 'در حال احراز هویت و دریافت اطلاعات از دیتابیس...');
+        const sb = await getSupabase();
+        const acc = await findUserAccount(sb, accInput);
+
+        if (!acc) {
+          showAlert('err', 'حسابی با این مشخصات پیدا نشد.');
+          return;
+        }
+
+        const okPin = await checkPin(sb, acc, pinInput);
+        if (!okPin) {
+          showAlert('err', 'رمز واردشده صحیح نیست.');
+          return;
+        }
+
+        app.account = acc;
+        await loadDataForAccount(sb, acc);
+
+        el('kfs-pin-input').value = '';
+        el('kfs-dashboard').style.display = 'block';
+        el('kfs-logout-btn').style.display = 'inline-flex';
+        el('kfs-status-badge').textContent = '🔓 واردشده: ' + (acc.account_id || acc.id);
+        showAlert('ok', 'آمار و تراکنش‌های حساب با موفقیت بارگذاری شد.');
+
+        renderBanner();
+        resetFilters();
+      } catch (err) {
+        showAlert('err', 'خطا: ' + (err && err.message ? err.message : 'مشکل در اتصال'));
+      }
+    }
+
+    function handleLogout() {
+      app.account = null;
+      app.wallets = [];
+      app.allRows = [];
+      app.filteredRows = [];
+      el('kfs-pin-input').value = '';
+      el('kfs-dashboard').style.display = 'none';
+      el('kfs-logout-btn').style.display = 'none';
+      el('kfs-status-badge').textContent = '🔒 قفل‌شده — نیاز به رمز حساب';
+      showAlert('ok', 'از حساب خارج شدید.');
+    }
+
+    el('kfs-login-btn').addEventListener('click', handleLogin);
+    el('kfs-logout-btn').addEventListener('click', handleLogout);
+    el('kfs-filter-btn').addEventListener('click', applyFilters);
+    el('kfs-reset-btn').addEventListener('click', resetFilters);
+    el('kfs-excel-btn').addEventListener('click', exportToExcel);
+    el('kfs-pdf-btn').addEventListener('click', exportToPdf);
+    el('kfs-pin-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  })();
+  </script>
+</section>
 </body>
 </html>
