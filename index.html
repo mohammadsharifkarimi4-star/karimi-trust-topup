@@ -7605,54 +7605,40 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
+  (function setupKeyboardAutoScroll() {
+  function scrollFocusedInputIntoView(target) {
+    if (!target || !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
 
-  <!-- مودال اجرای بخش‌های جانبی -->
-  <div id="externalModuleModal" class="fullscreen-modal">
-    <div class="modal-header">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <h3 id="externalModuleModalTitle" style="font-size:0.94rem; font-weight:900;">بخش جانبی</h3>
-      </div>
-      <button type="button" class="icon-circle-btn" style="width:auto; padding:0 12px; font-size:0.76rem;" onclick="closeExternalModuleModal()">بازگشت</button>
-    </div>
-    <div id="externalModuleContainer" style="flex:1; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden;">
-      <iframe id="externalModuleFrame" src="about:blank" style="width:100%; height:100%; border:none; flex:1; background:transparent;"></iframe>
-    </div>
-  </div>
+    setTimeout(() => {
+      try {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      } catch (e) {}
 
-
-    (function setupKeyboardAutoScroll() {
-      function scrollFocusedInputIntoView(target) {
-        if (!target || !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
-        setTimeout(() => {
-          try {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
-          } catch (e) {}
-          const modalBox = target.closest('.center-dialog-box, .modal-scroll-body, .app-body');
-          if (modalBox) {
-            try {
-              const rect = target.getBoundingClientRect();
-              const boxRect = modalBox.getBoundingClientRect();
-              const desiredTop = boxRect.top + boxRect.height * 0.28;
-              modalBox.scrollTop += (rect.top - desiredTop);
-            } catch (e) {}
-          }
-        }, 260);
+      const modalBox = target.closest('.center-dialog-box, .modal-scroll-body, .app-body');
+      if (modalBox) {
+        try {
+          const rect = target.getBoundingClientRect();
+          const boxRect = modalBox.getBoundingClientRect();
+          const desiredTop = boxRect.top + boxRect.height * 0.28;
+          modalBox.scrollTop += (rect.top - desiredTop);
+        } catch (e) {}
       }
+    }, 260);
+  }
 
-      document.addEventListener('focusin', (e) => {
-        scrollFocusedInputIntoView(e.target);
-      }, true);
+  document.addEventListener('focusin', (e) => {
+    scrollFocusedInputIntoView(e.target);
+  });
 
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => {
-          const active = document.activeElement;
-          if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) {
-            scrollFocusedInputIntoView(active);
-          }
-        });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const active = document.activeElement;
+      if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) {
+        scrollFocusedInputIntoView(active);
       }
-    })();
-
+    });
+  }
+})();
   <script>
     // =========================================================================
     // تنظیمات ظاهر روشن و تیره (Light / Dark Theme)
