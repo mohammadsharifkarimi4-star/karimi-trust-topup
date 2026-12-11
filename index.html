@@ -163,19 +163,19 @@
     .app-body {
       flex: 1;
       min-height: 0;
-      padding: 10px 14px 92px 14px;
+      padding: 7px 12px 84px 12px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     #tabHomeView {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-bottom: 16px;
+      gap: 7px;
+      padding-bottom: 12px;
     }
 
     .greeting-row {
@@ -187,7 +187,7 @@
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(13, 148, 136, 0.22);
       border-radius: var(--radius-lg);
-      padding: 9px 12px;
+      padding: 6px 10px;
       box-shadow: var(--shadow-card);
       flex-shrink: 0;
     }
@@ -258,7 +258,7 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid rgba(16, 185, 129, 0.34);
       border-radius: var(--radius-xl);
-      padding: 13px 15px;
+      padding: 9px 12px;
       box-shadow: var(--shadow-wallet);
       overflow: hidden;
       flex-shrink: 0;
@@ -268,53 +268,87 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      gap: 5px;
+      margin-bottom: 4px;
+      flex-wrap: nowrap;
     }
 
     .wallet-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: var(--white);
       border: 1px solid #a7f3d0;
       color: var(--emerald-800);
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .wallet-inline-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--slate-700);
+      white-space: nowrap;
+    }
+
+    .wallet-inline-id-pill b {
+      color: var(--emerald-900);
+      font-size: 0.68rem;
+    }
+
+    .wallet-inline-copy-btn {
+      background: var(--emerald-600);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.6rem;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     .eye-toggle-btn {
       background: var(--white);
       border: 1px solid #cbd5e1;
       color: var(--slate-700);
-      border-radius: 9px;
-      padding: 3px 9px;
-      font-size: 0.7rem;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .wallet-balance-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin: 4px 0 8px 0;
+      gap: 8px;
+      margin: 2px 0 4px 0;
     }
 
     .wallet-balance-label {
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       color: var(--slate-500);
       font-weight: 800;
       display: block;
     }
 
     .wallet-main-amount {
-      font-size: 1.55rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--emerald-950);
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .wallet-currency-chip {
@@ -362,48 +396,51 @@
     .wallet-sub-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-top: 7px;
+      gap: 6px;
+      margin-top: 5px;
     }
 
     .wallet-stat-box {
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid #d1fae5;
-      border-radius: 10px;
-      padding: 5px 9px;
+      border-radius: 9px;
+      padding: 4px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
     }
 
     .currency-switcher {
       display: flex;
-      gap: 5px;
-      background: var(--slate-100);
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--slate-200);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(13, 148, 136, 0.28);
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.06);
       flex-shrink: 0;
     }
 
     .curr-pill-btn {
       flex: 1;
-      padding: 6px 5px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--slate-500);
-      font-size: 0.76rem;
+      padding: 9px 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.86rem;
       font-weight: 900;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .curr-pill-btn.active {
-      background: var(--white);
-      color: var(--emerald-800);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      background: linear-gradient(135deg, var(--emerald-600) 0%, var(--teal-700) 100%);
+      color: var(--white);
+      border-color: var(--emerald-700);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.24);
     }
 
     .quick-grid-card {
@@ -1334,15 +1371,15 @@
     }
 
     .account-status-banner {
-      margin-top: 8px;
-      border-radius: var(--radius-md);
-      padding: 9px 12px;
-      font-size: 0.76rem;
+      margin-top: 5px;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 0.69rem;
       font-weight: 800;
-      line-height: 1.55;
+      line-height: 1.35;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
       transition: all 0.25s ease;
     }
     .account-status-banner.status-positive {
@@ -1368,18 +1405,18 @@
     .home-primary-actions-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 9px;
+      gap: 7px;
       flex-shrink: 0;
     }
     .home-hero-action-btn {
       width: 100%;
       border: none;
-      border-radius: var(--radius-xl);
-      padding: 13px 15px;
+      border-radius: 16px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       text-align: right;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
@@ -1405,13 +1442,13 @@
       gap: 11px;
     }
     .home-hero-action-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       flex-shrink: 0;
     }
     .wallet-hub-btn .home-hero-action-icon {
@@ -1970,7 +2007,13 @@
 
           <div class="wallet-hero-card">
             <div class="wallet-top-meta">
-              <span class="wallet-badge">موجودی حساب اصلی</span>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <span class="wallet-badge">موجودی حساب اصلی</span>
+                <span class="wallet-inline-id-pill">
+                  <span>کد حساب: <b id="dashAccountId" class="eng-num">---</b></span>
+                  <button type="button" class="wallet-inline-copy-btn" onclick="copyAccountId()">کپی</button>
+                </span>
+              </div>
               <button type="button" class="eye-toggle-btn" onclick="toggleBalanceVisibility()">
                 <span id="eyeToggleIcon">👁️</span>
               </button>
@@ -1987,11 +2030,6 @@
             <div id="accountStatusMessageBox" class="account-status-banner status-zero">
               <span id="accountStatusMessageIcon" class="account-status-icon">⚖️</span>
               <span id="accountStatusMessageText">حساب شما در وضعیت کاملاً تسویه و متعادل قرار دارد.</span>
-            </div>
-
-            <div class="wallet-id-strip" style="margin-top:8px;">
-              <div class="wallet-id-text">کد حساب: <b id="dashAccountId" class="eng-num">---</b></div>
-              <button type="button" class="mini-copy-btn" onclick="copyAccountId()">کپی</button>
             </div>
 
             <div class="wallet-sub-stats">
@@ -2035,50 +2073,50 @@
           <!-- پنل انتقال موجودی مستقیم در صفحه اصلی -->
           <div id="homeDirectTransferContainer"></div>
 
-          <!-- منوی ابزارها و بخش‌های الحاقی (۵ گزینه با کلید اتصال مجزا) -->
+          <!-- منوی ابزارها و بخش‌های جانبی (۵ گزینه قابل اتصال به فایل‌های مجزا) -->
           <div class="tools-hub-card" id="externalModulesHubCard">
             <div class="tools-hub-head">
               <h4>ابزارها و بخش‌های جانبی</h4>
-              <span>۵ بخش آماده</span>
+              <span>خدمات تکمیلی</span>
             </div>
             <div class="tools-hub-grid">
               <button type="button" class="tool-hub-btn" id="extBtn_1" data-module-key="EXT_MODULE_01" onclick="openExternalModule('EXT_MODULE_01')">
-                <div class="tool-hub-icon">🧮</div>
+                <div class="tool-hub-icon" id="extIcon_1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
                 <div class="tool-hub-texts">
-                  <span class="tool-hub-title" id="extTitle_1">بخش اول (خالی)</span>
-                  <span class="tool-hub-sub" id="extSub_1">کلید: EXT_MODULE_01</span>
+                  <span class="tool-hub-title" id="extTitle_1">بخش اول</span>
+                  <span class="tool-hub-sub" id="extSub_1">خالی</span>
                 </div>
               </button>
 
               <button type="button" class="tool-hub-btn" id="extBtn_2" data-module-key="EXT_MODULE_02" onclick="openExternalModule('EXT_MODULE_02')">
-                <div class="tool-hub-icon">💱</div>
+                <div class="tool-hub-icon" id="extIcon_2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
                 <div class="tool-hub-texts">
-                  <span class="tool-hub-title" id="extTitle_2">بخش دوم (خالی)</span>
-                  <span class="tool-hub-sub" id="extSub_2">کلید: EXT_MODULE_02</span>
+                  <span class="tool-hub-title" id="extTitle_2">بخش دوم</span>
+                  <span class="tool-hub-sub" id="extSub_2">خالی</span>
                 </div>
               </button>
 
               <button type="button" class="tool-hub-btn" id="extBtn_3" data-module-key="EXT_MODULE_03" onclick="openExternalModule('EXT_MODULE_03')">
-                <div class="tool-hub-icon">📍</div>
+                <div class="tool-hub-icon" id="extIcon_3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
                 <div class="tool-hub-texts">
-                  <span class="tool-hub-title" id="extTitle_3">بخش سوم (خالی)</span>
-                  <span class="tool-hub-sub" id="extSub_3">کلید: EXT_MODULE_03</span>
+                  <span class="tool-hub-title" id="extTitle_3">بخش سوم</span>
+                  <span class="tool-hub-sub" id="extSub_3">خالی</span>
                 </div>
               </button>
 
               <button type="button" class="tool-hub-btn" id="extBtn_4" data-module-key="EXT_MODULE_04" onclick="openExternalModule('EXT_MODULE_04')">
-                <div class="tool-hub-icon">🗂️</div>
+                <div class="tool-hub-icon" id="extIcon_4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
                 <div class="tool-hub-texts">
-                  <span class="tool-hub-title" id="extTitle_4">بخش چهارم (خالی)</span>
-                  <span class="tool-hub-sub" id="extSub_4">کلید: EXT_MODULE_04</span>
+                  <span class="tool-hub-title" id="extTitle_4">بخش چهارم</span>
+                  <span class="tool-hub-sub" id="extSub_4">خالی</span>
                 </div>
               </button>
 
               <button type="button" class="tool-hub-btn span-full" id="extBtn_5" data-module-key="EXT_MODULE_05" onclick="openExternalModule('EXT_MODULE_05')">
-                <div class="tool-hub-icon">✨</div>
+                <div class="tool-hub-icon" id="extIcon_5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
                 <div class="tool-hub-texts">
-                  <span class="tool-hub-title" id="extTitle_5">بخش پنجم (خالی)</span>
-                  <span class="tool-hub-sub" id="extSub_5">کلید: EXT_MODULE_05</span>
+                  <span class="tool-hub-title" id="extTitle_5">بخش پنجم</span>
+                  <span class="tool-hub-sub" id="extSub_5">خالی</span>
                 </div>
               </button>
             </div>
@@ -5279,1667 +5317,823 @@
       } else {
         mandatorySyncCompletedForMode = { transfer: false, afn: false, iq: false };
       }
-      refreshMandatorySyncBannersUi();
+      updateMandatoryBannerUi();
     }
 
-    function refreshMandatorySyncBannersUi() {
-      const modes = ['transfer', 'afn', 'iq'];
-      const mapSuffix = { transfer: 'Transfer', afn: 'Afn', iq: 'Iq' };
-      modes.forEach(m => {
-        const suf = mapSuffix[m];
-        const banner = document.getElementById('mandatoryBanner' + suf);
-        const textEl = document.getElementById('mandatoryBannerText' + suf);
-        const btnEl = document.getElementById('mandatoryBtn' + suf);
-        if (!banner || !textEl || !btnEl) return;
-        const done = Boolean(mandatorySyncCompletedForMode[m]);
-        banner.style.background = done ? 'var(--emerald-50)' : 'var(--warning-soft)';
-        banner.style.borderColor = done ? '#6ee7b7' : '#fcd34d';
-        textEl.style.color = done ? 'var(--emerald-900)' : '#92400e';
-        textEl.innerText = done
-          ? 'حساب با آخرین اطلاعات دیتابیس همگام‌سازی شد.'
-          : 'قبل از انجام تراکنش حسابت را به‌روزرسانی کن. (اجباری)';
-        btnEl.innerText = done ? 'به‌روز شد ✓' : 'به‌روزرسانی اجباری';
+    function updateMandatoryBannerUi() {
+      const map = [
+        { mode: 'transfer', bannerId: 'mandatoryBannerTransfer', textId: 'mandatoryBannerTextTransfer', btnId: 'mandatoryBtnTransfer' },
+        { mode: 'afn', bannerId: 'mandatoryBannerAfn', textId: 'mandatoryBannerTextAfn', btnId: 'mandatoryBtnAfn' },
+        { mode: 'iq', bannerId: 'mandatoryBannerIq', textId: 'mandatoryBannerTextIq', btnId: 'mandatoryBtnIq' }
+      ];
+      map.forEach(item => {
+        const done = Boolean(mandatorySyncCompletedForMode[item.mode]);
+        const banner = document.getElementById(item.bannerId);
+        const txt = document.getElementById(item.textId);
+        const btn = document.getElementById(item.btnId);
+        if (banner) {
+          banner.style.background = done ? 'var(--emerald-50)' : 'var(--warning-soft)';
+          banner.style.borderColor = done ? '#6ee7b7' : '#fcd34d';
+        }
+        if (txt) {
+          txt.style.color = done ? 'var(--emerald-800)' : '#92400e';
+          txt.innerText = done
+            ? 'بروزرسانی انجام شد.'
+            : 'ابتدا روی بروزرسانی بزنید و OK را تایید کنید.';
+        }
+        if (btn) {
+          btn.style.background = done ? 'var(--emerald-600)' : 'var(--warning)';
+          btn.innerText = done ? 'بروز شد ✓' : 'بروزرسانی';
+        }
       });
     }
 
-    async function forceSyncBeforeOperation(accId) {
-      showRealLoading('در حال به‌روزرسانی حساب...', 'دریافت آخرین موجودی و تراکنش‌ها');
-      await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
-      const targetId = accId || localStorage.getItem('karimi_accId') ||
-        (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
-      if (targetId) {
-        const found = accountsList.find(u =>
-          String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === targetId.toLowerCase()
-        );
-        if (found) currentFoundUser = found;
-        processDashboard(targetId, false);
-        await refreshCreditWalletData(true);
+    function redirectToUpdateAndConfirm(mode) {
+      const btnMap = {
+        transfer: 'mandatoryBtnTransfer',
+        afn: 'mandatoryBtnAfn',
+        iq: 'mandatoryBtnIq'
+      };
+      const targetBtn = document.getElementById(btnMap[mode] || 'headerRefreshBtn');
+      if (targetBtn) {
+        targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetBtn.style.outline = '3px solid #059669';
+        setTimeout(() => { targetBtn.style.outline = ''; }, 1400);
       }
-      updateLastSyncLabel();
-      hideRealLoading();
+      const okClicked = confirm('ابتدا حسابت را بروزرسانی کن. برای بروزرسانی OK را بزنید.');
+      if (okClicked) {
+        mandatoryRefreshBeforeForm(mode);
+      }
+      return false;
+    }
+
+    function hasCompletedMandatorySync(mode) {
+      if (mandatorySyncCompletedForMode[mode]) return true;
+      return redirectToUpdateAndConfirm(mode);
     }
 
     async function mandatoryRefreshBeforeForm(mode) {
       playSound('click');
       const accId = localStorage.getItem('karimi_accId') ||
         (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
-      await forceSyncBeforeOperation(accId);
-      mandatorySyncCompletedForMode[mode] = true;
-      refreshMandatorySyncBannersUi();
-      recalcTransferBox();
-      recalcTopupCost();
+      if (accId) {
+        await forceSyncBeforeOperation(accId);
+      } else {
+        await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
+      }
+      if (mode) {
+        mandatorySyncCompletedForMode[mode] = true;
+      } else {
+        mandatorySyncCompletedForMode = { transfer: true, afn: true, iq: true };
+      }
+      updateMandatoryBannerUi();
       playSound('success');
     }
 
-    function renderTransactionsList() {
-      const container = document.getElementById('transactionsContainer');
-      document.getElementById('txCountBadge').innerText = toEnglishDigits(customerTransactions.length);
-
-      if (customerTransactions.length === 0) {
-        container.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی ثبت نشده است</div></div>`;
-        return;
+    function recomputeCustomerBalances(sheetAccId) {
+      const rawUserTxs = getUserVisibleTransactions(sheetAccId);
+      customerTransactions = sortChronologically(rawUserTxs, false);
+      customerBalances = {};
+      customerTransactions.forEach(tx => {
+        const curr = String(getVal(tx, ['Currency', 'currency']) || 'IQD').toUpperCase();
+        const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
+        const dir = String(getVal(tx, ['Direction', 'direction'])).trim();
+        if (!customerBalances[curr]) customerBalances[curr] = { credit: 0, debit: 0, net: 0 };
+        if (dir.includes('بستانکار') || dir.includes('دریافت')) customerBalances[curr].credit += amt;
+        else if (dir.includes('بدهکار') || dir.includes('پرداخت')) customerBalances[curr].debit += amt;
+      });
+      for (let c in customerBalances) {
+        customerBalances[c].net = customerBalances[c].credit - customerBalances[c].debit;
       }
-
-      const groups = {};
-      customerTransactions.forEach((tx, idx) => {
-        const dStr = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at']) || '');
-        if (!groups[dStr]) groups[dStr] = [];
-        groups[dStr].push({ tx, idx });
-      });
-
-      const sortedDates = Object.keys(groups).sort((a, b) => {
-        if (a === 'بدون تاریخ') return 1;
-        if (b === 'بدون تاریخ') return -1;
-        return b.localeCompare(a);
-      });
-
-      let html = '';
-      sortedDates.forEach(dateKey => {
-        const dayName = getPersianDayName(dateKey);
-        const labelText = dayName ? `${dayName} — ${dateKey}` : dateKey;
-        html += `<div class="day-divider"><span class="eng-num">${labelText}</span><span class="eng-num">${groups[dateKey].length}</span></div>`;
-
-        groups[dateKey].forEach(({ tx, idx }) => {
-          const dir = String(getVal(tx, ['Direction', 'direction']));
-          const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
-          const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
-          const opType = getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
-          const timeStr = extractTimeOnly(getVal(tx, ['Date', 'date', 'created_at']) || '');
-          const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ');
-          const currStr = getVal(tx, ['Currency', 'currency']) || 'IQD';
-          const statusStr = String(getVal(tx, ['Status', 'status']) || '').trim();
-          const isDone = statusStr.includes('تایید') || statusStr.includes('موفق') || statusStr.includes('انجام');
-          const badgeClass = isDone ? 'verified-green' : (isCredit ? 'credit' : 'debit');
-          const badgeIcon = isDone ? '✓' : (isCredit ? '↓' : '↑');
-
-          html += `
-            <div class="tx-item-row" onclick="openDetailModal(${idx})">
-              <div class="tx-badge-icon ${badgeClass}">${badgeIcon}</div>
-              <div class="tx-main-info">
-                <div class="tx-op-title">${opType}</div>
-                <div class="tx-desc-sub">${descStr}</div>
-              </div>
-              <div class="tx-amount-col">
-                <span class="tx-amt-val ${isCredit ? 'credit' : 'debit'} eng-num">${isCredit ? '+' : '-'}${formatEnMoney(amt)} ${currStr}</span>
-                <span class="tx-time-meta eng-num">${timeStr || dateKey}</span>
-              </div>
-            </div>`;
-        });
-      });
-
-      container.innerHTML = html;
+      currencyList = Object.keys(customerBalances);
+      if (currencyList.length === 0) {
+        currencyList = ['IQD'];
+        customerBalances['IQD'] = { credit: 0, debit: 0, net: 0 };
+      }
+      if (activeCurrencyIndex >= currencyList.length) activeCurrencyIndex = 0;
+      renderCurrencyTabs();
+      recalcTransferBox();
+      recalcTopupCost();
     }
 
-    function openDetailModal(idx) {
-      playSound('click');
-      const tx = customerTransactions[idx];
-      if (!tx) return;
-      showReceiptForTransactionData(tx);
-    }
-
-    function closeTxDetailModal() {
-      playSound('click');
-      document.getElementById('txDetailModal').classList.remove('open');
-      selectedTxItem = null;
-    }
-
-    function shareReceiptToWhatsApp() {
-      playSound('click');
-      if (!selectedTxItem || !currentFoundUser) return;
-      const isCwRec = Boolean(selectedTxItem.is_credit_wallet_receipt || selectedTxItem.wallet_id || selectedTxItem.operation_type);
-      const tx = selectedTxItem;
-      const opType = isCwRec
-        ? getCreditWalletOpLabel(tx.operation_type)
-        : (getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش');
-      const amt = isCwRec
-        ? (parseFloat(toEnglishDigits(tx.amount_iqd ?? tx.Amount ?? 0)) || 0)
-        : (parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0);
-      const curr = isCwRec ? 'IQD' : (getVal(tx, ['Currency', 'currency']) || 'IQD');
-      const dateStr = extractDateOnly(tx.created_at || getVal(tx, ['Date', 'date', 'created_at']) || '');
-      const descStr = String(tx.description || getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ');
-      const transId = String(tx.tx_id || getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '---');
-      const nameVal = getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری';
-      const cpName = resolveCounterpartyName(currentFoundUser);
-      const msg = `رسید تراکنش — امانت‌داری کریمی
-صاحب حساب: ${nameVal}
-طرف حساب: ${cpName}
-عملیات: ${opType}
-مبلغ: ${formatEnMoney(amt)} ${curr}
-تاریخ: ${dateStr}
-کد سند: ${transId}
-شرح: ${descStr}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    async function forceSyncBeforeOperation(accId) {
+      showRealLoading('در حال تازه‌سازی اجباری حساب...', 'بررسی آخرین موجودی و نرخ‌ها');
+      await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
+      if (accId) {
+        const found = accountsList.find(u =>
+          String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === String(accId).trim().toLowerCase()
+        );
+        if (found) currentFoundUser = found;
+        recomputeCustomerBalances(accId);
+        renderTransactionsList();
+        updateLastSyncLabel();
+      }
+      hideRealLoading();
     }
 
     function populateTransferCurrencies() {
       const sel = document.getElementById('transferCurrencySelect');
       if (!sel) return;
-      const prev = sel.value;
-      const allCurrs = Array.from(new Set([...currencyList, 'IQD', 'AFN', 'USD', 'TOMAN']));
+      const prevVal = sel.value;
+      const allCurrs = Array.from(new Set(['IQD', 'AFN', 'USD', ...currencyList]));
       sel.innerHTML = allCurrs.map(c => `<option value="${c}">${c}</option>`).join('');
-      if (prev && allCurrs.includes(prev)) sel.value = prev;
-      else sel.value = currencyList[activeCurrencyIndex] || 'IQD';
+      if (prevVal && allCurrs.includes(prevVal)) sel.value = prevVal;
+      else if (allCurrs.includes('IQD')) sel.value = 'IQD';
     }
 
-    function findAccountByCodeOrPhone(rawQuery) {
-      const clean = toEnglishDigits(String(rawQuery || '').trim());
-      if (!clean) return null;
-      const lower = clean.toLowerCase();
-      const last9 = getLast9Digits(clean);
+    function findRecipientByAccountId(accIdRaw) {
+      if (!currentFoundUser) return null;
+      const idQ = toEnglishDigits(String(accIdRaw || '')).trim().toLowerCase();
+      if (!idQ) return null;
 
-      return accountsList.find(a => {
-        const aid = String(getVal(a, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase();
-        const phone = String(getVal(a, ['Phone', 'phone', 'تلفن']) || '').trim();
-        if (aid && aid === lower) return true;
-        if (last9.length >= 9 && getLast9Digits(phone) === last9) return true;
-        return false;
+      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase();
+
+      return accountsList.find(acc => {
+        const accId = String(getVal(acc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase();
+        if (!accId || accId === myAccId) return false;
+        return accId === idQ;
       }) || null;
     }
 
     function previewTransferRecipient() {
+      const idQ = document.getElementById('transferTargetAccIdInput').value.trim();
       const box = document.getElementById('transferRecipientPreview');
       if (!box) return null;
-      const myAccId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() : '';
-      const rawVal = document.getElementById('transferTargetAccIdInput').value.trim();
 
-      if (!rawVal) {
+      if (!idQ) {
         box.className = 'recipient-preview-box invalid';
         box.innerHTML = '<span>مقصد</span><span>کد حساب مقصد (Account ID) را وارد کنید</span>';
         return null;
       }
 
-      const target = findAccountByCodeOrPhone(rawVal);
+      const target = findRecipientByAccountId(idQ);
       if (!target) {
         box.className = 'recipient-preview-box invalid';
-        box.innerHTML = '<span>مقصد</span><span>حسابی با این کد یافت نشد</span>';
+        box.innerHTML = '<span>مقصد</span><span>حسابی با این Account ID یافت نشد</span>';
         return null;
       }
 
-      const targetId = String(getVal(target, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const targetName = String(getVal(target, ['Name', 'name', 'fullname']) || 'حساب مقصد').trim();
-
-      if (targetId.toLowerCase() === myAccId) {
-        box.className = 'recipient-preview-box invalid';
-        box.innerHTML = '<span>مقصد</span><span>انتقال به حساب خودتان مجاز نیست</span>';
-        return null;
-      }
-
+      const tName = getVal(target, ['Name', 'name', 'fullname']) || 'حساب مقصد';
+      const tId = getVal(target, ['AccountID', 'accountid', 'ID', 'account_id']);
       box.className = 'recipient-preview-box';
-      box.innerHTML = `<span>مقصد: <b>${targetName}</b></span><span class="eng-num">${targetId}</span>`;
+      box.innerHTML = `<span><b>${tName}</b></span><span class="eng-num">${tId}</span>`;
       return target;
     }
 
     function recalcTransferBox() {
-      const curr = document.getElementById('transferCurrencySelect')?.value || (currencyList[activeCurrencyIndex] || 'IQD');
-      const balObj = customerBalances[curr] || { credit: 0, debit: 0, net: 0 };
-      const avail = Number(balObj.net) || 0;
-      const amt = parseFloat(toEnglishDigits(document.getElementById('transferAmountInput')?.value || '0')) || 0;
+      const curr = document.getElementById('transferCurrencySelect').value || 'IQD';
+      const amt = parseFloat(toEnglishDigits(document.getElementById('transferAmountInput').value)) || 0;
+      const avail = (customerBalances[curr] && customerBalances[curr].net) ? customerBalances[curr].net : 0;
       const box = document.getElementById('transferCalcBox');
       const btn = document.getElementById('btnExecuteTransfer');
-      if (!box) return;
 
       if (!appSettingsState.transfer_enabled) {
         box.className = 'calc-summary-box error';
-        box.innerHTML = '<span>انتقال موجودی در حال حاضر غیرفعال است.</span>';
+        box.innerHTML = 'فعلا در جال کار روی آن هستیم';
         if (btn) btn.disabled = true;
         return;
       }
 
-      if (amt > avail) {
+      if (avail <= 0 || amt > avail) {
         box.className = 'calc-summary-box error';
-        box.innerHTML = `موجودی کافی نیست! موجودی قابل انتقال: <b class="eng-num">${formatEnMoney(avail)} ${curr}</b>`;
+        box.innerHTML = `موجودی قابل انتقال (<span class="eng-num">${curr}</span>): <b class="eng-num">${formatEnMoney(avail)}</b>`;
         if (btn) btn.disabled = true;
-      } else {
-        box.className = 'calc-summary-box';
-        box.innerHTML = `موجودی قابل انتقال: <b class="eng-num">${formatEnMoney(avail)} ${curr}</b>`;
-        if (btn) btn.disabled = false;
+        return;
       }
+
+      box.className = 'calc-summary-box';
+      box.innerHTML = `موجودی قابل انتقال (<span class="eng-num">${curr}</span>): <b class="eng-num">${formatEnMoney(avail)}</b>`;
+      if (btn) btn.disabled = false;
     }
 
-    function prepareTransferWithPin() {
-      playSound('click');
-      if (!appSettingsState.transfer_enabled) {
-        alert('بخش انتقال موجودی در حال حاضر غیرفعال است.');
-        return;
-      }
-      if (!mandatorySyncCompletedForMode.transfer) {
-        alert('قبل از انجام تراکنش حسابت را به‌روزرسانی کن. (اجباری)');
-        return;
-      }
-      const target = previewTransferRecipient();
-      if (!target) {
-        alert('کد حساب مقصد معتبر نیست.');
-        return;
-      }
-      const curr = document.getElementById('transferCurrencySelect').value;
-      const amt = parseFloat(toEnglishDigits(document.getElementById('transferAmountInput').value));
-      if (isNaN(amt) || amt <= 0) {
-        alert('مبلغ را صحیح وارد کنید.');
-        return;
-      }
-      const avail = Number((customerBalances[curr] || { net: 0 }).net) || 0;
-      if (amt > avail) {
-        alert('موجودی کافی نیست.');
-        return;
-      }
-
-      const targetId = String(getVal(target, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const targetName = String(getVal(target, ['Name', 'name', 'fullname']) || 'حساب مقصد').trim();
-
-      openPinConfirmModal({
-        type: 'transfer',
-        targetAcc: target,
-        targetId,
-        targetName,
-        currency: curr,
-        amount: amt,
-        summaryText: `انتقال ${formatEnMoney(amt)} ${curr} به ${targetName} (${targetId})`
-      });
-    }
-
-    async function executeAccountTransfer(action) {
-      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const myName = String(getVal(currentFoundUser, ['Name', 'name', 'fullname']) || myAccId).trim();
-      const targetId = action.targetId;
-      const targetName = action.targetName;
-      const curr = action.currency;
-      const amt = action.amount;
-
-      showRealLoading('در حال ثبت انتقال...', 'به‌روزرسانی حساب مبدا و مقصد');
-      await fetchDataFromSupabaseFresh();
-
-      const freshSenderTxs = transactionsList.filter(tx =>
-        String(getVal(tx, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === myAccId.toLowerCase() &&
-        String(getVal(tx, ['Currency', 'currency']) || 'IQD').toUpperCase() === curr
-      );
-      let sCred = 0, sDeb = 0;
-      freshSenderTxs.forEach(tx => {
-        const a = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
-        const d = String(getVal(tx, ['Direction', 'direction'])).trim();
-        if (d.includes('بستانکار') || d.includes('دریافت')) sCred += a;
-        else if (d.includes('بدهکار') || d.includes('پرداخت')) sDeb += a;
-      });
-      if (amt > (sCred - sDeb)) {
-        hideRealLoading();
-        alert('موجودی کافی نیست.');
-        return;
-      }
-
-      const nowIso = new Date().toISOString();
-      const refCode = 'TRF-' + Date.now().toString().slice(-7);
-
-      const { error } = await _supabase.from('transactions').insert([
-        {
-          AccountID: myAccId,
-          Date: nowIso,
-          Direction: 'بدهکار',
-          Amount: amt,
-          Currency: curr,
-          OperationType: 'انتقال به حساب',
-          Description: `انتقال به ${targetName} (${targetId}) - کد پیگیری ${refCode}`,
-          Status: 'انجام شده'
-        },
-        {
-          AccountID: targetId,
-          Date: nowIso,
-          Direction: 'بستانکار',
-          Amount: amt,
-          Currency: curr,
-          OperationType: 'دریافت انتقال',
-          Description: `دریافت از ${myName} (${myAccId}) - کد پیگیری ${refCode}`,
-          Status: 'انجام شده'
-        }
-      ]);
-
-      await fetchDataFromSupabaseFresh();
-      hideRealLoading();
-
-      if (error) {
-        alert('خطا در انتقال: ' + error.message);
-        return;
-      }
-
-      playSound('success');
-      resetMandatorySyncState('transfer');
-      resetAllOperationForms();
-      processDashboard(myAccId, false);
-      notifyAccountEvent('انتقال موفق — امانت‌داری کریمی', `انتقال ${formatEnMoney(amt)} ${curr} به ${targetName} انجام شد.`);
-      alert('انتقال با موفقیت انجام شد.');
-    }
-
-    function recalcTopupCost() {
-      const rate = getAfnExchangeRate();
-      const cwBal = getCurrentCreditWalletBalanceIqd();
-      const afnAmt = parseFloat(toEnglishDigits(document.getElementById('afnAmountInput')?.value || '0')) || 0;
-      const afnCost = Math.round(afnAmt * rate);
-      const afnBox = document.getElementById('afnCalcBox');
-      const afnBtn = document.getElementById('btnExecuteTopupAfn');
-      const afnErr = document.getElementById('topupAfnEligibilityMsg');
-      if (afnBox) {
-        if (!appSettingsState.topup_afn_enabled) {
-          afnBox.className = 'calc-summary-box error';
-          afnBox.innerHTML = '<span>ارسال کردیت در حال حاضر غیرفعال است.</span>';
-          if (afnBtn) afnBtn.disabled = true;
-        } else if (afnAmt > 0 && afnCost > cwBal) {
-          afnBox.className = 'calc-summary-box error';
-          afnBox.innerHTML = `معادل: <b class="eng-num">${formatEnMoney(afnCost)}</b> IQD (نرخ ${rate}) — موجودی کیف کردیت: <b class="eng-num">${formatEnMoney(cwBal)}</b> IQD`;
-          if (afnBtn) afnBtn.disabled = true;
-          if (afnErr) afnErr.innerText = 'موجودی کیف پول کردیت کافی نیست. ابتدا از حساب اصلی به کیف کردیت منتقل کنید.';
-        } else {
-          afnBox.className = 'calc-summary-box';
-          afnBox.innerHTML = `معادل دینار (IQD): <b id="afnCalculatedIqd" class="eng-num">${formatEnMoney(afnCost)}</b> IQD (نرخ ${rate} | کیف کردیت: <b class="eng-num">${formatEnMoney(cwBal)}</b> IQD)`;
-          if (afnBtn) afnBtn.disabled = false;
-          if (afnErr) afnErr.innerText = '';
-        }
-      }
-
-      const iqInfo = getSelectedIraqPackageInfo();
-      const iqCardAmt = iqInfo.cardAmount;
-      const iqCost = iqInfo.chargeAmount;
-      const iqBox = document.getElementById('iqCalcBox');
-      const iqBtn = document.getElementById('btnExecuteTopupIq');
-      const iqErr = document.getElementById('topupIqEligibilityMsg');
-      if (iqBox) {
-        if (!appSettingsState.topup_iq_enabled) {
-          iqBox.className = 'calc-summary-box error';
-          iqBox.innerHTML = '<span>شارژ عراق در حال حاضر غیرفعال است.</span>';
-          if (iqBtn) iqBtn.disabled = true;
-        } else if (iqCost > cwBal) {
-          iqBox.className = 'calc-summary-box error';
-          iqBox.innerHTML = `مبلغ کسر: <b class="eng-num">${formatEnMoney(iqCost)}</b> IQD (کارت ${formatEnMoney(iqCardAmt)}) — موجودی کیف کردیت: <b class="eng-num">${formatEnMoney(cwBal)}</b> IQD`;
-          if (iqBtn) iqBtn.disabled = true;
-          if (iqErr) iqErr.innerText = 'موجودی کیف پول کردیت کافی نیست.';
-        } else {
-          iqBox.className = 'calc-summary-box';
-          iqBox.innerHTML = `مبلغ کسر (IQD): <b id="iqCalculatedIqd" class="eng-num">${formatEnMoney(iqCost)}</b> IQD (کارت ${formatEnMoney(iqCardAmt)} | کیف کردیت: <b class="eng-num">${formatEnMoney(cwBal)}</b> IQD)`;
-          if (iqBtn) iqBtn.disabled = false;
-          if (iqErr) iqErr.innerText = '';
-        }
-      }
-    }
-
-    function executeCustomerTopup(kind) {
-      playSound('click');
-      if (kind === 'afn' && !appSettingsState.topup_afn_enabled) {
-        alert('ارسال کردیت در حال حاضر غیرفعال است.');
-        return;
-      }
-      if (kind === 'iq' && !appSettingsState.topup_iq_enabled) {
-        alert('شارژ عراق در حال حاضر غیرفعال است.');
-        return;
-      }
-      if (!mandatorySyncCompletedForMode[kind]) {
-        alert('قبل از انجام تراکنش حسابت را به‌روزرسانی کن. (اجباری)');
-        return;
-      }
-
-      const cwBal = getCurrentCreditWalletBalanceIqd();
-      const rate = getAfnExchangeRate();
-
-      if (kind === 'afn') {
-        const phone = toEnglishDigits(document.getElementById('afnTargetPhone').value.trim());
-        const afnAmt = parseFloat(toEnglishDigits(document.getElementById('afnAmountInput').value));
-        if (!/^07\d{8}$/.test(phone)) {
-          alert('شماره موبایل افغانستان باید ۱۰ رقم و با 07 شروع شود.');
-          return;
-        }
-        if (isNaN(afnAmt) || afnAmt <= 0) {
-          alert('مبلغ افغانی را صحیح وارد کنید.');
-          return;
-        }
-        const iqdCost = Math.round(afnAmt * rate);
-        if (iqdCost > cwBal) {
-          alert('موجودی کیف پول کردیت شما کافی نیست.');
-          return;
-        }
-
-        openPinConfirmModal({
-          type: 'topup_afn',
-          phone,
-          afnAmt,
-          iqdCost,
-          summaryText: `ارسال ${formatEnMoney(afnAmt)} AFN به ${phone} (${formatEnMoney(iqdCost)} IQD از کیف کردیت)`
-        });
-      } else {
-        const net = document.getElementById('iqNetworkSelect').value;
-        const iqInfo = getSelectedIraqPackageInfo();
-        const cardAmt = iqInfo.cardAmount;
-        const iqdCost = iqInfo.chargeAmount;
-        if (!cardAmt || cardAmt <= 0 || isNaN(iqdCost) || iqdCost <= 0) {
-          alert('بسته شارژ عراق را به درستی انتخاب کنید.');
-          return;
-        }
-        if (iqdCost > cwBal) {
-          alert('موجودی کیف پول کردیت شما کافی نیست.');
-          return;
-        }
-
-        openPinConfirmModal({
-          type: 'topup_iq',
-          network: net,
-          cardAmt,
-          iqdCost,
-          summaryText: `شارژ ${net} به مبلغ ${formatEnMoney(cardAmt)} IQD (کسر ${formatEnMoney(iqdCost)} IQD از کیف کردیت)`
-        });
-      }
-    }
-
-    async function callIiMobileProxyTopup(payload) {
-      const endpoint = String(appSettingsState.afn_api_endpoint || '/api/iimobile-topup').trim() || '/api/iimobile-topup';
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
-      try {
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-        const textBody = await resp.text();
-        let data = {};
-        try {
-          data = textBody ? JSON.parse(textBody) : {};
-        } catch (e) {
-          data = { rawText: textBody };
-        }
-        const isSuccess = resp.ok && data && data.success !== false && data.ok !== false;
-        const rawErrMsg =
-          data.error ||
-          data.message ||
-          data.detail ||
-          (data.rawText && !isSuccess ? data.rawText : '') ||
-          (!isSuccess ? `HTTP ${resp.status} ${resp.statusText || 'Request failed'}` : '');
-
-        return {
-          ok: isSuccess,
-          referenceId: data.referenceId || data.ref || data.transactionId || data.id || '',
-          errorMessage: rawErrMsg,
-          raw: data
-        };
-      } catch (err) {
-        return {
-          ok: false,
-          errorMessage: (err && err.name === 'AbortError')
-            ? 'Request timeout while contacting II Mobile topup service'
-            : ((err && err.message) ? err.message : 'Network error while contacting II Mobile topup service')
-        };
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function finalizeTopupAfterConfirm(action) {
-      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const myName = String(getVal(currentFoundUser, ['Name', 'name', 'fullname']) || myAccId).trim();
-      const nowIso = new Date().toISOString();
-
-      await fetchDataFromSupabaseFresh();
-      await refreshCreditWalletData(true);
-      const cwBal = getCurrentCreditWalletBalanceIqd();
-      const cwId = getCurrentCreditWalletId();
-
-      if (action.type === 'topup_afn') {
-        const iqdCost = Math.round(action.afnAmt * getAfnExchangeRate());
-        if (iqdCost > cwBal) {
-          alert('موجودی کیف پول کردیت کافی نیست.');
-          return;
-        }
-
-        const useApi = Boolean(appSettingsState.afn_api_enabled) && String(appSettingsState.afn_api_mode || 'proxy_api') !== 'disabled';
-        let refCode = 'AFN-' + Date.now().toString().slice(-7);
-
-        if (useApi) {
-          showRealLoading('در حال ارسال کردیت به افغانستان...', 'ارتباط با سرور II Mobile');
-          const apiRes = await callIiMobileProxyTopup({
-            phone: action.phone,
-            amount_afn: action.afnAmt,
-            amount_iqd: iqdCost,
-            account_id: myAccId,
-            customer_name: myName,
-            reference_id: refCode
-          });
-          hideRealLoading();
-
-          if (!apiRes.ok) {
-            playSound('alert');
-            const englishErr = apiRes.errorMessage || 'II Mobile topup failed';
-            showTopupRawErrorModal(englishErr);
-            return;
-          }
-          if (apiRes.referenceId) {
-            refCode = String(apiRes.referenceId);
-          }
-        }
-
-        showRealLoading('در حال ثبت تراکنش در کیف پول کردیت...', 'کسر مبلغ از کیف پول کردیت');
-        const cwRes = await recordCreditWalletDebit({
-          accountId: myAccId,
-          operationType: 'afn_topup',
-          amountIqd: iqdCost,
-          amountAfn: action.afnAmt,
-          exchangeRate: getAfnExchangeRate(),
-          targetPhone: action.phone,
-          externalRef: refCode,
-          description: `کردیت ${formatEnMoney(action.afnAmt)} AFN به ${action.phone} (کد ${refCode})`,
-          status: 'موفق'
-        });
-
-        await fetchDataFromSupabaseFresh();
-        await refreshCreditWalletData(true);
-        hideRealLoading();
-
-        if (!cwRes || !cwRes.ok) {
-          alert('خطا در ثبت تراکنش کیف پول کردیت: ' + (cwRes?.error || 'خطای ناشناخته'));
-          return;
-        }
-
-        playSound('success');
-        resetMandatorySyncState('afn');
-        resetAllOperationForms();
-        processDashboard(myAccId, false);
-        notifyAccountEvent('ارسال کردیت موفق — امانت‌داری کریمی', `ارسال ${formatEnMoney(action.afnAmt)} AFN به ${action.phone} از کیف کردیت انجام شد.`);
-        showReceiptForTransactionData(cwRes.txRecord);
-      } else {
-        const iqCost = Number(action.iqdCost) || Number(action.cardAmt) || 0;
-        if (iqCost > cwBal) {
-          alert('موجودی کیف پول کردیت کافی نیست.');
-          return;
-        }
-        const refCode = 'IQ-' + Date.now().toString().slice(-7);
-        const descText = `${action.network} — شارژ ${formatEnMoney(action.cardAmt)} IQD (کسر ${formatEnMoney(iqCost)} IQD) - کد ${refCode}`;
-
-        showRealLoading('در حال ثبت درخواست شارژ عراق...', 'کسر مبلغ از کیف پول کردیت');
-        const cwRes = await recordCreditWalletDebit({
-          accountId: myAccId,
-          operationType: 'iq_topup',
-          amountIqd: iqCost,
-          amountAfn: 0,
-          exchangeRate: 1,
-          targetPhone: '',
-          externalRef: refCode,
-          description: descText,
-          status: 'در انتظار ارسال رمز شارژ'
-        });
-
-        await fetchDataFromSupabaseFresh();
-        await refreshCreditWalletData(true);
-        hideRealLoading();
-
-        if (!cwRes || !cwRes.ok) {
-          alert('خطا در ثبت شارژ عراق در کیف کردیت: ' + (cwRes?.error || 'خطای ناشناخته'));
-          return;
-        }
-
-        playSound('success');
-        resetMandatorySyncState('iq');
-        resetAllOperationForms();
-        processDashboard(myAccId, false);
-        notifyAccountEvent('ثبت شارژ عراق — امانت‌داری کریمی', descText);
-        showReceiptForTransactionData(cwRes.txRecord);
-      }
-    }
-
-    function openPinConfirmModal(actionObj) {
+    function openOperationAuthModal(headingText, summaryHtml, actionObj) {
       pendingAction = actionObj;
-      document.getElementById('pinModalHeading').innerText = 'تایید تراکنش با پسورد / پین';
-      document.getElementById('txPinSummaryText').innerText = actionObj.summaryText;
-      document.getElementById('txVerifyPinInput').value = '';
-      document.getElementById('txFallbackPinBox').classList.remove('hidden');
-
       const txBioEnabled = isTxBiometricEnabled();
-      const bioBox = document.getElementById('txBiometricActionBox');
-      if (bioBox) {
-        bioBox.classList.toggle('hidden', !txBioEnabled);
-      }
-
+      document.getElementById('pinModalHeading').innerText = headingText;
+      document.getElementById('txPinSummaryText').innerHTML = summaryHtml;
+     document.getElementById('txBiometricActionBox').classList.toggle('hidden', true);
+      document.getElementById('txVerifyPinInput').value = '';
       document.getElementById('txPinConfirmModal').classList.remove('hidden');
+      document.getElementById('txPinConfirmModal').classList.remove('hidden');
+  if (typeof closeCreditWalletModal === 'function') closeCreditWalletModal();
+  ensureSentinelHistory();
+  setTimeout(() => document.getElementById('txVerifyPinInput').focus(), 100);
       ensureSentinelHistory();
-      setTimeout(() => document.getElementById('txVerifyPinInput')?.focus(), 100);
+      setTimeout(() => document.getElementById('txVerifyPinInput').focus(), 100);
     }
 
-    function closeTxPinConfirmModal() {
-      playSound('click');
-      pendingAction = null;
-      document.getElementById('txPinConfirmModal').classList.add('hidden');
-    }
-
-    async function confirmPendingOperation() {
-      playSound('click');
-      if (!pendingAction || !currentFoundUser) return;
-      const pinInput = toEnglishDigits(document.getElementById('txVerifyPinInput').value.trim());
-      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const storedPin = getStoredPinHashForAccount(currentFoundUser, accId);
-
-      if (!storedPin) {
-        closeTxPinConfirmModal();
-        openLegacyPinActivationModal(pendingAction.summaryText);
-        return;
-      }
-      if (!pinInput) {
-        alert('لطفاً پسورد یا پین حساب را وارد کنید.');
-        return;
-      }
-
-      const ok = await verifyPinAgainstDatabaseColumn(accId, pinInput, currentFoundUser);
-      if (!ok) {
-        alert('پسورد یا پین واردشده صحیح نیست.');
-        return;
-      }
-
-      const actionToRun = pendingAction;
-      pendingAction = null;
-      document.getElementById('txPinConfirmModal').classList.add('hidden');
-
-      if (actionToRun.type === 'transfer') {
-        await executeAccountTransfer(actionToRun);
-      } else if (actionToRun.type === 'topup_afn' || actionToRun.type === 'topup_iq') {
-        await finalizeTopupAfterConfirm(actionToRun);
-      }
-    }
-
-    async function confirmOperationWithDeviceLock() {
-      playSound('click');
-      if (!pendingAction || !currentFoundUser) return;
-      if (!isTxBiometricEnabled()) {
-        alert('تایید تراکنش با قفل گوشی غیرفعال است. از پسورد / پین حساب استفاده کنید.');
-        return;
-      }
-
-      const verified = await promptDeviceBiometricVerification('تایید هویت برای انجام تراکنش');
-      if (!verified) {
-        alert('تایید با قفل گوشی انجام نشد. می‌توانید از پسورد / پین حساب استفاده کنید.');
-        return;
-      }
-
-      const actionToRun = pendingAction;
-      pendingAction = null;
-      document.getElementById('txPinConfirmModal').classList.add('hidden');
-
-      if (actionToRun.type === 'transfer') {
-        await executeAccountTransfer(actionToRun);
-      } else if (actionToRun.type === 'topup_afn' || actionToRun.type === 'topup_iq') {
-        await finalizeTopupAfterConfirm(actionToRun);
-      }
-    }
-
-    function openLegacyPinActivationModal(detailText = '') {
-      const nameVal = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
-      const accId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '';
-      const msg = `درخواست فعال‌سازی رمز ثابت حساب
-نام: ${nameVal}
-کد حساب: ${accId}
-${detailText ? 'جزئیات: ' + detailText : ''}`;
-      document.getElementById('legacyActivateWhatsAppBtn').href = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-      document.getElementById('legacyPinActivationModal').classList.remove('hidden');
-      ensureSentinelHistory();
-    }
-
-    function closeLegacyPinActivationModal() {
-      playSound('click');
-      document.getElementById('legacyPinActivationModal').classList.add('hidden');
-    }
-
-    function updatePinMenuLabel(accId) {
-      const hasPin = Boolean(getStoredPinHashForAccount(currentFoundUser, accId));
-      const el = document.getElementById('setPinMenuTitle');
-      if (el) el.innerText = hasPin ? 'تغییر رمز ثابت' : 'فعال‌سازی رمز ثابت';
-    }
-
-    function openSetPinModal() {
-      playSound('click');
-      document.getElementById('oldAccountPinInput').value = '';
-      document.getElementById('newAccountPinInput').value = '';
-      document.getElementById('confirmAccountPinInput').value = '';
-      document.getElementById('setPinModal').classList.remove('hidden');
-      ensureSentinelHistory();
-    }
-
-    function closeSetPinModal() {
-      playSound('click');
-      document.getElementById('setPinModal').classList.add('hidden');
-    }
-
-    async function saveAccountPassword() {
-      playSound('click');
+    async function prepareTransferWithPin() {
       if (!currentFoundUser) return;
-      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const oldPin = toEnglishDigits(document.getElementById('oldAccountPinInput').value.trim());
-      const newPin = toEnglishDigits(document.getElementById('newAccountPinInput').value.trim());
-      const confPin = toEnglishDigits(document.getElementById('confirmAccountPinInput').value.trim());
-
-      const existingPin = getStoredPinHashForAccount(currentFoundUser, accId);
-      if (existingPin) {
-        const oldOk = await verifyPinAgainstDatabaseColumn(accId, oldPin, currentFoundUser);
-        if (!oldOk) {
-          alert('رمز فعلی صحیح نیست.');
-          return;
-        }
-      }
-
-      if (newPin.length < 6 || !/[a-z]/.test(newPin) || !/[A-Z]/.test(newPin) || !/[0-9]/.test(newPin)) {
-        alert('رمز ثابت باید حداقل ۶ کاراکتر و شامل حروف کوچک، حروف بزرگ و عدد باشد.');
+      // optional sync
+      if (!appSettingsState.transfer_enabled) {
+        alert('فعلا در جال کار روی آن هستیم');
         return;
       }
-      if (newPin !== confPin) {
-        alert('رمز جدید و تکرار آن یکسان نیست.');
-        return;
-      }
+      if (!hasCompletedMandatorySync('transfer')) return;
+      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      await forceSyncBeforeOperation(myAccId);
+      const idQ = document.getElementById('transferTargetAccIdInput').value.trim();
+      const targetAcc = findRecipientByAccountId(idQ);
+      const curr = document.getElementById('transferCurrencySelect').value || 'IQD';
+      const amt = parseFloat(toEnglishDigits(document.getElementById('transferAmountInput').value));
+      const avail = (customerBalances[curr] && customerBalances[curr].net) ? customerBalances[curr].net : 0;
+      const myName = String(getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری').trim();
 
-      showRealLoading('در حال ذخیره رمز...', 'ثبت در ستون PinHash دیتابیس');
-      const savedOk = await setPinInDatabaseColumn(accId, newPin);
-      if (!savedOk) {
-        hideRealLoading();
-        alert('خطا در ذخیره رمز در ستون PinHash دیتابیس.');
-        return;
-      }
-      await fetchDataFromSupabaseFresh();
-      const refreshed = accountsList.find(u =>
-        String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === accId.toLowerCase()
-      );
-      if (refreshed) currentFoundUser = refreshed;
-      hideRealLoading();
-
-      playSound('success');
-      closeSetPinModal();
-      updatePinMenuLabel(accId);
-      alert('رمز ثابت حساب با موفقیت ذخیره شد. این رمز هم برای ورود و هم برای تایید تراکنش‌ها به کار می‌رود. لطفاً آن را حفظ کنید و در اختیار دیگران قرار ندهید.');
-    }
-
-    function updateBioStatusLabel() {
-      const enabled = localStorage.getItem('karimi_biometric_enabled') === 'true';
-      const el = document.getElementById('bioStatusSub');
-      if (el) el.innerText = enabled ? 'فعال' : 'غیرفعال';
-    }
-
-    function isTxBiometricEnabled() {
-      const val = localStorage.getItem('karimi_tx_biometric_enabled');
-      if (val === null) return true;
-      return val === 'true';
-    }
-
-    function updateTxBioStatusLabel() {
-      const enabled = isTxBiometricEnabled();
-      const el = document.getElementById('txBioStatusSub');
-      if (el) el.innerText = enabled ? 'فعال' : 'غیرفعال';
-    }
-
-    async function promptDeviceBiometricVerification(reasonText = 'تایید هویت با اثر انگشت / قفل گوشی') {
-      try {
-        const cap = window.Capacitor;
-        const bioPlugin = cap && cap.Plugins && (cap.Plugins.BiometricAuth || cap.Plugins.NativeBiometric || cap.Plugins.FingerprintAIO);
-        if (bioPlugin && typeof bioPlugin.authenticate === 'function') {
-          await bioPlugin.authenticate({ reason: reasonText, title: 'امانت‌داری کریمی' });
-          return true;
-        }
-        if (bioPlugin && typeof bioPlugin.verifyIdentity === 'function') {
-          await bioPlugin.verifyIdentity({ reason: reasonText, title: 'امانت‌داری کریمی' });
-          return true;
-        }
-      } catch (e) {
-        return false;
-      }
-
-      if (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.get === 'function') {
-        try {
-          const challenge = new Uint8Array(16);
-          window.crypto.getRandomValues(challenge);
-          const cred = await navigator.credentials.get({
-            publicKey: {
-              challenge: challenge,
-              timeout: 45000,
-              userVerification: 'required'
-            }
-          });
-          if (cred) return true;
-        } catch (e) {
-          return false;
-        }
-      }
-
-      return confirm(`${reasonText}\nآیا تایید قفل گوشی / اثر انگشت انجام شد؟`);
-    }
-
-    async function toggleBiometricSetting() {
-      playSound('click');
-      const current = localStorage.getItem('karimi_biometric_enabled') === 'true';
-      if (!current) {
-        const ok = await promptDeviceBiometricVerification('فعال‌سازی ورود با اثر انگشت / قفل گوشی');
-        if (!ok) {
-          alert('فعال‌سازی قفل گوشی تایید نشد.');
-          return;
-        }
-        localStorage.setItem('karimi_biometric_enabled', 'true');
-        updateBioStatusLabel();
-        playSound('success');
-        alert('ورود با اثر انگشت / قفل گوشی فعال شد.');
-      } else {
-        localStorage.setItem('karimi_biometric_enabled', 'false');
-        updateBioStatusLabel();
-        alert('ورود با اثر انگشت / قفل گوشی غیرفعال شد.');
-      }
-    }
-
-    async function toggleTxBiometricSetting() {
-      playSound('click');
-      const current = isTxBiometricEnabled();
-      if (!current) {
-        const ok = await promptDeviceBiometricVerification('فعال‌سازی تایید تراکنش با قفل گوشی');
-        if (!ok) {
-          alert('فعال‌سازی قفل گوشی تایید نشد.');
-          return;
-        }
-        localStorage.setItem('karimi_tx_biometric_enabled', 'true');
-        updateTxBioStatusLabel();
-        playSound('success');
-        alert('تایید تراکنش با قفل گوشی فعال شد.');
-      } else {
-        localStorage.setItem('karimi_tx_biometric_enabled', 'false');
-        updateTxBioStatusLabel();
-        alert('تایید تراکنش با قفل گوشی غیرفعال شد. تایید با پسورد / پین فعال می‌ماند.');
-      }
-    }
-
-    function confirmEnableBiometric() {
-      playSound('success');
-      localStorage.setItem('karimi_biometric_enabled', 'true');
-      updateBioStatusLabel();
-      document.getElementById('biometricPromptModal').classList.add('hidden');
-    }
-
-    function dismissBiometricPrompt() {
-      playSound('click');
-      localStorage.setItem('karimi_biometric_enabled', 'false');
-      updateBioStatusLabel();
-      document.getElementById('biometricPromptModal').classList.add('hidden');
-    }
-
-    function loginWithBiometric() {
-      playSound('click');
-      const savedPhone = localStorage.getItem('karimi_phone');
-      const savedAccId = localStorage.getItem('karimi_accId');
-      if (savedPhone && savedAccId) {
-        autoLogin(savedPhone, savedAccId, true);
-      } else {
-        alert('ابتدا یک بار با شماره تماس و رمز وارد شوید.');
-      }
-    }
-
-    function openChargeAccountModal() {
-      playSound('click');
-      const nameVal = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
-      const accId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '';
-      const msg = `سلام، درخواست شارژ کردن حساب دارم.
-نام: ${nameVal}
-کد حساب: ${accId}`;
-      document.getElementById('chargeAccountWhatsAppBtn').href = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-      document.getElementById('chargeAccountModal').classList.remove('hidden');
-      ensureSentinelHistory();
-    }
-
-    function closeChargeAccountModal() {
-      playSound('click');
-      document.getElementById('chargeAccountModal').classList.add('hidden');
-    }
-
-    function renderAdminAfnReports() {
-      const stockInput = document.getElementById('mgmtAfnCompanyStockInput');
-      const totalStockAfn = Math.max(0, parseFloat(toEnglishDigits(stockInput ? stockInput.value : '50000')) || 0);
-      const rate = getAfnExchangeRate();
-
-      const todayKey = new Date().toISOString().slice(0, 10);
-      let totalSalesAfn = 0;
-      let todaySalesAfn = 0;
-      const buyerTotals = {};
-
-      transactionsList.forEach(tx => {
-        const op = String(getVal(tx, ['OperationType', 'operationtype', 'type']) || '').trim();
-        const desc = String(getVal(tx, ['Description', 'description', 'desc']) || '').trim();
-        const curr = String(getVal(tx, ['Currency', 'currency']) || '').trim().toUpperCase();
-        const amt = parseFloat(toEnglishDigits(getVal(tx, ['Amount', 'amount', 'value']) || '0')) || 0;
-        const accId = String(getVal(tx, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
-        const dOnly = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at']) || '');
-
-        let afnSold = 0;
-        if (op.includes('افغانستان') || desc.toUpperCase().includes('AFN')) {
-          const afnMatch = desc.match(/([\d,]+(?:\.\d+)?)\s*AFN/i);
-          if (afnMatch) {
-            afnSold = parseFloat(toEnglishDigits(afnMatch[1]).replace(/,/g, '')) || 0;
-          } else if (curr === 'AFN') {
-            afnSold = amt;
-          } else if (curr === 'IQD' && rate > 0) {
-            afnSold = Math.round(amt / rate);
-          }
-        }
-
-        if (afnSold > 0 && accId) {
-          totalSalesAfn += afnSold;
-          if (dOnly === todayKey) todaySalesAfn += afnSold;
-          buyerTotals[accId] = (buyerTotals[accId] || 0) + afnSold;
-        }
-      });
-
-      const remainingAfn = totalStockAfn - totalSalesAfn;
-      const totEl = document.getElementById('mgmtTotalSalesAfn');
-      const todEl = document.getElementById('mgmtTodaySalesAfn');
-      const remEl = document.getElementById('mgmtRemainingStockAfn');
-      const stEl = document.getElementById('mgmtStockStatusAfn');
-      const buyersBox = document.getElementById('mgmtBuyersListBox');
-      const nonBuyersBox = document.getElementById('mgmtNonBuyersListBox');
-
-      if (totEl) totEl.innerText = `${formatEnMoney(totalSalesAfn)} AFN`;
-      if (todEl) todEl.innerText = `${formatEnMoney(todaySalesAfn)} AFN`;
-      if (remEl) {
-        remEl.innerText = `${formatEnMoney(remainingAfn)} AFN`;
-        remEl.style.color = remainingAfn < 0 ? 'var(--danger)' : 'var(--emerald-950)';
-      }
-      if (stEl) {
-        if (remainingAfn < 0) {
-          stEl.innerText = 'بیش از موجودی';
-          stEl.style.color = 'var(--danger)';
-        } else if (remainingAfn === 0) {
-          stEl.innerText = 'تمام شده';
-          stEl.style.color = 'var(--warning)';
-        } else {
-          stEl.innerText = 'کافی و فعال';
-          stEl.style.color = 'var(--emerald-700)';
-        }
-      }
-
-      const buyers = [];
-      const nonBuyers = [];
-
-      accountsList.forEach(acc => {
-        const aid = String(getVal(acc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
-        if (!aid) return;
-        const aname = String(getVal(acc, ['Name', 'name', 'fullname']) || aid).trim();
-        const bAmt = buyerTotals[aid] || 0;
-        if (bAmt > 0) buyers.push({ aid, aname, bAmt });
-        else nonBuyers.push({ aid, aname });
-      });
-
-      if (buyersBox) {
-        buyersBox.innerHTML = buyers.length
-          ? buyers.map(b => `<div class="admin-mini-item"><span>${b.aname} (${b.aid})</span><span class="eng-num" style="color:var(--emerald-800);">${formatEnMoney(b.bAmt)} AFN</span></div>`).join('')
-          : '<div style="font-size:0.7rem; color:var(--slate-500);">هیچ حسابی خرید AFN نداشته است.</div>';
-      }
-
-      if (nonBuyersBox) {
-        nonBuyersBox.innerHTML = nonBuyers.length
-          ? nonBuyers.map(nb => `<div class="admin-mini-item"><span>${nb.aname} (${nb.aid})</span><span style="color:var(--slate-500);">بدون خرید</span></div>`).join('')
-          : '<div style="font-size:0.7rem; color:var(--slate-500);">همه حساب‌ها خرید داشته‌اند.</div>';
-      }
-    }
-
-    async function adminResetAndGenerateAccountPin() {
-      playSound('click');
-      if (!activeManagementAdmin) {
-        alert('ابتدا وارد بخش مدیریت شوید.');
-        return;
-      }
-      const query = toEnglishDigits(document.getElementById('mgmtResetAccOrPhoneInput').value.trim());
-      const customPin = toEnglishDigits(document.getElementById('mgmtCustomOrGeneratedPinInput').value.trim());
-      const resEl = document.getElementById('mgmtGeneratedPinResult');
-
-      if (!query) {
-        alert('شناسه حساب یا شماره تماس مشتری را وارد کنید.');
-        return;
-      }
-
-      showRealLoading('در حال ریست و تولید رمز...', 'به‌روزرسانی ستون PinHash در حساب');
-      await fetchDataFromSupabaseFresh();
-
-      const targetAcc = findAccountByCodeOrPhone(query);
       if (!targetAcc) {
-        hideRealLoading();
-        alert('حسابی با این شناسه یا شماره تماس پیدا نشد.');
+        alert('کد حساب مقصد (Account ID) صحیح نیست یا حسابی با این شناسه وجود ندارد.');
+        return;
+      }
+      if (isNaN(amt) || amt <= 0) {
+        alert('مبلغ را وارد کنید.');
+        return;
+      }
+      if (avail <= 0 || amt > avail) {
+        alert('موجودی کافی نیست.');
         return;
       }
 
-      const targetAccId = String(getVal(targetAcc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
-      const targetName = String(getVal(targetAcc, ['Name', 'name', 'fullname']) || targetAccId).trim();
+      if (!isTxBiometricEnabled()) {
+        const hasPin = await ensureAccountHasPin(myAccId);
+        if (!hasPin) return;
+      }
 
-      const generatedPin = customPin || (
-        String.fromCharCode(65 + Math.floor(Math.random() * 26)) +
-        String.fromCharCode(97 + Math.floor(Math.random() * 26)) +
-        String(Math.floor(1000 + Math.random() * 9000))
+      const tId = String(getVal(targetAcc, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      const tName = String(getVal(targetAcc, ['Name', 'name', 'fullname']) || 'مشتری مقصد').trim();
+      const tAssigned = getVal(targetAcc, ['AssignedUserEmail', 'assigneduseremail']) || getVal(currentFoundUser, ['AssignedUserEmail', 'assigneduseremail']) || OWNER_EMAIL;
+
+      openOperationAuthModal(
+        'تایید انتقال موجودی',
+        `انتقال <b class="eng-num">${formatEnMoney(amt)} ${curr}</b> به <b>${tName}</b> (<span class="eng-num">${tId}</span>)`,
+        { kind: 'transfer', data: { fromId: myAccId, fromName: myName, toId: tId, toName: tName, curr, amt, assignedEmail: tAssigned } }
       );
+    }
 
-      const savedOk = await setPinInDatabaseColumn(targetAccId, generatedPin);
-      await fetchDataFromSupabaseFresh();
-      hideRealLoading();
-
-      if (!savedOk) {
-        alert('خطا در ذخیره رمز جدید در ستون PinHash حساب.');
-        return;
-      }
-
-      playSound('success');
-      if (resEl) {
-        resEl.innerText = `حساب: ${targetName} (${targetAccId}) | رمز جدید: ${generatedPin}`;
-      }
-      alert(`رمز حساب ${targetName} (${targetAccId}) ریست و ذخیره شد.\nرمز جدید: ${generatedPin}`);
+    function getNetIqdBalance() {
+      return (customerBalances['IQD'] && customerBalances['IQD'].net) ? customerBalances['IQD'].net : 0;
     }
 
 
     // =========================================================================
-    // کیف پول ارسال کردیت (credit_wallets & credit_wallet_transactions)
+    // بخش کیف پول ارسال کردیت (credit_wallets و credit_wallet_transactions)
     // =========================================================================
+
+    let allCreditWalletsList = [];
     let currentCreditWallet = null;
     let currentCreditWalletTxs = [];
-    let allCreditWalletsCache = [];
+    let activeCreditWalletModalTab = 'from_main';
 
     function buildDefaultCreditWalletId(accId) {
-      const clean = String(accId || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      return clean ? `CW-${clean}` : 'CW-DEFAULT';
+      const clean = String(accId || '').trim();
+      if (!clean) return 'CW-UNKNOWN';
+      return clean.toUpperCase().startsWith('CW-') ? clean.toUpperCase() : `CW-${clean}`;
+    }
+
+    function getCurrentCreditWalletBalanceIqd() {
+      const raw = currentCreditWallet ? parseFloat(toEnglishDigits(currentCreditWallet.balance_iqd ?? currentCreditWallet.balance ?? 0)) : 0;
+      return isNaN(raw) || raw < 0 ? 0 : raw;
     }
 
     function getCurrentCreditWalletId() {
       if (currentCreditWallet && currentCreditWallet.wallet_id) {
         return String(currentCreditWallet.wallet_id).trim();
       }
-      const accId = localStorage.getItem('karimi_accId') ||
-        (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
+      const accId = currentFoundUser
+        ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()
+        : (localStorage.getItem('karimi_accId') || '').trim();
       return buildDefaultCreditWalletId(accId);
     }
 
-    function getCurrentCreditWalletBalanceIqd() {
-      if (!currentCreditWallet) return 0;
-      const val = parseFloat(toEnglishDigits(currentCreditWallet.balance_iqd ?? 0));
-      return isNaN(val) || val < 0 ? 0 : val;
+    async function ensureCreditWalletRow(accId) {
+      const cleanAccId = String(accId || '').trim();
+      if (!cleanAccId) return null;
+      const defaultWalletId = buildDefaultCreditWalletId(cleanAccId);
+
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) {
+        const localRow = { wallet_id: defaultWalletId, account_id: cleanAccId, balance_iqd: 0 };
+        currentCreditWallet = localRow;
+        return localRow;
+      }
+
+      try {
+        const { data: allW, error: listErr } = await _supabase
+          .from('credit_wallets')
+          .select('*');
+
+        if (!listErr && Array.isArray(allW)) {
+          allCreditWalletsList = allW;
+        }
+
+        const existing = allCreditWalletsList.find(w =>
+          String(w.account_id || '').trim().toLowerCase() === cleanAccId.toLowerCase()
+        );
+
+        if (existing) {
+          const safeBal = Math.max(0, parseFloat(toEnglishDigits(existing.balance_iqd ?? 0)) || 0);
+          currentCreditWallet = { ...existing, balance_iqd: safeBal };
+          return currentCreditWallet;
+        }
+
+        const newRow = {
+          wallet_id: defaultWalletId,
+          account_id: cleanAccId,
+          balance_iqd: 0,
+          updated_at: new Date().toISOString()
+        };
+        const { data: inserted, error: insErr } = await _supabase
+          .from('credit_wallets')
+          .insert([newRow])
+          .select('*');
+
+        if (!insErr && Array.isArray(inserted) && inserted.length > 0) {
+          currentCreditWallet = inserted[0];
+          allCreditWalletsList.push(inserted[0]);
+          return currentCreditWallet;
+        }
+
+        currentCreditWallet = newRow;
+        return newRow;
+      } catch (e) {
+        const fallback = { wallet_id: defaultWalletId, account_id: cleanAccId, balance_iqd: 0 };
+        currentCreditWallet = fallback;
+        return fallback;
+      }
+    }
+
+    async function fetchCreditWalletTransactions(accId) {
+      const cleanAccId = String(accId || '').trim();
+      if (!cleanAccId) {
+        currentCreditWalletTxs = [];
+        return [];
+      }
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return currentCreditWalletTxs;
+
+      try {
+        const { data, error } = await _supabase
+          .from('credit_wallet_transactions')
+          .select('*')
+          .eq('account_id', cleanAccId)
+          .order('created_at', { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          currentCreditWalletTxs = data;
+        }
+      } catch (e) {}
+      return currentCreditWalletTxs;
+    }
+
+    async function refreshCreditWalletData(includeTxs = false) {
+      const accId = currentFoundUser
+        ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()
+        : (localStorage.getItem('karimi_accId') || '').trim();
+      if (!accId) return;
+      await ensureCreditWalletRow(accId);
+      if (includeTxs) {
+        await fetchCreditWalletTransactions(accId);
+      }
+      updateCreditWalletUi();
+      recalcTopupCost();
+    }
+
+    function updateCreditWalletUi() {
+      const wId = getCurrentCreditWalletId();
+      const balIqd = getCurrentCreditWalletBalanceIqd();
+      const rate = getAfnExchangeRate();
+      const mainIqd = getNetIqdBalance();
+
+      const balDisp = document.getElementById('creditWalletBalanceDisplay');
+      const idDisp = document.getElementById('dashCreditWalletId');
+      const rateDisp = document.getElementById('dashCreditWalletRate');
+      const profIdDisp = document.getElementById('profileCreditWalletId');
+      const profBalDisp = document.getElementById('profileCreditWalletBal');
+      const modalIdDisp = document.getElementById('cwModalMyWalletId');
+      const modalBalDisp = document.getElementById('cwModalBalanceIqd');
+      const mainAvailDisp = document.getElementById('cwMainAccountIqdAvail');
+
+      if (balDisp) balDisp.innerText = formatBalanceDisplay(balIqd);
+      if (idDisp) idDisp.innerText = wId;
+      if (rateDisp) rateDisp.innerText = String(rate);
+      if (profIdDisp) profIdDisp.innerText = wId;
+      if (profBalDisp) profBalDisp.innerText = formatBalanceDisplay(balIqd);
+      if (modalIdDisp) modalIdDisp.innerText = wId;
+      if (modalBalDisp) modalBalDisp.innerText = formatEnMoney(balIqd);
+      if (mainAvailDisp) mainAvailDisp.innerText = formatEnMoney(mainIqd);
+
+      renderCreditWalletTransactionsBox();
     }
 
     function copyCreditWalletId() {
       copyTextValue(getCurrentCreditWalletId(), 'آیدی کیف پول کردیت');
     }
 
-    async function ensureCreditWalletRow(accId) {
-      const cleanAccId = String(accId || '').trim();
-      if (!cleanAccId) return null;
-      const ready = await initSupabaseFromEnv();
-      if (!ready || !_supabase) return null;
-
-      try {
-        const allRes = await _supabase.from('credit_wallets').select('*');
-        if (!allRes.error && Array.isArray(allRes.data)) {
-          allCreditWalletsCache = allRes.data;
-          const existing = allRes.data.find(w =>
-            String(w.account_id || '').trim().toLowerCase() === cleanAccId.toLowerCase()
-          );
-          if (existing) {
-            currentCreditWallet = existing;
-            return existing;
-          }
-        }
-
-        const defaultWalletId = buildDefaultCreditWalletId(cleanAccId);
-        const insRes = await _supabase
-          .from('credit_wallets')
-          .upsert([{
-            wallet_id: defaultWalletId,
-            account_id: cleanAccId,
-            balance_iqd: 0,
-            updated_at: new Date().toISOString()
-          }], { onConflict: 'wallet_id' })
-          .select('*');
-
-        if (!insRes.error && Array.isArray(insRes.data) && insRes.data.length > 0) {
-          currentCreditWallet = insRes.data[0];
-          const existsInCache = allCreditWalletsCache.some(w =>
-            String(w.wallet_id || '').toLowerCase() === String(currentCreditWallet.wallet_id || '').toLowerCase()
-          );
-          if (!existsInCache) allCreditWalletsCache.push(currentCreditWallet);
-          return currentCreditWallet;
-        }
-      } catch (e) {}
-      return currentCreditWallet;
-    }
-
-    async function fetchCreditWalletTransactions(accId) {
-      const cleanAccId = String(accId || '').trim();
-      const walletId = getCurrentCreditWalletId();
-      const ready = await initSupabaseFromEnv();
-      if (!ready || !_supabase) return currentCreditWalletTxs;
-
-      try {
-        const res = await _supabase
-          .from('credit_wallet_transactions')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (!res.error && Array.isArray(res.data)) {
-          currentCreditWalletTxs = res.data.filter(tx => {
-            const txAcc = String(tx.account_id || '').trim().toLowerCase();
-            const txWal = String(tx.wallet_id || '').trim().toLowerCase();
-            return (cleanAccId && txAcc === cleanAccId.toLowerCase()) ||
-                   (walletId && txWal === walletId.toLowerCase());
-          });
-          return currentCreditWalletTxs;
-        }
-      } catch (e) {}
-      return currentCreditWalletTxs;
-    }
-
-    async function refreshCreditWalletData(silent = false) {
-      const accId = localStorage.getItem('karimi_accId') ||
-        (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
-      if (!accId) return;
-      if (!silent) showRealLoading('در حال به‌روزرسانی کیف پول کردیت...', 'دریافت موجودی و تراکنش‌های کیف');
-      await ensureCreditWalletRow(accId);
-      await fetchCreditWalletTransactions(accId);
-      updateCreditWalletUi();
-      recalcTopupCost();
-      if (!silent) hideRealLoading();
-    }
-
-    function getCreditWalletOpLabel(opType) {
-      const map = {
-        from_main_account: 'انتقال از حساب اصلی به کیف کردیت',
-        wallet_transfer_out: 'ارسال به کیف پول کردیت دیگر',
-        wallet_transfer_in: 'دریافت از کیف پول کردیت دیگر',
-        admin_credit_grant: 'شارژ کیف پول کردیت از مدیریت',
-        afn_topup: 'ارسال کردیت افغانستان (AFN)',
-        iq_topup: 'شارژ عراق'
-      };
-      return map[String(opType || '').trim()] || String(opType || 'تراکنش کیف کردیت');
-    }
-
-    function updateCreditWalletUi() {
-      const wid = getCurrentCreditWalletId();
-      const bal = getCurrentCreditWalletBalanceIqd();
-      const rate = getAfnExchangeRate();
-      const mainIqd = Number((customerBalances['IQD'] || { net: 0 }).net) || 0;
-
-      const dId = document.getElementById('dashCreditWalletId');
-      const dBal = document.getElementById('creditWalletBalanceDisplay');
-      const dRate = document.getElementById('dashCreditWalletRate');
-      const pId = document.getElementById('profileCreditWalletId');
-      const pBal = document.getElementById('profileCreditWalletBal');
-      const mId = document.getElementById('cwModalMyWalletId');
-      const mBal = document.getElementById('cwModalBalanceIqd');
-      const mMain = document.getElementById('cwMainAccountIqdAvail');
-
-      if (dId) dId.innerText = wid;
-      if (dBal) dBal.innerText = formatBalanceDisplay(bal);
-      if (dRate) dRate.innerText = String(rate);
-      if (pId) pId.innerText = wid;
-      if (pBal) pBal.innerText = formatBalanceDisplay(bal);
-      if (mId) mId.innerText = wid;
-      if (mBal) mBal.innerText = formatBalanceDisplay(bal);
-      if (mMain) mMain.innerText = formatEnMoney(mainIqd);
-
-      renderCreditWalletHistoryList();
-      renderBottomCreditWalletMenuSection();
-    }
-
-    function renderBottomCreditWalletMenuSection() {
-      const sec = document.getElementById('bottomCreditWalletMenuSection');
-      const listEl = document.getElementById('bottomCreditWalletTxList');
-      const countEl = document.getElementById('bottomCreditWalletTxCount');
-      if (!sec || !listEl) return;
-
-      const txs = Array.isArray(currentCreditWalletTxs) ? currentCreditWalletTxs : [];
-      if (countEl) countEl.innerText = toEnglishDigits(txs.length);
-
-      if (!txs.length) {
-        listEl.innerHTML = '<div style="font-size:0.72rem; color:var(--slate-500); text-align:center; padding:8px 0;">هنوز تراکنشی برای کیف پول کردیت ثبت نشده است.</div>';
-        return;
-      }
-
-      listEl.innerHTML = txs.map((tx, idx) => {
-        const isCred = String(tx.direction || '').toLowerCase() === 'credit';
-        const amt = parseFloat(toEnglishDigits(tx.amount_iqd ?? 0)) || 0;
-        const opLbl = getCreditWalletOpLabel(tx.operation_type);
-        const dt = extractDateOnly(tx.created_at || '');
-        const tm = extractTimeOnly(tx.created_at || '');
-        const sign = isCred ? '+' : '-';
-        const color = isCred ? 'var(--emerald-700)' : 'var(--danger)';
-        const desc = String(tx.description || '').trim();
-        return `
-          <div class="admin-mini-item" style="align-items:center; cursor:pointer; padding:7px 4px;" onclick="openCreditWalletTxReceipt(${idx})">
-            <div style="min-width:0; flex:1;">
-              <div>${opLbl}</div>
-              ${desc ? `<div style="font-size:0.65rem; color:var(--slate-500); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${desc}</div>` : ''}
-              <div style="font-size:0.63rem; color:var(--slate-500);" class="eng-num">${dt} ${tm}</div>
-            </div>
-            <div class="eng-num" style="color:${color}; font-weight:900; text-align:left; flex-shrink:0;">
-              ${sign}${formatEnMoney(amt)} IQD
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function openCreditWalletTxReceipt(idx) {
-      playSound('click');
-      const tx = Array.isArray(currentCreditWalletTxs) ? currentCreditWalletTxs[idx] : null;
-      if (!tx) return;
-      showReceiptForTransactionData({ ...tx, is_credit_wallet_receipt: true });
-    }
-
-    function renderCreditWalletHistoryList() {
-      const box = document.getElementById('cwTransactionsListBox');
-      if (!box) return;
-      const txs = Array.isArray(currentCreditWalletTxs) ? currentCreditWalletTxs : [];
-      if (!txs.length) {
-        box.innerHTML = '<div style="font-size:0.72rem; color:var(--slate-500); text-align:center; padding:8px 0;">هیچ تراکنشی در جدول credit_wallet_transactions ثبت نشده است.</div>';
-        return;
-      }
-
-      box.innerHTML = txs.map((tx, idx) => {
-        const isCred = String(tx.direction || '').toLowerCase() === 'credit';
-        const amt = parseFloat(toEnglishDigits(tx.amount_iqd ?? 0)) || 0;
-        const opLbl = getCreditWalletOpLabel(tx.operation_type);
-        const dt = extractDateOnly(tx.created_at || '');
-        const tm = extractTimeOnly(tx.created_at || '');
-        const sign = isCred ? '+' : '-';
-        const color = isCred ? 'var(--emerald-700)' : 'var(--danger)';
-        const desc = String(tx.description || '').trim();
-        return `
-          <div class="admin-mini-item" style="align-items:center; cursor:pointer;" onclick="openCreditWalletTxReceipt(${idx})">
-            <div style="min-width:0; flex:1;">
-              <div>${opLbl}</div>
-              ${desc ? `<div style="font-size:0.65rem; color:var(--slate-500); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${desc}</div>` : ''}
-              <div style="font-size:0.64rem; color:var(--slate-500);" class="eng-num">${dt} ${tm}</div>
-            </div>
-            <div class="eng-num" style="color:${color}; font-weight:900; text-align:left; flex-shrink:0;">
-              ${sign}${formatEnMoney(amt)} IQD
-            </div>
-          </div>`;
-      }).join('');
-    }
-
     async function openCreditWalletModal(initialTab = 'from_main') {
       playSound('click');
       await refreshCreditWalletData(true);
-      document.getElementById('creditWalletModal').classList.remove('hidden');
       switchCreditWalletModalTab(initialTab);
+      document.getElementById('creditWalletModal')?.classList.remove('hidden');
       ensureSentinelHistory();
     }
 
     function closeCreditWalletModal() {
       playSound('click');
-      document.getElementById('creditWalletModal').classList.add('hidden');
+      document.getElementById('creditWalletModal')?.classList.add('hidden');
     }
 
     function switchCreditWalletModalTab(tabName) {
       playSound('click');
-      const pMain = document.getElementById('cwPaneFromMain');
-      const pTrans = document.getElementById('cwPaneWalletTransfer');
-      const pHist = document.getElementById('cwPaneHistory');
+      activeCreditWalletModalTab = tabName;
 
-      const tMain = document.getElementById('cwTabFromMain');
-      const tTrans = document.getElementById('cwTabWalletTransfer');
-      const tHist = document.getElementById('cwTabHistory');
+      document.getElementById('cwTabFromMain')?.classList.toggle('active', tabName === 'from_main');
+      document.getElementById('cwTabWalletTransfer')?.classList.toggle('active', tabName === 'wallet_transfer');
+      document.getElementById('cwTabHistory')?.classList.toggle('active', tabName === 'tx_history');
 
-      pMain?.classList.toggle('hidden', tabName !== 'from_main');
-      pTrans?.classList.toggle('hidden', tabName !== 'wallet_transfer');
-      pHist?.classList.toggle('hidden', tabName !== 'tx_history');
+      document.getElementById('cwPaneFromMain')?.classList.toggle('hidden', tabName !== 'from_main');
+      document.getElementById('cwPaneWalletTransfer')?.classList.toggle('hidden', tabName !== 'wallet_transfer');
+      document.getElementById('cwPaneHistory')?.classList.toggle('hidden', tabName !== 'tx_history');
 
-      tMain?.classList.toggle('active', tabName === 'from_main');
-      tTrans?.classList.toggle('active', tabName === 'wallet_transfer');
-      tHist?.classList.toggle('active', tabName === 'tx_history');
-
+      updateCreditWalletUi();
       if (tabName === 'tx_history') {
         refreshCreditWalletData(true);
-      } else if (tabName === 'wallet_transfer') {
-        previewTargetCreditWallet();
-      } else {
-        updateCreditWalletUi();
       }
+    }
+
+    function getCreditWalletOpLabel(opType) {
+      switch (String(opType || '')) {
+        case 'credit_topup': return 'خرید/ارسال کردیت';
+        case 'topup_from_main': return 'انتقال از حساب اصلی به کیف کردیت';
+        case 'admin_grant_debt': return 'افزایش کیف کردیت توسط مدیریت (بدهکار حساب اصلی)';
+        case 'wallet_transfer_out': return 'ارسال به کیف پول کردیت دیگر';
+        case 'wallet_transfer_in': return 'دریافت از کیف پول کردیت دیگر';
+        default: return opType || 'تراکنش کیف کردیت';
+      }
+    }
+
+    function openCreditWalletTxReceiptByIndex(idx) {
+      playSound('click');
+      const list = Array.isArray(currentCreditWalletTxs) ? currentCreditWalletTxs : [];
+      const row = list[idx];
+      if (!row || !currentFoundUser) return;
+      const chron = list.slice().sort((a, b) => getTxTimestamp(a) - getTxTimestamp(b));
+      let running = 0;
+      let balBefore = 0;
+      let balAfter = 0;
+      const targetId = String(row.tx_id || row.id || '');
+
+      for (const item of chron) {
+        const amt = parseFloat(toEnglishDigits(item.amount_iqd ?? 0)) || 0;
+        const isCred = String(item.direction || '').toLowerCase() === 'credit';
+        const curId = String(item.tx_id || item.id || '');
+        if (item === row || (targetId && curId === targetId)) {
+          balBefore = running;
+          running = isCred ? (running + amt) : Math.max(0, running - amt);
+          balAfter = running;
+        } else {
+          running = isCred ? (running + amt) : Math.max(0, running - amt);
+        }
+      }
+
+      const enriched = {
+        ...row,
+        TransID: targetId || '---',
+        OperationType: getCreditWalletOpLabel(row.operation_type),
+        Direction: String(row.direction || '').toLowerCase() === 'credit' ? 'بستانکار (کیف کردیت)' : 'بدهکار (کیف کردیت)',
+        Amount: parseFloat(toEnglishDigits(row.amount_iqd ?? 0)) || 0,
+        Currency: 'IQD',
+        Date: row.created_at || new Date().toISOString(),
+        Description: row.description || getCreditWalletOpLabel(row.operation_type),
+        Status: String(row.external_ref || '').toUpperCase() === 'PENDING' ? 'در حال بررسی (PENDING)' : (String(row.external_ref || '').toUpperCase() === 'FAILED' ? 'ناموفق (وجه برگشت داده شد)' : 'ثبت شده در جدول کیف کردیت'),
+        balance_before_iqd: balBefore,
+        balance_after_iqd: balAfter,
+        is_credit_wallet_receipt: true
+      };
+      showReceiptForTransactionData(enriched);
+    }
+
+    function formatFullDateTimeWithSeconds(rawDate) {
+      if (!rawDate) return '---';
+      const d = new Date(rawDate);
+      if (!isNaN(d.getTime())) {
+        const pad = n => String(n).padStart(2, '0');
+        const y = d.getFullYear();
+        const m = pad(d.getMonth() + 1);
+        const day = pad(d.getDate());
+        const hh = pad(d.getHours());
+        const mm = pad(d.getMinutes());
+        const ss = pad(d.getSeconds());
+        return `${y}-${m}-${day} ${hh}:${mm}:${ss}`;
+      }
+      return toEnglishDigits(String(rawDate)).replace('T', ' ').replace('Z', '').slice(0, 19);
+    }
+
+    function buildCreditWalletTxRowsHtml(list) {
+      if (!Array.isArray(list) || list.length === 0) {
+        return '<div style="font-size:0.72rem; color:var(--slate-500); text-align:center; padding:10px;">تراکنشی در جدول credit_wallet_transactions ثبت نشده است.</div>';
+      }
+      const ascending = list.slice().sort((a, b) => getTxTimestamp(a) - getTxTimestamp(b));
+      const orderedNewToOld = ascending.map((tx, i) => ({ tx, rowNumber: i + 1 })).reverse();
+      return orderedNewToOld.map(({ tx, rowNumber }) => {
+        const origIdx = list.indexOf(tx);
+        const isCredit = String(tx.direction || '').toLowerCase() === 'credit';
+        const amtIqd = parseFloat(toEnglishDigits(tx.amount_iqd ?? 0)) || 0;
+        const amtAfn = parseFloat(toEnglishDigits(tx.amount_afn ?? 0)) || 0;
+        const label = getCreditWalletOpLabel(tx.operation_type);
+        const fullDt = formatFullDateTimeWithSeconds(tx.created_at || tx.Date || '');
+        const afnPart = amtAfn > 0
+          ? `<div style="font-size:0.68rem; color:var(--slate-600); margin-top:2px;">دینار افغانی: <span class="eng-num" dir="ltr">${formatEnMoney(amtAfn)}</span></div>`
+          : '';
+        return `
+          <div class="admin-mini-item" onclick="openCreditWalletTxReceiptByIndex(${origIdx >= 0 ? origIdx : 0})" style="cursor:pointer; align-items:flex-start; gap:10px; padding:8px 6px;">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="admin-badge-pill eng-num">#${rowNumber}</span>
+                <b>${label}</b>
+              </div>
+              <div style="color:var(--slate-600); font-size:0.7rem; margin-top:3px;">${tx.description || tx.tx_id || ''}</div>
+              <div style="color:var(--slate-500); font-size:0.66rem; margin-top:2px;">تاریخ و ساعت: <span class="eng-num" dir="ltr">${fullDt}</span></div>
+            </div>
+            <div style="text-align:left; flex-shrink:0;">
+              <strong class="eng-num" dir="ltr" style="color:${isCredit ? 'var(--emerald-800)' : 'var(--danger)'}; font-size:0.8rem;">${isCredit ? '+' : '-'}${formatEnMoney(amtIqd)} IQD</strong>
+              ${afnPart}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderBottomCreditWalletMenuSection() {
+      const listEl = document.getElementById('bottomCreditWalletTxList');
+      const badgeEl = document.getElementById('bottomCreditWalletTxCount');
+      if (!listEl || !badgeEl) return;
+      const list = Array.isArray(currentCreditWalletTxs) ? currentCreditWalletTxs : [];
+      badgeEl.innerText = toEnglishDigits(list.length);
+      listEl.innerHTML = buildCreditWalletTxRowsHtml(list);
+    }
+
+    function renderCreditWalletTransactionsBox() {
+      const box = document.getElementById('cwTransactionsListBox');
+      if (box) {
+        box.innerHTML = buildCreditWalletTxRowsHtml(currentCreditWalletTxs);
+      }
+      renderBottomCreditWalletMenuSection();
+    }
+
+    async function insertCreditWalletTxRow(rowObj) {
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return { ok: false, error: 'اتصال به دیتابیس برقرار نیست' };
+      const { error } = await _supabase.from('credit_wallet_transactions').insert([rowObj]);
+      if (error) return { ok: false, error: error.message };
+      return { ok: true };
+    }
+
+    async function updateCreditWalletBalanceInDb(walletId, accId, nextBalanceIqd) {
+      const safeBal = Math.max(0, Number(nextBalanceIqd) || 0);
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return { ok: false, error: 'اتصال به دیتابیس برقرار نیست', balance: safeBal };
+
+      const wId = String(walletId || buildDefaultCreditWalletId(accId)).trim();
+      const { error } = await _supabase
+        .from('credit_wallets')
+        .upsert([{
+          wallet_id: wId,
+          account_id: String(accId).trim(),
+          balance_iqd: safeBal,
+          updated_at: new Date().toISOString()
+        }], { onConflict: 'account_id' });
+
+      if (error) return { ok: false, error: error.message, balance: safeBal };
+      return { ok: true, balance: safeBal };
     }
 
     async function executeTransferMainToCreditWallet() {
       playSound('click');
       if (!currentFoundUser) return;
-      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const amountIqd = parseFloat(toEnglishDigits(document.getElementById('cwFromMainAmountIqd').value));
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+      const accName = String(getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری').trim();
+      const amtIqd = parseFloat(toEnglishDigits(document.getElementById('cwFromMainAmountIqd')?.value || '0'));
 
-      if (isNaN(amountIqd) || amountIqd <= 0) {
-        alert('مبلغ انتقال به دینار را صحیح وارد کنید.');
+      if (isNaN(amtIqd) || amtIqd <= 0) {
+        alert('مبلغ انتقال را به دینار وارد کنید.');
         return;
       }
 
-      showRealLoading('در حال انتقال به کیف پول کردیت...', 'بررسی موجودی حساب اصلی و ثبت در جدول کیف کردیت');
-      await fetchDataFromSupabaseFresh();
-      await ensureCreditWalletRow(myAccId);
-
-      const freshMainTxs = transactionsList.filter(tx =>
-        String(getVal(tx, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === myAccId.toLowerCase() &&
-        String(getVal(tx, ['Currency', 'currency']) || 'IQD').toUpperCase() === 'IQD'
-      );
-      let sCred = 0, sDeb = 0;
-      freshMainTxs.forEach(tx => {
-        const a = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
-        const d = String(getVal(tx, ['Direction', 'direction'])).trim();
-        if (d.includes('بستانکار') || d.includes('دریافت')) sCred += a;
-        else if (d.includes('بدهکار') || d.includes('پرداخت')) sDeb += a;
-      });
-      const mainAvail = sCred - sDeb;
-
-      if (amountIqd > mainAvail) {
-        hideRealLoading();
-        alert(`موجودی دینار حساب اصلی کافی نیست. موجودی قابل انتقال: ${formatEnMoney(mainAvail)} IQD`);
+      await forceSyncBeforeOperation(accId);
+      await ensureCreditWalletRow(accId);
+      const mainAvail = getNetIqdBalance();
+      if (mainAvail <= 0 || amtIqd > mainAvail) {
+        alert('موجودی دینار (IQD) در حساب اصلی کافی نیست.');
         return;
       }
 
-      const walletId = getCurrentCreditWalletId();
-      const prevCwBal = getCurrentCreditWalletBalanceIqd();
-      const newCwBal = prevCwBal + amountIqd;
+      const wId = getCurrentCreditWalletId();
+      const curWalletBal = getCurrentCreditWalletBalanceIqd();
+      const nextWalletBal = Math.max(0, curWalletBal + amtIqd);
+      const txCode = 'CW-TX-' + Math.floor(100000 + Math.random() * 900000);
+      const mainTxId = 'TX-' + Math.floor(100000 + Math.random() * 900000);
       const nowIso = new Date().toISOString();
-      const txId = 'CW-TX-' + Date.now().toString().slice(-7);
+      const assigned = getVal(currentFoundUser, ['AssignedUserEmail', 'assigneduseremail']) || OWNER_EMAIL;
 
-      const { error: mainErr } = await _supabase.from('transactions').insert([{
-        AccountID: myAccId,
+      showRealLoading('در حال انتقال به کیف کردیت...', 'کسر از حساب اصلی و افزایش کیف پول کردیت');
+
+      const mainDebitRow = {
+        TransID: mainTxId,
+        AccountID: accId,
         Date: nowIso,
-        Direction: 'بدهکار',
-        Amount: amountIqd,
+        Amount: Number(amtIqd),
         Currency: 'IQD',
+        Direction: 'بدهکار',
         OperationType: 'انتقال به کیف کردیت',
-        Description: `انتقال به کیف پول کردیت (${walletId}) - کد پیگیری ${txId}`,
-        Status: 'انجام شده'
-      }]);
-
-      if (mainErr) {
-        hideRealLoading();
-        alert('خطا در کسر از حساب اصلی: ' + mainErr.message);
-        return;
-      }
-
-      const { error: wErr } = await _supabase
-        .from('credit_wallets')
-        .upsert([{
-          wallet_id: walletId,
-          account_id: myAccId,
-          balance_iqd: newCwBal,
-          updated_at: nowIso
-        }], { onConflict: 'wallet_id' });
-
-      if (wErr) {
-        hideRealLoading();
-        alert('خطا در به‌روزرسانی موجودی کیف پول کردیت: ' + wErr.message);
-        return;
-      }
-
-      const cwTxPayload = {
-        tx_id: txId,
-        wallet_id: walletId,
-        account_id: myAccId,
-        operation_type: 'from_main_account',
-        direction: 'credit',
-        amount_iqd: amountIqd,
-        amount_afn: 0,
-        exchange_rate: getAfnExchangeRate(),
-        balance_before_iqd: prevCwBal,
-        balance_after_iqd: newCwBal,
-        description: `انتقال ${formatEnMoney(amountIqd)} IQD از حساب اصلی به کیف پول کردیت`,
-        created_at: nowIso
+        Description: `انتقال ${formatEnMoney(amtIqd)} IQD از حساب اصلی به کیف پول کردیت (${wId})`,
+        AssignedUserEmail: assigned,
+        Status: 'ثبت شده'
       };
 
-      await _supabase.from('credit_wallet_transactions').insert([cwTxPayload]);
+      const { error: mainErr } = await _supabase.from('transactions').insert([mainDebitRow]);
+      if (mainErr) {
+        hideRealLoading();
+        alert('خطا در ثبت تراکنش حساب اصلی: ' + mainErr.message);
+        return;
+      }
 
-      await Promise.all([fetchDataFromSupabaseFresh(), refreshCreditWalletData(true)]);
-      hideRealLoading();
+      const balRes = await updateCreditWalletBalanceInDb(wId, accId, nextWalletBal);
+      if (!balRes.ok) {
+        hideRealLoading();
+        alert('خطا در بروزرسانی موجودی کیف پول کردیت: ' + balRes.error);
+        return;
+      }
+
+      await insertCreditWalletTxRow({
+        tx_id: txCode,
+        wallet_id: wId,
+        account_id: accId,
+        target_wallet_id: wId,
+        target_account_id: accId,
+        operation_type: 'topup_from_main',
+        direction: 'credit',
+        amount_iqd: Number(amtIqd),
+        amount_afn: 0,
+        exchange_rate: Number(getAfnExchangeRate()),
+        main_tx_id: mainTxId,
+        description: `واریز ${formatEnMoney(amtIqd)} IQD از حساب اصلی (${accName}) به کیف پول کردیت`,
+        created_at: nowIso
+      });
 
       document.getElementById('cwFromMainAmountIqd').value = '';
-      processDashboard(myAccId, false);
+
+      await fetchDataFromSupabaseFresh();
+      processDashboard(accId, false);
+      await refreshCreditWalletData(true);
+      hideRealLoading();
       playSound('success');
-      notifyAccountEvent('انتقال به کیف کردیت موفق', `${formatEnMoney(amountIqd)} IQD به کیف پول کردیت شما منتقل شد.`);
-      showReceiptForTransactionData({ ...cwTxPayload, is_credit_wallet_receipt: true });
+      alert(`مبلغ ${formatEnMoney(amtIqd)} IQD با موفقیت به کیف پول کردیت (${wId}) منتقل شد.`);
     }
 
-    function findCreditWalletByIdOrAccount(rawQuery) {
-      const clean = toEnglishDigits(String(rawQuery || '').trim()).toLowerCase();
-      if (!clean) return null;
-      return allCreditWalletsCache.find(w => {
+    function findTargetCreditWallet(rawWalletId) {
+      const q = String(rawWalletId || '').trim().toLowerCase();
+      if (!q) return null;
+      const myWId = getCurrentCreditWalletId().toLowerCase();
+      return allCreditWalletsList.find(w => {
         const wid = String(w.wallet_id || '').trim().toLowerCase();
-        const aid = String(w.account_id || '').trim().toLowerCase();
-        return (wid && wid === clean) || (aid && aid === clean);
+        return wid && wid === q && wid !== myWId;
       }) || null;
     }
 
     function previewTargetCreditWallet() {
       const box = document.getElementById('cwTargetWalletPreview');
-      if (!box) return null;
-      const myWalletId = getCurrentCreditWalletId().toLowerCase();
-      const rawVal = document.getElementById('cwTargetWalletIdInput')?.value.trim() || '';
-      if (!rawVal) {
+      const inp = document.getElementById('cwTargetWalletIdInput');
+      if (!box || !inp) return null;
+      const q = inp.value.trim();
+      if (!q) {
         box.className = 'recipient-preview-box invalid';
         box.innerHTML = '<span>مقصد کیف</span><span>آیدی کیف پول مقصد را وارد کنید</span>';
         return null;
       }
-
-      const targetWallet = findCreditWalletByIdOrAccount(rawVal);
-      if (!targetWallet) {
+      const foundW = findTargetCreditWallet(q);
+      if (!foundW) {
         box.className = 'recipient-preview-box invalid';
-        box.innerHTML = '<span>مقصد کیف</span><span>کیف پولی با این آیدی یافت نشد</span>';
+        box.innerHTML = '<span>مقصد کیف</span><span>کیف پول مقصد یافت نشد یا آیدی خودتان است</span>';
         return null;
       }
-
-      const tWid = String(targetWallet.wallet_id || '').trim();
-      const tAcc = String(targetWallet.account_id || '').trim();
-      if (tWid.toLowerCase() === myWalletId) {
-        box.className = 'recipient-preview-box invalid';
-        box.innerHTML = '<span>مقصد کیف</span><span>انتقال به کیف پول خودتان مجاز نیست</span>';
-        return null;
-      }
-
       const accObj = accountsList.find(a =>
-        String(getVal(a, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === tAcc.toLowerCase()
+        String(getVal(a, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase() === String(foundW.account_id || '').trim().toLowerCase()
       );
-      const ownerName = accObj ? String(getVal(accObj, ['Name', 'name', 'fullname']) || tAcc).trim() : tAcc;
-
+      const ownerName = accObj ? (getVal(accObj, ['Name', 'name', 'fullname']) || foundW.account_id) : foundW.account_id;
       box.className = 'recipient-preview-box';
-      box.innerHTML = `<span>کیف: <b>${ownerName}</b></span><span class="eng-num">${tWid}</span>`;
-      return targetWallet;
+      box.innerHTML = `<span><b>${ownerName}</b></span><span class="eng-num">${foundW.wallet_id}</span>`;
+      return foundW;
     }
 
     async function executeWalletToWalletTransfer() {
       playSound('click');
       if (!currentFoundUser) return;
-      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
-      const myWalletId = getCurrentCreditWalletId();
+      const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+      const targetWalletIdRaw = (document.getElementById('cwTargetWalletIdInput')?.value || '').trim();
+      const amtIqd = parseFloat(toEnglishDigits(document.getElementById('cwWalletTransferAmountIqd')?.value || '0'));
 
-      showRealLoading('در حال بررسی کیف پول‌ها...', 'دریافت آخرین اطلاعات کیف پول کردیت');
+      if (!targetWalletIdRaw) {
+        alert('آیدی کیف پول مقصد را وارد کنید.');
+        return;
+      }
+      if (isNaN(amtIqd) || amtIqd <= 0) {
+        alert('مبلغ انتقال را به دینار وارد کنید.');
+        return;
+      }
+
       await refreshCreditWalletData(true);
-
-      const targetWallet = previewTargetCreditWallet();
-      if (!targetWallet) {
-        hideRealLoading();
+      const targetW = findTargetCreditWallet(targetWalletIdRaw);
+      if (!targetW) {
         alert('آیدی کیف پول مقصد معتبر نیست.');
         return;
       }
 
-      const amountIqd = parseFloat(toEnglishDigits(document.getElementById('cwWalletTransferAmountIqd').value));
-      if (isNaN(amountIqd) || amountIqd <= 0) {
-        hideRealLoading();
-        alert('مبلغ انتقال را صحیح وارد کنید.');
-        return;
-      }
-
+      const myWId = getCurrentCreditWalletId();
       const myBal = getCurrentCreditWalletBalanceIqd();
-      if (amountIqd > myBal) {
-        hideRealLoading();
-        alert(`موجودی کیف پول کردیت شما کافی نیست. موجودی فعلی: ${formatEnMoney(myBal)} IQD`);
+      if (myBal <= 0 || amtIqd > myBal) {
+        alert('موجودی کیف پول کردیت شما کافی نیست.');
         return;
       }
 
-      const tWid = String(targetWallet.wallet_id || '').trim();
-      const tAcc = String(targetWallet.account_id || '').trim();
-      const tPrevBal = parseFloat(toEnglishDigits(targetWallet.balance_iqd ?? 0)) || 0;
-      const tNewBal = tPrevBal + amountIqd;
-      const myNewBal = Math.max(0, myBal - amountIqd);
+      const hasPin = await ensureAccountHasPin(myAccId);
+      if (!hasPin) return;
+
+      const targetAccId = String(targetW.account_id || '').trim();
+      const targetWId = String(targetW.wallet_id || '').trim();
+      const targetCurBal = Math.max(0, parseFloat(toEnglishDigits(targetW.balance_iqd ?? 0)) || 0);
+
+      openOperationAuthModal(
+        'تایید رمز برای ارسال بین کیف‌ها',
+        `ارسال <b class="eng-num">${formatEnMoney(amtIqd)} IQD</b> از کیف <b>${myWId}</b> به کیف <b>${targetWId}</b>`,
+        {
+          kind: 'wallet_transfer',
+          data: {
+            myAccId,
+            myWId,
+            myBal,
+            targetAccId,
+            targetWId,
+            targetCurBal,
+            amtIqd
+          }
+        }
+      );
+    }
+
+    async function runWalletToWalletTransferConfirmed(d) {
+      const nextMyBal = Math.max(0, d.myBal - d.amtIqd);
+      const nextTargetBal = Math.max(0, d.targetCurBal + d.amtIqd);
       const nowIso = new Date().toISOString();
-      const txIdOut = 'CW-OUT-' + Date.now().toString().slice(-7);
-      const txIdIn = 'CW-IN-' + Date.now().toString().slice(-7);
+      const baseCode = 'CW-TR-' + Math.floor(100000 + Math.random() * 900000);
 
-      const { error: e1 } = await _supabase
-        .from('credit_wallets')
-        .upsert([{
-          wallet_id: myWalletId,
-          account_id: myAccId,
-          balance_iqd: myNewBal,
-          updated_at: nowIso
-        }], { onConflict: 'wallet_id' });
+      showRealLoading('در حال انتقال بین کیف پول‌ها...', 'به‌روزرسانی موجودی کیف مبدا و مقصد');
 
-      if (e1) {
+      const outRes = await updateCreditWalletBalanceInDb(d.myWId, d.myAccId, nextMyBal);
+      const inRes = await updateCreditWalletBalanceInDb(d.targetWId, d.targetAccId, nextTargetBal);
+
+      if (!outRes.ok || !inRes.ok) {
         hideRealLoading();
-        alert('خطا در کسر از کیف پول مبدا: ' + e1.message);
+        alert('خطا در انتقال بین کیف پول‌ها.');
         return;
       }
 
-      const { error: e2 } = await _supabase
-        .from('credit_wallets')
-        .upsert([{
-          wallet_id: tWid,
-          account_id: tAcc,
-          balance_iqd: tNewBal,
-          updated_at: nowIso
-        }], { onConflict: 'wallet_id' });
-
-      if (e2) {
-        hideRealLoading();
-        alert('خطا در افزایش کیف پول مقصد: ' + e2.message);
-        return;
-      }
-
-      const outTxRecord = {
-        tx_id: txIdOut,
-        wallet_id: myWalletId,
-        account_id: myAccId,
+      await insertCreditWalletTxRow({
+        tx_id: `${baseCode}-OUT`,
+        wallet_id: d.myWId,
+        account_id: d.myAccId,
+        target_wallet_id: d.targetWId,
+        target_account_id: d.targetAccId,
         operation_type: 'wallet_transfer_out',
         direction: 'debit',
-        amount_iqd: amountIqd,
+        amount_iqd: Number(d.amtIqd),
         amount_afn: 0,
-        exchange_rate: getAfnExchangeRate(),
-        balance_before_iqd: myBal,
-        balance_after_iqd: myNewBal,
-        description: `انتقال ${formatEnMoney(amountIqd)} IQD به کیف پول ${tWid}`,
+        exchange_rate: Number(getAfnExchangeRate()),
+        description: `انتقال ${formatEnMoney(d.amtIqd)} IQD به کیف پول ${d.targetWId}`,
         created_at: nowIso
-      };
+      });
 
-      await _supabase.from('credit_wallet_transactions').insert([
-        outTxRecord,
-        {
-          tx_id: txIdIn,
-          wallet_id: tWid,
-          account_id: tAcc,
-          operation_type: 'wallet_transfer_in',
-          direction: 'credit',
-          amount_iqd: amountIqd,
-          amount_afn: 0,
-          exchange_rate: getAfnExchangeRate(),
-          balance_before_iqd: tPrevBal,
-          balance_after_iqd: tNewBal,
-          description: `دریافت ${formatEnMoney(amountIqd)} IQD از کیف پول ${myWalletId}`,
-          created_at: nowIso
-        }
-      ]);
+      await insertCreditWalletTxRow({
+        tx_id: `${baseCode}-IN`,
+        wallet_id: d.targetWId,
+        account_id: d.targetAccId,
+        target_wallet_id: d.myWId,
+        target_account_id: d.myAccId,
+        operation_type: 'wallet_transfer_in',
+        direction: 'credit',
+        amount_iqd: Number(d.amtIqd),
+        amount_afn: 0,
+        exchange_rate: Number(getAfnExchangeRate()),
+        description: `دریافت ${formatEnMoney(d.amtIqd)} IQD از کیف پول ${d.myWId}`,
+        created_at: nowIso
+      });
+
+      const inp1 = document.getElementById('cwTargetWalletIdInput');
+      const inp2 = document.getElementById('cwWalletTransferAmountIqd');
+      if (inp1) inp1.value = '';
+      if (inp2) inp2.value = '';
+      previewTargetCreditWallet();
 
       await refreshCreditWalletData(true);
       hideRealLoading();
-
-      document.getElementById('cwTargetWalletIdInput').value = '';
-      document.getElementById('cwWalletTransferAmountIqd').value = '';
-      previewTargetCreditWallet();
       playSound('success');
-      notifyAccountEvent('انتقال بین کیف‌ها موفق', `${formatEnMoney(amountIqd)} IQD به کیف ${tWid} ارسال شد.`);
-      showReceiptForTransactionData({ ...outTxRecord, is_credit_wallet_receipt: true });
-    }
-
-    async function recordCreditWalletDebit({
-      accountId,
-      operationType,
-      amountIqd,
-      amountAfn = 0,
-      exchangeRate = 24.5,
-      targetPhone = '',
-      externalRef = '',
-      description = '',
-      status = 'موفق'
-    }) {
-      const ready = await initSupabaseFromEnv();
-      if (!ready || !_supabase) {
-        return { ok: false, error: 'اتصال به دیتابیس برقرار نیست.' };
-      }
-
-      await ensureCreditWalletRow(accountId);
-      const walletId = getCurrentCreditWalletId();
-      const prevBal = getCurrentCreditWalletBalanceIqd();
-      const debitAmt = Math.max(0, parseFloat(toEnglishDigits(amountIqd)) || 0);
-
-      if (debitAmt > prevBal) {
-        return { ok: false, error: 'موجودی کیف پول کردیت کافی نیست.' };
-      }
-
-      const newBal = Math.max(0, prevBal - debitAmt);
-      const nowIso = new Date().toISOString();
-      const txId = 'CW-TOPUP-' + Date.now().toString().slice(-7);
-
-      const { error: wErr } = await _supabase
-        .from('credit_wallets')
-        .upsert([{
-          wallet_id: walletId,
-          account_id: accountId,
-          balance_iqd: newBal,
-          updated_at: nowIso
-        }], { onConflict: 'wallet_id' });
-
-      if (wErr) {
-        return { ok: false, error: wErr.message };
-      }
-
-      const txRecord = {
-        tx_id: txId,
-        wallet_id: walletId,
-        account_id: accountId,
-        operation_type: operationType,
-        direction: 'debit',
-        amount_iqd: debitAmt,
-        amount_afn: amountAfn,
-        exchange_rate: exchangeRate,
-        target_phone: targetPhone,
-        external_ref: externalRef,
-        description: description,
-        created_at: nowIso
-      };
-
-      const { error: tErr } = await _supabase
-        .from('credit_wallet_transactions')
-        .insert([txRecord]);
-
-      if (tErr) {
-        return { ok: false, error: tErr.message };
-      }
-
-      return {
-        ok: true,
-        txRecord: {
-          ...txRecord,
-          balance_before_iqd: prevBal,
-          balance_after_iqd: newBal,
-          Status: status,
-          is_credit_wallet_receipt: true
-        }
-      };
+      alert(`مبلغ ${formatEnMoney(d.amtIqd)} IQD به کیف پول ${d.targetWId} منتقل شد.`);
     }
 
     async function adminGrantCreditWalletWithMainDebt() {
@@ -6949,329 +6143,1627 @@ ${detailText ? 'جزئیات: ' + detailText : ''}`;
         return;
       }
 
-      const rawTarget = toEnglishDigits(document.getElementById('mgmtCwTargetAccOrPhone').value.trim());
-      const amountIqd = parseFloat(toEnglishDigits(document.getElementById('mgmtCwGrantAmountIqd').value));
-      const customDesc = String(document.getElementById('mgmtCwGrantDesc').value || '').trim();
+      const walletQueryRaw = toEnglishDigits((document.getElementById('mgmtCwTargetAccOrPhone')?.value || '').trim());
+      const grantAmtIqd = parseFloat(toEnglishDigits(document.getElementById('mgmtCwGrantAmountIqd')?.value || '0'));
+      const customDesc = String((document.getElementById('mgmtCwGrantDesc')?.value || '')).trim();
       const resEl = document.getElementById('mgmtCwGrantResult');
 
-      if (!rawTarget) {
-        alert('آیدی کیف پول کردیت را وارد کنید.');
+      if (!walletQueryRaw) {
+        alert('آیدی کیف پول کردیت (مثلاً CW-ACC-01) را وارد کنید.');
         return;
       }
-      if (isNaN(amountIqd) || amountIqd <= 0) {
-        alert('مبلغ انتقال به کیف کردیت را صحیح وارد کنید.');
+      if (isNaN(grantAmtIqd) || grantAmtIqd <= 0) {
+        alert('مبلغ انتقال به کیف کردیت (IQD) باید بیشتر از صفر باشد.');
         return;
       }
 
-      showRealLoading('در حال ثبت انتقال به کیف کردیت و بدهکار کردن حساب اصلی...', 'به‌روزرسانی credit_wallets و transactions');
-      await Promise.all([fetchDataFromSupabaseFresh(), refreshCreditWalletData(true)]);
+      showRealLoading('در حال انتقال به کیف پول کردیت...', 'مثبت شدن کیف پول و بدهکار شدن حساب اصلی');
+      await fetchDataFromSupabaseFresh();
+      await refreshCreditWalletData(true);
 
-      let targetWallet = findCreditWalletByIdOrAccount(rawTarget);
-      if (!targetWallet) {
-        const cleanQueryLower = rawTarget.toLowerCase();
-        if (cleanQueryLower.startsWith('cw-')) {
-          const possibleAccId = rawTarget.slice(3).trim();
-          const matchedAcc = findAccountByCodeOrPhone(possibleAccId);
-          const resolvedAccId = matchedAcc
-            ? String(getVal(matchedAcc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()
-            : possibleAccId;
-          if (resolvedAccId) {
-            const { data: upsertedWal, error: upErr } = await _supabase
-              .from('credit_wallets')
-              .upsert([{
-                wallet_id: rawTarget,
-                account_id: resolvedAccId,
-                balance_iqd: 0,
-                updated_at: new Date().toISOString()
-              }], { onConflict: 'wallet_id' })
-              .select('*');
-            if (!upErr && Array.isArray(upsertedWal) && upsertedWal.length > 0) {
-              targetWallet = upsertedWal[0];
-              allCreditWalletsCache.push(targetWallet);
-            }
-          }
+      const qUpper = walletQueryRaw.toUpperCase();
+      const normalizedWalletId = qUpper.startsWith('CW-') ? qUpper : `CW-${qUpper}`;
+
+      let matchedWallet = (allCreditWalletsList || []).find(w => {
+        const wid = String(w.wallet_id || '').trim().toUpperCase();
+        return wid === qUpper || wid === normalizedWalletId;
+      });
+
+      let targetAccId = matchedWallet ? String(matchedWallet.account_id || '').trim() : '';
+      if (!targetAccId) {
+        const accByWalletId = (accountsList || []).find(acc => {
+          const aid = String(getVal(acc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+          const defWid = buildDefaultCreditWalletId(aid).toUpperCase();
+          return defWid === qUpper || defWid === normalizedWalletId;
+        });
+        if (accByWalletId) {
+          targetAccId = String(getVal(accByWalletId, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
         }
       }
 
-      if (!targetWallet) {
+      if (!targetAccId) {
         hideRealLoading();
-        alert('کیف پولی با این آیدی یافت نشد.');
+        alert('کیف پولی با این آیدی کیف پول یافت نشد.');
         return;
       }
 
-      const targetWalletId = String(targetWallet.wallet_id || '').trim();
-      const targetAccId = String(targetWallet.account_id || '').trim();
-      const matchedAcc = accountsList.find(a =>
-        String(getVal(a, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === targetAccId.toLowerCase()
+      const targetAcc = (accountsList || []).find(acc =>
+        String(getVal(acc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase() === targetAccId.toLowerCase()
       );
-      const targetName = matchedAcc ? String(getVal(matchedAcc, ['Name', 'name', 'fullname']) || targetAccId).trim() : targetAccId;
+      const targetName = targetAcc ? String(getVal(targetAcc, ['Name', 'name', 'fullname']) || targetAccId).trim() : targetAccId;
+      const assigned = targetAcc ? (getVal(targetAcc, ['AssignedUserEmail', 'assigneduseremail']) || OWNER_EMAIL) : OWNER_EMAIL;
 
-      const prevCwBal = parseFloat(toEnglishDigits(targetWallet.balance_iqd ?? 0)) || 0;
-      const newCwBal = prevCwBal + amountIqd;
+      const wRow = await ensureCreditWalletRow(targetAccId);
+      const targetWId = String((wRow && wRow.wallet_id) || buildDefaultCreditWalletId(targetAccId)).trim();
+      const prevWBal = Math.max(0, parseFloat(toEnglishDigits((wRow && wRow.balance_iqd) ?? 0)) || 0);
+      const nextWBal = prevWBal + grantAmtIqd;
+
+      const mainTxId = 'TX-' + Math.floor(100000 + Math.random() * 900000);
+      const cwTxId = 'CW-GR-' + Math.floor(100000 + Math.random() * 900000);
       const nowIso = new Date().toISOString();
-      const txId = 'CW-ADM-' + Date.now().toString().slice(-7);
-      const descText = customDesc || `انتقال به کیف پول کردیت (${targetWalletId}) - کد ${txId}`;
 
-      const { error: wErr } = await _supabase
-        .from('credit_wallets')
-        .upsert([{
-          wallet_id: targetWalletId,
-          account_id: targetAccId,
-          balance_iqd: newCwBal,
-          updated_at: nowIso
-        }], { onConflict: 'wallet_id' });
+      const mainDebtRow = {
+        TransID: mainTxId,
+        AccountID: targetAccId,
+        Date: nowIso,
+        Amount: Number(grantAmtIqd),
+        Currency: 'IQD',
+        Direction: 'بدهکار',
+        OperationType: 'انتقال به کیف پول کردیت',
+        Description: customDesc || `بدهکار بابت انتقال ${formatEnMoney(grantAmtIqd)} IQD به کیف پول ${targetWId}`,
+        AssignedUserEmail: assigned,
+        Status: 'ثبت شده'
+      };
 
-      if (wErr) {
-        hideRealLoading();
-        alert('خطا در مثبت کردن موجودی کیف پول کردیت: ' + wErr.message);
-        return;
-      }
-
-      const { error: cwTxErr } = await _supabase
-        .from('credit_wallet_transactions')
-        .insert([{
-          tx_id: txId,
-          wallet_id: targetWalletId,
-          account_id: targetAccId,
-          operation_type: 'admin_credit_grant',
-          direction: 'credit',
-          amount_iqd: amountIqd,
-          amount_afn: 0,
-          exchange_rate: getAfnExchangeRate(),
-          balance_before_iqd: prevCwBal,
-          balance_after_iqd: newCwBal,
-          description: descText,
-          created_at: nowIso
-        }]);
-
-      if (cwTxErr) {
-        hideRealLoading();
-        alert('خطا در ثبت تراکنش کیف پول کردیت: ' + cwTxErr.message);
-        return;
-      }
-
-      const { error: mainTxErr } = await _supabase
-        .from('transactions')
-        .insert([{
-          AccountID: targetAccId,
-          Date: nowIso,
-          Direction: 'بدهکار',
-          Amount: amountIqd,
-          Currency: 'IQD',
-          OperationType: 'انتقال به کیف کردیت',
-          Description: descText,
-          Status: 'انجام شده'
-        }]);
-
-      await Promise.all([fetchDataFromSupabaseFresh(), refreshCreditWalletData(true)]);
-      hideRealLoading();
-
+      const { error: mainTxErr } = await _supabase.from('transactions').insert([mainDebtRow]);
       if (mainTxErr) {
-        alert('کیف کردیت شارژ شد اما در ثبت بدهکاری حساب اصلی خطا رخ داد: ' + mainTxErr.message);
+        hideRealLoading();
+        alert('خطا در ثبت بدهکاری در حساب اصلی: ' + mainTxErr.message);
         return;
       }
 
-      const loggedInAccId = localStorage.getItem('karimi_accId') ||
-        (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
-      if (loggedInAccId && loggedInAccId.toLowerCase() === targetAccId.toLowerCase()) {
-        processDashboard(loggedInAccId, false);
+      const wUpd = await updateCreditWalletBalanceInDb(targetWId, targetAccId, nextWBal);
+      if (!wUpd.ok) {
+        hideRealLoading();
+        alert('خطا در افزایش موجودی کیف پول کردیت: ' + wUpd.error);
+        return;
       }
 
-      document.getElementById('mgmtCwTargetAccOrPhone').value = '';
+      await insertCreditWalletTxRow({
+        tx_id: cwTxId,
+        wallet_id: targetWId,
+        account_id: targetAccId,
+        operation_type: 'admin_grant_debt',
+        direction: 'credit',
+        amount_iqd: Number(grantAmtIqd),
+        amount_afn: 0,
+        exchange_rate: Number(getAfnExchangeRate()),
+        main_tx_id: mainTxId,
+        description: customDesc || `واریز +${formatEnMoney(grantAmtIqd)} IQD به کیف پول ${targetWId} (بدهکار در حساب اصلی: ${mainTxId})`,
+        created_at: nowIso
+      });
+
       document.getElementById('mgmtCwGrantAmountIqd').value = '';
       document.getElementById('mgmtCwGrantDesc').value = '';
 
+      await fetchDataFromSupabaseFresh();
+      if (currentFoundUser) {
+        const curId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+        processDashboard(curId, false);
+        await refreshCreditWalletData(true);
+      }
+      hideRealLoading();
       playSound('success');
-      if (resEl) {
-        resEl.innerText = `انجام شد: کیف ${targetWalletId} (+${formatEnMoney(amountIqd)} IQD) و حساب اصلی ${targetName} (${targetAccId}) بدهکار شد.`;
-      }
-      alert(`مبلغ ${formatEnMoney(amountIqd)} IQD به کیف پول ${targetWalletId} اضافه شد و حساب اصلی ${targetName} (${targetAccId}) به همان اندازه بدهکار گردید.`);
+
+      const summaryMsg = `کیف پول: ${targetWId} (${targetName}) | واریز به کیف: +${formatEnMoney(grantAmtIqd)} IQD (موجودی کیف: ${formatEnMoney(nextWBal)} IQD) | حساب اصلی (${targetAccId}): بدهکار به مبلغ ${formatEnMoney(grantAmtIqd)} IQD`;
+      if (resEl) resEl.innerText = summaryMsg;
+      alert(summaryMsg);
     }
 
+    function recalcTopupCost() {
+      const netIqd = getNetIqdBalance();
+      const creditWalletIqd = getCurrentCreditWalletBalanceIqd();
+      const rate = getAfnExchangeRate();
 
-    // =========================================================================
-    // ظاهر روشن / تیره (Theme) و ۵ بخش جانبی آماده اتصال (External Modules)
-    // =========================================================================
-    function getSavedAppTheme() {
-      const saved = localStorage.getItem('karimi_app_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      return 'light';
-    }
+      const afnAmt = parseFloat(toEnglishDigits(document.getElementById('afnAmountInput').value)) || 0;
+      const reqIqd = Math.round(afnAmt * rate);
+      const afnBox = document.getElementById('afnCalcBox');
+      const afnErr = document.getElementById('topupAfnEligibilityMsg');
+      const afnBtn = document.getElementById('btnExecuteTopupAfn');
+      document.getElementById('afnCalculatedIqd').innerText = `${formatEnMoney(reqIqd)} (موجودی کیف کردیت: ${formatEnMoney(creditWalletIqd)} IQD)`;
 
-    function applyAppTheme(themeName) {
-      const cleanTheme = themeName === 'dark' ? 'dark' : 'light';
-      localStorage.setItem('karimi_app_theme', cleanTheme);
-      document.documentElement.setAttribute('data-theme', cleanTheme);
-
-      const iconEl = document.getElementById('themeToggleIcon');
-      const btnEl = document.getElementById('themeToggleBtn');
-      const profileSubEl = document.getElementById('profileThemeStatusSub');
-
-      if (cleanTheme === 'dark') {
-        if (iconEl) iconEl.innerText = '☀️';
-        if (btnEl) btnEl.title = 'تغییر به ظاهر روشن';
-        if (profileSubEl) profileSubEl.innerText = 'تیره';
+      if (!appSettingsState.topup_afn_enabled) {
+        afnBox.classList.add('error');
+        afnErr.innerText = 'فعلا در جال کار روی آن هستیم';
+        if (afnBtn) afnBtn.disabled = true;
+      } else if (creditWalletIqd <= 0 || reqIqd > creditWalletIqd) {
+        afnBox.classList.add('error');
+        afnErr.innerText = 'موجودی کیف پول کردیت کافی نیست. ابتدا از حساب اصلی به کیف کردیت منتقل کنید.';
+        if (afnBtn) afnBtn.disabled = true;
       } else {
-        if (iconEl) iconEl.innerText = '🌙';
-        if (btnEl) btnEl.title = 'تغییر به ظاهر تیره';
-        if (profileSubEl) profileSubEl.innerText = 'روشن';
+        afnBox.classList.remove('error');
+        afnErr.innerText = '';
+        if (afnBtn) afnBtn.disabled = false;
+      }
+
+      const iqPkgInfo = getSelectedIraqPackageInfo();
+      const cardAmt = iqPkgInfo.cardAmount;
+      const chargeAmt = iqPkgInfo.chargeAmount;
+      const iqBox = document.getElementById('iqCalcBox');
+      const iqErr = document.getElementById('topupIqEligibilityMsg');
+      const iqBtn = document.getElementById('btnExecuteTopupIq');
+      document.getElementById('iqCalculatedIqd').innerText = `${formatEnMoney(chargeAmt)} (موجودی کیف کردیت: ${formatEnMoney(creditWalletIqd)} IQD)`;
+
+      if (!appSettingsState.topup_iq_enabled) {
+        iqBox.classList.add('error');
+        iqErr.innerText = 'فعلا در جال کار روی آن هستیم';
+        if (iqBtn) iqBtn.disabled = true;
+      } else if (creditWalletIqd <= 0 || chargeAmt > creditWalletIqd) {
+        iqBox.classList.add('error');
+        iqErr.innerText = 'موجودی کیف پول کردیت کافی نیست. ابتدا از حساب اصلی به کیف کردیت منتقل کنید.';
+        if (iqBtn) iqBtn.disabled = true;
+      } else {
+        iqBox.classList.remove('error');
+        iqErr.innerText = '';
+        if (iqBtn) iqBtn.disabled = false;
       }
     }
 
-    function toggleAppTheme() {
-      playSound('click');
-      const current = getSavedAppTheme();
-      const next = current === 'dark' ? 'light' : 'dark';
-      applyAppTheme(next);
-    }
-
-    (function initThemeEarly() {
-      applyAppTheme(getSavedAppTheme());
-    })();
-
-    const EXTERNAL_MODULES_REGISTRY = {
-      EXT_MODULE_01: {
-        slotIndex: 1,
-        key: 'EXT_MODULE_01',
-        title: 'بخش اول (خالی)',
-        subtitle: 'کلید: EXT_MODULE_01',
-        icon: '🧮',
-        render: null
-      },
-      EXT_MODULE_02: {
-        slotIndex: 2,
-        key: 'EXT_MODULE_02',
-        title: 'بخش دوم (خالی)',
-        subtitle: 'کلید: EXT_MODULE_02',
-        icon: '💱',
-        render: null
-      },
-      EXT_MODULE_03: {
-        slotIndex: 3,
-        key: 'EXT_MODULE_03',
-        title: 'بخش سوم (خالی)',
-        subtitle: 'کلید: EXT_MODULE_03',
-        icon: '📍',
-        render: null
-      },
-      EXT_MODULE_04: {
-        slotIndex: 4,
-        key: 'EXT_MODULE_04',
-        title: 'بخش چهارم (خالی)',
-        subtitle: 'کلید: EXT_MODULE_04',
-        icon: '🗂️',
-        render: null
-      },
-      EXT_MODULE_05: {
-        slotIndex: 5,
-        key: 'EXT_MODULE_05',
-        title: 'بخش پنجم (خالی)',
-        subtitle: 'کلید: EXT_MODULE_05',
-        icon: '✨',
-        render: null
-      }
+    const AFN_PREFIX_OPERATOR_MAP = {
+      '070': { code: 'awcc', label: 'افغان بی‌سیم' },
+      '071': { code: 'awcc', label: 'افغان بی‌سیم' },
+      '072': { code: 'roshan', label: 'روشن' },
+      '079': { code: 'roshan', label: 'روشن' },
+      '073': { code: 'etisalat', label: 'اتصالات' },
+      '078': { code: 'etisalat', label: 'اتصالات' },
+      '074': { code: 'salam', label: 'سلام' },
+      '077': { code: 'atoma', label: 'ام‌تی‌ان' },
+      '076': { code: 'atoma', label: 'ام‌تی‌ان' }
     };
 
-    function registerExternalModule(moduleKey, config = {}) {
-      const entry = EXTERNAL_MODULES_REGISTRY[moduleKey];
-      if (!entry) return false;
-      if (config.title) entry.title = String(config.title);
-      if (config.subtitle) entry.subtitle = String(config.subtitle);
-      if (config.icon) entry.icon = String(config.icon);
-      if (typeof config.render === 'function') entry.render = config.render;
-      syncExternalModulesUi();
+    function detectAfnOperatorFromPhone(rawPhone) {
+      const digits = toEnglishDigits(String(rawPhone || '')).replace(/\D/g, '');
+      let localPhone = '';
+      if (/^07\d{8}$/.test(digits)) {
+        localPhone = digits;
+      } else if (/^937\d{8}$/.test(digits)) {
+        localPhone = '0' + digits.slice(2);
+      } else {
+        return null;
+      }
+      const prefix = localPhone.slice(0, 3);
+      const matched = AFN_PREFIX_OPERATOR_MAP[prefix];
+      if (!matched) return null;
+      return {
+        localPhone: localPhone,
+        intlPhone: '93' + localPhone.slice(1),
+        prefix: prefix,
+        operatorCode: matched.code,
+        networkLabel: matched.label
+      };
+    }
+
+    async function executeCustomerTopup(mode) {
+      if (!currentFoundUser) return;
+      // optional sync
+      if (mode === 'afn' && !appSettingsState.topup_afn_enabled) {
+        alert('فعلا در جال کار روی آن هستیم');
+        return;
+      }
+      if (mode === 'iq' && !appSettingsState.topup_iq_enabled) {
+        alert('فعلا در جال کار روی آن هستیم');
+        return;
+      }
+      if (!hasCompletedMandatorySync(mode)) return;
+
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      await forceSyncBeforeOperation(accId);
+      const netIqd = getNetIqdBalance();
+      const rate = getAfnExchangeRate();
+      const accName = String(getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری').trim();
+      const accPhone = toEnglishDigits(getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']) || '---');
+
+      let payloadData = null;
+      let summaryHtml = '';
+      if (mode === 'afn') {
+        const rawPhoneInput = toEnglishDigits(document.getElementById('afnTargetPhone').value.trim());
+        const detectedOp = detectAfnOperatorFromPhone(rawPhoneInput);
+        const afnAmt = parseFloat(toEnglishDigits(document.getElementById('afnAmountInput').value));
+        if (!detectedOp) {
+          alert('شماره واردشده باید شماره معتبر شبکه‌های تایید شده افغانستان باشد (مانند 070، 071، 072، 073، 074، 076، 077، 078، 079).');
+          return;
+        }
+        const targetPhone = detectedOp.localPhone;
+        const afnNetwork = detectedOp.networkLabel;
+        const operatorCode = detectedOp.operatorCode;
+        if (isNaN(afnAmt) || afnAmt <= 0) {
+          alert('مبلغ را وارد کنید.');
+          return;
+        }
+        await refreshCreditWalletData(false);
+        const creditWalletIqd = getCurrentCreditWalletBalanceIqd();
+        const requiredIqd = Math.round(afnAmt * rate);
+        if (requiredIqd > creditWalletIqd || creditWalletIqd <= 0) {
+          alert('موجودی کیف پول کردیت کافی نیست.');
+          return;
+        }
+        payloadData = { mode: 'afn', accId, accName, afnNetwork, operatorCode, targetPhone, intlPhone: detectedOp.intlPhone, afnAmt, requiredIqd, rate };
+        summaryHtml = `ارسال کردیت (${afnNetwork}) — <b class="eng-num">${formatEnMoney(afnAmt)} AFN</b> به <span class="eng-num">${targetPhone}</span> (<b class="eng-num">${formatEnMoney(requiredIqd)} IQD</b>)`;
+      } else {
+        const network = document.getElementById('iqNetworkSelect').value;
+        const iqPkgInfo = getSelectedIraqPackageInfo();
+        const cardAmt = iqPkgInfo.cardAmount;
+        const chargeAmt = iqPkgInfo.chargeAmount;
+        await refreshCreditWalletData(false);
+        const creditWalletIqd = getCurrentCreditWalletBalanceIqd();
+        if (cardAmt <= 0 || chargeAmt <= 0 || chargeAmt > creditWalletIqd || creditWalletIqd <= 0) {
+          alert('موجودی کیف پول کردیت کافی نیست.');
+          return;
+        }
+        payloadData = { mode: 'iq', accId, accName, accPhone, network, cardAmt, chargeAmt, pkgLabel: iqPkgInfo.label };
+        summaryHtml = `شارژ <b>${network}</b> — مقدار شارژ: <b class="eng-num">${formatEnMoney(cardAmt)} IQD</b> (کسر از حساب: <b class="eng-num">${formatEnMoney(chargeAmt)} IQD</b>)`;
+      }
+
+      if (!isTxBiometricEnabled()) {
+        const hasPin = await ensureAccountHasPin(accId);
+        if (!hasPin) return;
+      }
+
+      openOperationAuthModal('تایید عملیات شارژ', summaryHtml, { kind: 'topup', data: payloadData });
+    }
+
+    async function ensureAccountHasPin(accId) {
+      showRealLoading('در حال بررسی رمز...', 'بررسی امنیت');
+      await fetchDataFromSupabaseFresh();
+      const refreshed = accountsList.find(u =>
+        String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === String(accId).toLowerCase()
+      );
+      if (refreshed) currentFoundUser = refreshed;
+      hideRealLoading();
+
+      const stored = getStoredPinHashForAccount(currentFoundUser, accId);
+      if (!stored) {
+        openLegacyPinActivationModal(accId);
+        return false;
+      }
       return true;
     }
 
-    function syncExternalModulesUi() {
-      Object.values(EXTERNAL_MODULES_REGISTRY).forEach(mod => {
-        const titleEl = document.getElementById('extTitle_' + mod.slotIndex);
-        const subEl = document.getElementById('extSub_' + mod.slotIndex);
-        const btnEl = document.getElementById('extBtn_' + mod.slotIndex);
-        if (titleEl) titleEl.innerText = mod.title;
-        if (subEl) subEl.innerText = mod.subtitle;
-        if (btnEl) {
-          const iconBox = btnEl.querySelector('.tool-hub-icon');
-          if (iconBox && mod.icon) iconBox.innerText = mod.icon;
+    function closeTxPinConfirmModal() {
+      document.getElementById('txPinConfirmModal').classList.add('hidden');
+      pendingAction = null;
+    }
+
+    async function executeConfirmedAction(actionObj) {
+      document.getElementById('txPinConfirmModal').classList.add('hidden');
+      pendingAction = null;
+      if (actionObj.kind === 'transfer') {
+        await runAccountTransfer(actionObj.data);
+      } else if (actionObj.kind === 'topup') {
+        await runTopupAfterPin(actionObj.data);
+      } else if (actionObj.kind === 'wallet_transfer') {
+        await runWalletToWalletTransferConfirmed(actionObj.data);
+      }
+    }
+
+    async function confirmOperationWithDeviceLock() {
+      if (!pendingAction || !currentFoundUser) return;
+      const ok = await triggerBiometricAuth('تایید انجام تراکنش با اثر انگشت یا قفل گوشی');
+      if (!ok) {
+        alert('تایید اثر انگشت/قفل گوشی انجام نشد. می‌توانید از رمز ثابت استفاده کنید.');
+        return;
+      }
+      const actionObj = pendingAction;
+      await executeConfirmedAction(actionObj);
+    }
+
+    async function confirmPendingOperation() {
+      if (!pendingAction || !currentFoundUser) return;
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      const hasPin = await ensureAccountHasPin(accId);
+      if (!hasPin) return;
+
+      const pinRaw = toEnglishDigits(document.getElementById('txVerifyPinInput').value.trim());
+      if (!pinRaw) {
+        alert('رمز ثابت را وارد کنید.');
+        return;
+      }
+
+      const isValidPin = await verifyPinAgainstDatabaseColumn(accId, pinRaw, currentFoundUser);
+      if (!isValidPin) {
+        alert('رمز ثابت اشتباه است.');
+        return;
+      }
+
+      const actionObj = pendingAction;
+      await executeConfirmedAction(actionObj);
+    }
+
+    async function runAccountTransfer(d) {
+      await forceSyncBeforeOperation(d.fromId);
+      if (!appSettingsState.transfer_enabled) {
+        alert('فعلا در جال کار روی آن هستیم');
+        return;
+      }
+      showRealLoading('در حال انتقال...', 'ثبت تراکنش');
+      const prevIds = getUserTransactionIds(d.fromId);
+      const nowIso = new Date().toISOString();
+      const baseCode = 'TR-' + Math.floor(100000 + Math.random() * 900000);
+      const assigned = getVal(currentFoundUser, ['AssignedUserEmail', 'assigneduseremail']) || d.assignedEmail || OWNER_EMAIL;
+
+      const debitRow = {
+        TransID: `${baseCode}-D`,
+        AccountID: d.fromId,
+        Date: nowIso,
+        Amount: Number(d.amt),
+        Currency: d.curr,
+        Direction: 'بدهکار',
+        OperationType: 'انتقال موجودی',
+        Description: `به ${d.toName} (${d.toId})`,
+        AssignedUserEmail: assigned,
+        Status: 'ثبت شده'
+      };
+
+      const creditRow = {
+        TransID: `${baseCode}-C`,
+        AccountID: d.toId,
+        Date: nowIso,
+        Amount: Number(d.amt),
+        Currency: d.curr,
+        Direction: 'بستانکار',
+        OperationType: 'دریافت انتقال',
+        Description: `از ${d.fromName} (${d.fromId})`,
+        AssignedUserEmail: d.assignedEmail || assigned,
+        Status: 'ثبت شده'
+      };
+
+      const { error } = await _supabase.from('transactions').insert([debitRow, creditRow]);
+      hideRealLoading();
+
+      if (error) {
+        alert('خطا در انتقال: ' + error.message);
+        return;
+      }
+
+      resetAllOperationForms();
+      resetMandatorySyncState();
+      collapseServiceForms();
+      await fetchDataFromSupabaseFresh();
+      processDashboard(d.fromId, false);
+      resetAllOperationForms();
+      collapseServiceForms();
+      updateLastSyncLabel();
+      const curIds = getUserTransactionIds(d.fromId);
+      try { localStorage.setItem(`karimi_seen_tx_ids_${d.fromId.trim().toLowerCase()}`, JSON.stringify(curIds)); } catch (e) {}
+      if (curIds.length > prevIds.length) {
+        notifyAccountEvent('انتقال موجودی انجام شد', `${formatEnMoney(d.amt)} ${d.curr} به ${d.toName} منتقل شد.`);
+      }
+      showReceiptForTransactionData(debitRow);
+    }
+
+    async function updateCreditWalletTxRowByTxId(txId, patchObj) {
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return { ok: false, error: 'اتصال به دیتابیس برقرار نیست' };
+      const { error } = await _supabase
+        .from('credit_wallet_transactions')
+        .update(patchObj)
+        .eq('tx_id', String(txId));
+      if (error) return { ok: false, error: error.message };
+      return { ok: true };
+    }
+
+    async function runTopupAfterPin(payload) {
+      await forceSyncBeforeOperation(payload.accId);
+      if (payload.mode === 'afn' && !appSettingsState.topup_afn_enabled) {
+        alert('فعلا در جال کار روی آن هستیم');
+        return;
+      }
+      if (payload.mode === 'iq' && !appSettingsState.topup_iq_enabled) {
+        alert('فعلا در جال کار روی آن هستیم');
+        return;
+      }
+      if (payload.mode === 'afn') {
+        const nowIso = new Date().toISOString();
+        const txId = 'AFN-' + Math.floor(100000 + Math.random() * 900000);
+
+        showRealLoading('در حال ثبت و بررسی موجودی...', 'کسر اولیه از کیف پول و ثبت تراکنش در حال بررسی');
+        const detectedOp = detectAfnOperatorFromPhone(payload.targetPhone);
+        if (!detectedOp) {
+          hideRealLoading();
+          showTopupRawErrorModal('Unsupported Afghan mobile prefix or network');
+          return;
+        }
+        const intlPhone = payload.intlPhone || detectedOp.intlPhone;
+        const resolvedNetwork = payload.afnNetwork || detectedOp.networkLabel;
+        const resolvedOperatorCode = payload.operatorCode || detectedOp.operatorCode;
+
+        // ۱. کسر فوری مبلغ از کیف پول کردیت قبل از تماس با سرور شرکت
+        await ensureCreditWalletRow(payload.accId);
+        const wId = getCurrentCreditWalletId();
+        const curWBal = getCurrentCreditWalletBalanceIqd();
+        const requiredIqdNum = Number(payload.requiredIqd);
+        if (curWBal < requiredIqdNum || requiredIqdNum <= 0) {
+          hideRealLoading();
+          alert('موجودی کیف پول کردیت کافی نیست.');
+          return;
+        }
+
+        const nextWBalAfterHold = Math.max(0, curWBal - requiredIqdNum);
+        const holdUpdateRes = await updateCreditWalletBalanceInDb(wId, payload.accId, nextWBalAfterHold);
+        if (!holdUpdateRes.ok) {
+          hideRealLoading();
+          alert('خطا در کسر اولیه مبلغ از کیف پول کردیت: ' + holdUpdateRes.error);
+          return;
+        }
+
+        // ۲. ثبت فوری تراکنش با وضعیت «در حال بررسی» (PENDING) قبل از تماس با سرور شرکت
+        const pendingDesc = `در حال بررسی (PENDING) — درخواست ارسال کردیت | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | Ref: ${txId}`;
+        const pendingInsertRes = await insertCreditWalletTxRow({
+          tx_id: txId,
+          wallet_id: wId,
+          account_id: payload.accId,
+          operation_type: 'credit_topup',
+          direction: 'debit',
+          amount_iqd: requiredIqdNum,
+          amount_afn: Number(payload.afnAmt),
+          exchange_rate: Number(payload.rate),
+          target_phone: String(payload.targetPhone),
+          operator_code: String(resolvedOperatorCode),
+          external_ref: 'PENDING',
+          description: pendingDesc,
+          created_at: nowIso
+        });
+
+        if (!pendingInsertRes || !pendingInsertRes.ok) {
+          // اگر ثبت در جدول تراکنش‌ها خطا داد، موجودی کیف پول را فوراً برمی‌گردانیم
+          await updateCreditWalletBalanceInDb(wId, payload.accId, curWBal);
+          hideRealLoading();
+          alert('خطا در ثبت اولیه تراکنش در جدول کیف کردیت: ' + (pendingInsertRes && pendingInsertRes.error ? pendingInsertRes.error : 'خطای نامشخص'));
+          return;
+        }
+
+        // به‌روزرسانی آنی نمایشگر کیف پول در پس‌زمینه
+        await refreshCreditWalletData(true);
+
+        showRealLoading('در حال ارسال کردیت...', 'تراکنش در حال بررسی ثبت شد — در انتظار پاسخ شرکت سرویس‌دهنده');
+
+        const endpointUrl = (appSettingsState.afn_api_endpoint || '/api/iimobile-topup').trim() || '/api/iimobile-topup';
+        const modeVal = (appSettingsState.afn_api_mode || 'proxy_api').trim() || 'proxy_api';
+
+        function extractRealProviderErrorMessage(respObj, rawBodyStr, parsedJson) {
+          const candidates = [
+            parsedJson && parsedJson.company_message,
+            parsedJson && parsedJson.initiate_company_message,
+            parsedJson && parsedJson.execute_company_message,
+            parsedJson && parsedJson.error_message,
+            parsedJson && parsedJson.error,
+            parsedJson && parsedJson.message,
+            parsedJson && parsedJson.msg,
+            parsedJson && parsedJson.detail,
+            parsedJson && parsedJson.description,
+            parsedJson && parsedJson.reason,
+            parsedJson && parsedJson.raw && parsedJson.raw.company_message,
+            parsedJson && parsedJson.raw && parsedJson.raw.msg,
+            parsedJson && parsedJson.raw && parsedJson.raw.message,
+            parsedJson && parsedJson.raw && parsedJson.raw.error,
+            parsedJson && parsedJson.raw && parsedJson.raw.detail,
+            parsedJson && parsedJson.initiate_raw && parsedJson.initiate_raw.msg,
+            parsedJson && parsedJson.initiate_raw && parsedJson.initiate_raw.message,
+            parsedJson && parsedJson.initiate_raw && parsedJson.initiate_raw.error,
+            parsedJson && parsedJson.execute_raw && parsedJson.execute_raw.msg,
+            parsedJson && parsedJson.execute_raw && parsedJson.execute_raw.message,
+            parsedJson && parsedJson.execute_raw && parsedJson.execute_raw.error
+          ];
+
+          let picked = '';
+          for (const c of candidates) {
+            if (c !== undefined && c !== null) {
+              const s = typeof c === 'string' ? c.trim() : JSON.stringify(c);
+              if (s && s !== 'null' && s !== 'undefined') {
+                picked = s;
+                break;
+              }
+            }
+          }
+
+          const stagePrefix = (parsedJson && parsedJson.stage) ? `[${String(parsedJson.stage).trim()}] ` : '';
+          if (picked && picked !== 'Bad Request') {
+            return `${stagePrefix}${picked}`;
+          }
+
+          const bodyFallback = (rawBodyStr && rawBodyStr.trim()) ? rawBodyStr.trim() : (parsedJson ? JSON.stringify(parsedJson) : '');
+          const httpPart = respObj ? `HTTP ${respObj.status}${respObj.statusText ? ' ' + respObj.statusText : ''}`.trim() : '';
+          return bodyFallback ? `${stagePrefix}${httpPart} | ${bodyFallback}`.replace(/^ \| /, '') : `${stagePrefix}${httpPart}`;
+        }
+
+        function evaluateProviderOutcome(respObj, rawBodyStr, parsedJson) {
+          // اگر هیچ پاسخی نرسید یا JSON معتبر نبود یا خطای شبکه/تایم‌اوت/سرور 502-504 رخ داد => وضعیت نامشخص (PENDING)
+          if (!respObj) {
+            return { outcome: 'pending', txCode: '', companyMsg: 'پاسخی از سرور دریافت نشد (در حال بررسی)' };
+          }
+          if ([408, 429, 500, 502, 503, 504, 520, 522, 524].includes(respObj.status)) {
+            return { outcome: 'pending', txCode: '', companyMsg: `پاسخ نامشخص سرور (HTTP ${respObj.status}) — در حال بررسی` };
+          }
+          if (!parsedJson || typeof parsedJson !== 'object') {
+            return { outcome: 'pending', txCode: '', companyMsg: 'پاسخ غیرمنتظره از سرور — در حال بررسی' };
+          }
+
+          const statusNorm = String(
+            parsedJson.status ||
+            parsedJson.tx_status ||
+            parsedJson.state ||
+            (parsedJson.raw && (parsedJson.raw.status || parsedJson.raw.state)) ||
+            ''
+          ).trim().toLowerCase();
+
+          const pendingStatuses = ['pending', 'processing', 'in_progress', 'queued', 'submitted', 'unknown', 'timeout'];
+          if (pendingStatuses.includes(statusNorm) || parsedJson.pending === true) {
+            return { outcome: 'pending', txCode: '', companyMsg: 'در حال بررسی توسط شرکت سرویس‌دهنده' };
+          }
+
+          const negativeStatuses = ['failed', 'fail', 'error', 'rejected', 'declined', 'denied', 'cancelled', 'canceled', 'invalid', 'expired', 'reversed'];
+          if (!respObj.ok || parsedJson.ok === false || parsedJson.success === false || parsedJson.failed === true || parsedJson.error || (statusNorm && negativeStatuses.includes(statusNorm))) {
+            const errMsg = extractRealProviderErrorMessage(respObj, rawBodyStr, parsedJson);
+            return { outcome: 'failed', txCode: '', companyMsg: errMsg || 'خطا از سمت شرکت سرویس‌دهنده' };
+          }
+
+          if (parsedJson.ok === true) {
+            const rawTxCode = (
+              parsedJson.txid ||
+              parsedJson.txnid ||
+              parsedJson.transaction_id ||
+              parsedJson.reference_id ||
+              parsedJson.tracking_code ||
+              parsedJson.ref ||
+              parsedJson.id ||
+              (parsedJson.raw && (parsedJson.raw.txid || parsedJson.raw.txnid || parsedJson.raw.transaction_id || parsedJson.raw.reference_id || parsedJson.raw.tracking_code || parsedJson.raw.ref || parsedJson.raw.id)) ||
+              ''
+            );
+            const txCodeStr = String(rawTxCode || '').trim() || ('II-' + Date.now().toString().slice(-6));
+            const rawMsg = (
+              parsedJson.company_message ||
+              parsedJson.message ||
+              parsedJson.msg ||
+              (parsedJson.raw && (parsedJson.raw.company_message || parsedJson.raw.msg || parsedJson.raw.message)) ||
+              ''
+            );
+            const companyMsgStr = typeof rawMsg === 'string' ? rawMsg.trim() : (rawMsg ? JSON.stringify(rawMsg) : '');
+            return { outcome: 'success', txCode: txCodeStr, companyMsg: companyMsgStr };
+          }
+
+          return { outcome: 'pending', txCode: '', companyMsg: 'وضعیت پاسخ نامشخص — در حال بررسی' };
+        }
+
+        let outcomeResult = { outcome: 'pending', txCode: '', companyMsg: '' };
+
+        try {
+          const resp = await fetch(endpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              operator: resolvedOperatorCode,
+              mode: modeVal,
+              network: resolvedNetwork,
+              phone: intlPhone,
+              amount: Number(payload.afnAmt),
+              rate: Number(payload.rate || getAfnExchangeRate()),
+              client_tx_id: txId
+            })
+          });
+
+          const rawText = await resp.text();
+          let json = null;
+          try {
+            json = rawText ? JSON.parse(rawText) : null;
+          } catch (parseErr) {
+            json = null;
+          }
+
+          outcomeResult = evaluateProviderOutcome(resp, rawText, json);
+        } catch (err) {
+          // قطع اینترنت یا خطای ارتباط => پول همچنان کسرشده می‌ماند و وضعیت روی در حال بررسی قفل می‌شود
+          outcomeResult = {
+            outcome: 'pending',
+            txCode: '',
+            companyMsg: (err && err.message) ? `قطع ارتباط / در حال بررسی: ${String(err.message)}` : 'قطع ارتباط — تراکنش در حال بررسی'
+          };
+        }
+
+        // حالت ۱: شرکت صریحاً و قطعی پاسخ موفق داد => تغییر وضعیت به موفق و صدور رسید نهایی
+        if (outcomeResult.outcome === 'success') {
+          const apiRef = outcomeResult.txCode;
+          const companyRespNote = outcomeResult.companyMsg ? ` | Status: ${outcomeResult.companyMsg}` : ' | Status: Sent Successfully';
+          const officialAfnDesc = `ارسال کردیت با موفقیت انجام شد — Official Credit Receipt | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | Tracking ID: ${apiRef}${companyRespNote}`;
+
+          await updateCreditWalletTxRowByTxId(txId, {
+            external_ref: String(apiRef),
+            description: officialAfnDesc
+          });
+
+          const cwReceiptTx = {
+            tx_id: txId,
+            TransID: txId,
+            wallet_id: wId,
+            account_id: payload.accId,
+            operation_type: 'credit_topup',
+            OperationType: 'ارسال کردیت (کیف پول کردیت)',
+            direction: 'debit',
+            Direction: 'بدهکار (کیف کردیت)',
+            amount_iqd: requiredIqdNum,
+            Amount: requiredIqdNum,
+            amount_afn: Number(payload.afnAmt),
+            exchange_rate: Number(payload.rate),
+            target_phone: String(payload.targetPhone),
+            operator_code: String(resolvedOperatorCode),
+            external_ref: String(apiRef),
+            Currency: 'IQD',
+            Status: 'موفق (تایید شده)',
+            created_at: nowIso,
+            Date: nowIso,
+            description: officialAfnDesc,
+            Description: officialAfnDesc,
+            balance_before_iqd: Number(curWBal),
+            balance_after_iqd: Number(nextWBalAfterHold),
+            is_credit_wallet_receipt: true
+          };
+
+          hideRealLoading();
+          resetAllOperationForms();
+          collapseServiceForms();
+          await fetchDataFromSupabaseFresh();
+          processDashboard(payload.accId, false);
+          await refreshCreditWalletData(true);
+          updateLastSyncLabel();
+          notifyAccountEvent('ارسال کردیت انجام شد', `کد پیگیری: ${apiRef}`);
+          showReceiptForTransactionData(cwReceiptTx);
+          return;
+        }
+
+        // حالت ۲: شرکت صریحاً خطا داد (مثلاً شماره اشتباه یا موجودی شرکت ناکافی) => وضعیت ناموفق و برگشت فوری پول به کیف پول مشتری
+        if (outcomeResult.outcome === 'failed') {
+          const failReason = outcomeResult.companyMsg || 'Provider rejected transaction';
+          const failedDesc = `ناموفق (وجه برگشت داده شد) — ${failReason} | Wallet: ${wId} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork})`;
+
+          await updateCreditWalletTxRowByTxId(txId, {
+            external_ref: 'FAILED',
+            description: failedDesc
+          });
+
+          // برگشت فوری مبلغ به کیف پول مشتری و ثبت تراکنش برگشت وجه
+          await ensureCreditWalletRow(payload.accId);
+          const latestWBal = getCurrentCreditWalletBalanceIqd();
+          const refundedWBal = latestWBal + requiredIqdNum;
+          await updateCreditWalletBalanceInDb(wId, payload.accId, refundedWBal);
+
+          await insertCreditWalletTxRow({
+            tx_id: `${txId}-REFUND`,
+            wallet_id: wId,
+            account_id: payload.accId,
+            operation_type: 'topup_from_main',
+            direction: 'credit',
+            amount_iqd: requiredIqdNum,
+            amount_afn: Number(payload.afnAmt),
+            exchange_rate: Number(payload.rate),
+            target_phone: String(payload.targetPhone),
+            operator_code: String(resolvedOperatorCode),
+            external_ref: 'REFUND',
+            description: `برگشت وجه خودکار بابت خطای ارسال کردیت (${txId}) — ${failReason}`,
+            created_at: new Date().toISOString()
+          });
+
+          hideRealLoading();
+          await fetchDataFromSupabaseFresh();
+          processDashboard(payload.accId, false);
+          await refreshCreditWalletData(true);
+          updateLastSyncLabel();
+          notifyAccountEvent('ارسال کردیت ناموفق — وجه برگشت داده شد', failReason);
+          showTopupRawErrorModal(failReason);
+          return;
+        }
+
+        // حالت ۳: قطع نت، تاخیر سرور یا پاسخ نامشخص => پول کسرشده می‌ماند و تراکنش در وضعیت «در حال بررسی» قفل می‌شود
+        const lockedPendingDesc = `در حال بررسی (PENDING — پاسخ نامشخص / تاخیر شبکه) | Wallet: ${wId} | Account Holder: ${payload.accName} | Amount: ${formatEnMoney(payload.afnAmt)} AFN | To: ${payload.targetPhone} (${resolvedNetwork}) | کد پیگیری داخلی: ${txId} | ${outcomeResult.companyMsg || 'در انتظار بررسی مدیریت'}`;
+        await updateCreditWalletTxRowByTxId(txId, {
+          external_ref: 'PENDING',
+          description: lockedPendingDesc
+        });
+
+        const pendingReceiptTx = {
+          tx_id: txId,
+          TransID: txId,
+          wallet_id: wId,
+          account_id: payload.accId,
+          operation_type: 'credit_topup',
+          OperationType: 'ارسال کردیت (در حال بررسی)',
+          direction: 'debit',
+          Direction: 'بدهکار (کیف کردیت — کسر شده)',
+          amount_iqd: requiredIqdNum,
+          Amount: requiredIqdNum,
+          amount_afn: Number(payload.afnAmt),
+          exchange_rate: Number(payload.rate),
+          target_phone: String(payload.targetPhone),
+          operator_code: String(resolvedOperatorCode),
+          external_ref: 'PENDING',
+          Currency: 'IQD',
+          Status: 'در حال بررسی (PENDING)',
+          created_at: nowIso,
+          Date: nowIso,
+          description: lockedPendingDesc,
+          Description: lockedPendingDesc,
+          balance_before_iqd: Number(curWBal),
+          balance_after_iqd: Number(nextWBalAfterHold),
+          is_credit_wallet_receipt: true
+        };
+
+        hideRealLoading();
+        resetAllOperationForms();
+        collapseServiceForms();
+        await fetchDataFromSupabaseFresh();
+        processDashboard(payload.accId, false);
+        await refreshCreditWalletData(true);
+        updateLastSyncLabel();
+        notifyAccountEvent('تراکنش در حال بررسی ثبت شد', `مبلغ کسر شد و تراکنش ${txId} در وضعیت در حال بررسی قرار گرفت.`);
+        showReceiptForTransactionData(pendingReceiptTx);
+      } else {
+        const nowIso = new Date().toISOString();
+        const txId = 'IQ-' + Math.floor(100000 + Math.random() * 900000);
+        const iqChargeAmt = Number(payload.chargeAmt ?? payload.cardAmt) || Number(payload.cardAmt) || 0;
+        const iqCardAmt = Number(payload.cardAmt) || iqChargeAmt;
+
+        await ensureCreditWalletRow(payload.accId);
+        const wId = getCurrentCreditWalletId();
+        const curWBal = getCurrentCreditWalletBalanceIqd();
+        if (curWBal < iqChargeAmt || curWBal <= 0) {
+          hideRealLoading();
+          alert('موجودی کیف پول کردیت برای شارژ عراق کافی نیست.');
+          return;
+        }
+
+        const apiResult = await callExternalTopupApi({
+          txId,
+          accountId: payload.accId,
+          accountName: payload.accName,
+          network: payload.network,
+          amount: iqChargeAmt,
+          cardAmount: iqCardAmt,
+          currency: 'IQD'
+        });
+        const refCode = (apiResult.handledByExternalApi && apiResult.referenceId) ? String(apiResult.referenceId) : txId;
+        const refSuffix = (apiResult.handledByExternalApi && apiResult.referenceId) ? ` | کد پیگیری: ${apiResult.referenceId}` : '';
+
+        const nextWBal = Math.max(0, curWBal - iqChargeAmt);
+        const wUpdateRes = await updateCreditWalletBalanceInDb(wId, payload.accId, nextWBal);
+        if (!wUpdateRes.ok) {
+          hideRealLoading();
+          alert('خطا در کسر مبلغ از کیف پول کردیت: ' + wUpdateRes.error);
+          return;
+        }
+
+        const officialIqDesc = `رسید رسمی شارژ عراق (از کیف پول کردیت ${wId}) — صاحب حساب: ${payload.accName} | شبکه: ${payload.network} | مبلغ شارژ: ${formatEnMoney(iqCardAmt)} IQD | مبلغ کسر: ${formatEnMoney(iqChargeAmt)} IQD${refSuffix} موفقانه ثبت شد.`;
+
+        const cwInsertRes = await insertCreditWalletTxRow({
+          tx_id: txId,
+          wallet_id: wId,
+          account_id: payload.accId,
+          operation_type: 'credit_topup',
+          direction: 'debit',
+          amount_iqd: Number(iqChargeAmt),
+          amount_afn: 0,
+          exchange_rate: Number(getAfnExchangeRate()),
+          target_phone: String(payload.accPhone || ''),
+          operator_code: String(payload.network || ''),
+          external_ref: String(refCode),
+          description: officialIqDesc,
+          created_at: nowIso
+        });
+
+        if (!cwInsertRes || !cwInsertRes.ok) {
+          hideRealLoading();
+          alert('خطا در ثبت تراکنش شارژ عراق در جدول کیف کردیت: ' + (cwInsertRes && cwInsertRes.error ? cwInsertRes.error : 'خطای نامشخص'));
+          return;
+        }
+
+        const iqReceiptTx = {
+          tx_id: txId,
+          TransID: txId,
+          wallet_id: wId,
+          account_id: payload.accId,
+          operation_type: 'credit_topup',
+          OperationType: 'شارژ عراق',
+          direction: 'debit',
+          Direction: 'بدهکار (کیف کردیت)',
+          amount_iqd: Number(iqChargeAmt),
+          Amount: Number(iqChargeAmt),
+          amount_afn: 0,
+          exchange_rate: Number(getAfnExchangeRate()),
+          target_phone: String(payload.accPhone || ''),
+          operator_code: String(payload.network || ''),
+          external_ref: String(refCode),
+          Currency: 'IQD',
+          Status: apiResult.handledByExternalApi ? (apiResult.ok ? 'تایید شده' : 'ناموفق') : 'ثبت شده',
+          created_at: nowIso,
+          Date: nowIso,
+          description: officialIqDesc,
+          Description: officialIqDesc,
+          balance_before_iqd: Number(curWBal),
+          balance_after_iqd: Number(nextWBal),
+          is_credit_wallet_receipt: true
+        };
+
+        hideRealLoading();
+        resetAllOperationForms();
+        collapseServiceForms();
+        await fetchDataFromSupabaseFresh();
+        processDashboard(payload.accId, false);
+        await refreshCreditWalletData(true);
+        resetAllOperationForms();
+        collapseServiceForms();
+        updateLastSyncLabel();
+        notifyAccountEvent('شارژ عراق ثبت شد', `${payload.network} — ${formatEnMoney(iqCardAmt)} IQD`);
+
+        const dateOnlyNow = extractDateOnly(nowIso);
+        const timeOnlyNow = extractTimeOnly(nowIso) || '';
+        const waAdminUrl = buildIraqTopupAdminWhatsAppUrl({
+          accName: payload.accName,
+          accId: payload.accId,
+          accPhone: payload.accPhone || toEnglishDigits(getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']) || '---'),
+          network: payload.network,
+          cardAmt: iqCardAmt,
+          txId: txId,
+          dateStr: `${dateOnlyNow} ${timeOnlyNow}`.trim()
+        });
+        lastIraqTopupAdminUrl = waAdminUrl;
+
+        showReceiptForTransactionData(iqReceiptTx);
+        window.open(waAdminUrl, '_blank');
+      }
+    }
+
+    function openLegacyPinActivationModal(accId) {
+      const nameVal = getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری';
+      const phoneVal = getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']) || '';
+      const msg = encodeURIComponent(`فعال‌سازی رمز ثابت\nنام: ${nameVal}\nکد حساب: ${accId}\nشماره: ${phoneVal}`);
+      document.getElementById('legacyActivateWhatsAppBtn').href = `https://wa.me/${OWNER_WHATSAPP}?text=${msg}`;
+      document.getElementById('legacyPinActivationModal').classList.remove('hidden');
+      ensureSentinelHistory();
+    }
+
+    function closeLegacyPinActivationModal() {
+      document.getElementById('legacyPinActivationModal').classList.add('hidden');
+    }
+
+    function openSetPinModal() {
+      playSound('click');
+      if (!currentFoundUser) return;
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      if (!getStoredPinHashForAccount(currentFoundUser, accId)) {
+        openLegacyPinActivationModal(accId);
+        return;
+      }
+      document.getElementById('oldAccountPinInput').value = '';
+      document.getElementById('newAccountPinInput').value = '';
+      document.getElementById('confirmAccountPinInput').value = '';
+      document.getElementById('setPinModal').classList.remove('hidden');
+      ensureSentinelHistory();
+    }
+
+    function closeSetPinModal() {
+      document.getElementById('setPinModal').classList.add('hidden');
+    }
+
+    async function saveAccountPassword() {
+      if (!currentFoundUser) return;
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      const oldPin = toEnglishDigits(document.getElementById('oldAccountPinInput').value.trim());
+      const p1 = toEnglishDigits(document.getElementById('newAccountPinInput').value.trim());
+      const p2 = toEnglishDigits(document.getElementById('confirmAccountPinInput').value.trim());
+
+      const validOld = await verifyPinAgainstDatabaseColumn(accId, oldPin, currentFoundUser);
+      if (!validOld) {
+        alert('رمز فعلی صحیح نیست.');
+        return;
+      }
+      if (p1.length < 4 || p1 !== p2) {
+        alert('رمز جدید حداقل ۴ کاراکتر و یکسان باشد.');
+        return;
+      }
+
+      showRealLoading('در حال ذخیره...', 'به‌روزرسانی ستون PinHash');
+      const ok = await setPinInDatabaseColumn(accId, p1);
+      await fetchDataFromSupabaseFresh();
+      const refreshed = accountsList.find(u =>
+        String(getVal(u, ['AccountID', 'accountid', 'ID', 'account_id'])).trim().toLowerCase() === accId.toLowerCase()
+      );
+      if (refreshed) currentFoundUser = refreshed;
+      hideRealLoading();
+
+      if (!ok) {
+        alert('خطا در ذخیره رمز.');
+        return;
+      }
+      closeSetPinModal();
+      updatePinMenuLabel(accId);
+      notifyAccountEvent('رمز ثابت تغییر کرد', 'رمز ثابت حساب شما با موفقیت بروزرسانی شد.');
+    }
+
+    function updatePinMenuLabel(accId) {
+      const hasPin = Boolean(getStoredPinHashForAccount(currentFoundUser, accId));
+      document.getElementById('setPinMenuTitle').innerText = hasPin ? 'تغییر رمز ثابت' : 'فعال‌سازی رمز ثابت';
+    }
+
+    function isTxBiometricEnabled() {
+      const saved = localStorage.getItem('karimi_tx_biometric_enabled');
+      if (saved === null) return true;
+      return saved === 'true';
+    }
+
+
+    let profileTapCount = 0;
+    let profileTapTimer = null;
+
+    function handleProfileSecretTap() {
+      profileTapCount += 1;
+      if (profileTapTimer) clearTimeout(profileTapTimer);
+      profileTapTimer = setTimeout(() => {
+        profileTapCount = 0;
+      }, 2200);
+
+      if (profileTapCount >= 5) {
+        profileTapCount = 0;
+        const mgmtRow = document.getElementById('mgmtMenuRowItem');
+        if (mgmtRow) {
+          mgmtRow.classList.remove('hidden');
+          playSound('success');
+        }
+      }
+    }
+
+    function updateBioStatusLabel() {
+      const enabled = localStorage.getItem('karimi_biometric_enabled') === 'true';
+      document.getElementById('bioStatusSub').innerText = enabled ? 'فعال' : 'غیرفعال';
+    }
+
+    function updateTxBioStatusLabel() {
+      const enabled = isTxBiometricEnabled();
+      document.getElementById('txBioStatusSub').innerText = enabled ? 'فعال' : 'غیرفعال';
+    }
+
+    function getCapacitorBiometricPlugin() {
+      try {
+        const cap = window.Capacitor;
+        if (!cap) return null;
+        if (cap.Plugins) {
+          return cap.Plugins.NativeBiometric || cap.Plugins.BiometricAuth || cap.Plugins.Biometric || null;
+        }
+        if (typeof cap.registerPlugin === 'function') {
+          return cap.registerPlugin('NativeBiometric');
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function triggerBiometricAuth(reasonText = 'تایید هویت با اثر انگشت یا قفل گوشی (PIN / الگو / رمز)') {
+      const bioPlugin = getCapacitorBiometricPlugin();
+      if (bioPlugin) {
+        try {
+          if (typeof bioPlugin.isAvailable === 'function') {
+            await bioPlugin.isAvailable().catch(() => null);
+          }
+          if (typeof bioPlugin.verifyIdentity === 'function') {
+            await bioPlugin.verifyIdentity({
+              reason: reasonText,
+              title: 'امانت‌داری کریمی',
+              subtitle: 'قفل گوشی (اثر انگشت، PIN، الگو یا رمز عبور)',
+              description: reasonText,
+              negativeButtonText: 'رمز ثابت برنامه',
+              useFallback: true,
+              allowDeviceCredential: true,
+              deviceCredentialTitle: 'قفل صفحه گوشی',
+              deviceCredentialSubtitle: 'پین، الگو یا رمز عبور دستگاه را وارد کنید'
+            });
+            return true;
+          }
+          if (typeof bioPlugin.authenticate === 'function') {
+            await bioPlugin.authenticate({
+              reason: reasonText,
+              title: 'امانت‌داری کریمی',
+              allowDeviceCredential: true,
+              fallbackTitle: 'استفاده از قفل گوشی'
+            });
+            return true;
+          }
+        } catch (err) {
+          return false;
+        }
+      }
+
+      try {
+        const bridges = [window.AndroidBridge, window.Android, window.NativeBridge];
+        for (const br of bridges) {
+          if (br && typeof br.requestDeviceAuth === 'function') {
+            const res = br.requestDeviceAuth(reasonText);
+            return Boolean(res);
+          }
+        }
+      } catch (e) {}
+
+      if (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.get === 'function') {
+        try {
+          const cred = await navigator.credentials.get({
+            publicKey: {
+              challenge: new Uint8Array([14, 28, 42, 56, 70, 84, 98, 112, 126, 140, 154, 168, 182, 196, 210, 224]),
+              timeout: 60000,
+              userVerification: 'required'
+            }
+          });
+          if (cred) return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    async function loginWithBiometric() {
+      playSound('click');
+      requestExternalNotificationPermission();
+      const bioPhone = localStorage.getItem('karimi_biometric_phone');
+      const bioAccId = localStorage.getItem('karimi_biometric_accId');
+      if (localStorage.getItem('karimi_biometric_enabled') !== 'true' || !bioPhone || !bioAccId) {
+        alert('اثر انگشت فعال نیست.');
+        return;
+      }
+      const ok = await triggerBiometricAuth('ورود به حساب با اثر انگشت یا قفل گوشی');
+      if (!ok) {
+        alert('احراز هویت با قفل گوشی تایید نشد.');
+        return;
+      }
+      showRealLoading('در حال ورود...', 'دریافت اطلاعات');
+      await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
+      hideRealLoading();
+      autoLogin(bioPhone, bioAccId, true);
+      subscribeRealtimeAccountEvents(bioAccId);
+      subscribeRealtimeSettings();
+      updateLastSyncLabel();
+    }
+
+    async function confirmEnableBiometric() {
+      playSound('success');
+      const ok = await triggerBiometricAuth('فعال‌سازی اثر انگشت یا قفل گوشی برای حساب');
+      if (!ok) {
+        alert('تایید قفل گوشی انجام نشد.');
+        return;
+      }
+      const phoneVal = getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']);
+      const sheetAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      localStorage.setItem('karimi_biometric_enabled', 'true');
+      localStorage.setItem('karimi_biometric_phone', phoneVal);
+      localStorage.setItem('karimi_biometric_accId', sheetAccId);
+      if (localStorage.getItem('karimi_tx_biometric_enabled') === null) {
+        localStorage.setItem('karimi_tx_biometric_enabled', 'true');
+      }
+      document.getElementById('biometricPromptModal').classList.add('hidden');
+      updateBioStatusLabel();
+      updateTxBioStatusLabel();
+    }
+
+    function dismissBiometricPrompt() {
+      playSound('click');
+      document.getElementById('biometricPromptModal').classList.add('hidden');
+    }
+
+    async function toggleBiometricSetting() {
+      playSound('click');
+      const enabled = localStorage.getItem('karimi_biometric_enabled') === 'true';
+      if (enabled) {
+        localStorage.setItem('karimi_biometric_enabled', 'false');
+        updateBioStatusLabel();
+      } else {
+        await confirmEnableBiometric();
+      }
+    }
+
+    async function toggleTxBiometricSetting() {
+      playSound('click');
+      const current = isTxBiometricEnabled();
+      if (current) {
+        localStorage.setItem('karimi_tx_biometric_enabled', 'false');
+        updateTxBioStatusLabel();
+      } else {
+        const ok = await triggerBiometricAuth('فعال‌سازی تایید تراکنش با اثر انگشت یا قفل گوشی');
+        if (!ok) {
+          alert('تایید قفل گوشی انجام نشد.');
+          return;
+        }
+        localStorage.setItem('karimi_tx_biometric_enabled', 'true');
+        if (currentFoundUser) {
+          const phoneVal = getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']);
+          const sheetAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+          localStorage.setItem('karimi_biometric_enabled', 'true');
+          localStorage.setItem('karimi_biometric_phone', phoneVal);
+          localStorage.setItem('karimi_biometric_accId', sheetAccId);
+        }
+        updateBioStatusLabel();
+        updateTxBioStatusLabel();
+      }
+    }
+
+    function syncProfileTabData() {
+      if (!currentFoundUser) return;
+      document.getElementById('profileFullName').innerText = getVal(currentFoundUser, ['Name', 'name', 'fullname']) || '---';
+      document.getElementById('profileCounterpartyName').innerText = resolveCounterpartyName(currentFoundUser);
+      document.getElementById('profileAccIdVal').innerText = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
+      document.getElementById('profilePhoneVal').innerText = toEnglishDigits(getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']) || '---');
+      updateBioStatusLabel();
+      updateTxBioStatusLabel();
+      updateNotifModeLabel();
+      updateManagementBadgeUi();
+      updateChargeTransactionsBadge();
+    }
+
+    function renderTransactionsList() {
+      const homeContainer = document.getElementById('transactionsContainer');
+      document.getElementById('txCountBadge').innerText = `${toEnglishDigits(customerTransactions.length)}`;
+
+      if (customerTransactions.length === 0) {
+        homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی ثبت نشده است</div></div>`;
+        return;
+      }
+
+      const sortedList = sortChronologically(customerTransactions, false);
+      const groups = [];
+      const groupMap = {};
+
+      sortedList.forEach(tx => {
+        const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+        if (!groupMap[dayKey]) {
+          groupMap[dayKey] = { date: dayKey, items: [] };
+          groups.push(groupMap[dayKey]);
+        }
+        groupMap[dayKey].items.push(tx);
+      });
+
+      let html = '';
+      groups.forEach(group => {
+        const dayName = getPersianDayName(group.date);
+        const dayTitle = dayName ? `${dayName} — ${toEnglishDigits(group.date)}` : toEnglishDigits(group.date);
+        html += `<div class="day-divider"><span>${dayTitle}</span><span class="eng-num">${toEnglishDigits(group.items.length)}</span></div>`;
+
+        group.items.forEach(tx => {
+          const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
+          const dir = String(getVal(tx, ['Direction', 'direction']));
+          const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
+          const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
+          const opType = getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
+          const timeStr = extractTimeOnly(getVal(tx, ['Date', 'date', 'created_at'])) || '';
+          const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ');
+          const currStr = getVal(tx, ['Currency', 'currency']) || 'IQD';
+
+          const origIdx = tid
+            ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
+            : customerTransactions.indexOf(tx);
+
+          html += `
+            <div class="tx-item-row" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
+              <div class="tx-badge-icon ${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? 'verified-green' : (isCredit ? 'credit' : 'debit')}">${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? '✓' : (isCredit ? '↓' : '↑')}</div>
+              <div class="tx-main-info">
+                <div class="tx-op-title">${opType}</div>
+                <div class="tx-desc-sub">${descStr}</div>
+              </div>
+              <div class="tx-amount-col">
+                <span class="tx-amt-val ${isCredit ? 'credit' : 'debit'} eng-num">${isCredit ? '+' : '-'}${formatEnMoney(amt)} ${currStr}</span>
+                <span class="tx-time-meta eng-num">${timeStr}</span>
+              </div>
+            </div>`;
+        });
+      });
+
+      homeContainer.innerHTML = html;
+      updateChargeTransactionsBadge();
+      renderChargeTabList();
+    }
+
+    function openDetailModal(idx) {
+      playSound('click');
+      selectedTxItem = customerTransactions[idx];
+      if (!selectedTxItem) return;
+      showReceiptForTransactionData(selectedTxItem);
+    }
+
+    function closeTxDetailModal() {
+      playSound('click');
+      document.getElementById('txDetailModal').classList.remove('open');
+    }
+
+    function shareReceiptToWhatsApp() {
+      playSound('click');
+      if (!selectedTxItem) return;
+      const tx = selectedTxItem;
+      const amt = formatEnMoney(getVal(tx, ['Amount', 'amount', 'value']) || 0);
+      const curr = getVal(tx, ['Currency', 'currency']) || 'IQD';
+      const op = getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
+      const tid = getVal(tx, ['TransID', 'transid', 'id']) || '---';
+      const date = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at']));
+      const name = getVal(currentFoundUser, ['Name', 'name']) || 'مشتری';
+
+      const msg = `امانت‌داری کریمی\nنام: ${name}\nعملیات: ${op}\nمبلغ: ${amt} ${curr}\nسند: ${tid}\nتاریخ: ${date}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openChargeAccountModal() {
+      playSound('click');
+      const phoneEl = document.getElementById('chargeAccAdminPhone');
+      const waBtn = document.getElementById('chargeAccountWhatsAppBtn');
+      if (phoneEl) phoneEl.innerText = OWNER_WHATSAPP;
+
+      const accName = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
+      const accId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim() : (localStorage.getItem('karimi_accId') || '---');
+      const accPhone = currentFoundUser ? toEnglishDigits(getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']) || '') : (localStorage.getItem('karimi_phone') || '');
+      const msg = `درخواست شارژ کردن حساب — امانت‌داری کریمی
+نام: ${accName}
+کد حساب: ${accId}
+شماره: ${accPhone || '---'}
+توضیح: لطفاً نحوه واریز وجه از طریق فرد دارای حساب یا هماهنگی شارژ حساب را اعلام بخشایید.`;
+
+      if (waBtn) {
+        waBtn.href = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      }
+      const modal = document.getElementById('chargeAccountModal');
+      if (modal) modal.classList.remove('hidden');
+      ensureSentinelHistory();
+    }
+
+    function closeChargeAccountModal() {
+      playSound('click');
+      const modal = document.getElementById('chargeAccountModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function parseAfnAmountFromTx(tx) {
+      const desc = String(getVal(tx, ['Description', 'description', 'desc']) || '');
+      const matchAfn = toEnglishDigits(desc).match(/مبلغ\s*([0-9,.]+)\s*AFN/i);
+      if (matchAfn && matchAfn[1]) {
+        const n = parseFloat(matchAfn[1].replace(/,/g, ''));
+        if (!isNaN(n) && n > 0) return n;
+      }
+      const curr = String(getVal(tx, ['Currency', 'currency']) || '').toUpperCase();
+      const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
+      if (curr === 'AFN') return amt > 0 ? amt : 0;
+      if (curr === 'IQD' && amt > 0) {
+        const rate = getAfnExchangeRate();
+        return rate > 0 ? Math.round((amt / rate) * 100) / 100 : amt;
+      }
+      return 0;
+    }
+
+    function renderAdminAfnReports() {
+      const stockInput = document.getElementById('mgmtAfnCompanyStockInput');
+      const totalSalesEl = document.getElementById('mgmtTotalSalesAfn');
+      const todaySalesEl = document.getElementById('mgmtTodaySalesAfn');
+      const remStockEl = document.getElementById('mgmtRemainingStockAfn');
+      const statusEl = document.getElementById('mgmtStockStatusAfn');
+      const buyersBox = document.getElementById('mgmtBuyersListBox');
+      const nonBuyersBox = document.getElementById('mgmtNonBuyersListBox');
+      if (!totalSalesEl || !todaySalesEl || !remStockEl || !buyersBox || !nonBuyersBox) return;
+
+      const initialStock = parseFloat(toEnglishDigits(stockInput ? stockInput.value : '50000')) || 0;
+      const todayStr = extractDateOnly(new Date().toISOString());
+
+      let totalSalesAfn = 0;
+      let todaySalesAfn = 0;
+      const buyerTotalsByAcc = {};
+
+      transactionsList.forEach(tx => {
+        const op = String(getVal(tx, ['OperationType', 'operationtype', 'type']) || '').trim();
+        const isTopup = isChargeTransaction(tx) || op.includes('شارژ') || op.includes('کردیت');
+        if (!isTopup) return;
+        const afnVal = parseAfnAmountFromTx(tx);
+        if (afnVal <= 0) return;
+
+        totalSalesAfn += afnVal;
+        const txDate = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+        if (txDate === todayStr) {
+          todaySalesAfn += afnVal;
+        }
+        const accId = String(getVal(tx, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+        if (accId) {
+          buyerTotalsByAcc[accId.toLowerCase()] = (buyerTotalsByAcc[accId.toLowerCase()] || 0) + afnVal;
+        }
+      });
+
+      const remStock = initialStock - totalSalesAfn;
+      totalSalesEl.innerText = `${formatEnMoney(Math.round(totalSalesAfn * 100) / 100)} AFN`;
+      todaySalesEl.innerText = `${formatEnMoney(Math.round(todaySalesAfn * 100) / 100)} AFN`;
+      remStockEl.innerText = `${formatEnMoney(Math.round(remStock * 100) / 100)} AFN`;
+
+      if (statusEl) {
+        if (remStock <= 0) {
+          statusEl.innerText = 'اتمام شارژ شرکت';
+          statusEl.style.color = 'var(--danger)';
+        } else if (initialStock > 0 && remStock <= initialStock * 0.15) {
+          statusEl.innerText = 'شارژ شرکت رو به اتمام';
+          statusEl.style.color = 'var(--warning)';
+        } else {
+          statusEl.innerText = 'شارژ شرکت در دسترس';
+          statusEl.style.color = 'var(--emerald-800)';
+        }
+      }
+
+      const buyers = [];
+      const nonBuyers = [];
+      accountsList.forEach(acc => {
+        const accId = String(getVal(acc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+        if (!accId) return;
+        const accName = String(getVal(acc, ['Name', 'name', 'fullname']) || 'بدون نام').trim();
+        const sumAfn = buyerTotalsByAcc[accId.toLowerCase()] || 0;
+        if (sumAfn > 0) {
+          buyers.push({ accId, accName, sumAfn });
+        } else {
+          nonBuyers.push({ accId, accName });
+        }
+      });
+
+      buyers.sort((a, b) => b.sumAfn - a.sumAfn);
+
+      if (buyers.length === 0) {
+        buyersBox.innerHTML = '<div style="font-size:0.7rem; color:var(--slate-500);">هنوز خریدی ثبت نشده است.</div>';
+      } else {
+        buyersBox.innerHTML = buyers.map(b =>
+          `<div class="admin-mini-item"><span>${b.accName} (<span class="eng-num">${b.accId}</span>)</span><strong class="eng-num" style="color:var(--emerald-800);">${formatEnMoney(Math.round(b.sumAfn * 100) / 100)} AFN</strong></div>`
+        ).join('');
+      }
+
+      if (nonBuyers.length === 0) {
+        nonBuyersBox.innerHTML = '<div style="font-size:0.7rem; color:var(--slate-500);">همه حساب‌ها خرید داشته‌اند.</div>';
+      } else {
+        nonBuyersBox.innerHTML = nonBuyers.map(nb =>
+          `<div class="admin-mini-item"><span>${nb.accName} (<span class="eng-num">${nb.accId}</span>)</span><span style="color:var(--slate-500);">بدون خرید</span></div>`
+        ).join('');
+      }
+    }
+
+    async function adminResetAndGenerateAccountPin() {
+      playSound('click');
+      if (!activeManagementAdmin) {
+        alert('ابتدا وارد بخش مدیریت شوید.');
+        return;
+      }
+      const queryRaw = toEnglishDigits((document.getElementById('mgmtResetAccOrPhoneInput')?.value || '').trim());
+      const customPin = toEnglishDigits((document.getElementById('mgmtCustomOrGeneratedPinInput')?.value || '').trim());
+      const resEl = document.getElementById('mgmtGeneratedPinResult');
+
+      if (!queryRaw) {
+        alert('شناسه حساب (Account ID) یا شماره تماس مشتری را وارد کنید.');
+        return;
+      }
+
+      showRealLoading('در حال ریست و تولید رمز...', 'جستجو و به‌روزرسانی ستون PinHash در دیتابیس');
+      await fetchDataFromSupabaseFresh();
+
+      const qLower = queryRaw.toLowerCase();
+      const qLast9 = getLast9Digits(queryRaw);
+      const targetAcc = accountsList.find(acc => {
+        const aid = String(getVal(acc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase();
+        const ph = String(getVal(acc, ['Phone', 'phone', 'تلفن', 'mobile']) || '').trim();
+        return aid === qLower || (qLast9.length >= 9 && getLast9Digits(ph) === qLast9);
+      });
+
+      if (!targetAcc) {
+        hideRealLoading();
+        alert('حسابی با این شناسه یا شماره تماس یافت نشد.');
+        return;
+      }
+
+      const targetAccId = String(getVal(targetAcc, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+      const targetName = String(getVal(targetAcc, ['Name', 'name', 'fullname']) || 'مشتری').trim();
+      const newPinValue = customPin || String(Math.floor(100000 + Math.random() * 900000));
+
+      const savedOk = await setPinInDatabaseColumn(targetAccId, newPinValue);
+      await fetchDataFromSupabaseFresh();
+      hideRealLoading();
+
+      if (!savedOk) {
+        alert('خطا در ذخیره رمز جدید در ستون PinHash دیتابیس.');
+        return;
+      }
+
+      if (resEl) {
+        resEl.innerText = `حساب: ${targetName} (${targetAccId}) | رمز جدید: ${newPinValue}`;
+      }
+      playSound('success');
+      alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
+    }
+  </script>
+
+  <!-- مودال اجرای بخش‌های جانبی -->
+  <div id="externalModuleModal" class="fullscreen-modal">
+    <div class="modal-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <h3 id="externalModuleModalTitle" style="font-size:0.94rem; font-weight:900;">بخش جانبی</h3>
+      </div>
+      <button type="button" class="icon-circle-btn" style="width:auto; padding:0 12px; font-size:0.76rem;" onclick="closeExternalModuleModal()">بازگشت</button>
+    </div>
+    <div id="externalModuleContainer" style="flex:1; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden;">
+      <iframe id="externalModuleFrame" src="about:blank" style="width:100%; height:100%; border:none; flex:1; background:transparent;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // تنظیمات ظاهر روشن و تیره (Light / Dark Theme)
+    // =========================================================================
+    function applyAppTheme(themeName) {
+      const mode = (themeName === 'dark') ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      try { localStorage.setItem('karimi_ui_theme', mode); } catch (e) {}
+      const iconEl = document.getElementById('themeToggleIcon');
+      const profSub = document.getElementById('profileThemeStatusSub');
+      if (iconEl) iconEl.innerText = (mode === 'dark') ? '☀️' : '🌙';
+      if (profSub) profSub.innerText = (mode === 'dark') ? 'تیره' : 'روشن';
+    }
+
+    function toggleAppTheme() {
+      if (typeof playSound === 'function') playSound('click');
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyAppTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    (function initSavedTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('karimi_ui_theme') || 'light'; } catch (e) {}
+      applyAppTheme(saved);
+    })();
+
+    // =========================================================================
+    // راهنمای ساده تنظیم ۵ بخش جانبی (EXTERNAL_MODULES_CONFIG):
+    // برای هر بخش می‌توانید موارد زیر را تغییر دهید:
+    // 1) title: عنوان دکمه (مثلاً: 'نرخ ارز')
+    // 2) subtitle: زیرنویس زیر عنوان (مثلاً: 'مشاهده نرخ‌های لحظه‌ای' یا 'خالی')
+    // 3) icon: کد آیکون SVG یا ایموجی دلخواه (اگر خالی '' بماند، آیکون پیش‌فرض یکدست نمایش داده می‌شود)
+    // 4) file: نام فایل HTML جدید برای باز شدن در این بخش (مثلاً: 'rates.html')
+    // =========================================================================
+    const DEFAULT_MODULE_ICON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`;
+
+    const EXTERNAL_MODULES_CONFIG = {
+      EXT_MODULE_01: {
+        title: 'بخش اول',
+        subtitle: 'خالی',
+        icon: '', // مثال: '💱' یا کد SVG دلخواه
+        file: ''  // مثال: 'module1.html'
+      },
+      EXT_MODULE_02: {
+        title: 'بخش دوم',
+        subtitle: 'خالی',
+        icon: '',
+        file: ''
+      },
+      EXT_MODULE_03: {
+        title: 'بخش سوم',
+        subtitle: 'خالی',
+        icon: '',
+        file: ''
+      },
+      EXT_MODULE_04: {
+        title: 'بخش چهارم',
+        subtitle: 'خالی',
+        icon: '',
+        file: ''
+      },
+      EXT_MODULE_05: {
+        title: 'بخش پنجم',
+        subtitle: 'خالی',
+        icon: '',
+        file: ''
+      }
+    };
+
+    function syncExternalModuleButtonsUi() {
+      const keys = ['EXT_MODULE_01', 'EXT_MODULE_02', 'EXT_MODULE_03', 'EXT_MODULE_04', 'EXT_MODULE_05'];
+      keys.forEach((k, idx) => {
+        const cfg = EXTERNAL_MODULES_CONFIG[k];
+        if (!cfg) return;
+        const n = idx + 1;
+        const tEl = document.getElementById('extTitle_' + n);
+        const sEl = document.getElementById('extSub_' + n);
+        const iEl = document.getElementById('extIcon_' + n);
+        if (tEl && cfg.title) tEl.innerText = cfg.title;
+        if (sEl) {
+          sEl.innerText = cfg.subtitle ? cfg.subtitle : (cfg.file ? 'فعال' : 'خالی');
+        }
+        if (iEl) {
+          iEl.innerHTML = (cfg.icon && String(cfg.icon).trim() !== '') ? cfg.icon : DEFAULT_MODULE_ICON_SVG;
         }
       });
     }
 
-    function ensureExternalModuleModal() {
-      let modal = document.getElementById('externalModuleModal');
-      if (modal) return modal;
-      modal = document.createElement('div');
-      modal.id = 'externalModuleModal';
-      modal.className = 'fullscreen-modal';
-      modal.innerHTML = `
-        <div class="modal-header">
-          <h3 id="extModalTitle" style="font-size:0.94rem; font-weight:900;">بخش جانبی</h3>
-          <button type="button" class="icon-circle-btn" style="width:auto; padding:0 12px; font-size:0.76rem;" onclick="closeExternalModuleModal()">بازگشت</button>
-        </div>
-        <div class="modal-scroll-body" id="extModalBody"></div>
-      `;
-      document.body.appendChild(modal);
-      return modal;
-    }
-
     function openExternalModule(moduleKey) {
-      playSound('click');
-      const mod = EXTERNAL_MODULES_REGISTRY[moduleKey];
-      if (!mod) return;
+      if (typeof playSound === 'function') playSound('click');
+      const cfg = EXTERNAL_MODULES_CONFIG[moduleKey];
+      if (!cfg) return;
 
-      const modal = ensureExternalModuleModal();
-      const titleEl = document.getElementById('extModalTitle');
-      const bodyEl = document.getElementById('extModalBody');
-      if (titleEl) titleEl.innerText = `${mod.icon || '🧩'} ${mod.title}`;
+      const modal = document.getElementById('externalModuleModal');
+      const titleEl = document.getElementById('externalModuleModalTitle');
+      const frame = document.getElementById('externalModuleFrame');
 
-      if (typeof mod.render === 'function') {
-        mod.render(bodyEl, {
-          user: currentFoundUser,
-          balances: customerBalances,
-          transactions: customerTransactions,
-          creditWallet: currentCreditWallet,
-          settings: appSettingsState,
-          close: closeExternalModuleModal
-        });
-      } else if (bodyEl) {
-        bodyEl.innerHTML = `
-          <div class="admin-notice-card" style="text-align:right;">
-            <div class="admin-notice-badge">🔌 آماده برای اتصال</div>
-            <div style="font-size:0.92rem; font-weight:900; margin-bottom:6px;">${mod.title}</div>
-            <div style="font-size:0.76rem; color:var(--slate-600); line-height:1.7; margin-bottom:10px;">
-              این جایگاه به صورت جداگانه و تمیز رزرو شده است تا در زمان دلخواه با تابع <code>registerExternalModule("${mod.key}", { title, subtitle, icon, render })</code> به امکانات یا صفحات جانبی متصل شود.
+      if (titleEl) titleEl.innerText = cfg.title || 'بخش جانبی';
+
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const accId = (typeof currentFoundUser !== 'undefined' && currentFoundUser)
+        ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()
+        : (localStorage.getItem('karimi_accId') || '');
+
+      if (cfg.file && String(cfg.file).trim() !== '') {
+        const sep = cfg.file.includes('?') ? '&' : '?';
+        const targetUrl = `${cfg.file}${sep}module_key=${encodeURIComponent(moduleKey)}&theme=${encodeURIComponent(currentTheme)}&account_id=${encodeURIComponent(accId)}`;
+        if (frame) frame.src = targetUrl;
+      } else {
+        const placeholderHtml = `
+          <!DOCTYPE html>
+          <html lang="fa" dir="rtl" data-theme="${currentTheme}">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+            <style>
+              * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+              body {
+                margin: 0; padding: 20px; min-height: 100vh;
+                display: flex; align-items: center; justify-content: center;
+                background: ${currentTheme === 'dark' ? '#091720' : '#eef8f5'};
+                color: ${currentTheme === 'dark' ? '#f1f5f9' : '#0f172a'};
+              }
+              .card {
+                width: 100%; max-width: 360px; border-radius: 22px; padding: 28px 20px;
+                background: ${currentTheme === 'dark' ? '#11222d' : '#ffffff'};
+                border: 1.5px solid ${currentTheme === 'dark' ? 'rgba(52,211,153,0.35)' : '#a7f3d0'};
+                text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+              }
+              .icon-circle {
+                width: 54px; height: 54px; border-radius: 16px; margin: 0 auto 12px auto;
+                display: flex; align-items: center; justify-content: center;
+                background: ${currentTheme === 'dark' ? 'rgba(6,78,59,0.55)' : '#ecfdf5'};
+                color: ${currentTheme === 'dark' ? '#34d399' : '#059669'};
+              }
+              h3 { margin: 0 0 8px 0; font-size: 1.05rem; font-weight: 900; }
+              p { margin: 0; font-size: 0.82rem; line-height: 1.7; opacity: 0.8; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <div class="icon-circle">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>به‌زودی...</h3>
+              <p>این بخش در حال آماده‌سازی است و به‌زودی در دسترس شما قرار خواهد گرفت.</p>
             </div>
-            <div class="wallet-id-strip">
-              <div class="wallet-id-text">شناسه اتصال: <b>${mod.key}</b></div>
-              <span class="admin-badge-pill">خالی / آماده</span>
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="closeExternalModuleModal()">بازگشت به صفحه اصلی</button>
+          </body>
+          </html>
         `;
+        if (frame) frame.srcdoc = placeholderHtml;
       }
 
-      modal.classList.add('open');
-      ensureSentinelHistory();
+      if (modal) modal.classList.add('open');
+      if (typeof ensureSentinelHistory === 'function') ensureSentinelHistory();
     }
 
     function closeExternalModuleModal() {
-      playSound('click');
+      if (typeof playSound === 'function') playSound('click');
       const modal = document.getElementById('externalModuleModal');
+      const frame = document.getElementById('externalModuleFrame');
       if (modal) modal.classList.remove('open');
+      if (frame) {
+        frame.removeAttribute('srcdoc');
+        frame.src = 'about:blank';
+      }
     }
 
-    window.KarimiModules = {
-      register: registerExternalModule,
-      open: openExternalModule,
-      close: closeExternalModuleModal,
-      setTheme: applyAppTheme,
-      getTheme: getSavedAppTheme
-    };
-
     window.addEventListener('DOMContentLoaded', () => {
-      syncExternalModulesUi();
+      syncExternalModuleButtonsUi();
+      const savedTheme = localStorage.getItem('karimi_ui_theme') || 'light';
+      applyAppTheme(savedTheme);
     });
-
   </script>
+
 </body>
 </html>
