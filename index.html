@@ -253,13 +253,13 @@
 
     .wallet-hero-card {
       position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(219, 247, 237, 0.88) 58%, rgba(214, 238, 250, 0.88) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(16, 185, 129, 0.34);
-      border-radius: var(--radius-xl);
-      padding: 9px 12px;
-      box-shadow: var(--shadow-wallet);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(209, 250, 229, 0.96) 55%, rgba(204, 242, 248, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(5, 150, 105, 0.45);
+      border-radius: 24px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.18), 0 2px 6px rgba(6, 78, 59, 0.08);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -345,10 +345,11 @@
     }
 
     .wallet-main-amount {
-      font-size: 1.32rem;
+      font-size: 1.54rem;
       font-weight: 900;
       color: var(--emerald-950);
-      line-height: 1.1;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
     }
 
     .wallet-currency-chip {
@@ -1404,22 +1405,25 @@
 
     .home-primary-actions-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 7px;
       flex-shrink: 0;
     }
     .home-hero-action-btn {
       width: 100%;
       border: none;
-      border-radius: 16px;
-      padding: 9px 12px;
+      border-radius: 14px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 7px;
       cursor: pointer;
       text-align: right;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .home-hero-action-btn.wallet-hub-btn {
+      grid-column: span 2;
     }
     .home-hero-action-btn:active { transform: scale(0.985); }
     .home-hero-action-btn.wallet-hub-btn {
@@ -1439,16 +1443,18 @@
     .home-hero-action-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
     }
     .home-hero-action-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 0.98rem;
       flex-shrink: 0;
     }
     .wallet-hub-btn .home-hero-action-icon {
@@ -1463,21 +1469,25 @@
     }
     .home-hero-action-title {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 900;
+      line-height: 1.25;
     }
     .home-hero-action-sub {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      opacity: 0.85;
+      opacity: 0.86;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .home-hero-action-arrow {
-      font-size: 0.76rem;
+      font-size: 0.68rem;
       font-weight: 900;
-      padding: 5px 10px;
-      border-radius: 10px;
+      padding: 4px 8px;
+      border-radius: 9px;
       flex-shrink: 0;
     }
     .wallet-hub-btn .home-hero-action-arrow {
@@ -1536,12 +1546,12 @@
     .theme-toggle-btn:active { transform: scale(0.94); }
 
     .tools-hub-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(226, 246, 242, 0.88) 55%, rgba(220, 239, 250, 0.88) 100%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 246, 242, 0.9) 55%, rgba(220, 239, 250, 0.9) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(13, 148, 136, 0.26);
-      border-radius: var(--radius-xl);
-      padding: 12px 13px;
+      border: 1.5px solid rgba(13, 148, 136, 0.28);
+      border-radius: 18px;
+      padding: 8px 10px;
       box-shadow: var(--shadow-card);
       flex-shrink: 0;
     }
@@ -1549,40 +1559,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 9px;
+      margin-bottom: 6px;
       padding: 0 2px;
     }
     .tools-hub-head h4 {
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 900;
       color: var(--emerald-950);
     }
     .tools-hub-head span {
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 800;
       color: var(--emerald-800);
       background: var(--emerald-50);
       border: 1px solid #a7f3d0;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
     }
     .tools-hub-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
     }
     .tool-hub-btn {
       background: var(--white);
-      border: 1.5px solid #bbf7d0;
-      border-radius: var(--radius-lg);
-      padding: 10px 10px;
+      border: 1.2px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 6px 4px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
+      gap: 3px;
       cursor: pointer;
-      text-align: right;
-      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.05);
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.04);
       transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tool-hub-btn.span-full {
+      grid-column: span 1;
     }
     .tool-hub-btn:active { transform: scale(0.97); }
     .tool-hub-btn:hover {
@@ -1593,39 +1608,41 @@
       grid-column: span 2;
     }
     .tool-hub-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--emerald-600) 0%, var(--teal-700) 100%);
       color: var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 0.88rem;
       flex-shrink: 0;
     }
     .tool-hub-texts {
       min-width: 0;
-      flex: 1;
+      width: 100%;
     }
     .tool-hub-title {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.64rem;
       font-weight: 900;
       color: var(--slate-900);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.2;
     }
     .tool-hub-sub {
       display: block;
-      font-size: 0.64rem;
+      font-size: 0.56rem;
       font-weight: 700;
       color: var(--slate-500);
-      margin-top: 2px;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.15;
     }
 
     /* --- Dark Theme Overrides (data-theme="dark") --- */
@@ -2047,6 +2064,28 @@
           <div class="currency-switcher" id="currencyTabs"></div>
 
           <div class="home-primary-actions-grid">
+            <button type="button" class="home-hero-action-btn transfer-home-btn" onclick="openHomeDirectTransfer()">
+              <div class="home-hero-action-left">
+                <div class="home-hero-action-icon">⇄</div>
+                <div>
+                  <span class="home-hero-action-title">انتقال موجودی</span>
+                  <span class="home-hero-action-sub">به حساب دیگر</span>
+                </div>
+              </div>
+              <span class="home-hero-action-arrow">◀</span>
+            </button>
+
+            <button type="button" class="home-hero-action-btn transfer-home-btn" onclick="openServiceForm('afn')">
+              <div class="home-hero-action-left">
+                <div class="home-hero-action-icon">📲</div>
+                <div>
+                  <span class="home-hero-action-title">کردیت افغانستان</span>
+                  <span class="home-hero-action-sub">ارسال مستقیم</span>
+                </div>
+              </div>
+              <span class="home-hero-action-arrow">◀</span>
+            </button>
+
             <button type="button" class="home-hero-action-btn wallet-hub-btn" onclick="switchBottomTab('services')">
               <div class="home-hero-action-left">
                 <div class="home-hero-action-icon">💳</div>
@@ -2056,17 +2095,6 @@
                 </div>
               </div>
               <span class="home-hero-action-arrow">ورود ◀</span>
-            </button>
-
-            <button type="button" class="home-hero-action-btn transfer-home-btn" onclick="openHomeDirectTransfer()">
-              <div class="home-hero-action-left">
-                <div class="home-hero-action-icon">⇄</div>
-                <div>
-                  <span class="home-hero-action-title">انتقال موجودی</span>
-                  <span class="home-hero-action-sub">انتقال مستقیم به حساب دیگر با آیدی اکانت و تایید پین</span>
-                </div>
-              </div>
-              <span class="home-hero-action-arrow">انتقال ◀</span>
             </button>
           </div>
 
@@ -2247,7 +2275,7 @@
               <button type="button" class="mini-copy-btn" onclick="collapseServiceForms()">بستن</button>
             </div>
 
-            <div class="mandatory-sync-banner" id="mandatoryBannerTransfer">
+            <div class="mandatory-sync-banner hidden" id="mandatoryBannerTransfer">
               <span class="mandatory-sync-text" id="mandatoryBannerTextTransfer">قبل از انجام تراکنش حسابت را به‌روزرسانی کن. (اجباری)</span>
               <button type="button" class="mandatory-sync-btn" id="mandatoryBtnTransfer" onclick="mandatoryRefreshBeforeForm('transfer')">به‌روزرسانی اجباری</button>
             </div>
@@ -2289,7 +2317,7 @@
               <button type="button" class="mini-copy-btn" onclick="collapseServiceForms()">بستن</button>
             </div>
 
-            <div class="mandatory-sync-banner" id="mandatoryBannerAfn">
+            <div class="mandatory-sync-banner hidden" id="mandatoryBannerAfn">
               <span class="mandatory-sync-text" id="mandatoryBannerTextAfn">قبل از انجام تراکنش حسابت را به‌روزرسانی کن. (اجباری)</span>
               <button type="button" class="mandatory-sync-btn" id="mandatoryBtnAfn" onclick="mandatoryRefreshBeforeForm('afn')">به‌روزرسانی اجباری</button>
             </div>
@@ -2322,7 +2350,7 @@
               <button type="button" class="mini-copy-btn" onclick="collapseServiceForms()">بستن</button>
             </div>
 
-            <div class="mandatory-sync-banner" id="mandatoryBannerIq">
+            <div class="mandatory-sync-banner hidden" id="mandatoryBannerIq">
               <span class="mandatory-sync-text" id="mandatoryBannerTextIq">قبل از انجام تراکنش حسابت را به‌روزرسانی کن. (اجباری)</span>
               <button type="button" class="mandatory-sync-btn" id="mandatoryBtnIq" onclick="mandatoryRefreshBeforeForm('iq')">به‌روزرسانی اجباری</button>
             </div>
@@ -4382,13 +4410,13 @@
         return;
       }
 
-      resetMandatorySyncState('transfer');
+      mandatorySyncCompletedForMode['transfer'] = true;
+      updateMandatoryBannerUi();
       const accId = localStorage.getItem('karimi_accId') ||
         (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
       if (accId) {
-        await forceSyncBeforeOperation(accId);
+        recomputeCustomerBalances(accId);
       } else {
-        await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
         applyAppSettingsToUi();
       }
 
@@ -4757,13 +4785,14 @@
         return;
       }
 
-      resetMandatorySyncState(mode);
+      mandatorySyncCompletedForMode[mode] = true;
+      updateMandatoryBannerUi();
       const accId = localStorage.getItem('karimi_accId') ||
         (currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim() : '');
       if (accId) {
-        await forceSyncBeforeOperation(accId);
+        await refreshCreditWalletData(true);
+        recomputeCustomerBalances(accId);
       } else {
-        await Promise.all([fetchDataFromSupabaseFresh(), fetchAppSettingsFromSupabase()]);
         applyAppSettingsToUi();
       }
 
@@ -5524,12 +5553,10 @@
 
     async function prepareTransferWithPin() {
       if (!currentFoundUser) return;
-      // optional sync
       if (!appSettingsState.transfer_enabled) {
         alert('فعلا در جال کار روی آن هستیم');
         return;
       }
-      if (!hasCompletedMandatorySync('transfer')) return;
       const myAccId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
       await forceSyncBeforeOperation(myAccId);
       const idQ = document.getElementById('transferTargetAccIdInput').value.trim();
@@ -6345,7 +6372,6 @@
 
     async function executeCustomerTopup(mode) {
       if (!currentFoundUser) return;
-      // optional sync
       if (mode === 'afn' && !appSettingsState.topup_afn_enabled) {
         alert('فعلا در جال کار روی آن هستیم');
         return;
@@ -6354,7 +6380,6 @@
         alert('فعلا در جال کار روی آن هستیم');
         return;
       }
-      if (!hasCompletedMandatorySync(mode)) return;
 
       const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id'])).trim();
       await forceSyncBeforeOperation(accId);
@@ -6563,6 +6588,11 @@
         return;
       }
       if (payload.mode === 'afn') {
+        await fetchAppSettingsFromSupabase();
+        await refreshCreditWalletData(false);
+        const liveRate = getAfnExchangeRate();
+        payload.rate = liveRate;
+        payload.requiredIqd = Math.round((Number(payload.afnAmt) || 0) * liveRate);
         const nowIso = new Date().toISOString();
         const txId = 'AFN-' + Math.floor(100000 + Math.random() * 900000);
 
@@ -7588,6 +7618,40 @@
       <iframe id="externalModuleFrame" src="about:blank" style="width:100%; height:100%; border:none; flex:1; background:transparent;"></iframe>
     </div>
   </div>
+
+
+    (function setupKeyboardAutoScroll() {
+      function scrollFocusedInputIntoView(target) {
+        if (!target || !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+        setTimeout(() => {
+          try {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+          } catch (e) {}
+          const modalBox = target.closest('.center-dialog-box, .modal-scroll-body, .app-body');
+          if (modalBox) {
+            try {
+              const rect = target.getBoundingClientRect();
+              const boxRect = modalBox.getBoundingClientRect();
+              const desiredTop = boxRect.top + boxRect.height * 0.28;
+              modalBox.scrollTop += (rect.top - desiredTop);
+            } catch (e) {}
+          }
+        }, 260);
+      }
+
+      document.addEventListener('focusin', (e) => {
+        scrollFocusedInputIntoView(e.target);
+      }, true);
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+          const active = document.activeElement;
+          if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) {
+            scrollFocusedInputIntoView(active);
+          }
+        });
+      }
+    })();
 
   <script>
     // =========================================================================
