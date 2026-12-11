@@ -1480,6 +1480,348 @@
       border: 1.5px solid #22c55e !important;
     }
 
+  
+    /* --- Theme Toggle & Dark Mode Support --- */
+    .theme-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .theme-toggle-btn:active { transform: scale(0.94); }
+
+    .tools-hub-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(226, 246, 242, 0.88) 55%, rgba(220, 239, 250, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(13, 148, 136, 0.26);
+      border-radius: var(--radius-xl);
+      padding: 12px 13px;
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+    .tools-hub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      padding: 0 2px;
+    }
+    .tools-hub-head h4 {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--emerald-950);
+    }
+    .tools-hub-head span {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tools-hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tool-hub-btn {
+      background: var(--white);
+      border: 1.5px solid #bbf7d0;
+      border-radius: var(--radius-lg);
+      padding: 10px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: right;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.05);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tool-hub-btn:active { transform: scale(0.97); }
+    .tool-hub-btn:hover {
+      border-color: var(--emerald-600);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.12);
+    }
+    .tool-hub-btn.span-full {
+      grid-column: span 2;
+    }
+    .tool-hub-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald-600) 0%, var(--teal-700) 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .tool-hub-texts {
+      min-width: 0;
+      flex: 1;
+    }
+    .tool-hub-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tool-hub-sub {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* --- Dark Theme Overrides (data-theme="dark") --- */
+    html[data-theme="dark"],
+    html[data-theme="dark"] body {
+      background: linear-gradient(155deg, #06131a 0%, #091c24 55%, #071917 100%) !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .app-viewport {
+      background: linear-gradient(180deg, rgba(11, 24, 32, 0.98) 0%, rgba(13, 29, 38, 0.98) 100%) !important;
+      border-color: rgba(16, 185, 129, 0.25) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+    }
+    html[data-theme="dark"] .top-bar {
+      background: linear-gradient(135deg, #063b39 0%, #084552 55%, #0b3a59 100%) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+    html[data-theme="dark"] .greeting-row,
+    html[data-theme="dark"] .quick-grid-card,
+    html[data-theme="dark"] .action-panel,
+    html[data-theme="dark"] .menu-stack-card,
+    html[data-theme="dark"] .menu-row-item,
+    html[data-theme="dark"] .tx-feed-card,
+    html[data-theme="dark"] .admin-notice-card,
+    html[data-theme="dark"] .loading-card,
+    html[data-theme="dark"] .choice-option-card {
+      background: rgba(17, 34, 45, 0.9) !important;
+      border-color: rgba(45, 212, 191, 0.2) !important;
+      color: #e2e8f0 !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+    }
+    html[data-theme="dark"] .wallet-hero-card,
+    html[data-theme="dark"] .credit-wallet-card,
+    html[data-theme="dark"] .launch-hub-card,
+    html[data-theme="dark"] .tools-hub-card {
+      background: linear-gradient(145deg, rgba(16, 36, 46, 0.92) 0%, rgba(12, 46, 44, 0.92) 58%, rgba(14, 40, 58, 0.92) 100%) !important;
+      border-color: rgba(16, 185, 129, 0.32) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+    }
+    html[data-theme="dark"] .greeting-name,
+    html[data-theme="dark"] .wallet-main-amount,
+    html[data-theme="dark"] .credit-wallet-balance-val,
+    html[data-theme="dark"] .section-heading-row h3,
+    html[data-theme="dark"] .launch-hub-header h4,
+    html[data-theme="dark"] .tools-hub-head h4,
+    html[data-theme="dark"] .menu-row-title,
+    html[data-theme="dark"] .tx-op-title,
+    html[data-theme="dark"] .fancy-opt-title,
+    html[data-theme="dark"] .tool-hub-title,
+    html[data-theme="dark"] .receipt-val,
+    html[data-theme="dark"] #homeAnnouncementText,
+    html[data-theme="dark"] #profileFullName,
+    html[data-theme="dark"] #greetingMsg,
+    html[data-theme="dark"] #loadingOverlayTitle {
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .greeting-sub,
+    html[data-theme="dark"] .wallet-balance-label,
+    html[data-theme="dark"] .menu-row-sub,
+    html[data-theme="dark"] .tx-desc-sub,
+    html[data-theme="dark"] .tx-time-meta,
+    html[data-theme="dark"] .fancy-opt-sub,
+    html[data-theme="dark"] .tool-hub-sub,
+    html[data-theme="dark"] .receipt-label,
+    html[data-theme="dark"] .section-heading-row span {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .wallet-id-strip,
+    html[data-theme="dark"] .wallet-stat-box,
+    html[data-theme="dark"] .admin-mini-list,
+    html[data-theme="dark"] .admin-toggle-row,
+    html[data-theme="dark"] .tx-feed-head {
+      background: rgba(10, 22, 30, 0.85) !important;
+      border-color: rgba(45, 212, 191, 0.2) !important;
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .wallet-id-text {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .wallet-id-text b {
+      color: #34d399 !important;
+    }
+    html[data-theme="dark"] .wallet-badge,
+    html[data-theme="dark"] .credit-wallet-pill,
+    html[data-theme="dark"] .counterparty-pill,
+    html[data-theme="dark"] .admin-badge-pill,
+    html[data-theme="dark"] .admin-notice-badge,
+    html[data-theme="dark"] .tools-hub-head span,
+    html[data-theme="dark"] .launch-hub-header span {
+      background: rgba(6, 78, 59, 0.55) !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] .counterparty-pill strong {
+      color: #a7f3d0 !important;
+    }
+    html[data-theme="dark"] .eye-toggle-btn,
+    html[data-theme="dark"] .mini-copy-btn,
+    html[data-theme="dark"] .fancy-opt-cta,
+    html[data-theme="dark"] .credit-wallet-act-btn {
+      background: rgba(15, 38, 48, 0.95) !important;
+      border-color: rgba(52, 211, 153, 0.32) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] .credit-wallet-act-btn.primary-cw {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="dark"] .currency-switcher {
+      background: rgba(10, 22, 30, 0.9) !important;
+      border-color: rgba(45, 212, 191, 0.2) !important;
+    }
+    html[data-theme="dark"] .curr-pill-btn {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .curr-pill-btn.active {
+      background: #0f2936 !important;
+      color: #34d399 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    }
+    html[data-theme="dark"] .home-hero-action-btn.transfer-home-btn,
+    html[data-theme="dark"] .fancy-menu-option,
+    html[data-theme="dark"] .tool-hub-btn,
+    html[data-theme="dark"] .receipt-box {
+      background: rgba(15, 32, 43, 0.92) !important;
+      border-color: rgba(45, 212, 191, 0.25) !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .fancy-menu-option.iraq-coming-soon {
+      background: linear-gradient(135deg, rgba(24, 34, 44, 0.92) 0%, rgba(46, 36, 16, 0.85) 100%) !important;
+      border-color: rgba(251, 191, 36, 0.35) !important;
+    }
+    html[data-theme="dark"] .transfer-home-btn .home-hero-action-icon,
+    html[data-theme="dark"] .menu-row-icon {
+      background: rgba(6, 78, 59, 0.5) !important;
+      border-color: rgba(52, 211, 153, 0.3) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] .transfer-home-btn .home-hero-action-arrow {
+      background: rgba(6, 78, 59, 0.55) !important;
+      color: #6ee7b7 !important;
+      border-color: rgba(52, 211, 153, 0.3) !important;
+    }
+    html[data-theme="dark"] .account-status-banner.status-positive {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.65) 0%, rgba(4, 120, 87, 0.5) 100%) !important;
+      border-color: rgba(52, 211, 153, 0.4) !important;
+      color: #a7f3d0 !important;
+    }
+    html[data-theme="dark"] .account-status-banner.status-negative {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.6) 0%, rgba(146, 64, 14, 0.45) 100%) !important;
+      border-color: rgba(251, 191, 36, 0.4) !important;
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] .account-status-banner.status-zero {
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.6) 0%, rgba(7, 89, 133, 0.45) 100%) !important;
+      border-color: rgba(56, 189, 248, 0.38) !important;
+      color: #bae6fd !important;
+    }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background: #0b1922 !important;
+      border-color: rgba(45, 212, 191, 0.28) !important;
+      color: #f8fafc !important;
+    }
+    html[data-theme="dark"] input:focus,
+    html[data-theme="dark"] select:focus,
+    html[data-theme="dark"] textarea:focus {
+      border-color: #10b981 !important;
+      background: #0f222e !important;
+    }
+    html[data-theme="dark"] .form-group label {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .info-callout-box,
+    html[data-theme="dark"] .calc-summary-box,
+    html[data-theme="dark"] .recipient-preview-box,
+    html[data-theme="dark"] .admin-report-stat {
+      background: rgba(6, 78, 59, 0.35) !important;
+      border-color: rgba(52, 211, 153, 0.3) !important;
+      color: #a7f3d0 !important;
+    }
+    html[data-theme="dark"] .admin-report-stat strong {
+      color: #ecfdf5 !important;
+    }
+    html[data-theme="dark"] .warn-callout-box,
+    html[data-theme="dark"] .mandatory-sync-banner {
+      background: rgba(120, 53, 15, 0.4) !important;
+      border-color: rgba(251, 191, 36, 0.35) !important;
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] .mandatory-sync-text {
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] .btn-outline {
+      background: rgba(15, 32, 43, 0.9) !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .btn-soft-emerald {
+      background: rgba(6, 78, 59, 0.45) !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] .bottom-nav-bar {
+      background: rgba(10, 23, 31, 0.95) !important;
+      border-top-color: rgba(45, 212, 191, 0.25) !important;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45) !important;
+    }
+    html[data-theme="dark"] .nav-tab-btn {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .nav-tab-btn.active {
+      background: rgba(6, 78, 59, 0.55) !important;
+      color: #34d399 !important;
+    }
+    html[data-theme="dark"] .center-dialog-box {
+      background: rgba(14, 30, 40, 0.97) !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .fullscreen-modal {
+      background: linear-gradient(180deg, #091720 0%, #0c1f2b 100%) !important;
+    }
+    html[data-theme="dark"] .tx-item-row,
+    html[data-theme="dark"] .menu-row-item,
+    html[data-theme="dark"] .receipt-row {
+      border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+    }
+    html[data-theme="dark"] .tx-amt-val.credit {
+      color: #34d399 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1502,6 +1844,9 @@
         </div>
       </div>
       <div class="top-bar-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="تغییر ظاهر روشن / تیره" onclick="toggleAppTheme()">
+          <span id="themeToggleIcon">🌙</span>
+        </button>
         <button type="button" id="headerRefreshBtn" class="refresh-pill-btn hidden" title="به‌روزرسانی" onclick="refreshAccountData()">
           <span class="refresh-spin-icon">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1689,6 +2034,55 @@
 
           <!-- پنل انتقال موجودی مستقیم در صفحه اصلی -->
           <div id="homeDirectTransferContainer"></div>
+
+          <!-- منوی ابزارها و بخش‌های الحاقی (۵ گزینه با کلید اتصال مجزا) -->
+          <div class="tools-hub-card" id="externalModulesHubCard">
+            <div class="tools-hub-head">
+              <h4>ابزارها و بخش‌های جانبی</h4>
+              <span>۵ بخش آماده</span>
+            </div>
+            <div class="tools-hub-grid">
+              <button type="button" class="tool-hub-btn" id="extBtn_1" data-module-key="EXT_MODULE_01" onclick="openExternalModule('EXT_MODULE_01')">
+                <div class="tool-hub-icon">🧮</div>
+                <div class="tool-hub-texts">
+                  <span class="tool-hub-title" id="extTitle_1">بخش اول (خالی)</span>
+                  <span class="tool-hub-sub" id="extSub_1">کلید: EXT_MODULE_01</span>
+                </div>
+              </button>
+
+              <button type="button" class="tool-hub-btn" id="extBtn_2" data-module-key="EXT_MODULE_02" onclick="openExternalModule('EXT_MODULE_02')">
+                <div class="tool-hub-icon">💱</div>
+                <div class="tool-hub-texts">
+                  <span class="tool-hub-title" id="extTitle_2">بخش دوم (خالی)</span>
+                  <span class="tool-hub-sub" id="extSub_2">کلید: EXT_MODULE_02</span>
+                </div>
+              </button>
+
+              <button type="button" class="tool-hub-btn" id="extBtn_3" data-module-key="EXT_MODULE_03" onclick="openExternalModule('EXT_MODULE_03')">
+                <div class="tool-hub-icon">📍</div>
+                <div class="tool-hub-texts">
+                  <span class="tool-hub-title" id="extTitle_3">بخش سوم (خالی)</span>
+                  <span class="tool-hub-sub" id="extSub_3">کلید: EXT_MODULE_03</span>
+                </div>
+              </button>
+
+              <button type="button" class="tool-hub-btn" id="extBtn_4" data-module-key="EXT_MODULE_04" onclick="openExternalModule('EXT_MODULE_04')">
+                <div class="tool-hub-icon">🗂️</div>
+                <div class="tool-hub-texts">
+                  <span class="tool-hub-title" id="extTitle_4">بخش چهارم (خالی)</span>
+                  <span class="tool-hub-sub" id="extSub_4">کلید: EXT_MODULE_04</span>
+                </div>
+              </button>
+
+              <button type="button" class="tool-hub-btn span-full" id="extBtn_5" data-module-key="EXT_MODULE_05" onclick="openExternalModule('EXT_MODULE_05')">
+                <div class="tool-hub-icon">✨</div>
+                <div class="tool-hub-texts">
+                  <span class="tool-hub-title" id="extTitle_5">بخش پنجم (خالی)</span>
+                  <span class="tool-hub-sub" id="extSub_5">کلید: EXT_MODULE_05</span>
+                </div>
+              </button>
+            </div>
+          </div>
 
           <div class="admin-notice-card" id="homeAnnouncementCard">
             <div class="admin-notice-badge">📢 اطلاعیه و راهنمای مشتریان</div>
@@ -1951,6 +2345,16 @@
           </div>
 
           <div class="menu-stack-card">
+            <button type="button" class="menu-row-item" onclick="toggleAppTheme()">
+              <div class="menu-row-right">
+                <div class="menu-row-icon">🌓</div>
+                <div>
+                  <span class="menu-row-title">ظاهر برنامه (روشن / تیره)</span>
+                </div>
+              </div>
+              <span id="profileThemeStatusSub" class="admin-badge-pill">روشن</span>
+            </button>
+
             <button type="button" id="mgmtMenuRowItem" class="menu-row-item hidden" onclick="openManagementModal()">
               <div class="menu-row-right">
                 <div class="menu-row-icon">⚙️</div>
@@ -3895,6 +4299,11 @@
       if (txModal && txModal.classList.contains('open')) {
         txModal.classList.remove('open');
         selectedTxItem = null;
+        return true;
+      }
+      const extModal = document.getElementById('externalModuleModal');
+      if (extModal && extModal.classList.contains('open')) {
+        closeExternalModuleModal();
         return true;
       }
       const chargeModal = document.getElementById('chargeTxModal');
@@ -7128,5 +7537,187 @@
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
   </script>
+
+  <!-- مودال اجرای فایل‌های خارجی متصل با کلید اتصال -->
+  <div id="externalModuleModal" class="fullscreen-modal">
+    <div class="modal-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <h3 id="externalModuleModalTitle" style="font-size:0.94rem; font-weight:900;">بخش جانبی</h3>
+        <span id="externalModuleModalKeyBadge" class="eng-num" style="font-size:0.68rem; background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:8px; font-weight:800;">EXT_MODULE_01</span>
+      </div>
+      <button type="button" class="icon-circle-btn" style="width:auto; padding:0 12px; font-size:0.76rem;" onclick="closeExternalModuleModal()">بازگشت</button>
+    </div>
+    <div id="externalModuleContainer" style="flex:1; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden;">
+      <iframe id="externalModuleFrame" src="about:blank" style="width:100%; height:100%; border:none; flex:1; background:transparent;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // تنظیمات ظاهر روشن و تیره (Light / Dark Theme)
+    // =========================================================================
+    function applyAppTheme(themeName) {
+      const mode = (themeName === 'dark') ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      try { localStorage.setItem('karimi_ui_theme', mode); } catch (e) {}
+      const iconEl = document.getElementById('themeToggleIcon');
+      const profSub = document.getElementById('profileThemeStatusSub');
+      if (iconEl) iconEl.innerText = (mode === 'dark') ? '☀️' : '🌙';
+      if (profSub) profSub.innerText = (mode === 'dark') ? 'تیره' : 'روشن';
+    }
+
+    function toggleAppTheme() {
+      if (typeof playSound === 'function') playSound('click');
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyAppTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    (function initSavedTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('karimi_ui_theme') || 'light'; } catch (e) {}
+      applyAppTheme(saved);
+    })();
+
+    // =========================================================================
+    // تنظیمات کلیدهای اتصال فایل‌های جدید (External Modules Registry)
+    // برای اتصال هر فایل جدید، مسیر فایل (file) و عنوان (title) را اینجا قرار دهید
+    // و در فایل جدید نیز کلید مربوطه را در window.KARIMI_MODULE_KEY تعریف کنید.
+    // =========================================================================
+    const EXTERNAL_MODULES_CONFIG = {
+      EXT_MODULE_01: {
+        key: 'EXT_MODULE_01',
+        title: 'بخش اول (خالی)',
+        subtitle: 'کلید: EXT_MODULE_01',
+        file: '' // مثال: 'calculator.html'
+      },
+      EXT_MODULE_02: {
+        key: 'EXT_MODULE_02',
+        title: 'بخش دوم (خالی)',
+        subtitle: 'کلید: EXT_MODULE_02',
+        file: '' // مثال: 'rates.html'
+      },
+      EXT_MODULE_03: {
+        key: 'EXT_MODULE_03',
+        title: 'بخش سوم (خالی)',
+        subtitle: 'کلید: EXT_MODULE_03',
+        file: '' // مثال: 'addresses.html'
+      },
+      EXT_MODULE_04: {
+        key: 'EXT_MODULE_04',
+        title: 'بخش چهارم (خالی)',
+        subtitle: 'کلید: EXT_MODULE_04',
+        file: '' // مثال: 'module4.html'
+      },
+      EXT_MODULE_05: {
+        key: 'EXT_MODULE_05',
+        title: 'بخش پنجم (خالی)',
+        subtitle: 'کلید: EXT_MODULE_05',
+        file: '' // مثال: 'module5.html'
+      }
+    };
+
+    function syncExternalModuleButtonsUi() {
+      const keys = ['EXT_MODULE_01', 'EXT_MODULE_02', 'EXT_MODULE_03', 'EXT_MODULE_04', 'EXT_MODULE_05'];
+      keys.forEach((k, idx) => {
+        const cfg = EXTERNAL_MODULES_CONFIG[k];
+        if (!cfg) return;
+        const n = idx + 1;
+        const tEl = document.getElementById('extTitle_' + n);
+        const sEl = document.getElementById('extSub_' + n);
+        if (tEl && cfg.title) tEl.innerText = cfg.title;
+        if (sEl) sEl.innerText = cfg.file ? cfg.file : ('کلید: ' + cfg.key);
+      });
+    }
+
+    function openExternalModule(moduleKey) {
+      if (typeof playSound === 'function') playSound('click');
+      const cfg = EXTERNAL_MODULES_CONFIG[moduleKey];
+      if (!cfg) return;
+
+      const modal = document.getElementById('externalModuleModal');
+      const titleEl = document.getElementById('externalModuleModalTitle');
+      const badgeEl = document.getElementById('externalModuleModalKeyBadge');
+      const frame = document.getElementById('externalModuleFrame');
+
+      if (titleEl) titleEl.innerText = cfg.title || moduleKey;
+      if (badgeEl) badgeEl.innerText = moduleKey;
+
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const accId = (typeof currentFoundUser !== 'undefined' && currentFoundUser)
+        ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()
+        : (localStorage.getItem('karimi_accId') || '');
+
+      if (cfg.file && String(cfg.file).trim() !== '') {
+        const sep = cfg.file.includes('?') ? '&' : '?';
+        const targetUrl = `${cfg.file}${sep}module_key=${encodeURIComponent(moduleKey)}&theme=${encodeURIComponent(currentTheme)}&account_id=${encodeURIComponent(accId)}`;
+        if (frame) frame.src = targetUrl;
+      } else {
+        const placeholderHtml = `
+          <!DOCTYPE html>
+          <html lang="fa" dir="rtl" data-theme="${currentTheme}">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+            <style>
+              * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+              body {
+                margin: 0; padding: 20px; min-height: 100vh;
+                display: flex; align-items: center; justify-content: center;
+                background: ${currentTheme === 'dark' ? '#091720' : '#eef8f5'};
+                color: ${currentTheme === 'dark' ? '#f1f5f9' : '#0f172a'};
+              }
+              .card {
+                width: 100%; max-width: 400px; border-radius: 20px; padding: 20px;
+                background: ${currentTheme === 'dark' ? '#11222d' : '#ffffff'};
+                border: 1.5px solid ${currentTheme === 'dark' ? 'rgba(52,211,153,0.35)' : '#a7f3d0'};
+                text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+              }
+              .key-box {
+                direction: ltr; font-family: monospace; font-size: 1rem; font-weight: 900;
+                padding: 10px; border-radius: 12px; margin: 12px 0;
+                background: ${currentTheme === 'dark' ? '#08151d' : '#ecfdf5'};
+                color: ${currentTheme === 'dark' ? '#34d399' : '#065f46'};
+                border: 1px dashed ${currentTheme === 'dark' ? '#34d399' : '#10b981'};
+              }
+              p { font-size: 0.82rem; line-height: 1.7; opacity: 0.88; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <div style="font-size:2rem; margin-bottom:6px;">🔗</div>
+              <h3 style="margin:0 0 6px 0; font-size:1rem;">آماده اتصال به فایل جدید</h3>
+              <p>این دکمه با کلید اختصاصی زیر تنظیم شده است:</p>
+              <div class="key-box">${moduleKey}</div>
+              <p>هر زمان فایل جدید را ساختید، نام فایل آن را در بخش <b>EXTERNAL_MODULES_CONFIG</b> مقابل کلید <b>${moduleKey}</b> قرار دهید تا مستقیماً در همین صفحه باز شود.</p>
+            </div>
+          </body>
+          </html>
+        `;
+        if (frame) frame.srcdoc = placeholderHtml;
+      }
+
+      if (modal) modal.classList.add('open');
+      if (typeof ensureSentinelHistory === 'function') ensureSentinelHistory();
+    }
+
+    function closeExternalModuleModal() {
+      if (typeof playSound === 'function') playSound('click');
+      const modal = document.getElementById('externalModuleModal');
+      const frame = document.getElementById('externalModuleFrame');
+      if (modal) modal.classList.remove('open');
+      if (frame) {
+        frame.removeAttribute('srcdoc');
+        frame.src = 'about:blank';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncExternalModuleButtonsUi();
+      const savedTheme = localStorage.getItem('karimi_ui_theme') || 'light';
+      applyAppTheme(savedTheme);
+    });
+  </script>
+
 </body>
 </html>
