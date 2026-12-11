@@ -7925,105 +7925,61 @@
     }
 
     function translateBundleTextToPersian(rawText) {
-      if (rawText === null || rawText === undefined) return "بسته";
-      let s = String(rawText);
-      if (!s.trim()) return "";
-
-      s = s
+      let s = String(rawText || "بسته")
         .replace(/\d+(?:[.,]\d+)?\s*(?:AFN|afn|IQD|iqd|؋|افغانی|دینار)/gi, " ")
-        .replace(/[|_]+/g, " ")
-        .replace(/([A-Za-z]+)([0-9۰-۹]+(?:[.,][0-9۰-۹]+)?)/g, "$1 $2 ")
-        .replace(/([0-9۰-۹]+(?:[.,][0-9۰-۹]+)?)([A-Za-z]+)/g, "$1 $2 ");
+        .replace(/[|_/@]+/g, " ")
+        .replace(/([A-Za-z]+)([0-9]+(?:[.,][0-9]+)?(?:GB|MB|KB|TB|G|M|K)?)/gi, "$1 $2 ")
+        .replace(/([0-9]+(?:[.,][0-9]+)?)([A-Za-z]+)/g, "$1 $2 ");
 
-      const faToEnDigits = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9", "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
-      s = s.replace(/[۰-۹٠-٩]/g, (d) => faToEnDigits[d] || d);
-
-      // ترجمه دقیق مدت‌زمان و عنوان‌های رایج شرکت با حفظ GB به انگلیسی
-      s = s.replace(/\bthree\s+days?\b/gi, " سه روزه ");
-      s = s.replace(/\btwo\s+days?\b/gi, " دو روزه ");
-      s = s.replace(/\bone\s+day\b/gi, " یک روزه ");
-
-      s = s.replace(/\bGB\s+Data\s*\(([^)]+)\)\s*(\d+(?:[.,]\d+)?)\b/gi, " $2 GB ($1) ");
-      s = s.replace(/\bGB\s+Data\s*(\d+(?:[.,]\d+)?)\b/gi, " $1 GB اینترنت ");
-      s = s.replace(/\bHours?\s+(\d+)\s+GB\s+Data\s+Bundle\s+(\d+)\b/gi, " $2 GB اینترنت $1 ساعته ");
-
-      s = s.replace(/\bmonths?\s+(\d+(?:[.,]\d+)?)\b/gi, " $1 ماه ");
-      s = s.replace(/\bweeks?\s+(\d+(?:[.,]\d+)?)\b/gi, " $1 هفته ");
-      s = s.replace(/\bdays?\s+(\d+(?:[.,]\d+)?)\b/gi, " $1 روز ");
-      s = s.replace(/\bhours?\s+(\d+(?:[.,]\d+)?)\b/gi, " $1 ساعت ");
-      s = s.replace(/\bnights?\s+(\d+(?:[.,]\d+)?)\b/gi, " $1 شب ");
-
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)\b/g, " $1 GB ");
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb)\b/g, " $1 مگابایت ");
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)\b/g, " $1 ترابایت ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:GB|Gb|gb|G)/g, "$1 جی‌بی ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:MB|Mb|mb|M)/g, "$1 مگابایت ");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:TB|Tb|tb)/g, "$1 ترابایت ");
 
       const map = [
-        [/\bATOMA\s+Monthly\b/gi, " ماهانه آتوما "],
-        [/\bATOMA\s+Weekly\b/gi, " هفتگی آتوما "],
-        [/\bATOMA\s+Biweekly\b/gi, " دو هفتگی آتوما "],
-        [/\bATOMA\b/gi, " آتوما "],
-        [/\bdata\s*(?:and|&)\s*voice\b/gi, " اینترنت و تماس "],
-        [/\bvoice\s*(?:and|&)\s*data\b/gi, " تماس و اینترنت "],
-        [/\bdata\s+bundle\b/gi, " بسته اینترنت "],
-        [/\bvoice\s+bundle\b/gi, " بسته تماس "],
-        [/\bnight\s+data\b/gi, " اینترنت شبانه "],
-        [/\bnight\s+bundle\b/gi, " بسته شبانه "],
-        [/\bbi[\s-]*weekly\b/gi, " دو هفتگی "],
-        [/\bweekly\s+nightly\b/gi, " هفتگی شبانه "],
-        [/\bmonthly\b/gi, " ماهانه "],
-        [/\bweekly\b/gi, " هفتگی "],
-        [/\bdaily\b/gi, " روزانه "],
-        [/\bnightly\b/gi, " شبانه "],
-        [/\[\s*all[\s-]*net\s*\]|\ball[\s-]*net\b/gi, " همه شبکه‌ها "],
-        [/\bon[\s-]*net\b/gi, " هم‌شبکه "],
-        [/\boff[\s-]*net\b/gi, " سایر شبکه‌ها "],
-        [/\boff[\s-]*peak\b/gi, " خارج از اوج "],
-        [/\busage\b/gi, " مصرف "],
-        [/\[\s*night\s*\]|\bnight\b/gi, " شبانه "],
-        [/\bunlimited\b/gi, " نامحدود "],
-        [/\bminutes?\b|\bmins?\b|\bmin\b/gi, " دقیقه "],
-        [/\bsms\b/gi, " پیامک "],
-        [/\bvoice\b|\bcalls?\b/gi, " تماس "],
-        [/\bdata\b|\binternet\b|\bnet\b/gi, " اینترنت "],
-        [/\bcombo\b|\bmix\b/gi, " ترکیبی "],
-        [/\bpack(?:s|age)?\b|\bbundle\b/gi, " بسته "],
-        [/\bnights?\b/gi, " شب "],
-        [/\bdays?\b/gi, " روز "],
-        [/\bweeks?\b/gi, " هفته "],
-        [/\bmonths?\b/gi, " ماه "],
-        [/\bhours?\b|\bhrs?\b/gi, " ساعت "],
-        [/\bwhatsapp\b/gi, " واتساپ "],
-        [/\bfacebook\b/gi, " فیسبوک "],
-        [/\byoutube\b/gi, " یوتیوب "],
-        [/\binstagram\b/gi, " اینستاگرام "],
-        [/\btiktok\b/gi, " تیک‌تاک "],
-        [/\broaming\b/gi, " رومینگ "],
-        [/\bfree\b/gi, " رایگان "],
-        [/\bplus\b/gi, " پلاس "],
-        [/\bloan\b|\bdebt\b|\bdue\b/gi, " بدهی "],
-        [/\bsuccess(?:ful)?\b|\bactivated\b|\bapproved\b/gi, " موفق "],
-        [/\bfailed\b|\brejected\b|\berror\b/gi, " ناموفق "],
-        [/\bpending\b/gi, " در حال بررسی "],
-        [/\binsufficient\s+balance\b/gi, " موجودی ناکافی "]
+        [/data\s*and\s*voice/gi, " اینترنت و تماس "],
+        [/voice\s*and\s*data/gi, " تماس و اینترنت "],
+        [/on-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس هم‌شبکه "],
+        [/off-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس سایر شبکه‌ها "],
+        [/all-?net\s*(?:minutes?|mins?|call|voice|sms)?/gi, " تماس همه شبکه‌ها "],
+        [/night(?:ly)?/gi, " شبانه "],
+        [/daily/gi, " روزانه "],
+        [/weekly/gi, " هفتگی "],
+        [/monthly/gi, " ماهانه "],
+        [/3\s*days?/gi, " ۳ روزه "],
+        [/7\s*days?/gi, " ۷ روزه "],
+        [/15\s*days?/gi, " ۱۵ روزه "],
+        [/30\s*days?/gi, " ۳۰ روزه "],
+        [/1\s*day/gi, " ۱ روزه "],
+        [/unlimited/gi, " نامحدود "],
+        [/minutes?|mins?/gi, " دقیقه "],
+        [/sms/gi, " پیامک "],
+        [/voice|calls?/gi, " تماس "],
+        [/data|internet|net/gi, " اینترنت "],
+        [/combo|mix/gi, " ترکیبی "],
+        [/pack(?:s|age)?|bundle/gi, " بسته "],
+        [/days?/gi, " روز "],
+        [/weeks?/gi, " هفته "],
+        [/months?/gi, " ماه "],
+        [/hours?|hrs?/gi, " ساعت "],
+        [/whatsapp/gi, " واتساپ "],
+        [/facebook/gi, " فیسبوک "],
+        [/youtube/gi, " یوتیوب "],
+        [/instagram/gi, " اینستاگرام "],
+        [/tiktok/gi, " تیک‌تاک "],
+        [/roaming/gi, " رومینگ "],
+        [/free/gi, " رایگان "],
+        [/plus/gi, " پلاس "]
       ];
 
-      for (const [rx, fa] of map) {
-        s = s.replace(rx, fa);
-      }
+      for (const [rx, fa] of map) s = s.replace(rx, fa);
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+جی‌بی\s+اینترنت/g, "اینترنت $1 جی‌بی");
+      s = s.replace(/(\d+(?:[.,]\d+)?)\s+مگابایت\s+اینترنت/g, "اینترنت $1 مگابایت");
 
-      s = s.replace(/\(\s*([^\(\)]+?)\s*\)/g, " $1 ");
-      s = s.replace(/\[\s*([^\[\]]+?)\s*\]/g, " $1 ");
-
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s+GB\s+اینترنت/g, "اینترنت $1 GB");
-      s = s.replace(/\b(\d+(?:[.,]\d+)?)\s+مگابایت\s+اینترنت/g, "اینترنت $1 مگابایت");
-
-      if (typeof toPersianDigits === "function") {
-        s = toPersianDigits(s);
-      } else {
+      if (typeof toPersianDigits === "function") s = toPersianDigits(s);
+      else {
         const faDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
         s = s.replace(/[0-9]/g, (d) => faDigits[Number(d)]);
       }
-
       return s.replace(/\s{2,}/g, " ").trim() || "بسته";
     }
 
