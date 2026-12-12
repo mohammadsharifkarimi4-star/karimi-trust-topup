@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>امانت‌داری کریمی | منوی اصلی</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>منوی امکانات | امانت‌داری کریمی</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #eef6ff 0%, #f0fdf4 55%, #e6f4f1 100%);
+      --bg-gradient: linear-gradient(135deg, #e8f5f1 0%, #f1f6f9 50%, #e4f1ee 100%);
       --card-bg: rgba(255, 255, 255, 0.78);
       --card-border: rgba(255, 255, 255, 0.9);
-      --primary-blue: #2563eb;
       --primary-teal: #0d9488;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --shadow-soft: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
+      --primary-teal-light: #ccfbf1;
+      --primary-teal-text: #0f766e;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --shadow-soft: 0 8px 24px -4px rgba(15, 118, 110, 0.08);
     }
 
     * {
@@ -24,187 +23,265 @@
       margin: 0;
       padding: 0;
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      min-height: 100vh;
       background: var(--bg-gradient);
+      min-height: 100vh;
       color: var(--text-main);
-      padding: 20px 16px 40px;
+      padding: 20px 16px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
     }
 
     .container {
-      width: 100%;
       max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    /* هدر بالایی و دکمه بازگشت */
-    .header-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-soft);
+    /* هدر بالا */
+    .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 28px;
+      padding-top: 4px;
     }
 
-    .brand-info h1 {
-      font-size: 1.15rem;
+    .title-group h1 {
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--text-main);
+      margin-bottom: 2px;
     }
 
-    .brand-info p {
-      font-size: 0.82rem;
+    .title-group p {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      font-weight: 500;
     }
 
     .back-btn {
+      background-color: var(--primary-teal-light);
+      color: var(--primary-teal-text);
+      border: 1px solid rgba(13, 148, 136, 0.2);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
-      color: #0f766e;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(13, 148, 136, 0.2);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
     }
 
     .back-btn:active {
       transform: scale(0.96);
     }
 
-    /* بخش آماده برای محتوا و دکمه‌های آینده */
-    .section-title {
-      font-size: 0.92rem;
+    /* عنوان بخش‌ها */
+    .section-label {
+      font-size: 0.95rem;
       font-weight: 700;
-      color: var(--text-muted);
-      padding: 0 6px;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      padding-right: 4px;
     }
 
+    /* گرید کارت‌های منو */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
+      margin-bottom: 22px;
     }
 
-    .menu-item {
+    .menu-card {
       background: var(--card-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 20px 14px;
-      text-decoration: none;
-      color: var(--text-main);
-      box-shadow: var(--shadow-soft);
+      padding: 22px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
       cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
-    .menu-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -6px rgba(37, 99, 235, 0.12);
-    }
-
-    .menu-item:active {
+    .menu-card:active {
       transform: scale(0.97);
     }
 
     .icon-box {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 16px;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      background: linear-gradient(135deg, #dbeafe 0%, #d1fae5 100%);
-      color: var(--primary-blue);
+      font-size: 1.65rem;
+      margin-bottom: 12px;
     }
 
-    .menu-item-title {
-      font-size: 0.95rem;
+    .menu-card h3 {
+      font-size: 0.98rem;
       font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
     }
 
-    .menu-item-sub {
-      font-size: 0.76rem;
+    .menu-card span {
+      font-size: 0.78rem;
       color: var(--text-muted);
-      line-height: 1.4;
     }
 
-    /* کادر توسعه آینده */
-    .future-box {
+    /* کادر راهنمای پایین */
+    .info-box {
       background: rgba(255, 255, 255, 0.55);
       border: 1.5px dashed #94a3b8;
-      border-radius: 20px;
-      padding: 22px 16px;
+      border-radius: 18px;
+      padding: 20px 16px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.6;
+      color: #475569;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    /* مودال پیام (به جای alert ساده مرورگر) */
+    .toast-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .toast-content {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px 18px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast-content p {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .toast-btn {
+      background: var(--primary-teal);
+      color: #fff;
+      border: none;
+      padding: 9px 28px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
+
   <div class="container">
-    <!-- هدر صفحه منو -->
-    <header class="header-card">
-      <div class="brand-info">
+    <!-- هدر بالا -->
+    <header class="top-header">
+      <div class="title-group">
         <h1>منوی امکانات</h1>
         <p>امانت‌داری کریمی</p>
       </div>
-      <a href="index.html" class="back-btn">
+
+      <button type="button" class="back-btn" onclick="returnToDashboard()">
         <span>بازگشت به صفحه اصلی</span>
         <span>←</span>
-      </a>
+      </button>
     </header>
 
-    <div class="section-title">بخش‌های منو</div>
+    <!-- بخش‌های منو -->
+    <div class="section-label">بخش‌های منو</div>
 
-    <!-- شبکه کارت‌های منو (آماده برای توسعه بعدی) -->
-    <main class="menu-grid" id="menu-container">
-      <a href="index.html" class="menu-item">
+    <div class="menu-grid">
+      <!-- کارت صفحه اصلی -->
+      <div class="menu-card" onclick="returnToDashboard()">
         <div class="icon-box">🏠</div>
-        <div class="menu-item-title">صفحه اصلی</div>
-        <div class="menu-item-sub">بازگشت به داشبورد</div>
-      </a>
-
-      <div class="menu-item" onclick="alert('این بخش به‌زودی فعال می‌شود')">
-        <div class="icon-box">📱</div>
-        <div class="menu-item-title">بخش جدید ۱</div>
-        <div class="menu-item-sub">آماده برای تنظیمات بعدی</div>
+        <h3>صفحه اصلی</h3>
+        <span>بازگشت به داشبورد</span>
       </div>
-    </main>
 
-    <!-- فضای خالی استاندارد برای اضافه کردن قابلیت‌های بعدی -->
-    <div class="future-box" id="custom-modules-area">
+      <!-- کارت بخش جدید 1 -->
+      <div class="menu-card" onclick="showComingSoon()">
+        <div class="icon-box">📱</div>
+        <h3>بخش جدید ۱</h3>
+        <span>آماده برای تنظیمات بعدی</span>
+      </div>
+    </div>
+
+    <!-- کادر توضیحات -->
+    <div class="info-box">
       این صفحه به‌صورت مستقل ساخته شده و آماده اضافه کردن بخش‌ها و کدهای بعدی شماست.
     </div>
   </div>
 
+  <!-- پنجره پیام زیبا -->
+  <div id="customModal" class="toast-modal" onclick="closeModal()">
+    <div class="toast-content" onclick="event.stopPropagation()">
+      <p>این بخش به‌زودی فعال می‌شود</p>
+      <button type="button" class="toast-btn" onclick="closeModal()">باشه</button>
+    </div>
+  </div>
+
   <script>
-    // فضای اسکریپت اختصاصی صفحه منو برای امکانات آینده
+    /**
+     * تابع بازگشت بدون خارج شدن از حساب کاربری
+     */
+    function returnToDashboard() {
+      // ۱. اگر صفحه منو به صورت پاپ‌آپ/مودال یا آیفریم داخل صفحه اصلی باز شده باشد
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeMenuModal === 'function') {
+            window.parent.closeMenuModal();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // ۲. بازگشت مستقیم به صفحه قبلی در تاریخچه برنامه (جلوگیری از رفرش و خروج از حساب)
+      if (window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+
+      // ۳. مسیر جایگزین در صورتی که مستقیماً این صفحه باز شده باشد
+      window.location.replace('index.html');
+    }
+
+    function showComingSoon() {
+      document.getElementById('customModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').style.display = 'none';
+    }
   </script>
+
 </body>
 </html>
