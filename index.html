@@ -8991,3 +8991,293 @@
 </script>
 </body>
 </html>
+<!-- ============================================================
+     مخفی‌سازی کادر متنی، ساخت کارت منو و اتصال به personal-ledger.html
+     ============================================================ -->
+<style id="karimi-after-html-menu-style">
+  .karimi-hidden-notice-box {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #karimiExtraMenuCard {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0 6px 0;
+    padding: 10px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 253, 245, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(16, 185, 129, 0.34);
+    box-shadow: 0 8px 22px rgba(6, 78, 59, 0.08);
+    direction: rtl;
+    text-align: right;
+    box-sizing: border-box;
+  }
+
+  #karimiExtraMenuCard * {
+    box-sizing: border-box;
+    writing-mode: horizontal-tb !important;
+  }
+
+  #karimiExtraMenuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+
+  #karimiExtraMenuTitle {
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #064e3b;
+  }
+
+  #karimiExtraMenuHint {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #0f766e;
+    background: rgba(16, 185, 129, 0.12);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  #karimiExtraMenuButtons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #btnPersonalLedgerHub {
+    width: 100%;
+    border: 1.5px solid rgba(5, 150, 105, 0.38);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  #btnPersonalLedgerHub:active {
+    transform: scale(0.985);
+  }
+
+  .kpl-btn-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .kpl-btn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+
+  .kpl-btn-text {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kpl-btn-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #ecfdf5;
+    background: rgba(0, 0, 0, 0.14);
+    padding: 3px 8px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+</style>
+
+<script id="karimi-after-html-menu-and-bridge">
+  (function () {
+    const MENU_CARD_ID = "karimiExtraMenuCard";
+    const BUTTONS_CONTAINER_ID = "karimiExtraMenuButtons";
+    const PRIMARY_BTN_ID = "btnPersonalLedgerHub";
+    const TARGET_HTML_FILE = "personal-ledger.html";
+
+    function resolveActiveAccountId() {
+      if (typeof currentFoundUser !== "undefined" && currentFoundUser && typeof getVal === "function") {
+        const val = getVal(currentFoundUser, ["AccountID", "accountid", "ID", "account_id"]);
+        if (val) return String(val).trim();
+      }
+      const domAccText = (document.body && document.body.innerText) || "";
+      const match = domAccText.match(/ACC-[A-Za-z0-9_-]+/);
+      if (match && match[0]) return match[0].trim();
+
+      return String(localStorage.getItem("karimi_accId") || "").trim();
+    }
+
+    function buildPersonalLedgerUrl(accountId) {
+      const url = new URL(TARGET_HTML_FILE, window.location.href);
+      if (accountId) {
+        url.searchParams.set("accountId", accountId);
+      }
+      url.searchParams.set("from", "karimi-main");
+      return url.toString();
+    }
+
+    function navigateToPersonalLedger(explicitAccountId) {
+      const accountId = String(explicitAccountId || resolveActiveAccountId() || "").trim();
+      if (accountId) {
+        try {
+          localStorage.setItem("karimi_personal_ledger_account_id", accountId);
+        } catch (e) {}
+      }
+      window.location.href = buildPersonalLedgerUrl(accountId);
+    }
+
+    function findNoticeBoxToReplace() {
+      const searchRoot = document.getElementById("tabHomeView") || document.body;
+      if (!searchRoot) return null;
+
+      const candidates = Array.from(searchRoot.querySelectorAll("div, section, article"));
+      for (const el of candidates) {
+        if (el.id === MENU_CARD_ID || el.closest("#" + MENU_CARD_ID)) continue;
+        const txt = (el.innerText || "").replace(/\s+/g, " ").trim();
+        if (
+          txt.includes("اطلاعیه و راهنمای مشتریان") &&
+          txt.length < 400
+        ) {
+          return el;
+        }
+      }
+      return null;
+    }
+
+    function buildMenuCardElement() {
+      const existing = document.getElementById(MENU_CARD_ID);
+      if (existing) return existing;
+
+      const card = document.createElement("div");
+      card.id = MENU_CARD_ID;
+
+      const header = document.createElement("div");
+      header.id = "karimiExtraMenuHeader";
+
+      const title = document.createElement("span");
+      title.id = "karimiExtraMenuTitle";
+      title.textContent = "خدمات بیشتر و حساب و کتاب";
+
+      const hint = document.createElement("span");
+      hint.id = "karimiExtraMenuHint";
+      hint.textContent = "منوی سریع";
+
+      header.appendChild(title);
+      header.appendChild(hint);
+
+      const buttonsWrap = document.createElement("div");
+      buttonsWrap.id = BUTTONS_CONTAINER_ID;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = PRIMARY_BTN_ID;
+      btn.setAttribute("data-module", "personal-ledger");
+      btn.innerHTML = `
+        <span class="kpl-btn-main">
+          <span class="kpl-btn-badge">📒</span>
+          <span class="kpl-btn-text">حساب و کتاب شخصی</span>
+        </span>
+        <span class="kpl-btn-tag">ورود</span>
+      `;
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        navigateToPersonalLedger();
+      });
+
+      buttonsWrap.appendChild(btn);
+      card.appendChild(header);
+      card.appendChild(buttonsWrap);
+
+      return card;
+    }
+
+    function applyNoticeReplacement() {
+      const noticeEl = findNoticeBoxToReplace();
+      const menuCard = buildMenuCardElement();
+
+      if (noticeEl) {
+        if (!noticeEl.id) {
+          noticeEl.id = "karimiNoticeCardHidden";
+        }
+        noticeEl.classList.add("karimi-hidden-notice-box");
+
+        if (noticeEl.parentNode && noticeEl.nextSibling !== menuCard) {
+          noticeEl.parentNode.insertBefore(menuCard, noticeEl.nextSibling);
+        }
+      } else {
+        const homeTab = document.getElementById("tabHomeView");
+        if (homeTab && menuCard.parentNode !== homeTab) {
+          homeTab.appendChild(menuCard);
+        }
+      }
+    }
+
+    window.karimiPersonalLedgerBridge = {
+      fileName: TARGET_HTML_FILE,
+      buttonId: PRIMARY_BTN_ID,
+      getAccountId: resolveActiveAccountId,
+      getUrl: buildPersonalLedgerUrl,
+      open: navigateToPersonalLedger
+    };
+
+    window.addEventListener("karimi:openPersonalLedger", function (ev) {
+      const id = ev && ev.detail ? ev.detail.accountId : "";
+      navigateToPersonalLedger(id);
+    });
+
+    window.addEventListener("message", function (event) {
+      const data = event && event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "KARIMI_PERSONAL_LEDGER_REQUEST_ACCOUNT") {
+        const accountId = resolveActiveAccountId();
+        if (event.source && typeof event.source.postMessage === "function") {
+          event.source.postMessage({
+            type: "KARIMI_PERSONAL_LEDGER_ACCOUNT_RESPONSE",
+            accountId
+          }, "*");
+        }
+      }
+    });
+
+    function startMount() {
+      applyNoticeReplacement();
+      if (typeof MutationObserver !== "undefined" && document.body) {
+        const obs = new MutationObserver(applyNoticeReplacement);
+        obs.observe(document.body, { childList: true, subtree: true });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startMount);
+    } else {
+      startMount();
+    }
+  })();
+</script>
