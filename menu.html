@@ -8,13 +8,21 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #e8f5f1 0%, #f1f6f9 50%, #e4f1ee 100%);
-      --card-bg: rgba(255, 255, 255, 0.82);
-      --card-border: rgba(255, 255, 255, 0.92);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(255, 255, 255, 0.95);
       --primary-teal: #0d9488;
+      --primary-teal-dark: #0f766e;
       --primary-teal-light: #ccfbf1;
       --primary-teal-text: #0f766e;
+      --accent-blue: #0284c7;
+      --accent-blue-light: #e0f2fe;
       --text-main: #1e293b;
       --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
       --shadow-soft: 0 8px 24px -4px rgba(15, 118, 110, 0.08);
     }
 
@@ -30,13 +38,13 @@
       background: var(--bg-gradient);
       min-height: 100vh;
       color: var(--text-main);
-      padding: 20px 16px;
+      padding: 20px 16px 40px;
       display: flex;
       flex-direction: column;
     }
 
     .container {
-      max-width: 480px;
+      max-width: 520px;
       width: 100%;
       margin: 0 auto;
     }
@@ -45,7 +53,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       padding-top: 4px;
     }
 
@@ -102,11 +110,15 @@
       text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .menu-card:active {
       transform: scale(0.97);
+    }
+
+    .menu-card:hover {
+      border-color: rgba(13, 148, 136, 0.35);
     }
 
     .icon-box {
@@ -127,6 +139,203 @@
       font-weight: 700;
       color: var(--text-main);
     }
+
+    .panel {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .panel-head h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-teal-dark);
+    }
+
+    .mini-back {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary-teal);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      flex: 1 1 auto;
+      min-width: 82px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn.active {
+      background: var(--primary-teal);
+      border-color: var(--primary-teal);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+    }
+
+    .calc-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .calc-row:last-child {
+      margin-bottom: 0;
+      padding-top: 8px;
+      border-top: 1px dashed #5eead4;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary-teal-dark);
+    }
+
+    .rate-pill {
+      display: inline-block;
+      background: var(--accent-blue-light);
+      color: var(--accent-blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .alert.error {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .wa-preview {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -144,12 +353,100 @@
       </button>
     </header>
 
-    <div class="menu-grid">
+    <!-- منوی اصلی -->
+    <div id="menuView" class="menu-grid">
       <div class="menu-card" onclick="goBackToMain()">
         <div class="icon-box">🏠</div>
         <h3>صفحه اصلی</h3>
       </div>
+
+      <div class="menu-card" onclick="openRemittancePanel()">
+        <div class="icon-box">💸</div>
+        <h3>درخواست حواله</h3>
+      </div>
     </div>
+
+    <!-- بخش درخواست حواله (مشتری) -->
+    <section id="remittancePanel" class="panel">
+      <div class="panel-head">
+        <h2>فرم درخواست حواله</h2>
+        <button type="button" class="mini-back" onclick="closeRemittancePanel()">منو ↩</button>
+      </div>
+
+      <div id="rateBadge" class="rate-pill">در حال دریافت نرخ...</div>
+
+      <!-- انتخاب فرستنده -->
+      <div class="field">
+        <label for="senderSelect">فرستنده</label>
+        <select id="senderSelect" class="select" onchange="onSenderChange()">
+          <option value="">در حال بارگذاری حساب‌ها...</option>
+        </select>
+        <div id="balanceInfo" class="hint"></div>
+      </div>
+
+      <!-- انتخاب ارز مبدا به‌صورت دکمه‌ای -->
+      <div class="field">
+        <label>ارز موجودی / مبدا</label>
+        <div class="btn-row" id="fromCurrencyBtns">
+          <button type="button" class="choice-btn active" data-curr="IQD" onclick="selectFromCurrency('IQD')">دینار (IQD)</button>
+          <button type="button" class="choice-btn" data-curr="USD" onclick="selectFromCurrency('USD')">دلار (USD)</button>
+        </div>
+      </div>
+
+      <!-- انتخاب ارز مقصد به‌صورت دکمه‌ای -->
+      <div class="field">
+        <label>ارز مقصد حواله</label>
+        <div class="btn-row" id="toCurrencyBtns"></div>
+      </div>
+
+      <!-- انتخاب نوع ورود مبلغ (مبدا یا مقصد) -->
+      <div class="field">
+        <label>مبنای وارد کردن مبلغ</label>
+        <div class="btn-row">
+          <button type="button" id="modeSourceBtn" class="choice-btn active" onclick="selectInputSide('source')">وارد کردن مبلغ مبدا</button>
+          <button type="button" id="modeTargetBtn" class="choice-btn" onclick="selectInputSide('target')">وارد کردن مبلغ مقصد</button>
+        </div>
+      </div>
+
+      <!-- مبلغ واردشده -->
+      <div class="field">
+        <label id="amountLabel" for="amountInput">مبلغ</label>
+        <input id="amountInput" type="number" step="any" min="0" class="input" placeholder="مبلغ را وارد کنید" oninput="recalculate()">
+      </div>
+
+      <!-- نام گیرنده -->
+      <div class="field">
+        <label for="receiverInput">نام گیرنده</label>
+        <input id="receiverInput" type="text" class="input" placeholder="نام و نام خانوادگی گیرنده">
+      </div>
+
+      <!-- انتخاب آدرس -->
+      <div class="field">
+        <label for="addressSelect">آدرس تحویل</label>
+        <select id="addressSelect" class="select">
+          <option value="">آدرس را انتخاب کنید</option>
+        </select>
+      </div>
+
+      <!-- باکس محاسبه -->
+      <div class="calc-box">
+        <div class="calc-row">
+          <span>مبلغ مبدا (پس از محاسبه):</span>
+          <strong id="calcSourceText">0</strong>
+        </div>
+        <div class="calc-row">
+          <span>مبلغ مقصد تحویلی:</span>
+          <strong id="calcTargetText">0</strong>
+        </div>
+      </div>
+
+      <button type="button" id="submitBtn" class="submit-btn" onclick="submitRemittance()">
+        ثبت درخواست و ارسال به واتس‌اپ
+      </button>
+
+      <div id="statusAlert" class="alert"></div>
+      <div id="waPreviewBox" class="wa-preview" style="display:none;"></div>
+    </section>
   </div>
 
   <script>
@@ -159,11 +456,15 @@
     } catch (e) {}
 
     window.addEventListener('popstate', function () {
+      const panel = document.getElementById('remittancePanel');
+      if (panel && panel.classList.contains('active')) {
+        closeRemittancePanel();
+        return;
+      }
       goBackToMain();
     });
 
     function goBackToMain() {
-      // ۱. اگر منو به صورت مودال/پنجره داخلی روی صفحه اصلی باز شده باشد
       try {
         if (window.parent && window.parent !== window) {
           if (typeof window.parent.closeMenuModal === 'function') {
@@ -177,7 +478,6 @@
         }
       } catch (e) {}
 
-      // ۲. اگر صفحه اصلی در تب/پنجره بازکننده باز باشد، به آن برمی‌گردد بدون خروج از نشست
       try {
         if (window.opener && !window.opener.closed) {
           window.opener.focus();
@@ -186,14 +486,488 @@
         }
       } catch (e) {}
 
-      // ۳. بازگشت به صفحه قبلی در تاریخچه همان وب‌ویو/مرورگر
       if (window.history.length > 1) {
         window.history.go(-1);
         return;
       }
 
-      // ۴. مسیر پیش‌فرض صفحه اصلی
       window.location.href = 'index.html';
+    }
+
+    // --- وضعیت و تنظیمات بارگذاری‌شده از دیتابیس ---
+    const state = {
+      sbUrl: '',
+      sbKey: '',
+      accounts: [],
+      transactions: [],
+      extrasRows: [],
+      fromCurrency: 'IQD',
+      toCurrency: 'AFN',
+      inputSide: 'source', // 'source' | 'target'
+      config: {
+        allow_zero_balance: false,
+        // نرخ‌ها به‌صورت قابل تغییر در app_settings بارگذاری می‌شوند (بدون مقدار ثابت در کد)
+        // مثال ساختاری: { IQD_TO_AFN: 0.03964, IQD_TO_USD: ..., IQD_TO_IRR: ..., USD_TO_IQD: ..., USD_TO_AFN: ..., USD_TO_IRR: ..., USD_TO_USD: 1, USD_TO_PKR: ... }
+        rates: {},
+        commission: {
+          default_pct: 0,
+          wholesale_min_iqd: 1000000,
+          wholesale_pct: 0,
+          retail_pct: 0
+        },
+        addresses: []
+      },
+      lastCalc: {
+        sourceAmount: 0,
+        targetAmount: 0,
+        rateUsed: 0,
+        pctUsed: 0,
+        pricingMode: 'auto'
+      }
+    };
+
+    const CURRENCY_LABELS = {
+      IQD: 'دینار',
+      USD: 'دلار',
+      AFN: 'افغانی',
+      IRR: 'تومان',
+      PKR: 'کلدار'
+    };
+
+    const TARGET_OPTIONS_BY_SOURCE = {
+      IQD: ['AFN', 'USD', 'IRR'],
+      USD: ['IQD', 'AFN', 'IRR', 'USD', 'PKR']
+    };
+
+    function showAlert(type, msg, waText = '') {
+      const el = document.getElementById('statusAlert');
+      const waBox = document.getElementById('waPreviewBox');
+      el.className = 'alert ' + type;
+      el.innerHTML = msg;
+
+      if (waText) {
+        waBox.style.display = 'block';
+        waBox.innerHTML = '<strong>متن واتس‌اپ:</strong><br>' + escapeHtml(waText);
+      } else {
+        waBox.style.display = 'none';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function openRemittancePanel() {
+      document.getElementById('menuView').style.display = 'none';
+      document.getElementById('remittancePanel').classList.add('active');
+      initRemittanceData();
+    }
+
+    function closeRemittancePanel() {
+      document.getElementById('remittancePanel').classList.remove('active');
+      document.getElementById('menuView').style.display = 'grid';
+    }
+
+    async function loadSupabaseCredentials() {
+      if (state.sbUrl && state.sbKey) return true;
+
+      // تلاش برای خواندن از parent یا window در صورت وجود
+      try {
+        const p = window.parent || window;
+        if (p.SUPABASE_URL && p.SUPABASE_ANON_KEY) {
+          state.sbUrl = p.SUPABASE_URL;
+          state.sbKey = p.SUPABASE_ANON_KEY;
+          return true;
+        }
+      } catch (e) {}
+
+      // خواندن از /api/config مطابق ساختار پروژه
+      try {
+        const res = await fetch('/api/config', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.supabaseUrl && data.supabaseKey) {
+            state.sbUrl = data.supabaseUrl;
+            state.sbKey = data.supabaseKey;
+            return true;
+          }
+        }
+      } catch (e) {}
+
+      return false;
+    }
+
+    async function sbFetch(path, options = {}) {
+      const headers = {
+        apikey: state.sbKey,
+        Authorization: 'Bearer ' + state.sbKey,
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      };
+      const res = await fetch(state.sbUrl + '/rest/v1/' + path, {
+        ...options,
+        headers
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(txt || ('HTTP ' + res.status));
+      }
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    async function initRemittanceData() {
+      showAlert('success', 'در حال بارگذاری اطلاعات...');
+      const ok = await loadSupabaseCredentials();
+      if (!ok) {
+        showAlert('error', 'تنظیمات اتصال دیتابیس (/api/config) در دسترس نیست.');
+        return;
+      }
+
+      try {
+        const [settingsRows, accRows, txRows, extraRows] = await Promise.all([
+          sbFetch('app_settings?id=eq.default&limit=1').catch(() => []),
+          sbFetch('accounts?select=*&limit=500').catch(() => []),
+          sbFetch('transactions?select=AccountID,Currency,Amount,Direction&limit=1000').catch(() => []),
+          sbFetch('transfer_extras?select=*&order=created_at.desc&limit=200').catch(() => [])
+        ]);
+
+        if (Array.isArray(settingsRows) && settingsRows[0]) {
+          const row = settingsRows[0];
+          const cfg = row.transfer_config || row.transferConfig || {};
+          state.config = {
+            allow_zero_balance: Boolean(cfg.allow_zero_balance ?? row.allow_zero_balance ?? false),
+            rates: cfg.rates || row.rates || {},
+            commission: {
+              default_pct: Number(cfg.commission?.default_pct ?? 0),
+              wholesale_min_iqd: Number(cfg.commission?.wholesale_min_iqd ?? 1000000),
+              wholesale_pct: Number(cfg.commission?.wholesale_pct ?? 0),
+              retail_pct: Number(cfg.commission?.retail_pct ?? 0)
+            },
+            addresses: Array.isArray(cfg.addresses) ? cfg.addresses : []
+          };
+        }
+
+        state.accounts = Array.isArray(accRows) ? accRows : [];
+        state.transactions = Array.isArray(txRows) ? txRows : [];
+        state.extrasRows = Array.isArray(extraRows) ? extraRows : [];
+
+        populateSenders();
+        populateAddresses();
+        renderTargetButtons();
+        recalculate();
+        document.getElementById('statusAlert').style.display = 'none';
+      } catch (err) {
+        showAlert('error', 'خطا در دریافت اطلاعات از دیتابیس: ' + escapeHtml(err.message));
+      }
+    }
+
+    function populateSenders() {
+      const sel = document.getElementById('senderSelect');
+      if (!state.accounts.length) {
+        sel.innerHTML = '<option value="">حسابی یافت نشد</option>';
+        return;
+      }
+
+      sel.innerHTML = '<option value="">انتخاب حساب فرستنده</option>' +
+        state.accounts.map(acc => {
+          const id = acc.AccountID || acc.account_id || acc.id || '';
+          const name = acc.Name || acc.name || id;
+          return `<option value="${escapeHtml(id)}">${escapeHtml(name)} (${escapeHtml(id)})</option>`;
+        }).join('');
+    }
+
+    function populateAddresses() {
+      const sel = document.getElementById('addressSelect');
+      const list = state.config.addresses || [];
+      if (!list.length) {
+        sel.innerHTML = '<option value="">آدرسی در تنظیمات ثبت نشده است</option>';
+        return;
+      }
+
+      sel.innerHTML = '<option value="">انتخاب آدرس</option>' +
+        list.map(addr => {
+          const label = typeof addr === 'string' ? addr : (addr.label || addr.title || addr.address || '');
+          return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
+        }).join('');
+    }
+
+    function getAccountBalance(accountId, currency) {
+      if (!accountId) return 0;
+      let total = 0;
+      for (const tx of state.transactions) {
+        if ((tx.AccountID || '') === accountId && (tx.Currency || '') === currency) {
+          const amt = Number(tx.Amount || 0);
+          if (tx.Direction === 'بستانکار') total += amt;
+          else if (tx.Direction === 'بدهکار') total -= amt;
+        }
+      }
+      return total;
+    }
+
+    function onSenderChange() {
+      const accId = document.getElementById('senderSelect').value;
+      const infoEl = document.getElementById('balanceInfo');
+      if (!accId) {
+        infoEl.textContent = '';
+        recalculate();
+        return;
+      }
+      const bal = getAccountBalance(accId, state.fromCurrency);
+      infoEl.textContent = `موجودی فعلی (${CURRENCY_LABELS[state.fromCurrency]}): ${formatNum(bal)}`;
+      recalculate();
+    }
+
+    function selectFromCurrency(curr) {
+      state.fromCurrency = curr;
+      document.querySelectorAll('#fromCurrencyBtns .choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.curr === curr);
+      });
+
+      const allowedTargets = TARGET_OPTIONS_BY_SOURCE[curr] || [];
+      if (!allowedTargets.includes(state.toCurrency)) {
+        state.toCurrency = allowedTargets[0] || '';
+      }
+      renderTargetButtons();
+      onSenderChange();
+    }
+
+    function renderTargetButtons() {
+      const container = document.getElementById('toCurrencyBtns');
+      const allowed = TARGET_OPTIONS_BY_SOURCE[state.fromCurrency] || [];
+      container.innerHTML = allowed.map(curr => {
+        const active = curr === state.toCurrency ? 'active' : '';
+        return `<button type="button" class="choice-btn ${active}" onclick="selectToCurrency('${curr}')">${CURRENCY_LABELS[curr]} (${curr})</button>`;
+      }).join('');
+    }
+
+    function selectToCurrency(curr) {
+      state.toCurrency = curr;
+      renderTargetButtons();
+      recalculate();
+    }
+
+    function selectInputSide(side) {
+      state.inputSide = side;
+      document.getElementById('modeSourceBtn').classList.toggle('active', side === 'source');
+      document.getElementById('modeTargetBtn').classList.toggle('active', side === 'target');
+      recalculate();
+    }
+
+    // دریافت نرخ مسیر از تنظیمات دیتابیس یا قانون اختصاصی فرد در transfer_extras
+    function getRateAndPct(accountId, fromCurr, toCurr, approxIqdAmount) {
+      const pairKey = `${fromCurr}_TO_${toCurr}`;
+      const extraRule = state.extrasRows.find(r =>
+        (r.account_id || '') === accountId &&
+        (!r.from_currency || r.from_currency === fromCurr) &&
+        (!r.to_currency || r.to_currency === toCurr) &&
+        (Number(r.custom_rate) > 0 || Number(r.custom_pct) > 0)
+      );
+
+      let rate = Number(state.config.rates?.[pairKey] ?? 0);
+      if (fromCurr === toCurr && !rate) {
+        rate = 1;
+      }
+
+      let pct = 0;
+      let mode = 'auto';
+
+      if (extraRule && Number(extraRule.custom_rate) > 0) {
+        rate = Number(extraRule.custom_rate);
+        mode = 'custom';
+      }
+
+      if (extraRule && Number(extraRule.custom_pct) > 0) {
+        pct = Number(extraRule.custom_pct);
+        mode = 'custom';
+      } else {
+        const comm = state.config.commission || {};
+        if (Number(comm.default_pct) > 0) {
+          pct = Number(comm.default_pct);
+          mode = 'auto';
+        } else if (approxIqdAmount >= Number(comm.wholesale_min_iqd || 1000000) && Number(comm.wholesale_pct) > 0) {
+          pct = Number(comm.wholesale_pct);
+          mode = 'wholesale';
+        } else if (Number(comm.retail_pct) > 0) {
+          pct = Number(comm.retail_pct);
+          mode = 'retail';
+        }
+      }
+
+      return { rate, pct, mode };
+    }
+
+    function recalculate() {
+      const accId = document.getElementById('senderSelect').value;
+      const rawVal = parseFloat(document.getElementById('amountInput').value);
+      const amountLabel = document.getElementById('amountLabel');
+      const badgeEl = document.getElementById('rateBadge');
+
+      const activeCurrLabel = state.inputSide === 'source'
+        ? CURRENCY_LABELS[state.fromCurrency]
+        : CURRENCY_LABELS[state.toCurrency];
+      amountLabel.textContent = `مبلغ (${activeCurrLabel})`;
+
+      const approxIqd = state.fromCurrency === 'IQD'
+        ? (isNaN(rawVal) ? 0 : rawVal)
+        : (isNaN(rawVal) ? 0 : rawVal) * Number(state.config.rates?.USD_TO_IQD || 1685);
+
+      const { rate, pct, mode } = getRateAndPct(accId, state.fromCurrency, state.toCurrency, approxIqd);
+
+      badgeEl.textContent = rate > 0
+        ? `نرخ اعمال‌شده (${state.fromCurrency} → ${state.toCurrency}): ${formatNum(rate)}`
+        : `نرخ (${state.fromCurrency} → ${state.toCurrency}) در تنظیمات ثبت نشده است`;
+
+      if (isNaN(rawVal) || rawVal <= 0 || rate <= 0) {
+        state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: rate, pctUsed: pct, pricingMode: mode };
+        document.getElementById('calcSourceText').textContent = `0 ${CURRENCY_LABELS[state.fromCurrency]}`;
+        document.getElementById('calcTargetText').textContent = `0 ${CURRENCY_LABELS[state.toCurrency]}`;
+        return;
+      }
+
+      let sourceFinal = 0;
+      let targetFinal = 0;
+
+      if (state.inputSide === 'source') {
+        // کسر درصد از مبلغ مبدا و تبدیل باقی‌مانده با نرخ
+        const netSource = rawVal * (1 - pct / 100);
+        sourceFinal = roundAmt(rawVal);
+        targetFinal = roundAmt(netSource * rate);
+      } else {
+        // محاسبه مبلغ مقصد و اعمال درصد به سمت مبدا
+        targetFinal = roundAmt(rawVal);
+        const baseSource = rawVal / rate;
+        sourceFinal = roundAmt(baseSource * (1 + pct / 100));
+      }
+
+      state.lastCalc = {
+        sourceAmount: sourceFinal,
+        targetAmount: targetFinal,
+        rateUsed: rate,
+        pctUsed: pct,
+        pricingMode: mode
+      };
+
+      document.getElementById('calcSourceText').textContent = `${formatNum(sourceFinal)} ${CURRENCY_LABELS[state.fromCurrency]}`;
+      document.getElementById('calcTargetText').textContent = `${formatNum(targetFinal)} ${CURRENCY_LABELS[state.toCurrency]}`;
+    }
+
+    function roundAmt(n) {
+      if (!isFinite(n)) return 0;
+      return Math.round(n * 100) / 100;
+    }
+
+    function formatNum(n) {
+      if (!isFinite(n)) return '0';
+      return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function generateTransId() {
+      const rand = Math.floor(10000000 + Math.random() * 90000000);
+      return 'TX-' + rand;
+    }
+
+    async function submitRemittance() {
+      const submitBtn = document.getElementById('submitBtn');
+      const accId = document.getElementById('senderSelect').value;
+      const receiver = document.getElementById('receiverInput').value.trim();
+      const address = document.getElementById('addressSelect').value.trim();
+      const { sourceAmount, targetAmount, rateUsed, pctUsed, pricingMode } = state.lastCalc;
+
+      if (!accId) {
+        showAlert('error', 'لطفاً فرستنده را انتخاب کنید.');
+        return;
+      }
+      if (!sourceAmount || sourceAmount <= 0 || !targetAmount || targetAmount <= 0 || !rateUsed || rateUsed <= 0) {
+        showAlert('error', 'لطفاً مبلغ معتبر وارد کنید و مطمئن شوید نرخ مسیر در تنظیمات تعریف شده است.');
+        return;
+      }
+      if (!receiver) {
+        showAlert('error', 'لطفاً نام گیرنده را وارد کنید.');
+        return;
+      }
+      if (!address) {
+        showAlert('error', 'لطفاً آدرس تحویل را انتخاب کنید.');
+        return;
+      }
+
+      const currentBalance = getAccountBalance(accId, state.fromCurrency);
+      if (currentBalance <= 0 && !state.config.allow_zero_balance) {
+        showAlert('error', 'موجودی حساب برای ثبت درخواست حواله کافی نیست.');
+        return;
+      }
+
+      const senderObj = state.accounts.find(a => (a.AccountID || a.account_id || a.id) === accId) || {};
+      const senderName = senderObj.Name || senderObj.name || accId;
+
+      const transId = generateTransId();
+      const targetCurrLabel = CURRENCY_LABELS[state.toCurrency] || state.toCurrency;
+      const numericTargetText = String(targetAmount);
+
+      // متن خروجی واتس‌اپ و شرح تراکنش
+      const waMessage = `${senderName} برای ${receiver} ${numericTargetText} ${targetCurrLabel} — ${address}`;
+      const descriptionText = `${waMessage} | نرخ: ${rateUsed}`;
+
+      submitBtn.disabled = true;
+      showAlert('success', 'در حال ثبت درخواست...');
+
+      try {
+        await sbFetch('transactions', {
+          method: 'POST',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            TransID: transId,
+            AccountID: accId,
+            Date: new Date().toISOString(),
+            Amount: sourceAmount,
+            Currency: state.fromCurrency,
+            Direction: 'بدهکار',
+            OperationType: 'حواله',
+            Description: descriptionText,
+            Status: 'در انتظار',
+            wallet_type: 'main_account'
+          })
+        });
+
+        await sbFetch('transfer_extras', {
+          method: 'POST',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            trans_id: transId,
+            account_id: accId,
+            from_currency: state.fromCurrency,
+            to_currency: state.toCurrency,
+            input_amount: sourceAmount,
+            converted_amount: targetAmount,
+            rate_applied: rateUsed,
+            pct_applied: pctUsed,
+            pricing_mode: pricingMode,
+            address_label: address,
+            allow_zero_balance: Boolean(state.config.allow_zero_balance),
+            notes: `گیرنده: ${receiver}`
+          })
+        }).catch(() => {});
+
+        state.transactions.push({
+          AccountID: accId,
+          Currency: state.fromCurrency,
+          Amount: sourceAmount,
+          Direction: 'بدهکار'
+        });
+        onSenderChange();
+
+        showAlert('success', `درخواست با شناسه <strong>${escapeHtml(transId)}</strong> ثبت شد.`, waMessage);
+
+        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        showAlert('error', 'خطا در ثبت تراکنش: ' + escapeHtml(err.message));
+      } finally {
+        submitBtn.disabled = false;
+      }
     }
   </script>
 
