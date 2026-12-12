@@ -181,6 +181,46 @@
       cursor: pointer;
     }
 
+    .daily-rates-box {
+      display: none;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .daily-rates-box.has-rates {
+      display: block;
+    }
+
+    .daily-rates-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .daily-rates-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rate-pill {
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .rate-pill strong {
+      color: var(--accent-blue);
+    }
+
     .info-strip {
       display: flex;
       flex-wrap: wrap;
@@ -406,7 +446,7 @@
 
       <div class="menu-card" onclick="openPanel('remittancePanel')">
         <div class="icon-box">💸</div>
-        <h3>درخواست حواله</h3>
+        <h3>ماشین‌حساب و حواله</h3>
       </div>
 
       <div class="menu-card" onclick="openPanel('addressesPanel')">
@@ -417,12 +457,19 @@
 
     <section id="remittancePanel" class="panel">
       <div class="panel-head">
-        <h2>فرم درخواست حواله</h2>
+        <h2>ماشین‌حساب و درخواست حواله</h2>
         <button type="button" class="mini-back" onclick="closePanels()">منو ↩</button>
       </div>
 
+      <!-- نرخ‌های روزانه (فقط اگر در دیتابیس مقداری ذکر شده باشد نمایش داده می‌شود) -->
+      <div id="dailyRatesBox" class="daily-rates-box">
+        <div class="daily-rates-title">نرخ‌های روزانه</div>
+        <div id="dailyRatesGrid" class="daily-rates-grid"></div>
+      </div>
+
+      <!-- نرخ مسیر انتخاب‌شده + نرخ آزاد -->
       <div class="info-strip">
-        <span id="rateBadge" class="badge">نرخ دیتابیس: در حال دریافت...</span>
+        <span id="rateBadge" class="badge">نرخ: ثبت نشده</span>
         <button type="button" id="freeRateToggleBtn" class="rate-toggle-btn" onclick="toggleFreeRateMode()">
           نرخ آزاد: خاموش
         </button>
@@ -433,33 +480,25 @@
         <input id="freeRateInput" type="number" step="any" min="0" class="input" placeholder="نرخ دلخواه را وارد کنید" oninput="recalculateFrom(state.lastEditedSide)">
       </div>
 
-      <div class="two-col field">
-        <div>
-          <label for="senderInput">فرستنده</label>
-          <input id="senderInput" type="text" class="input" placeholder="نام فرستنده">
-        </div>
-        <div>
-          <label for="receiverInput">گیرنده</label>
-          <input id="receiverInput" type="text" class="input" placeholder="نام گیرنده">
-        </div>
-      </div>
-
+      <!-- ارز مبدأ -->
       <div class="field">
-        <label>ارز مبدا</label>
+        <label>ارز مبدأ</label>
         <div class="btn-row" id="fromCurrencyBtns">
           <button type="button" class="choice-btn active" data-curr="IQD" onclick="selectFromCurrency('IQD')">دینار (IQD)</button>
           <button type="button" class="choice-btn" data-curr="USD" onclick="selectFromCurrency('USD')">دلار (USD)</button>
         </div>
       </div>
 
+      <!-- ارز مقصد -->
       <div class="field">
         <label>ارز مقصد</label>
         <div class="btn-row" id="toCurrencyBtns"></div>
       </div>
 
+      <!-- محاسبه خودکار دو‌ستونی مثل ماشین‌حساب -->
       <div class="two-col field">
         <div>
-          <label id="sourceAmountLabel" for="sourceAmountInput">مبلغ مبدا (دینار)</label>
+          <label id="sourceAmountLabel" for="sourceAmountInput">مبلغ مبدأ (دینار)</label>
           <input id="sourceAmountInput" type="number" step="any" min="0" class="input" placeholder="0" oninput="onSideInput('source')">
         </div>
         <div>
@@ -468,22 +507,35 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="addressSelect">آدرس</label>
-        <select id="addressSelect" class="select">
-          <option value="">آدرس را انتخاب کنید</option>
-        </select>
-      </div>
-
+      <!-- خلاصه محاسبه خودکار -->
       <div class="summary-box">
         <div class="summary-line">
-          <span>مبلغ مبدا:</span>
+          <span>مبلغ مبدأ:</span>
           <strong id="summarySource">0</strong>
         </div>
         <div class="summary-line">
-          <span>مبلغ مقصد:</span>
+          <span>مبلغ مقصد (محاسبه‌شده):</span>
           <strong id="summaryTarget">0</strong>
         </div>
+      </div>
+
+      <!-- مشخصات درخواست حواله -->
+      <div class="two-col field">
+        <div>
+          <label for="senderInput">فرستنده</label>
+          <input id="senderInput" type="text" class="input" placeholder="نام فرستنده" oninput="updateLiveRequestText()">
+        </div>
+        <div>
+          <label for="receiverInput">گیرنده</label>
+          <input id="receiverInput" type="text" class="input" placeholder="نام گیرنده" oninput="updateLiveRequestText()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="addressSelect">آدرس</label>
+        <select id="addressSelect" class="select" onchange="updateLiveRequestText()">
+          <option value="">آدرس را انتخاب کنید</option>
+        </select>
       </div>
 
       <button type="button" class="wa-btn" onclick="sendToWhatsApp()">
@@ -559,7 +611,7 @@
     };
 
     const TARGET_OPTIONS_BY_SOURCE = {
-      IQD: ['AFN', 'USD', 'IRR'],
+      IQD: ['AFN', 'IRR', 'USD'],
       USD: ['IQD', 'AFN', 'IRR', 'USD', 'PKR']
     };
 
@@ -570,16 +622,8 @@
       toCurrency: 'AFN',
       lastEditedSide: 'source',
       freeRateMode: false,
-      config: {
-        rates: {},
-        commission: {
-          default_pct: 0,
-          wholesale_min_iqd: 1000000,
-          wholesale_pct: 0,
-          retail_pct: 0
-        },
-        addresses: []
-      },
+      extrasRows: [],
+      addresses: [],
       lastCalc: {
         sourceAmount: 0,
         targetAmount: 0,
@@ -613,7 +657,7 @@
       document.getElementById('remittancePanel').classList.remove('active');
       document.getElementById('addressesPanel').classList.remove('active');
       document.getElementById(panelId).classList.add('active');
-      loadConfigFromDb();
+      loadFromTransferExtras();
     }
 
     function closePanels() {
@@ -646,40 +690,36 @@
       return false;
     }
 
-    async function loadConfigFromDb() {
+    async function loadFromTransferExtras() {
       const ok = await loadSupabaseCredentials();
       if (!ok) {
         renderAddresses();
+        renderDailyRates();
         recalculateFrom(state.lastEditedSide);
         return;
       }
 
       try {
-        const res = await fetch(state.sbUrl + '/rest/v1/app_settings?id=eq.default&limit=1', {
-          headers: {
-            apikey: state.sbKey,
-            Authorization: 'Bearer ' + state.sbKey
+        const res = await fetch(
+          state.sbUrl + '/rest/v1/transfer_extras?select=id,from_currency,to_currency,address_label,custom_rate,custom_pct',
+          {
+            headers: {
+              apikey: state.sbKey,
+              Authorization: 'Bearer ' + state.sbKey
+            }
           }
-        });
+        );
         if (res.ok) {
           const rows = await res.json();
-          if (Array.isArray(rows) && rows[0]) {
-            const cfg = rows[0].transfer_config || rows[0].transferConfig || {};
-            state.config = {
-              rates: cfg.rates || rows[0].rates || {},
-              commission: {
-                default_pct: Number(cfg.commission?.default_pct ?? 0),
-                wholesale_min_iqd: Number(cfg.commission?.wholesale_min_iqd ?? 1000000),
-                wholesale_pct: Number(cfg.commission?.wholesale_pct ?? 0),
-                retail_pct: Number(cfg.commission?.retail_pct ?? 0)
-              },
-              addresses: Array.isArray(cfg.addresses) ? cfg.addresses : []
-            };
-          }
+          state.extrasRows = Array.isArray(rows) ? rows : [];
+          state.addresses = state.extrasRows
+            .map(r => (r.address_label || '').trim())
+            .filter(Boolean);
         }
       } catch (e) {}
 
       renderAddresses();
+      renderDailyRates();
       renderTargetButtons();
       updateAmountLabels();
       recalculateFrom(state.lastEditedSide);
@@ -688,23 +728,62 @@
     function renderAddresses() {
       const sel = document.getElementById('addressSelect');
       const publicBox = document.getElementById('publicAddressesList');
-      const list = state.config.addresses || [];
+      const uniqueAddrs = [...new Set(state.addresses)];
 
-      if (!list.length) {
+      if (!uniqueAddrs.length) {
         sel.innerHTML = '<option value="">آدرسی ثبت نشده است</option>';
         publicBox.innerHTML = '<div class="addr-public-item">آدرسی ثبت نشده است.</div>';
         return;
       }
 
-      const labels = list.map(addr => typeof addr === 'string' ? addr : (addr.label || addr.title || addr.address || '')).filter(Boolean);
-
       sel.innerHTML = '<option value="">آدرس را انتخاب کنید</option>' +
-        labels.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('');
+        uniqueAddrs.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('');
 
-      publicBox.innerHTML = labels.map(lbl => `
+      publicBox.innerHTML = uniqueAddrs.map(lbl => `
         <div class="addr-public-item">
           <span>${escapeHtml(lbl)}</span>
           <span class="addr-tag">فعال</span>
+        </div>
+      `).join('');
+    }
+
+    function findRateRow(fromCurr, toCurr) {
+      return state.extrasRows.find(r =>
+        (r.from_currency || '').toUpperCase() === fromCurr &&
+        (r.to_currency || '').toUpperCase() === toCurr &&
+        Number(r.custom_rate) > 0
+      );
+    }
+
+    function renderDailyRates() {
+      const box = document.getElementById('dailyRatesBox');
+      const grid = document.getElementById('dailyRatesGrid');
+
+      const pairs = [
+        { from: 'IQD', to: 'AFN', label: 'دینار به افغانی' },
+        { from: 'IQD', to: 'IRR', label: 'دینار به تومان' },
+        { from: 'IQD', to: 'USD', label: 'دینار به دلار' }
+      ];
+
+      const visibleRates = pairs
+        .map(p => {
+          const row = findRateRow(p.from, p.to);
+          const val = row ? Number(row.custom_rate) : 0;
+          return { ...p, val };
+        })
+        .filter(item => item.val > 0);
+
+      if (!visibleRates.length) {
+        box.classList.remove('has-rates');
+        grid.innerHTML = '';
+        return;
+      }
+
+      box.classList.add('has-rates');
+      grid.innerHTML = visibleRates.map(item => `
+        <div class="rate-pill">
+          <span>${item.label}:</span>
+          <strong>${formatNum(item.val)}</strong>
         </div>
       `).join('');
     }
@@ -753,33 +832,23 @@
     }
 
     function updateAmountLabels() {
-      document.getElementById('sourceAmountLabel').textContent = `مبلغ مبدا (${CURRENCY_LABELS[state.fromCurrency]})`;
+      document.getElementById('sourceAmountLabel').textContent = `مبلغ مبدأ (${CURRENCY_LABELS[state.fromCurrency]})`;
       document.getElementById('targetAmountLabel').textContent = `مبلغ مقصد (${CURRENCY_LABELS[state.toCurrency]})`;
     }
 
-    function getActiveRate() {
-      const pairKey = `${state.fromCurrency}_TO_${state.toCurrency}`;
-      const dbRate = Number(state.config.rates?.[pairKey] ?? (state.fromCurrency === state.toCurrency ? 1 : 0));
+    function getActiveRateInfo() {
+      const row = findRateRow(state.fromCurrency, state.toCurrency);
+      const dbRate = row ? Number(row.custom_rate) : (state.fromCurrency === state.toCurrency ? 1 : 0);
 
       if (state.freeRateMode) {
         const freeVal = parseFloat(document.getElementById('freeRateInput')?.value);
         if (!isNaN(freeVal) && freeVal > 0) {
-          return { rate: freeVal, sourceLabel: 'نرخ آزاد', dbRate };
+          return { rate: freeVal, dbRate, isFree: true };
         }
-        return { rate: 0, sourceLabel: 'نرخ آزاد', dbRate };
+        return { rate: 0, dbRate, isFree: true };
       }
 
-      return { rate: dbRate, sourceLabel: 'نرخ دیتابیس', dbRate };
-    }
-
-    function getPct(approxIqdAmount) {
-      const comm = state.config.commission || {};
-      if (Number(comm.default_pct) > 0) return Number(comm.default_pct);
-      if (approxIqdAmount >= Number(comm.wholesale_min_iqd || 1000000) && Number(comm.wholesale_pct) > 0) {
-        return Number(comm.wholesale_pct);
-      }
-      if (Number(comm.retail_pct) > 0) return Number(comm.retail_pct);
-      return 0;
+      return { rate: dbRate, dbRate, isFree: false };
     }
 
     function onSideInput(side) {
@@ -794,22 +863,18 @@
 
       const srcVal = parseFloat(srcEl.value);
       const tgtVal = parseFloat(tgtEl.value);
-      const baseAmount = side === 'source' ? (isNaN(srcVal) ? 0 : srcVal) : (isNaN(tgtVal) ? 0 : tgtVal);
-      const approxIqd = state.fromCurrency === 'IQD'
-        ? baseAmount
-        : baseAmount * Number(state.config.rates?.USD_TO_IQD || 1685);
 
-      const { rate, sourceLabel, dbRate } = getActiveRate();
-      const pct = getPct(approxIqd);
-
+      const { rate, dbRate, isFree } = getActiveRateInfo();
       const dbText = dbRate > 0 ? formatNum(dbRate) : 'ثبت نشده';
-      badgeEl.textContent = state.freeRateMode
-        ? `${sourceLabel}: ${rate > 0 ? formatNum(rate) : 'وارد کنید'} (دیتابیس: ${dbText})`
-        : `${sourceLabel}: ${dbText}`;
+
+      badgeEl.textContent = isFree
+        ? `نرخ آزاد: ${rate > 0 ? formatNum(rate) : 'وارد کنید'} (نرخ ما: ${dbText})`
+        : `نرخ: ${dbText}`;
 
       if (rate <= 0) {
         state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: 0 };
         updateSummary(0, 0);
+        updateLiveRequestText();
         return;
       }
 
@@ -818,10 +883,10 @@
           tgtEl.value = '';
           state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: rate };
           updateSummary(0, 0);
+          updateLiveRequestText();
           return;
         }
-        const netSource = srcVal * (1 - pct / 100);
-        const calcTarget = roundAmt(netSource * rate);
+        const calcTarget = roundAmt(srcVal * rate);
         tgtEl.value = calcTarget;
         state.lastCalc = {
           sourceAmount: roundAmt(srcVal),
@@ -834,10 +899,10 @@
           srcEl.value = '';
           state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: rate };
           updateSummary(0, 0);
+          updateLiveRequestText();
           return;
         }
-        const baseSource = tgtVal / rate;
-        const calcSource = roundAmt(baseSource * (1 + pct / 100));
+        const calcSource = roundAmt(tgtVal / rate);
         srcEl.value = calcSource;
         state.lastCalc = {
           sourceAmount: calcSource,
@@ -846,11 +911,41 @@
         };
         updateSummary(calcSource, roundAmt(tgtVal));
       }
+
+      updateLiveRequestText();
     }
 
     function updateSummary(srcAmt, tgtAmt) {
       document.getElementById('summarySource').textContent = `${formatNum(srcAmt)} ${CURRENCY_LABELS[state.fromCurrency] || state.fromCurrency}`;
       document.getElementById('summaryTarget').textContent = `${formatNum(tgtAmt)} ${CURRENCY_LABELS[state.toCurrency] || state.toCurrency}`;
+    }
+
+    function buildWhatsAppMessage() {
+      const senderName = document.getElementById('senderInput').value.trim();
+      const receiverName = document.getElementById('receiverInput').value.trim();
+      const address = document.getElementById('addressSelect').value.trim();
+      const { targetAmount } = state.lastCalc;
+      const targetCurrLabel = CURRENCY_LABELS[state.toCurrency] || state.toCurrency;
+
+      if (!senderName && !receiverName && !targetAmount && !address) return '';
+
+      const s = senderName || '...';
+      const r = receiverName || '...';
+      const amt = targetAmount > 0 ? `${targetAmount} ${targetCurrLabel}` : '...';
+      const addr = address || '...';
+
+      return `${s} برای ${r} ${amt} ${addr}`;
+    }
+
+    function updateLiveRequestText() {
+      const preview = buildWhatsAppMessage();
+      const waBox = document.getElementById('waPreviewBox');
+      if (preview) {
+        waBox.style.display = 'block';
+        waBox.innerHTML = '<strong>درخواست حواله:</strong><br>' + escapeHtml(preview);
+      } else {
+        waBox.style.display = 'none';
+      }
     }
 
     function roundAmt(n) {
@@ -878,7 +973,7 @@
         return;
       }
       if (!targetAmount || targetAmount <= 0) {
-        showAlert('error', 'لطفاً مبلغ معتبر وارد کنید.');
+        showAlert('error', 'لطفاً مبلغ معتبر وارد کنید تا محاسبه انجام شود.');
         return;
       }
       if (!address) {
@@ -887,15 +982,15 @@
       }
 
       const targetCurrLabel = CURRENCY_LABELS[state.toCurrency] || state.toCurrency;
-      const waMessage = `${senderName} برای ${receiverName} ${targetAmount} ${targetCurrLabel} — ${address}`;
+      const waMessage = `${senderName} برای ${receiverName} ${targetAmount} ${targetCurrLabel} ${address}`;
 
-      showAlert('success', 'متن آماده ارسال در واتس‌اپ است (هیچ تراکنشی در دیتابیس ثبت نشد).', waMessage);
+      showAlert('success', 'پیام آماده ارسال در واتس‌اپ شد.', waMessage);
 
       const waUrl = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
-    loadConfigFromDb();
+    loadFromTransferExtras();
   </script>
 
 </body>
