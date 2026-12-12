@@ -185,7 +185,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .badge {
@@ -205,6 +205,33 @@
       background: #ecfdf5;
       color: #047857;
       border: 1px solid #a7f3d0;
+    }
+
+    .badge-acc {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .summary-line strong {
+      color: var(--primary-teal-dark);
     }
 
     .field {
@@ -269,6 +296,13 @@
       box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
     }
 
+    .choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
     .submit-btn {
       width: 100%;
       padding: 13px 16px;
@@ -327,6 +361,34 @@
       color: var(--text-main);
       word-break: break-word;
     }
+
+    .addr-public-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .addr-public-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .addr-tag {
+      background: #ccfbf1;
+      color: #0f766e;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -344,33 +406,50 @@
       </button>
     </header>
 
-    <!-- منوی اصلی -->
     <div id="menuView" class="menu-grid">
       <div class="menu-card" onclick="goBackToMain()">
         <div class="icon-box">🏠</div>
         <h3>صفحه اصلی</h3>
       </div>
 
-      <div class="menu-card" onclick="openRemittancePanel()">
+      <div class="menu-card" onclick="openPanel('remittancePanel')">
         <div class="icon-box">💸</div>
         <h3>درخواست حواله</h3>
       </div>
+
+      <div class="menu-card" onclick="openPanel('addressesPanel')">
+        <div class="icon-box">📍</div>
+        <h3>آدرس‌ها</h3>
+      </div>
     </div>
 
-    <!-- بخش درخواست حواله -->
     <section id="remittancePanel" class="panel">
       <div class="panel-head">
         <h2>فرم درخواست حواله</h2>
-        <button type="button" class="mini-back" onclick="closeRemittancePanel()">منو ↩</button>
+        <button type="button" class="mini-back" onclick="closePanels()">منو ↩</button>
       </div>
 
-      <!-- نمایش نرخ و موجودی خودکار -->
       <div class="info-strip">
-        <span id="rateBadge" class="badge badge-rate">در حال دریافت نرخ...</span>
+        <span id="accountBadge" class="badge badge-acc">حساب: مهمان</span>
+        <span id="rateBadge" class="badge badge-rate">نرخ: در حال دریافت...</span>
         <span id="balanceBadge" class="badge badge-bal">موجودی: در حال بررسی...</span>
       </div>
 
-      <!-- فرستنده و گیرنده در کنار هم (فرستنده دستی) -->
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>مبلغ مبدا (با کسر/اعمال درصد):</span>
+          <strong id="summarySourceNet">0</strong>
+        </div>
+        <div class="summary-line">
+          <span>کمیشن / درصد اعمال‌شده:</span>
+          <strong id="summaryCommission">0</strong>
+        </div>
+        <div class="summary-line">
+          <span>مبلغ خالص تحویلی به گیرنده:</span>
+          <strong id="summaryTargetFinal">0</strong>
+        </div>
+      </div>
+
       <div class="two-col field">
         <div>
           <label for="senderInput">فرستنده</label>
@@ -382,7 +461,6 @@
         </div>
       </div>
 
-      <!-- ارز موجودی / مبدا (خودکار تشخیص داده می‌شود و قابل تغییر است) -->
       <div class="field">
         <label>ارز موجودی / مبدا</label>
         <div class="btn-row" id="fromCurrencyBtns">
@@ -391,13 +469,11 @@
         </div>
       </div>
 
-      <!-- ارز مقصد حواله -->
       <div class="field">
         <label>ارز مقصد حواله</label>
         <div class="btn-row" id="toCurrencyBtns"></div>
       </div>
 
-      <!-- مبلغ دو‌ستونی کنار هم: هر کدام پر شود دیگری خودکار محاسبه می‌شود -->
       <div class="two-col field">
         <div>
           <label id="sourceAmountLabel" for="sourceAmountInput">مبلغ مبدا (دینار)</label>
@@ -409,7 +485,6 @@
         </div>
       </div>
 
-      <!-- آدرس تحویل -->
       <div class="field">
         <label for="addressSelect">آدرس تحویل</label>
         <select id="addressSelect" class="select">
@@ -424,6 +499,19 @@
       <div id="statusAlert" class="alert"></div>
       <div id="waPreviewBox" class="wa-preview" style="display:none;"></div>
     </section>
+
+    <section id="addressesPanel" class="panel">
+      <div class="panel-head">
+        <h2>مقاصد و آدرس‌های فعال حواله</h2>
+        <button type="button" class="mini-back" onclick="closePanels()">منو ↩</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+        لیست شهرها و آدرس‌های پشتیبانی‌شده برای تحویل حواله:
+      </p>
+      <div id="publicAddressesList" class="addr-public-list">
+        <div class="addr-public-item">در حال بارگذاری آدرس‌ها...</div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -432,9 +520,10 @@
     } catch (e) {}
 
     window.addEventListener('popstate', function () {
-      const panel = document.getElementById('remittancePanel');
-      if (panel && panel.classList.contains('active')) {
-        closeRemittancePanel();
+      const remPanel = document.getElementById('remittancePanel');
+      const addrPanel = document.getElementById('addressesPanel');
+      if ((remPanel && remPanel.classList.contains('active')) || (addrPanel && addrPanel.classList.contains('active'))) {
+        closePanels();
         return;
       }
       goBackToMain();
@@ -507,6 +596,7 @@
       lastCalc: {
         sourceAmount: 0,
         targetAmount: 0,
+        commissionAmount: 0,
         rateUsed: 0,
         pctUsed: 0,
         pricingMode: 'auto'
@@ -534,25 +624,35 @@
         .replace(/>/g, '&gt;');
     }
 
-    function openRemittancePanel() {
+    function openPanel(panelId) {
       document.getElementById('menuView').style.display = 'none';
-      document.getElementById('remittancePanel').classList.add('active');
+      document.getElementById('remittancePanel').classList.remove('active');
+      document.getElementById('addressesPanel').classList.remove('active');
+      document.getElementById(panelId).classList.add('active');
       initRemittanceData();
     }
 
-    function closeRemittancePanel() {
+    function closePanels() {
       document.getElementById('remittancePanel').classList.remove('active');
+      document.getElementById('addressesPanel').classList.remove('active');
       document.getElementById('menuView').style.display = 'grid';
     }
 
     function detectActiveAccountId() {
       try {
+        const params = new URLSearchParams(window.location.search);
+        const qAcc = params.get('acc') || params.get('account_id') || params.get('AccountID');
+        if (qAcc && qAcc.trim()) return qAcc.trim();
+      } catch (e) {}
+
+      try {
         const p = window.parent || window;
         const candidates = [
-          p.currentAccountId, p.activeAccountId, p.loggedInAccountId,
+          p.currentAccountId, p.activeAccountId, p.loggedInAccountId, p.selectedAccountId,
           p.currentUser?.AccountID, p.currentUser?.account_id,
           window.currentAccountId, localStorage.getItem('activeAccountId'),
-          localStorage.getItem('AccountID'), localStorage.getItem('account_id')
+          localStorage.getItem('AccountID'), localStorage.getItem('account_id'),
+          localStorage.getItem('karimi_active_account')
         ];
         for (const c of candidates) {
           if (c && typeof c === 'string' && c.trim()) return c.trim();
@@ -601,7 +701,14 @@
       return text ? JSON.parse(text) : null;
     }
 
-    function computeBalances() {
+    function updateAccountBadge() {
+      const accBadge = document.getElementById('accountBadge');
+      accBadge.textContent = state.activeAccountId
+        ? `حساب: ${state.activeAccountId}`
+        : 'حساب: بدون حساب فعال';
+    }
+
+    function computeBalancesAndAllowedCurrencies() {
       const bal = { IQD: 0, USD: 0 };
       const rows = state.transactions;
       for (const tx of rows) {
@@ -615,18 +722,29 @@
       }
       state.balances = bal;
 
-      // تشخیص خودکار ارز موجودی
-      let autoCurr = state.fromCurrency;
-      if (bal.IQD > 0 && bal.USD <= 0) autoCurr = 'IQD';
-      else if (bal.USD > 0 && bal.IQD <= 0) autoCurr = 'USD';
-      else if (bal.IQD > 0 && bal.USD > 0) autoCurr = 'IQD';
+      const hasIqd = bal.IQD > 0;
+      const hasUsd = bal.USD > 0;
+      const hasAnyPositive = hasIqd || hasUsd;
 
-      state.fromCurrency = autoCurr;
+      let chosenCurr = state.fromCurrency;
+      if (hasIqd && !hasUsd) chosenCurr = 'IQD';
+      else if (hasUsd && !hasIqd) chosenCurr = 'USD';
+      else if (hasIqd && hasUsd) chosenCurr = (state.fromCurrency === 'USD' ? 'USD' : 'IQD');
+      else chosenCurr = 'IQD';
+
+      state.fromCurrency = chosenCurr;
+
       document.querySelectorAll('#fromCurrencyBtns .choice-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.curr === autoCurr);
+        const c = btn.dataset.curr;
+        btn.classList.toggle('active', c === chosenCurr);
+        if (hasAnyPositive && !state.config.allow_zero_balance) {
+          btn.disabled = (bal[c] ?? 0) <= 0;
+        } else {
+          btn.disabled = false;
+        }
       });
 
-      const allowedTargets = TARGET_OPTIONS_BY_SOURCE[autoCurr] || [];
+      const allowedTargets = TARGET_OPTIONS_BY_SOURCE[chosenCurr] || [];
       if (!allowedTargets.includes(state.toCurrency)) {
         state.toCurrency = allowedTargets[0] || '';
       }
@@ -645,9 +763,11 @@
 
     async function initRemittanceData() {
       state.activeAccountId = detectActiveAccountId();
+      updateAccountBadge();
+
       const ok = await loadSupabaseCredentials();
       if (!ok) {
-        showAlert('error', 'تنظیمات اتصال دیتابیس (/api/config) در دسترس نیست.');
+        renderPublicAddresses();
         return;
       }
 
@@ -658,7 +778,7 @@
 
         const [settingsRows, txRows, extraRows] = await Promise.all([
           sbFetch('app_settings?id=eq.default&limit=1').catch(() => []),
-          sbFetch(txFilter).catch(() => []),
+          state.activeAccountId ? sbFetch(txFilter).catch(() => []) : Promise.resolve([]),
           sbFetch('transfer_extras?select=*&order=created_at.desc&limit=200').catch(() => [])
         ]);
 
@@ -682,9 +802,11 @@
         state.extrasRows = Array.isArray(extraRows) ? extraRows : [];
 
         populateAddresses();
-        computeBalances();
-        recalculateFrom('source');
+        renderPublicAddresses();
+        computeBalancesAndAllowedCurrencies();
+        recalculateFrom(state.lastEditedSide);
       } catch (err) {
+        renderPublicAddresses();
         showAlert('error', 'خطا در دریافت اطلاعات از دیتابیس: ' + escapeHtml(err.message));
       }
     }
@@ -703,10 +825,30 @@
         }).join('');
     }
 
+    function renderPublicAddresses() {
+      const box = document.getElementById('publicAddressesList');
+      const list = state.config.addresses || [];
+      if (!list.length) {
+        box.innerHTML = '<div class="addr-public-item">در حال حاضر آدرسی ثبت نشده است.</div>';
+        return;
+      }
+      box.innerHTML = list.map(addr => {
+        const label = typeof addr === 'string' ? addr : (addr.label || addr.title || addr.address || '');
+        return `
+          <div class="addr-public-item">
+            <span>${escapeHtml(label)}</span>
+            <span class="addr-tag">فعال</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function selectFromCurrency(curr) {
+      const btn = document.querySelector(`#fromCurrencyBtns .choice-btn[data-curr="${curr}"]`);
+      if (btn && btn.disabled) return;
       state.fromCurrency = curr;
-      document.querySelectorAll('#fromCurrencyBtns .choice-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.curr === curr);
+      document.querySelectorAll('#fromCurrencyBtns .choice-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.curr === curr);
       });
       const allowedTargets = TARGET_OPTIONS_BY_SOURCE[curr] || [];
       if (!allowedTargets.includes(state.toCurrency)) {
@@ -781,6 +923,14 @@
       return { rate, pct, mode };
     }
 
+    function updateSummaryBox(sourceFinal, targetFinal, commissionAmount, pct) {
+      const srcLabel = CURRENCY_LABELS[state.fromCurrency] || state.fromCurrency;
+      const tgtLabel = CURRENCY_LABELS[state.toCurrency] || state.toCurrency;
+      document.getElementById('summarySourceNet').textContent = `${formatNum(sourceFinal)} ${srcLabel}`;
+      document.getElementById('summaryCommission').textContent = `${formatNum(commissionAmount)} ${srcLabel} (${pct}%)`;
+      document.getElementById('summaryTargetFinal').textContent = `${formatNum(targetFinal)} ${tgtLabel}`;
+    }
+
     function onSideInput(side) {
       state.lastEditedSide = side;
       recalculateFrom(side);
@@ -803,45 +953,54 @@
 
       badgeEl.textContent = rate > 0
         ? `نرخ (${state.fromCurrency} → ${state.toCurrency}): ${formatNum(rate)}`
-        : `نرخ (${state.fromCurrency} → ${state.toCurrency}) در تنظیمات ثبت نشده است`;
+        : `نرخ (${state.fromCurrency} → ${state.toCurrency}) تعریف نشده`;
 
       if (rate <= 0) {
-        state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: 0, pctUsed: pct, pricingMode: mode };
+        state.lastCalc = { sourceAmount: 0, targetAmount: 0, commissionAmount: 0, rateUsed: 0, pctUsed: pct, pricingMode: mode };
+        updateSummaryBox(0, 0, 0, pct);
         return;
       }
 
       if (side === 'source') {
         if (isNaN(srcVal) || srcVal <= 0) {
           tgtEl.value = '';
-          state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: rate, pctUsed: pct, pricingMode: mode };
+          state.lastCalc = { sourceAmount: 0, targetAmount: 0, commissionAmount: 0, rateUsed: rate, pctUsed: pct, pricingMode: mode };
+          updateSummaryBox(0, 0, 0, pct);
           return;
         }
-        const netSource = srcVal * (1 - pct / 100);
+        const commAmt = roundAmt(srcVal * (pct / 100));
+        const netSource = srcVal - commAmt;
         const calcTarget = roundAmt(netSource * rate);
         tgtEl.value = calcTarget;
         state.lastCalc = {
           sourceAmount: roundAmt(srcVal),
           targetAmount: calcTarget,
+          commissionAmount: commAmt,
           rateUsed: rate,
           pctUsed: pct,
           pricingMode: mode
         };
+        updateSummaryBox(roundAmt(srcVal), calcTarget, commAmt, pct);
       } else {
         if (isNaN(tgtVal) || tgtVal <= 0) {
           srcEl.value = '';
-          state.lastCalc = { sourceAmount: 0, targetAmount: 0, rateUsed: rate, pctUsed: pct, pricingMode: mode };
+          state.lastCalc = { sourceAmount: 0, targetAmount: 0, commissionAmount: 0, rateUsed: rate, pctUsed: pct, pricingMode: mode };
+          updateSummaryBox(0, 0, 0, pct);
           return;
         }
         const baseSource = tgtVal / rate;
-        const calcSource = roundAmt(baseSource * (1 + pct / 100));
+        const commAmt = roundAmt(baseSource * (pct / 100));
+        const calcSource = roundAmt(baseSource + commAmt);
         srcEl.value = calcSource;
         state.lastCalc = {
           sourceAmount: calcSource,
           targetAmount: roundAmt(tgtVal),
+          commissionAmount: commAmt,
           rateUsed: rate,
           pctUsed: pct,
           pricingMode: mode
         };
+        updateSummaryBox(calcSource, roundAmt(tgtVal), commAmt, pct);
       }
     }
 
@@ -865,7 +1024,7 @@
       const senderName = document.getElementById('senderInput').value.trim();
       const receiverName = document.getElementById('receiverInput').value.trim();
       const address = document.getElementById('addressSelect').value.trim();
-      const { sourceAmount, targetAmount, rateUsed, pctUsed, pricingMode } = state.lastCalc;
+      const { sourceAmount, targetAmount, commissionAmount, rateUsed, pctUsed, pricingMode } = state.lastCalc;
 
       if (!senderName) {
         showAlert('error', 'لطفاً نام فرستنده را وارد کنید.');
@@ -933,7 +1092,7 @@
             pricing_mode: pricingMode,
             address_label: address,
             allow_zero_balance: Boolean(state.config.allow_zero_balance),
-            notes: `فرستنده: ${senderName} | گیرنده: ${receiverName}`
+            notes: `فرستنده: ${senderName} | گیرنده: ${receiverName} | کمیشن: ${commissionAmount}`
           })
         }).catch(() => {});
 
@@ -943,7 +1102,7 @@
           Amount: sourceAmount,
           Direction: 'بدهکار'
         });
-        computeBalances();
+        computeBalancesAndAllowedCurrencies();
 
         showAlert('success', `درخواست با شناسه <strong>${escapeHtml(transId)}</strong> ثبت شد.`, waMessage);
 
