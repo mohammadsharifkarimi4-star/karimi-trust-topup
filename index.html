@@ -1301,6 +1301,163 @@
     }
 
 
+    
+    /* --- Notifications & Offers Inbox Styles --- */
+    .notif-bell-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .notif-unread-badge {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      line-height: 14px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+    }
+    .home-notif-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(236, 253, 245, 0.92) 60%, rgba(224, 242, 254, 0.92) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(13, 148, 136, 0.3);
+      border-radius: var(--radius-xl);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .home-notif-card-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .home-notif-icon-wrap {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald-600) 0%, var(--teal-700) 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .home-notif-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--emerald-950);
+      display: block;
+    }
+    .home-notif-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .home-notif-pill-count {
+      background: #ef4444;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .home-notif-pill-count.zero {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid #6ee7b7;
+    }
+    .notif-filter-tabs {
+      display: flex;
+      gap: 5px;
+      background: var(--slate-100);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      margin-bottom: 10px;
+    }
+    .notif-filter-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--slate-600);
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .notif-filter-btn.active {
+      background: var(--white);
+      color: var(--emerald-900);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .notif-feed-item {
+      background: var(--white);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: right;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.05);
+    }
+    .notif-feed-item.unread-item {
+      border-color: #10b981;
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+    }
+    .notif-cat-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid #a7f3d0;
+    }
+    .notif-cat-tag.offer {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .notif-cat-tag.alert {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
     /* --- New UI Refinements --- */
     .refresh-pill-btn {
       display: inline-flex;
@@ -1808,6 +1965,10 @@
         </div>
       </div>
       <div class="top-bar-actions">
+        <button type="button" id="headerNotifBellBtn" class="notif-bell-btn hidden" title="اعلان‌ها و پیشنهادات" onclick="openUserNotificationsModal()">
+          <span>🔔</span>
+          <span id="headerNotifUnreadBadge" class="notif-unread-badge hidden eng-num">0</span>
+        </button>
         <button type="button" id="headerRefreshBtn" class="refresh-pill-btn hidden" title="به‌روزرسانی" onclick="refreshAccountData()">
           <span class="refresh-spin-icon">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1989,6 +2150,20 @@
 
           <!-- پنل انتقال موجودی مستقیم در صفحه اصلی -->
           <div id="homeDirectTransferContainer"></div>
+
+          <!-- بخش مجزای اعلان‌ها و پیشنهادات با شمارنده دیده‌نشده -->
+          <div class="home-notif-card" id="homeNotificationsInboxCard" onclick="openUserNotificationsModal()">
+            <div class="home-notif-card-right">
+              <div class="home-notif-icon-wrap">
+                <span>🔔</span>
+              </div>
+              <div style="min-width:0; flex:1;">
+                <span class="home-notif-title">اعلان‌ها و پیشنهادات</span>
+                <span id="homeLatestNotifPreview" class="home-notif-sub">مشاهده پیام‌ها، پیشنهادات ویژه و اطلاعیه‌ها</span>
+              </div>
+            </div>
+            <span id="homeNotifUnreadPill" class="home-notif-pill-count zero eng-num">۰ دیده‌نشده</span>
+          </div>
 
           <div class="admin-notice-card" id="homeAnnouncementCard">
             <div class="admin-notice-badge">📢 اطلاعیه و راهنمای مشتریان</div>
@@ -2543,6 +2718,65 @@
           <div id="mgmtNonBuyersListBox" class="admin-mini-list">---</div>
         </div>
 
+        
+        <div class="info-callout-box" style="margin-top:8px; background:#f0fdfa; border-color:#2dd4bf;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.82rem; font-weight:900; color:var(--emerald-950);">ارسال و مدیریت اعلان‌ها و پیشنهادات (جدول notifications)</span>
+            <button type="button" class="mini-copy-btn" onclick="fetchNotificationsFromSupabase(true)">به‌روزرسانی لیست</button>
+          </div>
+          <div class="form-group" style="margin-bottom:6px;">
+            <label for="mgmtNotifTitleInput">عنوان اعلان / پیشنهاد (title)</label>
+            <input type="text" id="mgmtNotifTitleInput" placeholder="مثلاً تخفیف ویژه ارسال کردیت یا اطلاعیه مهم">
+          </div>
+          <div class="form-group" style="margin-bottom:6px;">
+            <label for="mgmtNotifBodyInput">متن کامل اعلان / پیشنهاد (body)</label>
+            <textarea id="mgmtNotifBodyInput" rows="2" placeholder="شرح اعلان یا پیشنهاد را بنویسید..."></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;" class="form-group">
+            <div>
+              <label for="mgmtNotifCategorySelect">دسته‌بندی (category)</label>
+              <select id="mgmtNotifCategorySelect">
+                <option value="offer">پیشنهاد ویژه (offer)</option>
+                <option value="announcement">اطلاعیه (announcement)</option>
+                <option value="alert">هشدار / مهم (alert)</option>
+              </select>
+            </div>
+            <div>
+              <label for="mgmtNotifScopeSelect">گروه هدف (target_scope)</label>
+              <select id="mgmtNotifScopeSelect" onchange="toggleMgmtNotifTargetAccountField()">
+                <option value="all">همه کاربران (all)</option>
+                <option value="account">حساب خاص (account)</option>
+              </select>
+            </div>
+          </div>
+          <div id="mgmtNotifTargetAccountBox" class="form-group hidden" style="margin-bottom:6px;">
+            <label for="mgmtNotifTargetAccountIdInput">شناسه حساب هدف (target_account_id)</label>
+            <input type="text" id="mgmtNotifTargetAccountIdInput" placeholder="مثلاً ACC-1001" dir="ltr">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;" class="form-group">
+            <div>
+              <label for="mgmtNotifAlertModeSelect">حالت اعلان (alert_mode)</label>
+              <select id="mgmtNotifAlertModeSelect">
+                <option value="sound_vibration">صدا و لرزش (sound_vibration)</option>
+                <option value="vibration_only">فقط لرزش (vibration_only)</option>
+                <option value="silent">بی‌صدا (silent)</option>
+              </select>
+            </div>
+            <div>
+              <label for="mgmtNotifExpiresInput">انقضا — اختیاری (expires_at)</label>
+              <input type="datetime-local" id="mgmtNotifExpiresInput" dir="ltr">
+            </div>
+          </div>
+          <div class="admin-toggle-row" style="margin-bottom:8px;">
+            <span>فعال باشد (is_active)</span>
+            <input type="checkbox" id="mgmtNotifIsActiveCheck" checked>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="publishNotificationFromAdmin()" style="margin-bottom:8px;">انتشار اعلان / پیشنهاد در دیتابیس</button>
+          <div id="mgmtNotifPublishResult" style="font-size:0.72rem; font-weight:900; color:var(--emerald-900); text-align:center; margin-bottom:6px;"></div>
+          <div style="font-size:0.72rem; font-weight:900; margin-bottom:4px;">اعلان‌ها و پیشنهادات ثبت‌شده:</div>
+          <div id="mgmtNotificationsListBox" class="admin-mini-list">در حال بارگذاری...</div>
+        </div>
+
         <button type="button" class="btn btn-outline" onclick="logoutManagementSession()" style="margin-bottom:6px;">خروج از حالت مدیریت</button>
       </div>
 
@@ -2679,6 +2913,24 @@
       </div>
     </div>
   </div>
+
+
+  <!-- مودال مجزای اعلان‌ها و پیشنهادات برای کاربران -->
+  <div id="userNotificationsModal" class="fullscreen-modal">
+    <div class="modal-header">
+      <h3 style="font-size:0.94rem; font-weight:900;">🔔 اعلان‌ها و پیشنهادات</h3>
+      <button type="button" class="icon-circle-btn" style="width:auto; padding:0 12px; font-size:0.76rem;" onclick="closeUserNotificationsModal()">بازگشت</button>
+    </div>
+    <div class="modal-scroll-body">
+      <div class="notif-filter-tabs">
+        <button type="button" class="notif-filter-btn active" id="notifFilterAll" onclick="setUserNotifFilter('all')">همه</button>
+        <button type="button" class="notif-filter-btn" id="notifFilterOffer" onclick="setUserNotifFilter('offer')">پیشنهادات</button>
+        <button type="button" class="notif-filter-btn" id="notifFilterNotice" onclick="setUserNotifFilter('notice')">اطلاعیه‌ها</button>
+      </div>
+      <div id="userNotificationsFeedList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
 
   <!-- مودال رسید تراکنش -->
   <div id="txDetailModal" class="fullscreen-modal">
@@ -3227,6 +3479,8 @@
         lbl.innerText = activeManagementAdmin.name;
         populateManagementFormFields();
         renderAdminAfnReports();
+        await fetchNotificationsFromSupabase(false);
+        renderAdminNotificationsList();
       } else {
         loginBox.classList.remove('hidden');
         ctrlBox.classList.add('hidden');
@@ -4249,6 +4503,11 @@
         chargeModal.classList.remove('open');
         return true;
       }
+      const unModal = document.getElementById('userNotificationsModal');
+      if (unModal && unModal.classList.contains('open')) {
+        unModal.classList.remove('open');
+        return true;
+      }
       const ids = ['creditWalletModal', 'txPinConfirmModal', 'setPinModal', 'legacyPinActivationModal', 'biometricPromptModal', 'errorModal', 'notifSettingsModal', 'topupRawErrorModal', 'managementModal', 'chargeAccountModal'];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -4526,10 +4785,15 @@
       } else if (step === 'register') {
         document.getElementById('registerSection').classList.remove('hidden');
         document.getElementById('headerSubtitleText').innerText = 'افتتاح حساب جدید';
-      } else if (step === 'dashboard') {
+      } else {
+        document.getElementById('headerNotifBellBtn')?.classList.add('hidden');
+      }
+      if (step === 'dashboard') {
         document.getElementById('dashboardSection').classList.remove('hidden');
         document.getElementById('bottomNavBar').classList.remove('hidden');
         document.getElementById('headerRefreshBtn').classList.remove('hidden');
+        document.getElementById('headerNotifBellBtn')?.classList.remove('hidden');
+        renderNotificationsUnreadUi();
       }
       ensureSentinelHistory();
     }
@@ -4774,6 +5038,9 @@
         autoLogin(savedPhone, savedAccId, false);
         subscribeRealtimeAccountEvents(savedAccId);
         subscribeRealtimeSettings();
+        subscribeRealtimeNotifications();
+        await fetchNotificationsFromSupabase(true);
+        await syncPushTokenToAccount(savedAccId);
         hideRealLoading();
         updateLastSyncLabel();
         checkAndAnnounceNewTransactions(savedAccId, prevIds, true);
@@ -5001,6 +5268,9 @@
       processDashboard(sheetAccId, true);
       subscribeRealtimeAccountEvents(sheetAccId);
       subscribeRealtimeSettings();
+      subscribeRealtimeNotifications();
+      await fetchNotificationsFromSupabase(true);
+      await syncPushTokenToAccount(sheetAccId);
       updateLastSyncLabel();
     }
 
@@ -7496,6 +7766,527 @@
       playSound('success');
       alert(`رمز حساب ${targetName} (${targetAccId}) با موفقیت ریست و ذخیره شد.\nرمز جدید: ${newPinValue}`);
     }
+
+    // =========================================================================
+    // بخش اعلان‌ها و پیشنهادات (جدول notifications و ستون‌های accounts)
+    // =========================================================================
+
+    let notificationsList = [];
+    let activeUserNotifFilter = 'all';
+    let realtimeNotifsChannel = null;
+    let knownNotificationIds = new Set();
+
+    function getCurrentAccountIdSafe() {
+      if (currentFoundUser) {
+        const aid = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+        if (aid) return aid;
+      }
+      return String(localStorage.getItem('karimi_accId') || '').trim();
+    }
+
+    function isNotificationExpired(n) {
+      const exp = n && (n.expires_at || n.expiresAt);
+      if (!exp) return false;
+      const t = new Date(exp).getTime();
+      if (isNaN(t)) return false;
+      return Date.now() > t;
+    }
+
+    function isNotificationForAccount(n, accId) {
+      if (!n) return false;
+      const isAct = n.is_active !== false && String(n.is_active).toLowerCase() !== 'false';
+      if (!isAct) return false;
+      if (isNotificationExpired(n)) return false;
+
+      const scope = String(n.target_scope || 'all').trim().toLowerCase();
+      if (scope === 'all' || !scope) return true;
+
+      const targetAcc = String(n.target_account_id || '').trim().toLowerCase();
+      const myAcc = String(accId || '').trim().toLowerCase();
+      if (!myAcc || !targetAcc) return false;
+      return targetAcc === myAcc;
+    }
+
+    function getVisibleNotificationsForCurrentUser() {
+      const myAcc = getCurrentAccountIdSafe();
+      return (Array.isArray(notificationsList) ? notificationsList : [])
+        .filter(n => isNotificationForAccount(n, myAcc))
+        .sort((a, b) => getTxTimestamp(b) - getTxTimestamp(a));
+    }
+
+    function getLastSeenNotifTimestamp(accId) {
+      const cleanAcc = String(accId || '').trim().toLowerCase();
+      let dbSeen = '';
+      if (currentFoundUser) {
+        const aid = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase();
+        if (!cleanAcc || aid === cleanAcc) {
+          dbSeen = String(getVal(currentFoundUser, ['last_seen_notif_at']) || '').trim();
+        }
+      }
+      if (!dbSeen && cleanAcc) {
+        const accRow = (Array.isArray(accountsList) ? accountsList : []).find(a =>
+          String(getVal(a, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase() === cleanAcc
+        );
+        if (accRow) dbSeen = String(getVal(accRow, ['last_seen_notif_at']) || '').trim();
+      }
+      let localSeen = '';
+      try {
+        if (cleanAcc) localSeen = localStorage.getItem(`karimi_last_seen_notif_${cleanAcc}`) || '';
+      } catch (e) {}
+
+      const tDb = dbSeen ? new Date(dbSeen).getTime() : 0;
+      const tLoc = localSeen ? new Date(localSeen).getTime() : 0;
+      const best = Math.max(isNaN(tDb) ? 0 : tDb, isNaN(tLoc) ? 0 : tLoc);
+      return best;
+    }
+
+    function getUnreadNotificationsList() {
+      const myAcc = getCurrentAccountIdSafe();
+      const seenMs = getLastSeenNotifTimestamp(myAcc);
+      return getVisibleNotificationsForCurrentUser().filter(n => {
+        const createdMs = getTxTimestamp(n);
+        if (!createdMs) return false;
+        return createdMs > seenMs;
+      });
+    }
+
+    function playNotificationAlertWithMode(modeRaw) {
+      const userMode = getNotificationMode();
+      if (userMode === 'off') return;
+      const effMode = String(modeRaw || userMode).trim().toLowerCase();
+
+      if (effMode === 'silent') {
+        return;
+      }
+
+      if (effMode === 'vibration_only') {
+        try { if (navigator.vibrate) navigator.vibrate([140, 70, 140]); } catch (e) {}
+        try {
+          const haptics = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+          if (haptics && typeof haptics.vibrate === 'function') {
+            haptics.vibrate({ duration: 240 }).catch(() => {});
+          }
+        } catch (e) {}
+        return;
+      }
+
+      // sound_vibration یا پیش‌فرض
+      triggerFeedbackByMode('alert');
+    }
+
+    async function showSystemOrLocalAlertForNotification(n) {
+      if (!n) return;
+      const userMode = getNotificationMode();
+      if (userMode === 'off') return;
+
+      const alertMode = String(n.alert_mode || userMode || 'sound_vibration').trim().toLowerCase();
+      playNotificationAlertWithMode(alertMode);
+
+      const title = String(n.title || 'اعلان جدید — امانت‌داری کریمی').trim();
+      const body = String(n.body || '').trim();
+      if (!body) return;
+
+      const notifId = Math.floor(200000 + (Date.now() % 699999));
+      const isSilent = (alertMode === 'silent' || alertMode === 'vibration_only' || userMode === 'silent' || userMode === 'vibration_only');
+      const channelId = alertMode === 'vibration_only'
+        ? 'karimi_tx_vib_only'
+        : (alertMode === 'silent' ? 'karimi_tx_silent' : getChannelIdForCurrentMode(userMode));
+
+      const localNotif = getCapacitorLocalNotifications();
+      if (localNotif && typeof localNotif.schedule === 'function') {
+        try {
+          await ensureNativeNotificationChannels();
+          if (typeof localNotif.checkPermissions === 'function' && typeof localNotif.requestPermissions === 'function') {
+            const perm = await localNotif.checkPermissions();
+            if (!perm || perm.display !== 'granted') await localNotif.requestPermissions();
+          }
+          await localNotif.schedule({
+            notifications: [{
+              id: notifId,
+              title: title,
+              body: body,
+              channelId: channelId,
+              sound: (alertMode === 'sound_vibration' && userMode === 'sound_vibration') ? 'default' : undefined,
+              schedule: { at: new Date(Date.now() + 150), allowWhileIdle: true }
+            }]
+          });
+          return;
+        } catch (e) {}
+      }
+
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body: body, silent: isSilent, tag: 'karimi-srv-notif-' + notifId });
+        }
+      } catch (e) {}
+    }
+
+    async function syncPushTokenToAccount(accId, tokenStr = '', platformStr = '') {
+      const cleanAcc = String(accId || getCurrentAccountIdSafe() || '').trim();
+      if (!cleanAcc) return false;
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return false;
+
+      const enabled = getNotificationMode() !== 'off';
+      let resolvedPlatform = String(platformStr || '').trim();
+      if (!resolvedPlatform) {
+        try {
+          const cap = window.Capacitor;
+          if (cap && typeof cap.getPlatform === 'function') {
+            resolvedPlatform = String(cap.getPlatform() || 'android');
+          } else {
+            resolvedPlatform = /android/i.test(navigator.userAgent || '') ? 'android' : 'web';
+          }
+        } catch (e) {
+          resolvedPlatform = 'web';
+        }
+      }
+
+      let resolvedToken = String(tokenStr || '').trim();
+      if (!resolvedToken) {
+        try {
+          resolvedToken = localStorage.getItem(`karimi_push_token_${cleanAcc.toLowerCase()}`) || '';
+        } catch (e) {}
+      }
+
+      const patchPayload = {
+        push_enabled: Boolean(enabled),
+        push_platform: resolvedPlatform
+      };
+      if (resolvedToken) {
+        patchPayload.push_token = resolvedToken;
+        try { localStorage.setItem(`karimi_push_token_${cleanAcc.toLowerCase()}`, resolvedToken); } catch (e) {}
+      }
+
+      try {
+        const { error } = await _supabase
+          .from('accounts')
+          .update(patchPayload)
+          .eq('AccountID', cleanAcc);
+        return !error;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function markNotificationsAsSeenInDb() {
+      const myAcc = getCurrentAccountIdSafe();
+      const nowIso = new Date().toISOString();
+      if (myAcc) {
+        try { localStorage.setItem(`karimi_last_seen_notif_${myAcc.toLowerCase()}`, nowIso); } catch (e) {}
+        if (currentFoundUser) {
+          currentFoundUser = { ...currentFoundUser, last_seen_notif_at: nowIso };
+        }
+        accountsList = (Array.isArray(accountsList) ? accountsList : []).map(a => {
+          const aid = String(getVal(a, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim().toLowerCase();
+          return aid === myAcc.toLowerCase() ? { ...a, last_seen_notif_at: nowIso } : a;
+        });
+      }
+      renderNotificationsUnreadUi();
+
+      const ready = await initSupabaseFromEnv();
+      if (ready && _supabase && myAcc) {
+        try {
+          await _supabase
+            .from('accounts')
+            .update({ last_seen_notif_at: nowIso })
+            .eq('AccountID', myAcc);
+        } catch (e) {}
+      }
+    }
+
+    function renderNotificationsUnreadUi() {
+      const visible = getVisibleNotificationsForCurrentUser();
+      const unread = getUnreadNotificationsList();
+      const count = unread.length;
+
+      const bellBadge = document.getElementById('headerNotifUnreadBadge');
+      if (bellBadge) {
+        if (count > 0) {
+          bellBadge.innerText = toEnglishDigits(count > 99 ? '99+' : count);
+          bellBadge.classList.remove('hidden');
+        } else {
+          bellBadge.classList.add('hidden');
+        }
+      }
+
+      const homePill = document.getElementById('homeNotifUnreadPill');
+      if (homePill) {
+        if (count > 0) {
+          homePill.classList.remove('zero');
+          homePill.innerText = `${toEnglishDigits(count)} دیده‌نشده`;
+        } else {
+          homePill.classList.add('zero');
+          homePill.innerText = 'همه دیده شد';
+        }
+      }
+
+      const previewEl = document.getElementById('homeLatestNotifPreview');
+      if (previewEl) {
+        if (visible.length > 0) {
+          const topItem = visible[0];
+          const tTitle = String(topItem.title || '').trim();
+          const tBody = String(topItem.body || '').trim();
+          previewEl.innerText = tTitle ? `${tTitle}: ${tBody}` : tBody;
+        } else {
+          previewEl.innerText = 'اعلان یا پیشنهاد فعالی در حال حاضر ثبت نشده است';
+        }
+      }
+    }
+
+    function getCategoryMeta(catRaw) {
+      const c = String(catRaw || 'announcement').trim().toLowerCase();
+      if (c === 'offer' || c.includes('پیشنهاد')) {
+        return { cls: 'offer', label: '🎁 پیشنهاد ویژه' };
+      }
+      if (c === 'alert' || c.includes('هشدار')) {
+        return { cls: 'alert', label: '⚠️ هشدار مهم' };
+      }
+      return { cls: '', label: '📢 اطلاعیه' };
+    }
+
+    function renderUserNotificationsFeed() {
+      const container = document.getElementById('userNotificationsFeedList');
+      if (!container) return;
+
+      const myAcc = getCurrentAccountIdSafe();
+      const seenMs = getLastSeenNotifTimestamp(myAcc);
+      let items = getVisibleNotificationsForCurrentUser();
+
+      if (activeUserNotifFilter === 'offer') {
+        items = items.filter(n => String(n.category || '').toLowerCase() === 'offer');
+      } else if (activeUserNotifFilter === 'notice') {
+        items = items.filter(n => String(n.category || '').toLowerCase() !== 'offer');
+      }
+
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state-box"><div style="font-size:0.84rem; font-weight:800; color:var(--slate-500);">اعلان یا پیشنهادی در این بخش وجود ندارد</div></div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(n => {
+        const meta = getCategoryMeta(n.category);
+        const createdMs = getTxTimestamp(n);
+        const isUnread = createdMs > seenMs;
+        const dtStr = formatFullDateTimeWithSeconds(n.created_at || '');
+        const expStr = n.expires_at ? ` | انقضا: ${extractDateOnly(n.expires_at)}` : '';
+        return `
+          <div class="notif-feed-item ${isUnread ? 'unread-item' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="notif-cat-tag ${meta.cls}">${meta.label}</span>
+              <span class="eng-num" style="font-size:0.66rem; color:var(--slate-500); font-weight:800;">${dtStr}${expStr}</span>
+            </div>
+            <div style="font-size:0.88rem; font-weight:900; color:var(--slate-900); margin-bottom:4px;">${String(n.title || 'اعلان')}</div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--slate-700); line-height:1.65; white-space:pre-line;">${String(n.body || '')}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function setUserNotifFilter(fName) {
+      playSound('click');
+      activeUserNotifFilter = fName;
+      document.getElementById('notifFilterAll')?.classList.toggle('active', fName === 'all');
+      document.getElementById('notifFilterOffer')?.classList.toggle('active', fName === 'offer');
+      document.getElementById('notifFilterNotice')?.classList.toggle('active', fName === 'notice');
+      renderUserNotificationsFeed();
+    }
+
+    async function openUserNotificationsModal() {
+      playSound('click');
+      await fetchNotificationsFromSupabase(false);
+      renderUserNotificationsFeed();
+      document.getElementById('userNotificationsModal')?.classList.add('open');
+      await markNotificationsAsSeenInDb();
+      ensureSentinelHistory();
+    }
+
+    function closeUserNotificationsModal() {
+      playSound('click');
+      document.getElementById('userNotificationsModal')?.classList.remove('open');
+    }
+
+    async function fetchNotificationsFromSupabase(announceNew = true) {
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) {
+        renderNotificationsUnreadUi();
+        return notificationsList;
+      }
+
+      try {
+        const { data, error } = await _supabase
+          .from('notifications')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(100);
+
+        if (!error && Array.isArray(data)) {
+          const prevKnown = new Set(knownNotificationIds);
+          const nextKnown = new Set();
+          const myAcc = getCurrentAccountIdSafe();
+
+          data.forEach(row => {
+            const rid = String(row.id || '');
+            if (rid) nextKnown.add(rid);
+            if (announceNew && prevKnown.size > 0 && rid && !prevKnown.has(rid) && isNotificationForAccount(row, myAcc)) {
+              showSystemOrLocalAlertForNotification(row);
+            }
+          });
+
+          knownNotificationIds = nextKnown;
+          notificationsList = data;
+        }
+      } catch (e) {}
+
+      renderNotificationsUnreadUi();
+      if (activeManagementAdmin) {
+        renderAdminNotificationsList();
+      }
+      return notificationsList;
+    }
+
+    function subscribeRealtimeNotifications() {
+      if (!_supabase) return;
+      if (realtimeNotifsChannel) {
+        try { _supabase.removeChannel(realtimeNotifsChannel); } catch (e) {}
+        realtimeNotifsChannel = null;
+      }
+      try {
+        realtimeNotifsChannel = _supabase
+          .channel('karimi-notifications-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'notifications' },
+            async () => {
+              await fetchNotificationsFromSupabase(true);
+              const uModal = document.getElementById('userNotificationsModal');
+              if (uModal && uModal.classList.contains('open')) {
+                renderUserNotificationsFeed();
+                await markNotificationsAsSeenInDb();
+              }
+            }
+          )
+          .subscribe();
+      } catch (e) {}
+    }
+
+    function toggleMgmtNotifTargetAccountField() {
+      const scopeSel = document.getElementById('mgmtNotifScopeSelect');
+      const box = document.getElementById('mgmtNotifTargetAccountBox');
+      if (!scopeSel || !box) return;
+      box.classList.toggle('hidden', scopeSel.value !== 'account');
+    }
+
+    function renderAdminNotificationsList() {
+      const box = document.getElementById('mgmtNotificationsListBox');
+      if (!box) return;
+      const list = Array.isArray(notificationsList) ? notificationsList : [];
+      if (!list.length) {
+        box.innerHTML = '<div style="font-size:0.72rem; color:var(--slate-500); text-align:center;">اعلانی ثبت نشده است.</div>';
+        return;
+      }
+
+      box.innerHTML = list.slice(0, 25).map(n => {
+        const idEsc = String(n.id || '').replace(/'/g, '');
+        const activeFlag = n.is_active !== false && String(n.is_active).toLowerCase() !== 'false';
+        const scopeTxt = String(n.target_scope || 'all') === 'account'
+          ? `حساب: ${n.target_account_id || '---'}`
+          : 'همه کاربران';
+        return `
+          <div class="admin-mini-item" style="align-items:center; gap:8px;">
+            <div style="min-width:0; flex:1;">
+              <div><b>${String(n.title || 'بدون عنوان')}</b> <span class="admin-badge-pill">${activeFlag ? 'فعال' : 'غیرفعال'}</span></div>
+              <div style="font-size:0.68rem; color:var(--slate-600);">${scopeTxt} | ${String(n.category || 'announcement')}</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              <button type="button" class="mini-copy-btn" onclick="toggleAdminNotificationActive('${idEsc}', ${!activeFlag})">${activeFlag ? 'غیرفعال' : 'فعال'}</button>
+              <button type="button" class="mini-copy-btn" style="background:var(--danger-soft); border-color:#fca5a5; color:var(--danger);" onclick="deleteAdminNotificationRow('${idEsc}')">حذف</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function publishNotificationFromAdmin() {
+      playSound('click');
+      if (!activeManagementAdmin) {
+        alert('ابتدا وارد بخش مدیریت شوید.');
+        return;
+      }
+
+      const titleVal = String(document.getElementById('mgmtNotifTitleInput')?.value || '').trim();
+      const bodyVal = String(document.getElementById('mgmtNotifBodyInput')?.value || '').trim();
+      const catVal = String(document.getElementById('mgmtNotifCategorySelect')?.value || 'announcement').trim();
+      const scopeVal = String(document.getElementById('mgmtNotifScopeSelect')?.value || 'all').trim();
+      const targetAccVal = toEnglishDigits(String(document.getElementById('mgmtNotifTargetAccountIdInput')?.value || '')).trim();
+      const alertModeVal = String(document.getElementById('mgmtNotifAlertModeSelect')?.value || 'sound_vibration').trim();
+      const expiresRaw = String(document.getElementById('mgmtNotifExpiresInput')?.value || '').trim();
+      const isActiveVal = Boolean(document.getElementById('mgmtNotifIsActiveCheck')?.checked);
+      const resEl = document.getElementById('mgmtNotifPublishResult');
+
+      if (!titleVal || !bodyVal) {
+        alert('عنوان و متن اعلان یا پیشنهاد را وارد کنید.');
+        return;
+      }
+      if (scopeVal === 'account' && !targetAccVal) {
+        alert('برای حالت حساب خاص، شناسه حساب (target_account_id) را وارد کنید.');
+        return;
+      }
+
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) {
+        alert('اتصال به دیتابیس برقرار نیست.');
+        return;
+      }
+
+      const expiresIso = expiresRaw ? new Date(expiresRaw).toISOString() : null;
+      const insertPayload = {
+        title: titleVal,
+        body: bodyVal,
+        category: catVal,
+        target_scope: scopeVal,
+        target_account_id: scopeVal === 'account' ? targetAccVal : null,
+        alert_mode: alertModeVal,
+        is_active: isActiveVal,
+        expires_at: expiresIso,
+        created_by: activeManagementAdmin.name || 'admin',
+        created_at: new Date().toISOString()
+      };
+
+      showRealLoading('در حال انتشار اعلان...', 'ثبت در جدول notifications');
+      const { error } = await _supabase.from('notifications').insert([insertPayload]);
+      await fetchNotificationsFromSupabase(false);
+      hideRealLoading();
+
+      if (error) {
+        alert('خطا در ثبت اعلان: ' + error.message);
+        return;
+      }
+
+      document.getElementById('mgmtNotifTitleInput').value = '';
+      document.getElementById('mgmtNotifBodyInput').value = '';
+      document.getElementById('mgmtNotifTargetAccountIdInput').value = '';
+      document.getElementById('mgmtNotifExpiresInput').value = '';
+      if (resEl) resEl.innerText = 'اعلان / پیشنهاد با موفقیت ثبت شد.';
+      playSound('success');
+    }
+
+    async function toggleAdminNotificationActive(notifId, nextActive) {
+      playSound('click');
+      if (!activeManagementAdmin || !notifId) return;
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return;
+      await _supabase.from('notifications').update({ is_active: Boolean(nextActive) }).eq('id', notifId);
+      await fetchNotificationsFromSupabase(false);
+    }
+
+    async function deleteAdminNotificationRow(notifId) {
+      playSound('click');
+      if (!activeManagementAdmin || !notifId) return;
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) return;
+      await _supabase.from('notifications').delete().eq('id', notifId);
+      await fetchNotificationsFromSupabase(false);
+    }
+
   </script>
 </body>
 </html>
