@@ -12323,3 +12323,62 @@
 </script>
 </body>
 </html>
+<!-- درگاه ورود به بخش مدیریت (فروشنده / خدمات‌دهنده / صراف) -->
+<div id="karimi-admin-gateway" dir="rtl" style="
+  max-width: 480px;
+  margin: 14px auto 24px auto;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: inherit;
+">
+  <div style="display: flex; flex-direction: column; gap: 2px;">
+    <span style="font-size: 13px; font-weight: 700; color: #0f172a;">
+      بخش مدیریت
+    </span>
+    <span style="font-size: 11px; color: #475569;">
+      ویژه صراف، فروشنده و خدمات‌دهنده
+    </span>
+  </div>
+
+  <button type="button" id="karimi-open-admin-btn" style="
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+  ">
+    ورود به بخش مدیریت
+  </button>
+</div>
+
+<script>
+(function () {
+  var adminUrl = "https://karimi-trust-app.vercel.app/admin.html";
+  var btn = document.getElementById("karimi-open-admin-btn");
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      try {
+        localStorage.setItem("karimi_app_mode", "admin");
+      } catch (e) {}
+      window.location.href = adminUrl;
+    });
+  }
+})();
+</script>
