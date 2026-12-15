@@ -2073,28 +2073,7 @@
       align-items: center;
       gap: 4px;
     }
-    .day-summary-box {
-      background: #ecfdf5;
-      border-bottom: 1px solid #a7f3d0;
-      padding: 9px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-    .day-curr-summary-line {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #a7f3d0;
-      border-radius: 10px;
-      padding: 7px 11px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    
     .tx-seq-badge {
       display: inline-block;
       background: var(--slate-100);
@@ -2105,6 +2084,151 @@
       font-size: 0.66rem;
       font-weight: 900;
       margin-left: 5px;
+    }
+    .tx-seq-range-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #a7f3d0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tx-seq-range-title {
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--emerald-900);
+    }
+    .tx-seq-range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .tx-seq-input {
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 9px;
+      color: var(--slate-900);
+    }
+    .tx-range-summary-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid #34d399;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .tx-range-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--emerald-950);
+    }
+    .tx-range-summary-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .tx-currency-detail-card {
+      background: var(--white);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      width: 100%;
+    }
+    .tx-selection-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .tx-sel-btn {
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid #6ee7b7;
+      background: var(--white);
+      color: var(--emerald-900);
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .tx-sel-btn.clear {
+      border-color: #fecaca;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .tx-selection-live-bar {
+      margin: 8px 12px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+      border: 1.5px solid #10b981;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.12);
+    }
+    .tx-selection-live-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--emerald-950);
+    }
+    .tx-row-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+    .tx-row-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald-700);
+      cursor: pointer;
+    }
+    .day-summary-box {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .day-curr-summary-line {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
   </style>
@@ -2392,12 +2516,32 @@
               <span id="txCountBadge" class="eng-num" style="font-size:0.72rem; background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; padding:2px 8px; border-radius:8px; font-weight:800;">0</span>
             </div>
             <div class="tx-header-summary-bar">
+              <div style="font-size:0.72rem; font-weight:900; color:var(--emerald-950);">مانده کل به‌تفکیک ارزها:</div>
               <div id="txOverallCurrencySummary" class="tx-total-currencies-wrap"></div>
+
               <div class="tx-filter-controls">
                 <div class="tx-filter-top-row">
                   <input type="text" id="txSearchInput" class="tx-search-input" placeholder="جستجو در شرح، عملیات، مبلغ، ارز یا کد سند..." oninput="renderTransactionsList()">
                   <button type="button" id="txAdvToggleBtn" class="tx-adv-toggle-btn" onclick="toggleAdvancedTxFilters()">جستجوی پیشرفته و تاریخ ▾</button>
                 </div>
+
+                <div class="tx-seq-range-box">
+                  <div class="tx-seq-range-title">فیلتر بازه‌ای شماره تراکنش (مثلاً #1 تا #10):</div>
+                  <div class="tx-seq-range-row">
+                    <input type="number" min="1" id="txSeqFromInput" class="tx-seq-input" placeholder="از شماره #" dir="ltr" oninput="renderTransactionsList()">
+                    <input type="number" min="1" id="txSeqToInput" class="tx-seq-input" placeholder="تا شماره #" dir="ltr" oninput="renderTransactionsList()">
+                    <button type="button" class="tx-clear-filter-btn" onclick="resetSeqRangeFilter()">حذف بازه</button>
+                  </div>
+                </div>
+
+                <div id="txRangeSummaryCard" class="tx-range-summary-card hidden">
+                  <div class="tx-range-summary-head">
+                    <span id="txRangeSummaryTitle">خلاصه بازه شماره‌ها</span>
+                    <span id="txRangeSummaryCount" class="eng-num">0 مورد</span>
+                  </div>
+                  <div id="txRangeSummaryBody" class="tx-range-summary-grid"></div>
+                </div>
+
                 <div id="txAdvancedDrawer" class="tx-advanced-drawer hidden">
                   <div class="tx-select-row">
                     <select id="txCurrencyFilter" class="tx-filter-select" title="فیلتر ارز" onchange="renderTransactionsList()">
@@ -2420,7 +2564,25 @@
                   </div>
                 </div>
               </div>
+
+              <div class="tx-selection-toolbar">
+                <button type="button" class="tx-sel-btn" onclick="selectAllVisibleTransactions()">انتخاب همه موارد نمایش‌داده‌شده</button>
+                <button type="button" class="tx-sel-btn clear" onclick="clearSelectedTransactions()">لغو انتخاب همه</button>
+              </div>
             </div>
+
+            <div id="txSelectionLiveBar" class="tx-selection-live-bar hidden">
+              <div class="tx-selection-live-top">
+                <span id="txSelectionCountLabel" class="eng-num">۰ مورد انتخاب شده</span>
+                <span id="txSelectionSeqListLabel" class="eng-num" style="color:var(--emerald-800);"></span>
+              </div>
+              <div id="txSelectionTotalsGrid" class="tx-range-summary-grid"></div>
+              <button type="button" class="btn btn-whatsapp" style="padding:9px 12px; font-size:0.8rem;" onclick="shareSelectedTransactionsToWhatsApp()">
+                <span>💬</span>
+                <span>ارسال به واتساپ (جزئیات و جمع انتخاب‌شده‌ها)</span>
+              </button>
+            </div>
+
             <div id="transactionsContainer"></div>
           </div>
         </div>
@@ -7691,6 +7853,17 @@
     }
 
     let dailyWhatsAppReportsCache = {};
+    let selectedTxUidSet = new Set();
+    let latestRenderedTxEntries = [];
+
+    function getTxStableUid(tx, fallbackIdx = 0) {
+      const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '').trim();
+      if (tid) return `tid:${tid}`;
+      const dt = String(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '').trim();
+      const amt = String(getVal(tx, ['Amount', 'amount', 'value']) || '').trim();
+      const op = String(getVal(tx, ['OperationType', 'operationtype', 'type']) || '').trim();
+      return `row:${dt}:${amt}:${op}:${fallbackIdx}`;
+    }
 
     function toggleAdvancedTxFilters() {
       playSound('click');
@@ -7732,6 +7905,15 @@
       }
     }
 
+    function resetSeqRangeFilter() {
+      playSound('click');
+      const fInp = document.getElementById('txSeqFromInput');
+      const tInp = document.getElementById('txSeqToInput');
+      if (fInp) fInp.value = '';
+      if (tInp) tInp.value = '';
+      renderTransactionsList();
+    }
+
     function resetTransactionFilters() {
       playSound('click');
       const sInp = document.getElementById('txSearchInput');
@@ -7739,11 +7921,15 @@
       const dSel = document.getElementById('txDirectionFilter');
       const dFrom = document.getElementById('txDateFromInput');
       const dTo = document.getElementById('txDateToInput');
+      const fInp = document.getElementById('txSeqFromInput');
+      const tInp = document.getElementById('txSeqToInput');
       if (sInp) sInp.value = '';
       if (cSel) cSel.value = 'ALL';
       if (dSel) dSel.value = 'ALL';
       if (dFrom) dFrom.value = '';
       if (dTo) dTo.value = '';
+      if (fInp) fInp.value = '';
+      if (tInp) tInp.value = '';
       renderTransactionsList();
     }
 
@@ -7766,19 +7952,195 @@
       return map;
     }
 
+    function buildCurrencyBreakdownCardsHtml(mapObj, showCreditDebit = true) {
+      const currs = Object.keys(mapObj || {});
+      if (!currs.length) {
+        return '<div class="tx-currency-detail-card"><span>موردی برای محاسبه ثبت نشده است</span></div>';
+      }
+      return currs.map(curr => {
+        const st = mapObj[curr];
+        const netNum = Number(st.net) || 0;
+        const netColor = netNum < 0 ? 'var(--danger)' : 'var(--emerald-800)';
+        const cdHtml = showCreditDebit
+          ? `<span class="eng-num" style="color:var(--emerald-700);">جمع بستانکار: +${formatEnMoney(st.credit)}</span>
+             <span class="eng-num" style="color:var(--danger);">جمع بدهکار: -${formatEnMoney(st.debit)}</span>`
+          : '';
+        return `
+          <div class="tx-currency-detail-card">
+            <span class="eng-num" style="color:var(--emerald-950);"><b>${curr}</b></span>
+            ${cdHtml}
+            <span class="eng-num" style="color:${netColor};">مانده: ${formatEnMoney(netNum)} ${curr}</span>
+          </div>`;
+      }).join('');
+    }
+
     function renderOverallCurrencyHeader(mapObj) {
       const wrap = document.getElementById('txOverallCurrencySummary');
       if (!wrap) return;
-      const currs = Object.keys(mapObj || {});
-      if (!currs.length) {
-        wrap.innerHTML = '<span class="tx-curr-summary-chip">مانده کل: <strong class="eng-num">0</strong></span>';
+      const baseCurrencies = ['IQD', 'AFN', 'تومان', 'USD'];
+      const extraCurrencies = Object.keys(mapObj || {}).filter(c => !baseCurrencies.includes(c));
+      const orderedCurrs = [...baseCurrencies, ...extraCurrencies];
+
+      wrap.innerHTML = orderedCurrs.map(curr => {
+        const st = (mapObj && mapObj[curr]) ? mapObj[curr] : { credit: 0, debit: 0, net: 0 };
+        const net = Number(st.net) || 0;
+        const color = net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
+        return `<span class="tx-curr-summary-chip"><span>مانده کل ${curr}:</span><strong class="eng-num" style="color:${color};">${formatEnMoney(net)}</strong></span>`;
+      }).join('');
+    }
+
+    function updateSequenceRangeSummary(rangeEntries, seqFrom, seqTo) {
+      const card = document.getElementById('txRangeSummaryCard');
+      const titleEl = document.getElementById('txRangeSummaryTitle');
+      const cntEl = document.getElementById('txRangeSummaryCount');
+      const bodyEl = document.getElementById('txRangeSummaryBody');
+      if (!card || !titleEl || !cntEl || !bodyEl) return;
+
+      const hasRange = (seqFrom !== null && !isNaN(seqFrom)) || (seqTo !== null && !isNaN(seqTo));
+      if (!hasRange) {
+        card.classList.add('hidden');
         return;
       }
-      wrap.innerHTML = currs.map(curr => {
-        const net = Number(mapObj[curr].net) || 0;
-        const color = net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
-        return `<span class="tx-curr-summary-chip"><span>${curr}:</span><strong class="eng-num" style="color:${color};">${formatEnMoney(net)}</strong></span>`;
-      }).join('');
+
+      card.classList.remove('hidden');
+      const fromLbl = (seqFrom !== null && !isNaN(seqFrom)) ? `#${toEnglishDigits(seqFrom)}` : 'ابتدا';
+      const toLbl = (seqTo !== null && !isNaN(seqTo)) ? `#${toEnglishDigits(seqTo)}` : 'انتها';
+      titleEl.innerText = `خلاصه بازه شماره تراکنش (${fromLbl} تا ${toLbl})`;
+      cntEl.innerText = `${toEnglishDigits(rangeEntries.length)} تراکنش`;
+      const rangeTxs = rangeEntries.map(e => e.tx);
+      bodyEl.innerHTML = buildCurrencyBreakdownCardsHtml(computeCurrencyBreakdown(rangeTxs), true);
+    }
+
+    function toggleTransactionSelection(uid, checked) {
+      playSound('click');
+      if (!uid) return;
+      if (checked) selectedTxUidSet.add(uid);
+      else selectedTxUidSet.delete(uid);
+      renderTransactionsList();
+    }
+
+    function selectAllVisibleTransactions() {
+      playSound('click');
+      if (!Array.isArray(latestRenderedTxEntries) || latestRenderedTxEntries.length === 0) return;
+      latestRenderedTxEntries.forEach(entry => {
+        if (entry && entry.uid) selectedTxUidSet.add(entry.uid);
+      });
+      renderTransactionsList();
+    }
+
+    function clearSelectedTransactions() {
+      playSound('click');
+      selectedTxUidSet.clear();
+      renderTransactionsList();
+    }
+
+    function toggleSelectDayTransactions(dateKey) {
+      playSound('click');
+      const dayEntries = latestRenderedTxEntries.filter(e => e.dateKey === dateKey);
+      if (!dayEntries.length) return;
+      const allChecked = dayEntries.every(e => selectedTxUidSet.has(e.uid));
+      dayEntries.forEach(e => {
+        if (allChecked) selectedTxUidSet.delete(e.uid);
+        else selectedTxUidSet.add(e.uid);
+      });
+      renderTransactionsList();
+    }
+
+    function getSelectedEntriesList() {
+      if (!selectedTxUidSet || selectedTxUidSet.size === 0) return [];
+      const byUid = new Map();
+      (Array.isArray(latestRenderedTxEntries) ? latestRenderedTxEntries : []).forEach(e => {
+        byUid.set(e.uid, e);
+      });
+      customerTransactions.forEach((tx, idx) => {
+        const uid = getTxStableUid(tx, idx);
+        if (selectedTxUidSet.has(uid) && !byUid.has(uid)) {
+          const seqNum = idx + 1;
+          const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
+          const origIdx = tid
+            ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
+            : idx;
+          byUid.set(uid, {
+            uid,
+            seqNum,
+            tx,
+            origIdx: origIdx >= 0 ? origIdx : idx,
+            dateKey: extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '')
+          });
+        }
+      });
+      return Array.from(byUid.values()).filter(e => selectedTxUidSet.has(e.uid)).sort((a, b) => a.seqNum - b.seqNum);
+    }
+
+    function renderSelectionLiveSummary() {
+      const bar = document.getElementById('txSelectionLiveBar');
+      const countLbl = document.getElementById('txSelectionCountLabel');
+      const seqLbl = document.getElementById('txSelectionSeqListLabel');
+      const gridEl = document.getElementById('txSelectionTotalsGrid');
+      if (!bar || !countLbl || !seqLbl || !gridEl) return;
+
+      const selectedEntries = getSelectedEntriesList();
+      if (!selectedEntries.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      countLbl.innerText = `${toEnglishDigits(selectedEntries.length)} تراکنش انتخاب شده`;
+      const seqsText = selectedEntries.map(e => `#${toEnglishDigits(e.seqNum)}`).join('، ');
+      seqLbl.innerText = `شماره‌ها: ${seqsText}`;
+      gridEl.innerHTML = buildCurrencyBreakdownCardsHtml(computeCurrencyBreakdown(selectedEntries.map(e => e.tx)), true);
+    }
+
+    function buildSelectedTransactionsWhatsAppText(selectedEntries) {
+      const accName = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
+      const accId = currentFoundUser ? (String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()) : '---';
+      const selMap = computeCurrencyBreakdown(selectedEntries.map(e => e.tx));
+
+      const detailLines = selectedEntries.map((entry, idx) => {
+        const tx = entry.tx;
+        const dir = String(getVal(tx, ['Direction', 'direction']) || '').trim();
+        const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
+        const sign = isCredit ? '+' : '-';
+        const dirLabel = isCredit ? 'بستانکار' : 'بدهکار';
+        const amt = formatEnMoney(parseFloat(toEnglishDigits(getVal(tx, ['Amount', 'amount', 'value']) || 0)) || 0);
+        const curr = normalizeCurrencyCode(getVal(tx, ['Currency', 'currency']) || 'IQD');
+        const op = String(getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش').trim();
+        const desc = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ').trim();
+        const dt = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+        const descPart = desc ? ` — ${desc}` : '';
+        return `${idx + 1}. [#${toEnglishDigits(entry.seqNum)}] ${op} (${dirLabel}): ${sign}${amt} ${curr} (${toEnglishDigits(dt)})${descPart}`;
+      });
+
+      const summaryLines = [];
+      Object.keys(selMap).forEach(curr => {
+        const st = selMap[curr];
+        summaryLines.push(`• *${curr}*: جمع بستانکار: +${formatEnMoney(st.credit)} | جمع بدهکار: -${formatEnMoney(st.debit)} | مانده: ${formatEnMoney(st.net)} ${curr}`);
+      });
+
+      return [
+        `*گزارش تراکنش‌های انتخاب‌شده — امانت‌داری کریمی*`,
+        `*حساب: ${accName} (${accId})*`,
+        `*تعداد موارد انتخاب‌شده: ${toEnglishDigits(selectedEntries.length)}*`,
+        ``,
+        `*جزئیات تراکنش‌ها:*`,
+        ...detailLines,
+        ``,
+        `*جمع کل موارد انتخاب‌شده:*`,
+        ...(summaryLines.length ? summaryLines : ['*— موردی ثبت نشده است*'])
+      ].join('
+');
+    }
+
+    function shareSelectedTransactionsToWhatsApp() {
+      playSound('click');
+      const selectedEntries = getSelectedEntriesList();
+      if (!selectedEntries.length) {
+        alert('لطفاً ابتدا حداقل یک تراکنش را انتخاب کنید.');
+        return;
+      }
+      const msgText = buildSelectedTransactionsWhatsAppText(selectedEntries);
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msgText)}`, '_blank');
     }
 
     function buildDailyWhatsAppText(dateKey, dayItems, dayMap) {
@@ -7825,7 +8187,8 @@
         ...(balanceLines.length ? balanceLines : ['*— مانده‌ای ثبت نشده است*'])
       ];
 
-      return lines.join('\n');
+      return lines.join('
+');
     }
 
     function shareDailyReportWhatsApp(dateKey) {
@@ -7841,13 +8204,38 @@
       populateTxCurrencyFilterOptions(allSorted);
       renderOverallCurrencyHeader(computeCurrencyBreakdown(allSorted));
 
+      const indexedEntries = allSorted.map((tx, idx) => {
+        const seqNum = idx + 1;
+        const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '').trim();
+        const origIdx = tid
+          ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
+          : customerTransactions.indexOf(tx);
+        const dateKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+        return {
+          uid: getTxStableUid(tx, idx),
+          seqNum,
+          tx,
+          origIdx: origIdx >= 0 ? origIdx : 0,
+          dateKey
+        };
+      });
+
       const searchRaw = toEnglishDigits((document.getElementById('txSearchInput')?.value || '').trim().toLowerCase());
       const currFilter = String(document.getElementById('txCurrencyFilter')?.value || 'ALL').trim();
       const dirFilter = String(document.getElementById('txDirectionFilter')?.value || 'ALL').trim();
       const dateFrom = toEnglishDigits((document.getElementById('txDateFromInput')?.value || '').trim());
       const dateTo = toEnglishDigits((document.getElementById('txDateToInput')?.value || '').trim());
 
-      const filteredList = allSorted.filter(tx => {
+      const rawSeqFrom = toEnglishDigits((document.getElementById('txSeqFromInput')?.value || '').trim());
+      const rawSeqTo = toEnglishDigits((document.getElementById('txSeqToInput')?.value || '').trim());
+      const seqFrom = rawSeqFrom !== '' ? parseInt(rawSeqFrom, 10) : null;
+      const seqTo = rawSeqTo !== '' ? parseInt(rawSeqTo, 10) : null;
+
+      const filteredEntries = indexedEntries.filter(entry => {
+        const tx = entry.tx;
+        if (seqFrom !== null && !isNaN(seqFrom) && entry.seqNum < seqFrom) return false;
+        if (seqTo !== null && !isNaN(seqTo) && entry.seqNum > seqTo) return false;
+
         const txCurr = normalizeCurrencyCode(getVal(tx, ['Currency', 'currency']) || 'IQD');
         if (currFilter !== 'ALL' && txCurr !== currFilter) return false;
 
@@ -7857,9 +8245,8 @@
         if (dirFilter === 'CREDIT' && !isCredit) return false;
         if (dirFilter === 'DEBIT' && !isDebit) return false;
 
-        const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
-        if (dateFrom && /^\d{4}-\d{2}-\d{2}$/.test(dayKey) && dayKey < dateFrom) return false;
-        if (dateTo && /^\d{4}-\d{2}-\d{2}$/.test(dayKey) && dayKey > dateTo) return false;
+        if (dateFrom && /^\d{4}-\d{2}-\d{2}$/.test(entry.dateKey) && entry.dateKey < dateFrom) return false;
+        if (dateTo && /^\d{4}-\d{2}-\d{2}$/.test(entry.dateKey) && entry.dateKey > dateTo) return false;
 
         if (searchRaw) {
           const opType = toEnglishDigits(String(getVal(tx, ['OperationType', 'operationtype', 'type']) || '')).toLowerCase();
@@ -7868,16 +8255,21 @@
           const currStr = toEnglishDigits(String(getVal(tx, ['Currency', 'currency']) || '')).toLowerCase();
           const tidStr = toEnglishDigits(String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '')).toLowerCase();
           const dirStr = toEnglishDigits(dirRaw).toLowerCase();
-          const hay = `${opType} ${descStr} ${amtStr} ${currStr} ${tidStr} ${dirStr} ${txCurr.toLowerCase()}`;
+          const seqStr = String(entry.seqNum);
+          const hay = `${opType} ${descStr} ${amtStr} ${currStr} ${tidStr} ${dirStr} ${txCurr.toLowerCase()} ${seqStr} #${seqStr}`;
           if (!hay.includes(searchRaw)) return false;
         }
         return true;
       });
 
-      const badge = document.getElementById('txCountBadge');
-      if (badge) badge.innerText = `${toEnglishDigits(filteredList.length)}`;
+      latestRenderedTxEntries = filteredEntries;
+      updateSequenceRangeSummary(filteredEntries, seqFrom, seqTo);
+      renderSelectionLiveSummary();
 
-      if (filteredList.length === 0) {
+      const badge = document.getElementById('txCountBadge');
+      if (badge) badge.innerText = `${toEnglishDigits(filteredEntries.length)}`;
+
+      if (filteredEntries.length === 0) {
         homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی با این مشخصات یافت نشد</div></div>`;
         updateChargeTransactionsBadge();
         renderChargeTabList();
@@ -7887,31 +8279,36 @@
       const groups = [];
       const groupMap = {};
 
-      filteredList.forEach(tx => {
-        const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+      filteredEntries.forEach(entry => {
+        const dayKey = entry.dateKey;
         if (!groupMap[dayKey]) {
-          groupMap[dayKey] = { date: dayKey, items: [] };
+          groupMap[dayKey] = { date: dayKey, entries: [] };
           groups.push(groupMap[dayKey]);
         }
-        groupMap[dayKey].items.push(tx);
+        groupMap[dayKey].entries.push(entry);
       });
 
       dailyWhatsAppReportsCache = {};
       let html = '';
-      let globalSeq = 1;
 
       groups.forEach(group => {
         const dayName = getPersianDayName(group.date);
         const dayTitle = dayName ? `${dayName} — ${toEnglishDigits(group.date)}` : toEnglishDigits(group.date);
-        const dayMap = computeCurrencyBreakdown(group.items);
-        dailyWhatsAppReportsCache[group.date] = buildDailyWhatsAppText(group.date, group.items, dayMap);
+        const dayTxs = group.entries.map(e => e.tx);
+        const dayMap = computeCurrencyBreakdown(dayTxs);
+        dailyWhatsAppReportsCache[group.date] = buildDailyWhatsAppText(group.date, dayTxs, dayMap);
+
+        const allDayChecked = group.entries.length > 0 && group.entries.every(e => selectedTxUidSet.has(e.uid));
 
         html += `
           <div class="day-divider">
-            <span>${dayTitle}</span>
+            <div style="display:flex; align-items:center; gap:7px;">
+              <input type="checkbox" class="tx-row-checkbox" ${allDayChecked ? 'checked' : ''} title="انتخاب همه تراکنش‌های این روز" onclick="event.stopPropagation(); toggleSelectDayTransactions('${group.date}')">
+              <span>${dayTitle}</span>
+            </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <button type="button" class="day-wa-share-btn" onclick="event.stopPropagation(); shareDailyReportWhatsApp('${group.date}')">ارسال به واتساپ</button>
-              <span class="eng-num">${toEnglishDigits(group.items.length)}</span>
+              <span class="eng-num">${toEnglishDigits(group.entries.length)}</span>
             </div>
           </div>`;
 
@@ -7923,15 +8320,15 @@
               <span class="eng-num"><b>${curr}</b></span>
               <span class="eng-num" style="color:var(--emerald-700);">بستانکار: +${formatEnMoney(st.credit)}</span>
               <span class="eng-num" style="color:var(--danger);">بدهکار: -${formatEnMoney(st.debit)}</span>
-              <span class="eng-num" style="color:${netColor};">مانده روز: ${formatEnMoney(st.net)}</span>
+              <span class="eng-num" style="color:${netColor};">مانده کل ${curr}: ${formatEnMoney(st.net)}</span>
             </div>`;
         }).join('');
 
         html += `<div class="day-summary-box">${daySummaryLines}</div>`;
 
-        group.items.forEach(tx => {
-          const seqNum = globalSeq++;
-          const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
+        group.entries.forEach(entry => {
+          const { uid, seqNum, tx, origIdx } = entry;
+          const isChecked = selectedTxUidSet.has(uid);
           const dir = String(getVal(tx, ['Direction', 'direction']));
           const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
           const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
@@ -7940,12 +8337,11 @@
           const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ');
           const currStr = getVal(tx, ['Currency', 'currency']) || 'IQD';
 
-          const origIdx = tid
-            ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
-            : customerTransactions.indexOf(tx);
-
           html += `
-            <div class="tx-item-row" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
+            <div class="tx-item-row" onclick="openDetailModal(${origIdx})">
+              <label class="tx-row-check-wrap" onclick="event.stopPropagation();">
+                <input type="checkbox" class="tx-row-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleTransactionSelection('${uid}', this.checked)">
+              </label>
               <div class="tx-badge-icon ${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? 'verified-green' : (isCredit ? 'credit' : 'debit')}">${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? '✓' : (isCredit ? '↓' : '↑')}</div>
               <div class="tx-main-info">
                 <div class="tx-op-title"><span class="tx-seq-badge eng-num">#${toEnglishDigits(seqNum)}</span>${opType}</div>
