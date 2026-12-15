@@ -2223,9 +2223,28 @@
         <!-- تب ۲: تراکنش‌های حساب اصلی -->
         <div id="tabTxView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
           <div class="tx-feed-card">
-            <div class="tx-feed-head">
-              <span style="font-size:0.88rem; font-weight:900; color:var(--slate-900);">تراکنش‌ها</span>
-              <span id="txCountBadge" class="eng-num" style="font-size:0.72rem; background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; padding:2px 8px; border-radius:8px; font-weight:800;">0</span>
+            <div class="tx-feed-head" style="flex-direction:column; align-items:stretch; gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.88rem; font-weight:900; color:var(--slate-900);">تراکنش‌ها</span>
+                <span id="txCountBadge" class="eng-num" style="font-size:0.72rem; background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; padding:2px 8px; border-radius:8px; font-weight:800;">0</span>
+              </div>
+              <div id="txHeaderCurrencyBalances" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+              <div style="display:flex; flex-direction:column; gap:6px; background:var(--white); border:1px solid var(--slate-200); border-radius:12px; padding:8px;">
+                <div style="position:relative; display:flex; align-items:center;">
+                  <input type="text" id="txSearchInput" placeholder="جستجو در شرح، عملیات، مبلغ، ارز یا کد سند..." oninput="renderTransactionsList()" style="padding:7px 10px; font-size:0.76rem; border-radius:9px; text-align:right;">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:6px; align-items:center;">
+                  <div style="display:flex; flex-direction:column; gap:2px;">
+                    <span style="font-size:0.64rem; font-weight:800; color:var(--slate-500);">از تاریخ:</span>
+                    <input type="date" id="txDateFromInput" onchange="renderTransactionsList()" dir="ltr" style="padding:5px 6px; font-size:0.72rem; border-radius:8px;">
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:2px;">
+                    <span style="font-size:0.64rem; font-weight:800; color:var(--slate-500);">تا تاریخ:</span>
+                    <input type="date" id="txDateToInput" onchange="renderTransactionsList()" dir="ltr" style="padding:5px 6px; font-size:0.72rem; border-radius:8px;">
+                  </div>
+                  <button type="button" id="txFilterResetBtn" onclick="resetTransactionFilters()" class="mini-copy-btn hidden" style="align-self:end; padding:6px 9px; background:var(--danger-soft); border-color:#fca5a5; color:var(--danger);">پاک کردن</button>
+                </div>
+              </div>
             </div>
             <div id="transactionsContainer"></div>
           </div>
@@ -7496,35 +7515,231 @@
       updateChargeTransactionsBadge();
     }
 
+    let dailyWhatsappReportsCache = {};
+
+    function resetTransactionFilters() {
+      playSound('click');
+      const sInp = document.getElementById('txSearchInput');
+      const fInp = document.getElementById('txDateFromInput');
+      const tInp = document.getElementById('txDateToInput');
+      if (sInp) sInp.value = '';
+      if (fInp) fInp.value = '';
+      if (tInp) tInp.value = '';
+      renderTransactionsList();
+    }
+
+    function getCurrencyLabelFa(currCode) {
+      const c = String(currCode || '').toUpperCase().trim();
+      if (c === 'IQD') return 'دینار (IQD)';
+      if (c === 'USD') return 'دلار (USD)';
+      if (c === 'AFN') return 'افغانی (AFN)';
+      if (c === 'IRR' || c === 'IRT' || c === 'TMN') return `تومان (${c})`;
+      return c || 'IQD';
+    }
+
+    function shareDailyReportToWhatsApp(dayKey) {
+      playSound('click');
+      const reportText = dailyWhatsappReportsCache[dayKey];
+      if (!reportText) return;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(reportText)}`, '_blank');
+    }
+
     function renderTransactionsList() {
       const homeContainer = document.getElementById('transactionsContainer');
-      document.getElementById('txCountBadge').innerText = `${toEnglishDigits(customerTransactions.length)}`;
+      const headerBalancesEl = document.getElementById('txHeaderCurrencyBalances');
+      const resetBtn = document.getElementById('txFilterResetBtn');
+
+      const searchRaw = toEnglishDigits((document.getElementById('txSearchInput')?.value || '').trim()).toLowerCase();
+      const dateFromRaw = toEnglishDigits((document.getElementById('txDateFromInput')?.value || '').trim());
+      const dateToRaw = toEnglishDigits((document.getElementById('txDateToInput')?.value || '').trim());
+
+      if (resetBtn) {
+        const hasFilter = Boolean(searchRaw || dateFromRaw || dateToRaw);
+        resetBtn.classList.toggle('hidden', !hasFilter);
+      }
+
+      // نمایش مانده کلی حساب به تفکیک هر ارز موجود در داده‌ها در سرجدول
+      if (headerBalancesEl) {
+        const allCurrencies = Object.keys(customerBalances || {});
+        if (allCurrencies.length === 0) {
+          headerBalancesEl.innerHTML = `<span style="font-size:0.72rem; font-weight:800; color:var(--slate-500);">مانده کلی: 0</span>`;
+        } else {
+          headerBalancesEl.innerHTML = allCurrencies.map(curr => {
+            const netVal = Number((customerBalances[curr] && customerBalances[curr].net) || 0);
+            const isNeg = netVal < 0;
+            const bg = isNeg ? 'var(--danger-soft)' : 'var(--emerald-50)';
+            const bd = isNeg ? '#fca5a5' : '#a7f3d0';
+            const fg = isNeg ? 'var(--danger)' : 'var(--emerald-900)';
+            const signStr = netVal > 0 ? '+' : '';
+            return `
+              <div style="background:${bg}; border:1px solid ${bd}; color:${fg}; border-radius:9px; padding:4px 9px; font-size:0.72rem; font-weight:900; display:inline-flex; align-items:center; gap:5px;">
+                <span>مانده ${getCurrencyLabelFa(curr)}:</span>
+                <span class="eng-num" dir="ltr">${signStr}${formatEnMoney(netVal)}</span>
+              </div>`;
+          }).join('');
+        }
+      }
 
       if (customerTransactions.length === 0) {
+        document.getElementById('txCountBadge').innerText = '0';
         homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی ثبت نشده است</div></div>`;
+        updateChargeTransactionsBadge();
+        renderChargeTabList();
         return;
       }
 
-      const sortedList = sortChronologically(customerTransactions, false);
+      // شماره‌بندی سرتاسری از بالا به پایین طوری که جدیدترین تراکنش‌ها در صدر جدول و دارای شماره ۱ به بالا باشند
+      const sortedAllNewestFirst = sortChronologically(customerTransactions, false);
+      const numberedTransactions = sortedAllNewestFirst.map((tx, idx) => ({
+        tx,
+        globalNumber: idx + 1
+      }));
+
+      // اعمال جستجو و فیلتر بازه زمانی
+      const filteredTransactions = numberedTransactions.filter(({ tx, globalNumber }) => {
+        const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+        if (dateFromRaw && dayKey && dayKey !== 'بدون تاریخ' && dayKey < dateFromRaw) return false;
+        if (dateToRaw && dayKey && dayKey !== 'بدون تاریخ' && dayKey > dateToRaw) return false;
+
+        if (searchRaw) {
+          const tid = toEnglishDigits(String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '')).toLowerCase();
+          const opType = toEnglishDigits(String(getVal(tx, ['OperationType', 'operationtype', 'type']) || '')).toLowerCase();
+          const descStr = toEnglishDigits(String(getVal(tx, ['Description', 'description', 'desc']) || '')).replaceAll('+', ' ').toLowerCase();
+          const currStr = toEnglishDigits(String(getVal(tx, ['Currency', 'currency']) || '')).toLowerCase();
+          const amtRaw = String(parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0).toLowerCase();
+          const amtFmt = formatEnMoney(parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0).toLowerCase();
+          const dirStr = toEnglishDigits(String(getVal(tx, ['Direction', 'direction']) || '')).toLowerCase();
+          const numStr = String(globalNumber);
+
+          const hay = `${numStr} #${numStr} ${tid} ${opType} ${descStr} ${currStr} ${amtRaw} ${amtFmt} ${dirStr} ${dayKey}`;
+          if (!hay.includes(searchRaw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('txCountBadge').innerText = `${toEnglishDigits(filteredTransactions.length)}`;
+
+      if (filteredTransactions.length === 0) {
+        homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.84rem; font-weight:800; color:var(--slate-500);">تراکنشی مطابق جستجو یا بازه تاریخ یافت نشد</div></div>`;
+        updateChargeTransactionsBadge();
+        renderChargeTabList();
+        return;
+      }
+
       const groups = [];
       const groupMap = {};
 
-      sortedList.forEach(tx => {
-        const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
+      filteredTransactions.forEach(entry => {
+        const dayKey = extractDateOnly(getVal(entry.tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
         if (!groupMap[dayKey]) {
-          groupMap[dayKey] = { date: dayKey, items: [] };
+          groupMap[dayKey] = { date: dayKey, entries: [] };
           groups.push(groupMap[dayKey]);
         }
-        groupMap[dayKey].items.push(tx);
+        groupMap[dayKey].entries.push(entry);
       });
+
+      dailyWhatsappReportsCache = {};
+      const accHolderName = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
+      const accHolderId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim() : '';
 
       let html = '';
       groups.forEach(group => {
         const dayName = getPersianDayName(group.date);
         const dayTitle = dayName ? `${dayName} — ${toEnglishDigits(group.date)}` : toEnglishDigits(group.date);
-        html += `<div class="day-divider"><span>${dayTitle}</span><span class="eng-num">${toEnglishDigits(group.items.length)}</span></div>`;
 
-        group.items.forEach(tx => {
+        // محاسبه جمع بستانکاری، جمع بدهکاری و مانده همان روز به تفکیک ارز
+        const dayCurrencyTotals = {};
+        const dayCreditLines = [];
+        const dayDebitLines = [];
+
+        group.entries.forEach(({ tx, globalNumber }) => {
+          const dir = String(getVal(tx, ['Direction', 'direction'])).trim();
+          const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
+          const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
+          const curr = String(getVal(tx, ['Currency', 'currency']) || 'IQD').toUpperCase();
+          const opType = String(getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش').trim();
+          const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ').trim();
+          const timeStr = extractTimeOnly(getVal(tx, ['Date', 'date', 'created_at'])) || '';
+
+          if (!dayCurrencyTotals[curr]) {
+            dayCurrencyTotals[curr] = { credit: 0, debit: 0, net: 0 };
+          }
+          if (isCredit) {
+            dayCurrencyTotals[curr].credit += amt;
+            dayCreditLines.push(`• #${globalNumber} | ${opType}${descStr ? ' (' + descStr + ')' : ''}: +${formatEnMoney(amt)} ${curr}${timeStr ? ' [' + timeStr + ']' : ''}`);
+          } else {
+            dayCurrencyTotals[curr].debit += amt;
+            dayDebitLines.push(`• #${globalNumber} | ${opType}${descStr ? ' (' + descStr + ')' : ''}: -${formatEnMoney(amt)} ${curr}${timeStr ? ' [' + timeStr + ']' : ''}`);
+          }
+        });
+
+        Object.keys(dayCurrencyTotals).forEach(c => {
+          dayCurrencyTotals[c].net = dayCurrencyTotals[c].credit - dayCurrencyTotals[c].debit;
+        });
+
+        // ساخت متن گزارش روزانه واتس‌اپ (فقط متنی و بدون PDF)
+        const waLines = [
+          `📊 گزارش تراکنش‌های روزانه — امانت‌داری کریمی`,
+          `👤 حساب: ${accHolderName}${accHolderId ? ' (' + accHolderId + ')' : ''}`,
+          `📅 تاریخ: ${dayTitle}`,
+          `────────────────────`
+        ];
+        if (dayCreditLines.length > 0) {
+          waLines.push(`🟢 بستانکاری‌ها (واریز):`);
+          waLines.push(...dayCreditLines);
+        }
+        if (dayDebitLines.length > 0) {
+          if (dayCreditLines.length > 0) waLines.push(``);
+          waLines.push(`🔴 بدهکاری‌ها (برداشت):`);
+          waLines.push(...dayDebitLines);
+        }
+        waLines.push(`────────────────────`);
+        waLines.push(`📌 جمع کل روز به تفکیک ارز:`);
+        Object.keys(dayCurrencyTotals).forEach(c => {
+          const t = dayCurrencyTotals[c];
+          const netSign = t.net > 0 ? '+' : '';
+          waLines.push(`▪ ${getCurrencyLabelFa(c)}:`);
+          waLines.push(`   جمع بستانکاری: +${formatEnMoney(t.credit)} ${c}`);
+          waLines.push(`   جمع بدهکاری: -${formatEnMoney(t.debit)} ${c}`);
+          waLines.push(`   مانده روز: ${netSign}${formatEnMoney(t.net)} ${c}`);
+        });
+
+        dailyWhatsappReportsCache[group.date] = waLines.join('
+');
+        const safeDayKeyAttr = String(group.date).replace(/'/g, "\'");
+
+        // نوار بالای هر روز + دکمه ارسال گزارش روزانه در واتس‌اپ
+        html += `
+          <div class="day-divider" style="flex-wrap:wrap; gap:6px;">
+            <span>${dayTitle}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" onclick="shareDailyReportToWhatsApp('${safeDayKeyAttr}')" style="background:#16a34a; color:#ffffff; border:1px solid rgba(255,255,255,0.35); border-radius:7px; padding:3px 8px; font-size:0.68rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                <span>📤 گزارش واتس‌اپ</span>
+              </button>
+              <span class="eng-num" style="background:rgba(255,255,255,0.16); padding:2px 7px; border-radius:6px;">${toEnglishDigits(group.entries.length)}</span>
+            </div>
+          </div>`;
+
+        // خلاصه روزانه به تفکیک ارز (جمع بستانکاری، جمع بدهکاری و مانده همان روز)
+        const dailySummaryCardsHtml = Object.keys(dayCurrencyTotals).map(c => {
+          const t = dayCurrencyTotals[c];
+          const netSign = t.net > 0 ? '+' : '';
+          const netColor = t.net < 0 ? 'var(--danger)' : 'var(--emerald-900)';
+          return `
+            <div style="background:var(--white); border:1px solid #cbd5e1; border-radius:9px; padding:5px 8px; font-size:0.68rem; font-weight:800; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+              <span style="font-weight:900; color:var(--slate-800);">${getCurrencyLabelFa(c)}:</span>
+              <span class="eng-num" style="color:var(--emerald-700);">بستانکار: +${formatEnMoney(t.credit)}</span>
+              <span class="eng-num" style="color:var(--danger);">بدهکار: -${formatEnMoney(t.debit)}</span>
+              <span class="eng-num" style="color:${netColor}; font-weight:900;">مانده روز: ${netSign}${formatEnMoney(t.net)}</span>
+            </div>`;
+        }).join('');
+
+        html += `
+          <div style="background:var(--slate-50); border-bottom:1px solid var(--slate-200); padding:6px 10px; display:flex; flex-direction:column; gap:4px;">
+            ${dailySummaryCardsHtml}
+          </div>`;
+
+        group.entries.forEach(({ tx, globalNumber }) => {
           const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
           const dir = String(getVal(tx, ['Direction', 'direction']));
           const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
@@ -7542,7 +7757,10 @@
             <div class="tx-item-row" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
               <div class="tx-badge-icon ${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? 'verified-green' : (isCredit ? 'credit' : 'debit')}">${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? '✓' : (isCredit ? '↓' : '↑')}</div>
               <div class="tx-main-info">
-                <div class="tx-op-title">${opType}</div>
+                <div class="tx-op-title" style="display:flex; align-items:center; gap:6px;">
+                  <span class="eng-num" style="background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; border-radius:6px; padding:1px 6px; font-size:0.68rem; font-weight:900;">#${toEnglishDigits(globalNumber)}</span>
+                  <span>${opType}</span>
+                </div>
                 <div class="tx-desc-sub">${descStr}</div>
               </div>
               <div class="tx-amount-col">
