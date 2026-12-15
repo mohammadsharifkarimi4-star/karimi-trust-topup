@@ -1944,168 +1944,123 @@
     }
 
 
-    /* --- Enhanced Transactions Tab Styles --- */
-    .tx-header-balances-bar {
+    .tx-header-summary-bar {
       padding: 10px 12px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
-      border-bottom: 1px solid #a7f3d0;
+      background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+      border-bottom: 1px solid #cbd5e1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
-    .tx-header-balances-title {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: var(--emerald-900);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .tx-header-curr-chips {
+    .tx-total-currencies-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
-    .tx-curr-bal-chip {
+    .tx-curr-summary-chip {
       background: var(--white);
-      border: 1px solid #6ee7b7;
+      border: 1px solid #a7f3d0;
       border-radius: 10px;
       padding: 5px 9px;
-      font-size: 0.74rem;
-      font-weight: 900;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--emerald-950);
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.05);
     }
-    .tx-curr-bal-chip.neg {
-      border-color: #fca5a5;
-      background: #fef2f2;
-    }
-    .tx-filter-panel {
-      padding: 10px 12px;
-      background: var(--white);
-      border-bottom: 1px solid var(--slate-200);
+    .tx-filter-controls {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-    .tx-search-row {
-      display: flex;
       gap: 6px;
-      align-items: center;
     }
-    .tx-filter-input {
-      padding: 8px 10px !important;
-      font-size: 0.78rem !important;
-      text-align: right !important;
-      border-radius: 10px !important;
-      background: var(--slate-50) !important;
+    .tx-search-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: right;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
     }
-    .tx-date-range-grid {
+    .tx-date-range-row {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
       gap: 6px;
-      align-items: end;
+      align-items: center;
     }
-    .tx-date-field label {
-      display: block;
-      font-size: 0.65rem;
-      font-weight: 800;
-      color: var(--slate-600);
-      margin-bottom: 2px;
+    .tx-date-input {
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 9px;
     }
-    .tx-date-field input[type="date"] {
-      padding: 6px 6px !important;
-      font-size: 0.72rem !important;
-      border-radius: 9px !important;
-      text-align: center !important;
-    }
-    .tx-filter-clear-btn {
-      padding: 7px 10px;
+    .tx-clear-filter-btn {
+      padding: 6px 9px;
       border-radius: 9px;
       border: 1px solid var(--slate-300);
-      background: var(--slate-100);
+      background: var(--white);
       color: var(--slate-700);
-      font-size: 0.72rem;
-      font-weight: 900;
+      font-size: 0.7rem;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
-    .day-group-header {
-      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--teal-700) 100%);
-      color: var(--white);
-      padding: 7px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .day-divider {
       flex-wrap: wrap;
-    }
-    .day-group-title {
-      font-size: 0.75rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
       gap: 6px;
     }
     .day-wa-share-btn {
       background: #16a34a;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: var(--white);
+      color: #ffffff;
+      border: none;
       border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.68rem;
-      font-weight: 900;
+      padding: 3px 8px;
+      font-size: 0.66rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-    .day-wa-share-btn:active {
-      transform: scale(0.96);
-    }
-    .tx-row-seq-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-300);
-      color: var(--slate-700);
-      border-radius: 6px;
-      padding: 1px 6px;
-      font-size: 0.66rem;
-      font-weight: 900;
-      margin-left: 5px;
-      flex-shrink: 0;
-    }
-    .day-summary-footer {
-      background: #f0fdf4;
-      border-top: 1px dashed #6ee7b7;
-      border-bottom: 2px solid #cbd5e1;
-      padding: 8px 12px;
+    .day-summary-box {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 7px 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
     }
-    .day-summary-footer-title {
-      font-size: 0.68rem;
-      font-weight: 900;
-      color: var(--emerald-900);
-    }
-    .day-summary-curr-row {
+    .day-curr-summary-line {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      background: var(--white);
-      border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.7rem;
-      font-weight: 800;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e2e8f0;
     }
+    .day-curr-summary-line:last-child {
+      border-bottom: none;
+    }
+    .tx-seq-badge {
+      display: inline-block;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      margin-left: 5px;
+    }
+
   </style>
 </head>
 <body>
@@ -2390,28 +2345,17 @@
               <span style="font-size:0.88rem; font-weight:900; color:var(--slate-900);">تراکنش‌ها</span>
               <span id="txCountBadge" class="eng-num" style="font-size:0.72rem; background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; padding:2px 8px; border-radius:8px; font-weight:800;">0</span>
             </div>
-
-            <!-- سرجدول مانده کلی حساب به تفکیک ارز -->
-            <div id="txHeaderBalancesBar" class="tx-header-balances-bar"></div>
-
-            <!-- جستجوی پیشرفته و فیلتر بازه زمانی -->
-            <div class="tx-filter-panel">
-              <div class="tx-search-row">
-                <input type="text" id="txSearchQueryInput" class="tx-filter-input" placeholder="جستجو در شرح، نوع عملیات، مبلغ، کد سند یا ارز..." oninput="onTxFilterChanged()">
-              </div>
-              <div class="tx-date-range-grid">
-                <div class="tx-date-field">
-                  <label for="txDateFromInput">از تاریخ</label>
-                  <input type="date" id="txDateFromInput" onchange="onTxFilterChanged()">
+            <div class="tx-header-summary-bar">
+              <div id="txOverallCurrencySummary" class="tx-total-currencies-wrap"></div>
+              <div class="tx-filter-controls">
+                <input type="text" id="txSearchInput" class="tx-search-input" placeholder="جستجو در شرح، عملیات، مبلغ، ارز یا کد سند..." oninput="renderTransactionsList()">
+                <div class="tx-date-range-row">
+                  <input type="date" id="txDateFromInput" class="tx-date-input" dir="ltr" title="از تاریخ" onchange="renderTransactionsList()">
+                  <input type="date" id="txDateToInput" class="tx-date-input" dir="ltr" title="تا تاریخ" onchange="renderTransactionsList()">
+                  <button type="button" class="tx-clear-filter-btn" onclick="resetTransactionFilters()">پاک‌سازی</button>
                 </div>
-                <div class="tx-date-field">
-                  <label for="txDateToInput">تا تاریخ</label>
-                  <input type="date" id="txDateToInput" onchange="onTxFilterChanged()">
-                </div>
-                <button type="button" id="txClearFiltersBtn" class="tx-filter-clear-btn hidden" onclick="clearTxFilters()">پاک کردن فیلتر</button>
               </div>
             </div>
-
             <div id="transactionsContainer"></div>
           </div>
         </div>
@@ -7681,223 +7625,188 @@
       updateChargeTransactionsBadge();
     }
 
-    let renderedDayGroupsCache = {};
+    let dailyWhatsAppReportsCache = {};
 
-    function getCurrencyPersianLabel(currCode) {
-      const c = String(currCode || 'IQD').trim().toUpperCase();
-      if (c === 'IQD') return 'دینار (IQD)';
-      if (c === 'USD') return 'دلار (USD)';
-      if (c === 'AFN') return 'افغانی (AFN)';
-      if (c === 'IRT' || c === 'IRR' || c === 'TMN') return 'تومان (' + c + ')';
-      return c;
-    }
-
-    function onTxFilterChanged() {
-      renderTransactionsList();
-    }
-
-    function clearTxFilters() {
+    function resetTransactionFilters() {
       playSound('click');
-      const sInp = document.getElementById('txSearchQueryInput');
-      const fInp = document.getElementById('txDateFromInput');
-      const tInp = document.getElementById('txDateToInput');
+      const sInp = document.getElementById('txSearchInput');
+      const dFrom = document.getElementById('txDateFromInput');
+      const dTo = document.getElementById('txDateToInput');
       if (sInp) sInp.value = '';
-      if (fInp) fInp.value = '';
-      if (tInp) tInp.value = '';
+      if (dFrom) dFrom.value = '';
+      if (dTo) dTo.value = '';
       renderTransactionsList();
     }
 
-    function renderTxHeaderBalances() {
-      const bar = document.getElementById('txHeaderBalancesBar');
-      if (!bar) return;
-      const currs = Object.keys(customerBalances || {});
-      if (currs.length === 0) {
-        bar.innerHTML = `<div class="tx-header-balances-title"><span>مانده کلی حساب</span><span class="eng-num">0 IQD</span></div>`;
-        return;
-      }
-      const chipsHtml = currs.map(c => {
-        const net = Number((customerBalances[c] && customerBalances[c].net) || 0);
-        const isNeg = net < 0;
-        const valColor = isNeg ? 'var(--danger)' : 'var(--emerald-800)';
-        const signPrefix = net > 0 ? '+' : '';
-        return `
-          <div class="tx-curr-bal-chip ${isNeg ? 'neg' : ''}">
-            <span style="color:var(--slate-700);">${getCurrencyPersianLabel(c)}:</span>
-            <span class="eng-num" dir="ltr" style="color:${valColor};">${signPrefix}${formatBalanceDisplay(net)}</span>
-          </div>`;
-      }).join('');
-
-      bar.innerHTML = `
-        <div class="tx-header-balances-title">
-          <span>مانده کلی حساب به تفکیک ارز</span>
-        </div>
-        <div class="tx-header-curr-chips">${chipsHtml}</div>
-      `;
-    }
-
-    function shareDaySummaryToWhatsApp(dayKey) {
-      playSound('click');
-      const group = renderedDayGroupsCache[dayKey];
-      if (!group || !group.items || group.items.length === 0) return;
-
-      const userName = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
-      const accId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim() : '';
-      const dayName = getPersianDayName(group.date);
-      const dateHeader = dayName ? `${dayName} (${toEnglishDigits(group.date)})` : toEnglishDigits(group.date);
-
-      const lines = [
-        `📊 *گزارش تراکنش‌های روزانه — امانت‌داری کریمی*`,
-        `👤 حساب: ${userName}${accId ? ` (${accId})` : ''}`,
-        `📅 تاریخ: ${dateHeader}`,
-        `────────────────────`
-      ];
-
-      group.items.forEach(entry => {
-        const tx = entry.tx;
-        const dir = String(getVal(tx, ['Direction', 'direction'])).trim();
-        const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
-        const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
-        const curr = String(getVal(tx, ['Currency', 'currency']) || 'IQD').toUpperCase();
-        const opType = getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
-        const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ').trim();
-        const timeStr = extractTimeOnly(getVal(tx, ['Date', 'date', 'created_at'])) || '';
-        const typeLabel = isCredit ? '🟢 بستانکار (+)' : '🔴 بدهکار (-)';
-
-        lines.push(`#${entry.seqNum} | ${typeLabel} | *${formatEnMoney(amt)} ${curr}*`);
-        lines.push(`   • عملیات: ${opType}${timeStr ? ` (ساعت ${timeStr})` : ''}`);
-        if (descStr) {
-          lines.push(`   • شرح: ${descStr}`);
+    function computeCurrencyBreakdown(txList) {
+      const map = {};
+      (Array.isArray(txList) ? txList : []).forEach(tx => {
+        const curr = String(getVal(tx, ['Currency', 'currency']) || 'IQD').trim().toUpperCase() || 'IQD';
+        const amt = parseFloat(toEnglishDigits(getVal(tx, ['Amount', 'amount', 'value']) || 0)) || 0;
+        const dir = String(getVal(tx, ['Direction', 'direction']) || '').trim();
+        if (!map[curr]) map[curr] = { credit: 0, debit: 0, net: 0 };
+        if (dir.includes('بستانکار') || dir.includes('دریافت')) {
+          map[curr].credit += amt;
+        } else if (dir.includes('بدهکار') || dir.includes('پرداخت')) {
+          map[curr].debit += amt;
         }
       });
+      Object.keys(map).forEach(c => {
+        map[c].net = map[c].credit - map[c].debit;
+      });
+      return map;
+    }
 
-      lines.push(`────────────────────`);
-      lines.push(`📌 *جمع کل و مانده همان روز به تفکیک ارز:*`);
+    function renderOverallCurrencyHeader(mapObj) {
+      const wrap = document.getElementById('txOverallCurrencySummary');
+      if (!wrap) return;
+      const currs = Object.keys(mapObj || {});
+      if (!currs.length) {
+        wrap.innerHTML = '<span class="tx-curr-summary-chip">مانده کل: <strong class="eng-num">0</strong></span>';
+        return;
+      }
+      wrap.innerHTML = currs.map(curr => {
+        const net = Number(mapObj[curr].net) || 0;
+        const color = net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
+        return `<span class="tx-curr-summary-chip"><span>${curr}:</span><strong class="eng-num" style="color:${color};">${formatEnMoney(net)}</strong></span>`;
+      }).join('');
+    }
 
-      Object.keys(group.currencyTotals).forEach(curr => {
-        const st = group.currencyTotals[curr];
-        const netSign = st.net > 0 ? '+' : '';
-        lines.push(`💱 *${getCurrencyPersianLabel(curr)}:*`);
-        lines.push(`   • جمع بستانکاری: +${formatEnMoney(st.credit)} ${curr}`);
-        lines.push(`   • جمع بدهکاری: -${formatEnMoney(st.debit)} ${curr}`);
-        lines.push(`   • مانده همان روز: ${netSign}${formatEnMoney(st.net)} ${curr}`);
+    function buildDailyWhatsAppText(dateKey, dayItems, dayMap) {
+      const accName = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
+      const accId = currentFoundUser ? (String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim()) : '---';
+      const dayName = getPersianDayName(dateKey);
+      const dayTitle = dayName ? `${dayName} ${toEnglishDigits(dateKey)}` : toEnglishDigits(dateKey);
+
+      const credits = [];
+      const debits = [];
+      dayItems.forEach((tx) => {
+        const dir = String(getVal(tx, ['Direction', 'direction']) || '').trim();
+        const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
+        const amt = formatEnMoney(parseFloat(toEnglishDigits(getVal(tx, ['Amount', 'amount', 'value']) || 0)) || 0);
+        const curr = String(getVal(tx, ['Currency', 'currency']) || 'IQD').trim().toUpperCase();
+        const op = String(getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش').trim();
+        const desc = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ').trim();
+        const line = `• ${op}${desc ? ' (' + desc + ')' : ''}: ${amt} ${curr}`;
+        if (isCredit) credits.push(line);
+        else debits.push(line);
       });
 
-      const msgText = lines.join('
-');
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msgText)}`, '_blank');
+      const lines = [
+        `گزارش روزانه — امانت‌داری کریمی`,
+        `حساب: ${accName} (${accId})`,
+        `تاریخ: ${dayTitle}`,
+        ``,
+        `📥 بستانکاری‌ها (${credits.length}):`,
+        ...(credits.length ? credits : ['— موردی ثبت نشده است']),
+        ``,
+        `📤 بدهکاری‌ها (${debits.length}):`,
+        ...(debits.length ? debits : ['— موردی ثبت نشده است']),
+        ``,
+        `📊 جمع و مانده روز به تفکیک ارز:`
+      ];
+
+      Object.keys(dayMap || {}).forEach(curr => {
+        const st = dayMap[curr];
+        lines.push(
+          `▫️ ${curr} | بستانکار: ${formatEnMoney(st.credit)} | بدهکار: ${formatEnMoney(st.debit)} | مانده روز: ${formatEnMoney(st.net)}`
+        );
+      });
+
+      return lines.join('\n');
+    }
+
+    function shareDailyReportWhatsApp(dateKey) {
+      playSound('click');
+      const text = dailyWhatsAppReportsCache[dateKey];
+      if (!text) return;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     function renderTransactionsList() {
       const homeContainer = document.getElementById('transactionsContainer');
-      renderTxHeaderBalances();
+      const allSorted = sortChronologically(customerTransactions, false);
+      renderOverallCurrencyHeader(computeCurrencyBreakdown(allSorted));
 
-      const searchRaw = toEnglishDigits((document.getElementById('txSearchQueryInput')?.value || '')).trim().toLowerCase();
-      const dateFrom = toEnglishDigits((document.getElementById('txDateFromInput')?.value || '')).trim();
-      const dateTo = toEnglishDigits((document.getElementById('txDateToInput')?.value || '')).trim();
-      const hasActiveFilter = Boolean(searchRaw || dateFrom || dateTo);
+      const searchRaw = toEnglishDigits((document.getElementById('txSearchInput')?.value || '').trim().toLowerCase());
+      const dateFrom = toEnglishDigits((document.getElementById('txDateFromInput')?.value || '').trim());
+      const dateTo = toEnglishDigits((document.getElementById('txDateToInput')?.value || '').trim());
 
-      const clearBtn = document.getElementById('txClearFiltersBtn');
-      if (clearBtn) clearBtn.classList.toggle('hidden', !hasActiveFilter);
-
-      if (customerTransactions.length === 0) {
-        document.getElementById('txCountBadge').innerText = '0';
-        homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی ثبت نشده است</div></div>`;
-        updateChargeTransactionsBadge();
-        renderChargeTabList();
-        return;
-      }
-
-      // مرتب‌سازی از جدیدترین به قدیمی‌ترین (جدیدترین در صدر جدول)
-      const sortedNewestFirst = sortChronologically(customerTransactions, false);
-
-      // فیلتر بر اساس جستجو و بازه زمانی (از تاریخ ... تا تاریخ ...)
-      const filteredList = sortedNewestFirst.filter(tx => {
+      const filteredList = allSorted.filter(tx => {
         const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
         if (dateFrom && /^\d{4}-\d{2}-\d{2}$/.test(dayKey) && dayKey < dateFrom) return false;
         if (dateTo && /^\d{4}-\d{2}-\d{2}$/.test(dayKey) && dayKey > dateTo) return false;
 
         if (searchRaw) {
           const opType = toEnglishDigits(String(getVal(tx, ['OperationType', 'operationtype', 'type']) || '')).toLowerCase();
-          const descStr = toEnglishDigits(String(getVal(tx, ['Description', 'description', 'desc']) || '')).replaceAll('+', ' ').toLowerCase();
+          const descStr = toEnglishDigits(String(getVal(tx, ['Description', 'description', 'desc']) || '')).toLowerCase();
+          const amtStr = toEnglishDigits(String(getVal(tx, ['Amount', 'amount', 'value']) || '')).toLowerCase();
           const currStr = toEnglishDigits(String(getVal(tx, ['Currency', 'currency']) || '')).toLowerCase();
-          const tid = toEnglishDigits(String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '')).toLowerCase();
-          const dir = toEnglishDigits(String(getVal(tx, ['Direction', 'direction']) || '')).toLowerCase();
-          const amtRaw = toEnglishDigits(String(getVal(tx, ['Amount', 'amount', 'value']) || '')).toLowerCase();
-          const amtFormatted = formatEnMoney(parseFloat(amtRaw) || 0).toLowerCase();
-          const hay = `${opType} ${descStr} ${currStr} ${tid} ${dir} ${amtRaw} ${amtFormatted} ${dayKey}`;
+          const tidStr = toEnglishDigits(String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '')).toLowerCase();
+          const dirStr = toEnglishDigits(String(getVal(tx, ['Direction', 'direction']) || '')).toLowerCase();
+          const hay = `${opType} ${descStr} ${amtStr} ${currStr} ${tidStr} ${dirStr}`;
           if (!hay.includes(searchRaw)) return false;
         }
         return true;
       });
 
-      document.getElementById('txCountBadge').innerText = hasActiveFilter
-        ? `${toEnglishDigits(filteredList.length)} / ${toEnglishDigits(customerTransactions.length)}`
-        : `${toEnglishDigits(customerTransactions.length)}`;
+      const badge = document.getElementById('txCountBadge');
+      if (badge) badge.innerText = `${toEnglishDigits(filteredList.length)}`;
 
       if (filteredList.length === 0) {
-        renderedDayGroupsCache = {};
-        homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.84rem; font-weight:800; color:var(--slate-500);">هیچ تراکنشی مطابق با جستجو یا بازه تاریخ یافت نشد</div></div>`;
+        homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی با این مشخصات یافت نشد</div></div>`;
         updateChargeTransactionsBadge();
         renderChargeTabList();
         return;
       }
 
-      // شماره‌بندی سرتاسری از بالا به پایین (شماره 1 برای جدیدترین تراکنش در صدر جدول)
-      const numberedItems = filteredList.map((tx, idx) => ({
-        tx,
-        seqNum: idx + 1
-      }));
-
       const groups = [];
       const groupMap = {};
 
-      numberedItems.forEach(entry => {
-        const tx = entry.tx;
+      filteredList.forEach(tx => {
         const dayKey = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at', 'CreatedAt']) || '');
         if (!groupMap[dayKey]) {
-          groupMap[dayKey] = { date: dayKey, items: [], currencyTotals: {} };
+          groupMap[dayKey] = { date: dayKey, items: [] };
           groups.push(groupMap[dayKey]);
         }
-        groupMap[dayKey].items.push(entry);
-
-        const curr = String(getVal(tx, ['Currency', 'currency']) || 'IQD').toUpperCase();
-        const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
-        const dir = String(getVal(tx, ['Direction', 'direction'])).trim();
-        if (!groupMap[dayKey].currencyTotals[curr]) {
-          groupMap[dayKey].currencyTotals[curr] = { credit: 0, debit: 0, net: 0 };
-        }
-        if (dir.includes('بستانکار') || dir.includes('دریافت')) {
-          groupMap[dayKey].currencyTotals[curr].credit += amt;
-        } else if (dir.includes('بدهکار') || dir.includes('پرداخت')) {
-          groupMap[dayKey].currencyTotals[curr].debit += amt;
-        }
-        groupMap[dayKey].currencyTotals[curr].net =
-          groupMap[dayKey].currencyTotals[curr].credit - groupMap[dayKey].currencyTotals[curr].debit;
+        groupMap[dayKey].items.push(tx);
       });
 
-      renderedDayGroupsCache = groupMap;
-
+      dailyWhatsAppReportsCache = {};
       let html = '';
+      let globalSeq = 1;
+
       groups.forEach(group => {
         const dayName = getPersianDayName(group.date);
         const dayTitle = dayName ? `${dayName} — ${toEnglishDigits(group.date)}` : toEnglishDigits(group.date);
-        const safeDayAttr = String(group.date).replace(/'/g, "\'");
+        const dayMap = computeCurrencyBreakdown(group.items);
+        dailyWhatsAppReportsCache[group.date] = buildDailyWhatsAppText(group.date, group.items, dayMap);
 
         html += `
-          <div class="day-group-header">
-            <div class="day-group-title">
-              <span>${dayTitle}</span>
-              <span class="eng-num" style="background:rgba(255,255,255,0.18); padding:1px 7px; border-radius:999px; font-size:0.68rem;">${toEnglishDigits(group.items.length)} تراکنش</span>
+          <div class="day-divider">
+            <span>${dayTitle}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="day-wa-share-btn" onclick="event.stopPropagation(); shareDailyReportWhatsApp('${group.date}')">واتس‌اپ روز</button>
+              <span class="eng-num">${toEnglishDigits(group.items.length)}</span>
             </div>
-            <button type="button" class="day-wa-share-btn" onclick="shareDaySummaryToWhatsApp('${safeDayAttr}')">
-              <span>📤</span>
-              <span>گزارش واتس‌اپ</span>
-            </button>
           </div>`;
 
-        group.items.forEach(entry => {
-          const tx = entry.tx;
-          const seqNum = entry.seqNum;
+        const daySummaryLines = Object.keys(dayMap).map(curr => {
+          const st = dayMap[curr];
+          const netColor = st.net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
+          return `
+            <div class="day-curr-summary-line">
+              <span class="eng-num"><b>${curr}</b></span>
+              <span class="eng-num" style="color:var(--emerald-700);">بستانکار: +${formatEnMoney(st.credit)}</span>
+              <span class="eng-num" style="color:var(--danger);">بدهکار: -${formatEnMoney(st.debit)}</span>
+              <span class="eng-num" style="color:${netColor};">مانده روز: ${formatEnMoney(st.net)}</span>
+            </div>`;
+        }).join('');
+
+        html += `<div class="day-summary-box">${daySummaryLines}</div>`;
+
+        group.items.forEach(tx => {
+          const seqNum = globalSeq++;
           const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
           const dir = String(getVal(tx, ['Direction', 'direction']));
           const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
@@ -7915,7 +7824,7 @@
             <div class="tx-item-row" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
               <div class="tx-badge-icon ${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? 'verified-green' : (isCredit ? 'credit' : 'debit')}">${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? '✓' : (isCredit ? '↓' : '↑')}</div>
               <div class="tx-main-info">
-                <div class="tx-op-title"><span class="tx-row-seq-badge eng-num">#${toEnglishDigits(seqNum)}</span>${opType}</div>
+                <div class="tx-op-title"><span class="tx-seq-badge eng-num">#${toEnglishDigits(seqNum)}</span>${opType}</div>
                 <div class="tx-desc-sub">${descStr}</div>
               </div>
               <div class="tx-amount-col">
@@ -7924,27 +7833,6 @@
               </div>
             </div>`;
         });
-
-        // خلاصه روزانه به تفکیک ارز
-        const currKeys = Object.keys(group.currencyTotals);
-        const summaryRowsHtml = currKeys.map(curr => {
-          const st = group.currencyTotals[curr];
-          const netColor = st.net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
-          const netSign = st.net > 0 ? '+' : '';
-          return `
-            <div class="day-summary-curr-row">
-              <span style="font-weight:900; color:var(--slate-800);">${getCurrencyPersianLabel(curr)}:</span>
-              <span style="color:var(--emerald-700);">بستانکار: <b class="eng-num" dir="ltr">+${formatEnMoney(st.credit)}</b></span>
-              <span style="color:var(--danger);">بدهکار: <b class="eng-num" dir="ltr">-${formatEnMoney(st.debit)}</b></span>
-              <span style="color:${netColor};">مانده روز: <b class="eng-num" dir="ltr">${netSign}${formatEnMoney(st.net)}</b></span>
-            </div>`;
-        }).join('');
-
-        html += `
-          <div class="day-summary-footer">
-            <div class="day-summary-footer-title">خلاصه روز (${toEnglishDigits(group.date)}) به تفکیک ارز:</div>
-            ${summaryRowsHtml}
-          </div>`;
       });
 
       homeContainer.innerHTML = html;
