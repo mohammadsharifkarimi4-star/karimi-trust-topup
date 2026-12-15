@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>امانت‌داری کریمی — سامانه ویژه مشتریان</title>
+  <title>امانت‌داری — سامانه ویژه مشتریان</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2789,7 +2789,7 @@
     <div class="center-dialog-box" style="text-align:right;">
       <h3 style="font-size:0.96rem; font-weight:900; color:var(--emerald-950); margin-bottom:8px;">شارژ کردن حساب</h3>
       <div class="info-callout-box">
-        برای شارژ کردن حساب خود، می‌توانید مبلغ را به فردی که در <b>امانت‌داری کریمی</b> موجودی یا حساب دارد پرداخت کنید تا به حساب شما منتقل شود، یا مستقیماً برای هماهنگی شارژ حساب به ادمین پیام دهید.
+        برای شارژ کردن حساب خود، می‌توانید مبلغ را به فردی که در <b>امانتداری</b> موجودی یا حساب دارد پرداخت کنید تا به حساب شما منتقل شود، یا مستقیماً برای هماهنگی شارژ حساب به ادمین پیام دهید.
       </div>
       <a id="chargeAccountWhatsAppBtn" href="#" target="_blank" class="btn btn-whatsapp" style="margin-bottom:6px;">پیام به ادمین در واتساپ برای شارژ حساب</a>
       <button type="button" class="btn btn-outline" onclick="closeChargeAccountModal()">بستن</button>
@@ -2941,7 +2941,7 @@
     <div class="modal-scroll-body">
       <div class="receipt-box">
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px dashed var(--slate-200); padding-bottom:8px;">
-          <span style="font-size:0.88rem; font-weight:900; color:var(--emerald-900);">امانت‌داری کریمی</span>
+          <span style="font-size:0.88rem; font-weight:900; color:var(--emerald-900);">امانتداری</span>
           <span id="receiptDateStr" class="eng-num" style="font-size:0.72rem; color:var(--slate-500); font-weight:800;">---</span>
         </div>
         <div id="modalBody" style="display:flex; flex-direction:column; gap:9px;"></div>
@@ -4376,7 +4376,7 @@
       const mode = getNotificationMode();
       if (mode === 'off') return;
 
-      const title = stripHtmlToPlain(titleText) || 'امانت‌داری کریمی';
+      const title = stripHtmlToPlain(titleText) || 'امانت داری';
       const body = stripHtmlToPlain(htmlOrPlainBody);
       if (!body) return;
 
@@ -4716,7 +4716,7 @@
           const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
           const date = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at']));
           notifyAccountEvent(
-            'اعلان جدید — امانت‌داری کریمی',
+            'اعلان جدید — امانت‌داری',
             `${op}: ${amt} ${curr} (${isCredit ? 'واریز +' : 'برداشت -'}) — تاریخ ${date}`
           );
         });
@@ -4751,12 +4751,12 @@
                   const op = getVal(rec, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
                   const amt = formatEnMoney(getVal(rec, ['Amount', 'amount', 'value']) || 0);
                   const curr = getVal(rec, ['Currency', 'currency']) || 'IQD';
-                  notifyAccountEvent('تغییر تراکنش — امانت‌داری کریمی', `${op}: ${amt} ${curr} ویرایش شد.`);
+                  notifyAccountEvent('تغییر تراکنش — امانت‌داری', `${op}: ${amt} ${curr} ویرایش شد.`);
                 } else if (belongsToUser && evType === 'DELETE') {
                   const op = getVal(rec, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
                   const amt = formatEnMoney(getVal(rec, ['Amount', 'amount', 'value']) || 0);
                   const curr = getVal(rec, ['Currency', 'currency']) || 'IQD';
-                  notifyAccountEvent('حذف تراکنش — امانت‌داری کریمی', `${op}: ${amt} ${curr} حذف شد.`);
+                  notifyAccountEvent('حذف تراکنش — امانت‌داری', `${op}: ${amt} ${curr} حذف شد.`);
                 } else {
                   checkAndAnnounceNewTransactions(cleanId, prevIds, false);
                 }
@@ -7346,7 +7346,7 @@
           if (typeof bioPlugin.verifyIdentity === 'function') {
             await bioPlugin.verifyIdentity({
               reason: reasonText,
-              title: 'امانت‌داری کریمی',
+              title: 'امانت‌داری',
               subtitle: 'قفل گوشی (اثر انگشت، PIN، الگو یا رمز عبور)',
               description: reasonText,
               negativeButtonText: 'رمز ثابت برنامه',
@@ -7360,7 +7360,7 @@
           if (typeof bioPlugin.authenticate === 'function') {
             await bioPlugin.authenticate({
               reason: reasonText,
-              title: 'امانت‌داری کریمی',
+              title: 'امانت‌داری',
               allowDeviceCredential: true,
               fallbackTitle: 'استفاده از قفل گوشی'
             });
@@ -7581,7 +7581,7 @@
       const date = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at']));
       const name = getVal(currentFoundUser, ['Name', 'name']) || 'مشتری';
 
-      const msg = `امانت‌داری کریمی\nنام: ${name}\nعملیات: ${op}\nمبلغ: ${amt} ${curr}\nسند: ${tid}\nتاریخ: ${date}`;
+      const msg = `امانت‌داری \nنام: ${name}\nعملیات: ${op}\nمبلغ: ${amt} ${curr}\nسند: ${tid}\nتاریخ: ${date}`;
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -7594,7 +7594,7 @@
       const accName = currentFoundUser ? (getVal(currentFoundUser, ['Name', 'name', 'fullname']) || 'مشتری') : 'مشتری';
       const accId = currentFoundUser ? String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim() : (localStorage.getItem('karimi_accId') || '---');
       const accPhone = currentFoundUser ? toEnglishDigits(getVal(currentFoundUser, ['Phone', 'phone', 'تلفن']) || '') : (localStorage.getItem('karimi_phone') || '');
-      const msg = `درخواست شارژ کردن حساب — امانت‌داری کریمی
+      const msg = درخواست شارژ کردن حساب — امانت‌داری کریمی
 نام: ${accName}
 کد حساب: ${accId}
 شماره: ${accPhone || '---'}
