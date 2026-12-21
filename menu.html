@@ -1,14 +1,22 @@
-html_code = """<!DOCTYPE html>
+# Build a clean, rock-solid, complete menu.html preserving every working connection/session/Supabase
+# mechanism from the user's working menu (8).html, while cleanly adding:
+# 1. Separate Afghanistan branches (امانت‌داری کریمی offices) vs. user-submitted cooperation addresses
+# 2. Cooperation list showing the user's own row with an optional self-remove button (plus WhatsApp & transfer)
+# 3. Account PIN/password verification modal before wallet-to-wallet transfer
+# 4. Rich, formal receipt modal with full details
+# 5. Real database transactions view (with filter tabs) + hidden 5-tap admin panel
+
+html = """<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>منوی جامع خدمات و همکاری - امانت‌داری کریمی</title>
+  <title>شبکه همکاری و انتقال - امانت‌داری کریمی</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --bg: linear-gradient(155deg, #dff0ec 0%, #e7f0f8 48%, #e2ece9 100%);
-      --glass: rgba(255, 255, 255, 0.94);
+      --bg: linear-gradient(145deg, #e3f1ed 0%, #eaf2f7 52%, #e0ece9 100%);
+      --glass: rgba(255, 255, 255, 0.95);
       --border: rgba(255, 255, 255, 0.99);
       --teal: #0d9488;
       --teal-dark: #0f766e;
@@ -26,75 +34,56 @@ html_code = """<!DOCTYPE html>
       --text: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      --shadow: 0 14px 32px -14px rgba(15, 118, 110, 0.22);
+      --shadow: 0 12px 28px -12px rgba(15, 118, 110, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); min-height: 100vh; color: var(--text); padding: 12px 12px 48px; }
+    body { background: var(--bg); min-height: 100vh; color: var(--text); padding: 12px 12px 46px; }
     .app { max-width: 640px; margin: 0 auto; }
 
-    /* Top Header */
-    .top-bar {
-      position: sticky; top: 8px; z-index: 40;
-      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 18px;
-      padding: 10px 13px; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      box-shadow: var(--shadow);
-    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .brand { cursor: pointer; user-select: none; }
-    .brand h1 { font-size: 1.03rem; font-weight: 900; color: var(--text); }
-    .brand p { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+    .brand h1 { font-size: 1.06rem; font-weight: 900; }
+    .brand p { font-size: 0.72rem; color: var(--muted); }
     .top-actions { display: flex; gap: 6px; }
     .pill-btn {
       border: 1px solid rgba(13, 148, 136, 0.25); background: var(--teal-soft); color: var(--teal-dark);
-      padding: 7px 11px; border-radius: 11px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      padding: 7px 11px; border-radius: 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     }
 
-    /* Session Strip */
     .session-strip {
       background: var(--glass); border: 1px solid var(--border); border-radius: 16px;
       padding: 10px 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 0.78rem; box-shadow: var(--shadow);
     }
 
-    /* Breadcrumb */
-    .crumb {
-      display: none; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--muted);
-      margin-bottom: 10px; padding: 0 4px;
-    }
-    .crumb.show { display: flex; }
-    .crumb button { background: none; border: none; color: var(--teal-dark); font-weight: 800; cursor: pointer; }
-
-    /* Real Menu Hub */
-    .menu-section-title { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin: 12px 4px 7px; }
+    .menu-section { font-size: 0.76rem; font-weight: 800; color: var(--muted); margin: 10px 4px 6px; }
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .menu-tile {
-      background: var(--glass); border: 1px solid var(--border); border-radius: 19px;
+      background: var(--glass); border: 1px solid var(--border); border-radius: 18px;
       padding: 15px 12px; text-align: right; cursor: pointer; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 6px; transition: transform 0.14s ease;
+      display: flex; flex-direction: column; gap: 5px;
     }
     .menu-tile:active { transform: scale(0.97); }
     .tile-top { display: flex; justify-content: space-between; align-items: center; }
     .tile-icon { width: 40px; height: 40px; border-radius: 13px; background: #f0fdfa; border: 1px solid #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
-    .tile-title { font-size: 0.87rem; font-weight: 900; }
-    .tile-sub { font-size: 0.69rem; color: var(--muted); line-height: 1.45; }
+    .tile-title { font-size: 0.88rem; font-weight: 800; }
+    .tile-sub { font-size: 0.7rem; color: var(--muted); line-height: 1.45; }
 
-    /* Separated Pages */
-    .panel { display: none; background: var(--glass); border: 1px solid var(--border); border-radius: 22px; padding: 15px; box-shadow: var(--shadow); }
+    .panel { display: none; background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); }
     .panel.active { display: block; }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
-    .panel-head h2 { font-size: 0.96rem; font-weight: 900; color: var(--teal-dark); }
-    .mini-btn { background: #f1f5f9; color: var(--text); border: 1px solid var(--line); padding: 6px 11px; border-radius: 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; margin-bottom: 11px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { font-size: 0.95rem; font-weight: 900; color: var(--teal-dark); }
+    .mini-btn { background: #f1f5f9; color: var(--text); border: 1px solid var(--line); padding: 5px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
 
     .guide-box {
       background: linear-gradient(145deg, #f0fdfa 0%, #e0f2fe 100%);
-      border: 1px solid #99f6e4; border-radius: 15px; padding: 12px; margin-bottom: 12px;
-      font-size: 0.78rem; line-height: 1.8;
+      border: 1px solid #99f6e4; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px;
+      font-size: 0.77rem; line-height: 1.75;
     }
 
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab-btn { flex: 1; min-width: 105px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: #fff; font-size: 0.75rem; font-weight: 800; cursor: pointer; color: var(--muted); }
+    .tab-btn { flex: 1; min-width: 100px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: #fff; font-size: 0.75rem; font-weight: 800; cursor: pointer; color: var(--muted); }
     .tab-btn.active { background: var(--teal-soft); color: var(--teal-dark); border-color: #99f6e4; }
 
     .field { margin-bottom: 10px; }
@@ -104,17 +93,16 @@ html_code = """<!DOCTYPE html>
     .info-pill { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 8px 10px; font-size: 0.77rem; color: var(--teal-dark); margin-top: 5px; font-weight: 700; }
 
     .calc-card { background: linear-gradient(145deg, #f0fdfa 0%, #e0f2fe 100%); border: 1px solid #99f6e4; border-radius: 16px; padding: 12px; margin: 10px 0 12px; }
-    .calc-hero { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.94); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .calc-hero { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.93); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
     .calc-hero span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
     .calc-hero strong { font-size: 1.05rem; font-weight: 900; color: var(--blue); }
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .calc-chip { background: rgba(255,255,255,0.86); border-radius: 11px; padding: 8px 10px; font-size: 0.74rem; }
+    .calc-chip { background: rgba(255,255,255,0.85); border-radius: 11px; padding: 8px 10px; font-size: 0.74rem; }
     .calc-chip small { display: block; color: var(--muted); font-weight: 700; }
     .calc-chip strong { font-size: 0.88rem; font-weight: 900; }
 
     .primary-btn { width: 100%; padding: 11px 14px; border: none; border-radius: 13px; background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%); color: #fff; font-size: 0.88rem; font-weight: 800; cursor: pointer; }
     .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .danger-btn { width: 100%; padding: 10px 12px; border: 1px solid #fecaca; border-radius: 12px; background: var(--red-soft); color: var(--red); font-size: 0.82rem; font-weight: 800; cursor: pointer; margin-top: 8px; }
 
     .msg { margin-top: 9px; padding: 9px 11px; border-radius: 11px; font-size: 0.78rem; font-weight: 700; display: none; line-height: 1.55; }
     .msg.show { display: block; }
@@ -123,7 +111,7 @@ html_code = """<!DOCTYPE html>
     .msg.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
 
     .list-box { display: flex; flex-direction: column; gap: 8px; }
-    .list-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
+    .list-item { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
     .list-item.mine { border-color: #5eead4; background: #f0fdfa; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
     .badge.ok { background: var(--green-soft); color: var(--green); }
@@ -140,18 +128,17 @@ html_code = """<!DOCTYPE html>
     .sm-wa { background: #dcfce7; color: #166534; }
     .sm-pick { background: var(--blue-soft); color: var(--blue); }
 
-    .tx-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .tx-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
     table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
     th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
     th { background: #f8fafc; color: var(--muted); font-weight: 800; }
 
-    /* Modals */
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(5px); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 430px; background: #fff; border-radius: 24px; padding: 18px 16px; box-shadow: 0 26px 56px rgba(15, 23, 42, 0.34); text-align: center; }
-    .receipt-banner { background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%); color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px; }
-    .receipt-banner .chk { width: 44px; height: 44px; margin: 0 auto 6px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 900; }
-    .receipt-rows { background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%); border: 1px solid #99f6e4; border-radius: 15px; padding: 12px 13px; text-align: right; font-size: 0.8rem; line-height: 2.15; margin-bottom: 12px; }
+    .modal-card { width: 100%; max-width: 430px; background: #fff; border-radius: 22px; padding: 18px 16px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3); text-align: center; }
+    .receipt-banner { background: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #4f46e5 100%); color: #fff; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
+    .receipt-banner .chk { width: 42px; height: 42px; margin: 0 auto 6px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 900; }
+    .receipt-rows { background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%); border: 1px solid #99f6e4; border-radius: 14px; padding: 11px 13px; text-align: right; font-size: 0.8rem; line-height: 2.1; margin-bottom: 12px; }
     .row-line { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e2e8f0; padding: 2px 0; }
     .row-line:last-child { border-bottom: none; }
     .pos { color: var(--green); font-weight: 800; }
@@ -164,7 +151,7 @@ html_code = """<!DOCTYPE html>
     <header class="top-bar">
       <!-- ۵ ضربه روی عنوان بخش مدیریت را باز می‌کند -->
       <div class="brand" onclick="handleSecretTap()">
-        <h1>امانت‌داری کریمی · منوی خدمات</h1>
+        <h1>شبکه همکاری و انتقال</h1>
         <p id="dbStatusText">در حال همگام‌سازی حساب...</p>
       </div>
       <div class="top-actions">
@@ -181,59 +168,51 @@ html_code = """<!DOCTYPE html>
       <span id="sessionStatusBadge" class="badge warn">بررسی وضعیت</span>
     </div>
 
-    <div id="breadcrumb" class="crumb">
-      <button type="button" onclick="showHome()">منوی اصلی</button>
-      <span>/</span>
-      <span id="crumbTitle">بخش</span>
-    </div>
-
-    <!-- منوی واقعی و مستقل -->
+    <!-- منوی واقعی با بخش‌های جدا -->
     <div id="homeMenu">
-      <div class="menu-section-title">همکاری و آدرس‌ها</div>
+      <div class="menu-section">همکاری و آدرس‌ها</div>
       <div class="menu-grid">
-        <div class="menu-tile" onclick="openView('afghanAddressesView')">
+        <div class="menu-tile" onclick="openView('afghanView')">
           <div class="tile-top">
             <div class="tile-icon">🇦🇫</div>
             <span class="badge indigo">شعبه‌ها</span>
           </div>
           <div class="tile-title">آدرس‌های افغانستان</div>
-          <div class="tile-sub">دفاتر و شعبه‌های امانت‌داری کریمی (جدا از همکاران)</div>
+          <div class="tile-sub">دفاتر رسمی امانت‌داری کریمی (جدا از همکاران)</div>
         </div>
-
-        <div class="menu-tile" onclick="openView('cooperationView')">
+        <div class="menu-tile" onclick="openView('readyView')">
           <div class="tile-top">
-            <div class="tile-icon">🤝</div>
+            <div class="tile-icon">🙋</div>
             <span class="badge teal">همکاری</span>
           </div>
-          <div class="tile-title">درخواست و لیست همکاری</div>
+          <div class="tile-title">اعلام آمادگی و لیست</div>
           <div class="tile-sub">ثبت آدرس، کمیسیون، دیدن خودتان و حذف اختیاری</div>
         </div>
       </div>
 
-      <div class="menu-section-title">کیف پول و تراکنش‌ها</div>
+      <div class="menu-section">کیف پول و تراکنش‌ها</div>
       <div class="menu-grid">
         <div class="menu-tile" onclick="openView('transferView')">
           <div class="tile-top">
-            <div class="tile-icon">🔐</div>
+            <div class="tile-icon">💸</div>
             <span class="badge ok">رمزدار</span>
           </div>
-          <div class="tile-title">ارسال کیف به کیف</div>
-          <div class="tile-sub">انتقال با تایید رمز حساب + مودال رسید کامل</div>
+          <div class="tile-title">ارسال و دریافت</div>
+          <div class="tile-sub">انتقال با تایید رمز حساب + رسید کامل</div>
         </div>
-
-        <div class="menu-tile" onclick="openView('transactionsView')">
+        <div class="menu-tile" onclick="openView('txView')">
           <div class="tile-top">
             <div class="tile-icon">🧾</div>
             <span class="badge warn">دیتابیس</span>
           </div>
-          <div class="tile-title">لیست واقعی تراکنش‌ها</div>
-          <div class="tile-sub">سوابق ثبت‌شده در دیتابیس کیف پول و حواله</div>
+          <div class="tile-title">لیست تراکنش‌ها</div>
+          <div class="tile-sub">سوابق واقعی ثبت‌شده در دیتابیس</div>
         </div>
       </div>
     </div>
 
-    <!-- صفحه ۱: آدرس‌های امانت‌داری کریمی در افغانستان (کاملاً جدا) -->
-    <section id="afghanAddressesView" class="panel">
+    <!-- بخش جدا: آدرس‌های امانت‌داری کریمی در افغانستان -->
+    <section id="afghanView" class="panel">
       <div class="panel-head">
         <h2>آدرس‌های امانت‌داری کریمی در افغانستان</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
@@ -244,42 +223,50 @@ html_code = """<!DOCTYPE html>
       <div id="afghanListBox" class="list-box"></div>
     </section>
 
-    <!-- صفحه ۲: درخواست همکاری + لیست همکاران (دیدن خودتان + حذف اختیاری فقط در صورت تمایل) -->
-    <section id="cooperationView" class="panel">
+    <!-- بخش جدا: اعلام آمادگی + لیست آدرس‌های ثبت‌شده توسط همکاران -->
+    <section id="readyView" class="panel">
       <div class="panel-head">
-        <h2>درخواست همکاری و لیست همکاران</h2>
+        <h2>اعلام آمادگی و لیست همکاران</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
 
       <div class="guide-box">
-        <strong>توضیح همکاری و کمیسیون:</strong><br>
-        اگر در محلی حضور دارید و موجودی در اختیار دارید، می‌توانید آدرس خود را ثبت کنید تا در صورت تایید بتوانید برای سایر کاربران موجودی ارسال کنید. <strong>کمیسیون همکاری شما در محاسبات در نظر گرفته می‌شود.</strong> در لیست زیر می‌توانید حساب خودتان را هم ببینید و تنها در صورتی که نخواهید همکاری کنید، گزینهٔ حذف را بزنید.
+        اگر در محلی حضور دارید و موجودی در اختیار دارید، می‌توانید با ثبت آدرس درخواست همکاری بدهید تا برای سایر کاربران موجودی ارسال کنید. <strong>کمیسیون همکاری شما در نظر گرفته می‌شود.</strong> در لیست زیر می‌توانید حساب خودتان را هم ببینید و فقط اگر نخواهید همکاری کنید، گزینهٔ حذف را بزنید.
       </div>
 
       <div class="field">
         <label>حساب شما</label>
-        <input id="coopAccField" type="text" class="input" readonly>
+        <input id="readyAccField" type="text" class="input" readonly>
       </div>
       <div class="field">
-        <label for="coopAddrInput">آدرس محل حضور شما</label>
-        <input id="coopAddrInput" type="text" class="input" placeholder="مثلاً نجف - حی الامیر یا مزار شریف - مرکز">
+        <label for="readyAddrInput">آدرس محل حضور خود را بنویسید</label>
+        <input id="readyAddrInput" type="text" class="input" placeholder="مثلاً نجف - حی الامیر یا کابل - غرب">
       </div>
-      <button type="button" id="coopSubmitBtn" class="primary-btn" onclick="submitCooperation()">ثبت / به‌روزرسانی درخواست همکاری</button>
-      <div id="coopMsg" class="msg"></div>
+      <button type="button" id="readyBtn" class="primary-btn" onclick="submitReadyRequest()">ارسال درخواست اعلام آمادگی</button>
+      <div id="readyMsg" class="msg"></div>
+
+      <div style="margin-top:14px;">
+        <div class="panel-head" style="margin-bottom:8px;">
+          <h2>وضعیت درخواست شما</h2>
+          <span id="myReadyBadge" class="badge warn">ثبت نشده</span>
+        </div>
+        <div id="myReadyBox" class="list-box"></div>
+      </div>
 
       <div style="margin-top:16px;">
         <div class="panel-head" style="margin-bottom:8px;">
-          <h2>لیست آدرس‌های ثبت‌شده توسط همکاران</h2>
-          <span id="coopCountBadge" class="badge teal">0 مورد</span>
+          <h2>لیست آدرس‌های ثبت‌شده همکاران</h2>
+          <span id="holdersCountBadge" class="badge teal">0 نفر</span>
         </div>
-        <div id="coopListBox" class="list-box"></div>
+        <div id="holdersLockedNotice" class="msg warn"></div>
+        <div id="holdersListBox" class="list-box"></div>
       </div>
     </section>
 
-    <!-- صفحه ۳: ارسال کیف به کیف با تایید رمز حساب و مودال رسید زیبا -->
+    <!-- بخش جدا: ارسال و دریافت با تایید رمز حساب و مودال رسید -->
     <section id="transferView" class="panel">
       <div class="panel-head">
-        <h2>ارسال از کیف پول به کیف پول</h2>
+        <h2>ارسال و دریافت</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
 
@@ -287,20 +274,20 @@ html_code = """<!DOCTYPE html>
 
       <div id="transferFormArea">
         <div class="field">
-          <label>حساب مبدا (تاییدشده)</label>
+          <label>حساب تاییدشده شما</label>
           <input id="senderField" type="text" class="input" readonly>
           <div id="senderBalInfo" class="info-pill">موجودی: 0 IQD</div>
         </div>
 
         <div class="field">
-          <label for="receiverIdInput">آی‌دی حساب گیرنده (AccountID)</label>
-          <input id="receiverIdInput" type="text" class="input ltr" placeholder="آی‌دی گیرنده را وارد کنید" oninput="lookupReceiver()">
+          <label for="receiverIdInput">آی‌دی حساب طرف مقابل (AccountID)</label>
+          <input id="receiverIdInput" type="text" class="input ltr" placeholder="آی‌دی گیرنده یا نماینده را بنویسید" oninput="lookupReceiver()">
           <div id="receiverInfo" class="info-pill" style="display:none;"></div>
         </div>
 
         <div class="field">
-          <label for="amountInput">مبلغ انتقال (دینار - IQD)</label>
-          <input id="amountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 25000" oninput="updateCalc()">
+          <label for="amountInput">مبلغ مورد نظر (دینار)</label>
+          <input id="amountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 10000" oninput="updateCalc()">
         </div>
 
         <div class="calc-card" id="calcBox">
@@ -310,34 +297,32 @@ html_code = """<!DOCTYPE html>
           </div>
           <div class="calc-grid">
             <div class="calc-chip">
-              <small>مبلغ انتخابی مبدا</small>
+              <small>مبلغ انتخابی شما</small>
               <strong class="ltr" id="calcEntered">0 IQD</strong>
             </div>
             <div class="calc-chip">
-              <small>کمیسیون همکاری</small>
-              <strong class="ltr" id="calcComm">0 IQD</strong>
+              <small>کمیسیون / دریافتی نهایی</small>
+              <strong class="pos ltr" id="calcFinal">0 IQD</strong>
             </div>
           </div>
         </div>
 
-        <button type="button" class="primary-btn" onclick="openPinModal()">بررسی و تایید با رمز حساب</button>
+        <button type="button" id="openConfirmBtn" class="primary-btn" onclick="openConfirm()">بررسی و تایید با رمز حساب</button>
         <div id="transferMsg" class="msg"></div>
       </div>
     </section>
 
-    <!-- صفحه ۴: لیست واقعی تراکنش‌ها از دیتابیس -->
-    <section id="transactionsView" class="panel">
+    <!-- بخش جدا: لیست واقعی تراکنش‌ها -->
+    <section id="txView" class="panel">
       <div class="panel-head">
-        <h2>لیست واقعی تراکنش‌های دیتابیس</h2>
+        <h2>لیست واقعی تراکنش‌ها</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
-
       <div class="tabs">
-        <button type="button" class="tab-btn active" id="txTabAll" onclick="setTxFilter('all')">همه</button>
-        <button type="button" class="tab-btn" id="txTabOut" onclick="setTxFilter('out')">ارسالی</button>
-        <button type="button" class="tab-btn" id="txTabIn" onclick="setTxFilter('in')">دریافتی</button>
+        <button type="button" class="tab-btn active" id="txFilterAll" onclick="setTxFilter('all')">همه</button>
+        <button type="button" class="tab-btn" id="txFilterOut" onclick="setTxFilter('out')">ارسالی</button>
+        <button type="button" class="tab-btn" id="txFilterIn" onclick="setTxFilter('in')">دریافتی</button>
       </div>
-
       <div class="tx-wrap">
         <table>
           <thead>
@@ -349,18 +334,19 @@ html_code = """<!DOCTYPE html>
             </tr>
           </thead>
           <tbody id="txBody">
-            <tr><td colspan="4" style="text-align:center; color:var(--muted);">در حال بارگذاری...</td></tr>
+            <tr><td colspan="4" style="text-align:center; color:var(--muted);">تراکنشی ثبت نشده است.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- صفحه ۵: مدیریت مخفی (۵ ضربه روی عنوان) -->
+    <!-- بخش مدیریت (۵ ضربه روی عنوان) -->
     <section id="adminView" class="panel">
       <div class="panel-head">
-        <h2>مدیریت درخواست‌ها (اختصاصی مالک)</h2>
+        <h2>پنل مدیریت (اختصاصی مالک)</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
+
       <div id="adminLogin">
         <div class="field">
           <label for="adminEmail">ایمیل مالک</label>
@@ -370,40 +356,46 @@ html_code = """<!DOCTYPE html>
           <label for="adminPin">رمز مالک</label>
           <input id="adminPin" type="password" class="input ltr">
         </div>
-        <button type="button" class="primary-btn" onclick="loginAdmin()">ورود</button>
+        <button type="button" class="primary-btn" onclick="loginAdmin()">ورود به مدیریت</button>
         <div id="adminLoginMsg" class="msg"></div>
       </div>
+
       <div id="adminPanel" style="display:none;">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabPending" onclick="switchAdminTab('pending')">درخواست‌های در انتظار</button>
+          <button type="button" class="tab-btn" id="tabApproved" onclick="switchAdminTab('approved')">تاییدشده‌ها</button>
+          <button type="button" class="tab-btn" id="tabRejected" onclick="switchAdminTab('rejected')">ردشده‌ها</button>
+        </div>
         <div id="adminList" class="list-box"></div>
         <div id="adminMsg" class="msg"></div>
       </div>
     </section>
   </div>
 
-  <!-- مودال تایید رمز حساب قبل از انتقال -->
-  <div id="pinModal" class="modal-backdrop">
+  <!-- مودال تایید با رمز حساب -->
+  <div id="confirmModal" class="modal-backdrop">
     <div class="modal-card">
-      <div style="font-size:1rem; font-weight:900; margin-bottom:6px;">تایید انتقال با رمز حساب</div>
-      <div id="pinSummary" class="receipt-rows" style="line-height:1.9;"></div>
+      <div style="font-size:1rem; font-weight:800; margin-bottom:10px;">تایید ارسال با رمز حساب</div>
+      <div id="confirmRows" class="receipt-rows"></div>
       <div class="field" style="text-align:right;">
         <label for="accountPinInput">رمز حساب خود را وارد کنید</label>
         <input id="accountPinInput" type="password" class="input ltr" placeholder="رمز حساب">
       </div>
       <div style="display:flex; gap:8px;">
-        <button type="button" id="confirmPinBtn" class="primary-btn" onclick="verifyPinAndTransfer()">تایید و ارسال نهایی</button>
-        <button type="button" class="mini-btn" style="padding:0 16px;" onclick="closeModal('pinModal')">انصراف</button>
+        <button type="button" class="primary-btn" id="sendConfirmBtn" onclick="executeTransfer()">تایید و ارسال</button>
+        <button type="button" class="mini-btn" style="padding:0 16px;" onclick="closeModal('confirmModal')">انصراف</button>
       </div>
-      <div id="pinMsg" class="msg"></div>
+      <div id="confirmMsg" class="msg"></div>
     </div>
   </div>
 
-  <!-- مودال رسید بسیار زیبا با تمام جزئیات -->
+  <!-- مودال رسید رنگی -->
   <div id="receiptModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="receipt-banner">
         <div class="chk">✓</div>
-        <div style="font-size:1rem; font-weight:900;">رسید رسمی انتقال کیف پول</div>
-        <div style="font-size:0.74rem; opacity:0.92;">امانت‌داری کریمی · تاییدشده با رمز حساب</div>
+        <div style="font-weight:900;">رسید رسمی انتقال</div>
+        <div style="font-size:0.75rem; opacity:0.92;">امانت‌داری کریمی</div>
       </div>
       <div id="receiptRows" class="receipt-rows"></div>
       <button type="button" class="primary-btn" onclick="closeModal('receiptModal')">بستن رسید</button>
@@ -423,6 +415,7 @@ html_code = """<!DOCTYPE html>
     const DB = { url: '', key: '' };
     const state = {
       view: 'homeMenu',
+      adminTab: 'pending',
       txFilter: 'all',
       accId: '',
       phone: '',
@@ -437,20 +430,14 @@ html_code = """<!DOCTYPE html>
       adminAuthed: false
     };
 
-    const VIEW_TITLES = {
-      afghanAddressesView: 'آدرس‌های افغانستان',
-      cooperationView: 'درخواست و لیست همکاری',
-      transferView: 'ارسال کیف به کیف',
-      transactionsView: 'لیست واقعی تراکنش‌ها',
-      adminView: 'مدیریت'
-    };
-
     function pickFromObj(obj) {
       if (!obj || typeof obj !== 'object') return { acc: '', ph: '' };
       const acc = obj.ACTIVE_ACCOUNT_ID || obj.activeAccountId || obj.CURRENT_ACCOUNT_ID || obj.currentAccountId ||
                   obj.AccountID || obj.account_id || obj.acc_id ||
-                  obj.session?.AccountID || obj.session?.account_id || obj.user?.AccountID || '';
-      const ph  = obj.ACTIVE_USER_PHONE || obj.activeUserPhone || obj.CURRENT_USER_PHONE || obj.Phone || obj.phone || '';
+                  obj.session?.AccountID || obj.session?.account_id || obj.session?.activeAccountId ||
+                  obj.user?.AccountID || obj.user?.account_id || obj.profile?.AccountID || '';
+      const ph  = obj.ACTIVE_USER_PHONE || obj.activeUserPhone || obj.CURRENT_USER_PHONE || obj.currentUserPhone ||
+                  obj.Phone || obj.phone || obj.session?.phone || obj.user?.Phone || obj.user?.phone || '';
       return { acc: String(acc || '').trim(), ph: String(ph || '').trim() };
     }
 
@@ -458,46 +445,110 @@ html_code = """<!DOCTYPE html>
       let acc = '', ph = '';
       try {
         const q = new URLSearchParams(location.search);
-        acc = q.get('account_id') || q.get('acc_id') || q.get('AccountID') || '';
-        ph  = q.get('phone') || '';
+        acc = q.get('account_id') || q.get('acc_id') || q.get('AccountID') || q.get('active_account_id') || '';
+        ph  = q.get('phone') || q.get('user_phone') || '';
       } catch (_) {}
       if (!acc) {
         try {
-          const hosts = [window.parent, window.opener, window.top].filter(Boolean);
-          for (const h of hosts) {
-            if (h === window) continue;
-            const p = pickFromObj(h);
-            if (p.acc) { acc = p.acc; ph = ph || p.ph; break; }
-            const dAcc = h.document?.body?.getAttribute?.('data-account-id') || '';
-            if (dAcc) { acc = dAcc; break; }
+          if (window.name && window.name.trim().startsWith('{')) {
+            const pName = pickFromObj(JSON.parse(window.name));
+            acc = pName.acc; ph = ph || pName.ph;
+          }
+        } catch (_) {}
+      }
+      try {
+        const hosts = [window.parent, window.opener, window.top].filter(Boolean);
+        for (const h of hosts) {
+          if (h === window) continue;
+          const pGlobal = pickFromObj(h);
+          if (pGlobal.acc) { acc = acc || pGlobal.acc; ph = ph || pGlobal.ph; break; }
+          try {
+            const root = h.document?.body || h.document?.documentElement;
+            const dAcc = root?.getAttribute?.('data-account-id') || root?.getAttribute?.('data-active-account-id') || '';
+            const dPh  = root?.getAttribute?.('data-user-phone') || '';
+            if (dAcc) { acc = acc || dAcc; ph = ph || dPh; break; }
+          } catch (_) {}
+        }
+      } catch (_) {}
+      if (!acc) {
+        try {
+          const sKeys = ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id', 'karimi_session', 'session', 'auth_session'];
+          for (const k of sKeys) {
+            const raw = sessionStorage.getItem(k);
+            if (!raw) continue;
+            if (raw.trim().startsWith('{')) {
+              const parsed = pickFromObj(JSON.parse(raw));
+              if (parsed.acc) { acc = parsed.acc; ph = ph || parsed.ph; break; }
+            } else if (raw.trim()) { acc = raw.trim(); break; }
           }
         } catch (_) {}
       }
       if (!acc) {
         try {
-          for (const k of ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id']) {
-            const v = sessionStorage.getItem(k) || localStorage.getItem(k);
+          const exactKeys = ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id', 'CURRENT_ACCOUNT_ID', 'karimi_active_account'];
+          for (const k of exactKeys) {
+            const v = localStorage.getItem(k);
             if (v && v.trim()) { acc = v.trim(); break; }
+          }
+          if (!ph) ph = localStorage.getItem('ACTIVE_USER_PHONE') || localStorage.getItem('user_phone') || localStorage.getItem('CURRENT_USER_PHONE') || '';
+          if (!acc) {
+            for (const k of Object.keys(localStorage)) {
+              if (!/session|auth|user|account|karimi|trust/i.test(k)) continue;
+              const raw = localStorage.getItem(k);
+              if (!raw || raw[0] !== '{') continue;
+              const parsed = pickFromObj(JSON.parse(raw));
+              if (parsed.acc) { acc = parsed.acc; ph = ph || parsed.ph; break; }
+            }
           }
         } catch (_) {}
       }
+      if (!acc) {
+        try {
+          const m = document.cookie.match(/(?:^|;\s*)(?:active_account_id|account_id|AccountID)=([^;]+)/i);
+          if (m) acc = decodeURIComponent(m[1]).trim();
+        } catch (_) {}
+      }
+
+      const prevAcc = state.accId;
       state.accId = String(acc || '').trim();
       state.phone = String(ph || '').trim();
-      try { if (state.accId) sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId); } catch (_) {}
+
+      try {
+        if (state.accId) {
+          sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId);
+          if (state.phone) sessionStorage.setItem('ACTIVE_USER_PHONE', state.phone);
+        } else {
+          sessionStorage.removeItem('ACTIVE_ACCOUNT_ID');
+        }
+      } catch (_) {}
+
+      if (prevAcc && prevAcc !== state.accId) {
+        state.receiverAcc = null; state.receiverWallet = null;
+        ['receiverIdInput', 'amountInput', 'readyAddrInput'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.value = '';
+        });
+      }
     }
 
     function requestParentSession() {
-      try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'REQUEST_SESSION', source: 'menu.html' }, '*'); } catch (_) {}
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'REQUEST_SESSION', source: 'menu.html' }, '*');
+        }
+      } catch (_) {}
     }
 
     async function connectDb() {
       if (DB.url && DB.key) return DB;
       try {
         const p = window.parent || window;
-        if (p.SUPABASE_URL && p.SUPABASE_ANON_KEY) { DB.url = String(p.SUPABASE_URL).trim(); DB.key = String(p.SUPABASE_ANON_KEY).trim(); return DB; }
+        if (p.SUPABASE_URL && p.SUPABASE_ANON_KEY) {
+          DB.url = String(p.SUPABASE_URL).trim(); DB.key = String(p.SUPABASE_ANON_KEY).trim(); return DB;
+        }
       } catch (_) {}
       try {
-        const u = localStorage.getItem('SUPABASE_URL') || ''; const k = localStorage.getItem('SUPABASE_ANON_KEY') || '';
+        const u = localStorage.getItem('SUPABASE_URL') || localStorage.getItem('supabaseUrl') || '';
+        const k = localStorage.getItem('SUPABASE_ANON_KEY') || localStorage.getItem('supabaseKey') || '';
         if (u && k) { DB.url = u.trim(); DB.key = k.trim(); return DB; }
       } catch (_) {}
       try {
@@ -531,16 +582,12 @@ html_code = """<!DOCTYPE html>
       document.getElementById('homeMenu').style.display = 'none';
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      const crumb = document.getElementById('breadcrumb');
-      crumb.classList.add('show');
-      document.getElementById('crumbTitle').textContent = VIEW_TITLES[id] || '';
       refreshAll();
     }
     function showHome() {
       state.view = 'homeMenu';
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('homeMenu').style.display = 'block';
-      document.getElementById('breadcrumb').classList.remove('show');
     }
     function handleBack() {
       if (state.view !== 'homeMenu') return showHome();
@@ -554,7 +601,8 @@ html_code = """<!DOCTYPE html>
       window.location.href = 'index.html';
     }
     function handleSecretTap() {
-      state.taps += 1; clearTimeout(state.tapTimer);
+      state.taps += 1;
+      clearTimeout(state.tapTimer);
       state.tapTimer = setTimeout(() => { state.taps = 0; }, 2200);
       if (state.taps >= 5) { state.taps = 0; openView('adminView'); }
     }
@@ -566,10 +614,17 @@ html_code = """<!DOCTYPE html>
       if (parsed.acc || d.type === 'SESSION_SYNC' || d.type === 'SET_SESSION') {
         state.accId = parsed.acc;
         if (parsed.ph) state.phone = parsed.ph;
-        try { if (state.accId) sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId); } catch (_) {}
+        try {
+          if (state.accId) {
+            sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId);
+            if (state.phone) sessionStorage.setItem('ACTIVE_USER_PHONE', state.phone);
+          }
+        } catch (_) {}
         refreshAll();
       }
     });
+    window.addEventListener('storage', ev => { if (!ev || /session|auth|user|account/i.test(ev.key || '')) refreshAll(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { requestParentSession(); refreshAll(); } });
 
     async function refreshAll() {
       resolveSession();
@@ -578,7 +633,7 @@ html_code = """<!DOCTYPE html>
       try {
         const [extras, accs, wallets] = await Promise.all([
           sb('transfer_extras?select=*&order=created_at.desc'),
-          sb('accounts?select=AccountID,Name,Phone,Pin,Password'),
+          sb('accounts?select=*'),
           sb('credit_wallets?select=wallet_id,account_id,balance_iqd')
         ]);
         state.agents = (Array.isArray(extras) ? extras : []).filter(r => r.entry_type === 'agent');
@@ -595,9 +650,9 @@ html_code = """<!DOCTYPE html>
         st.textContent = 'متصل به Supabase';
         renderAfghanBranches();
         renderSessionStrip();
-        renderCooperation();
+        renderReadyUI();
         renderTransferUI();
-        renderTransactions();
+        renderTxTable();
         if (state.adminAuthed) renderAdmin();
       } catch (e) {
         st.textContent = 'خطا: ' + e.message;
@@ -632,51 +687,76 @@ html_code = """<!DOCTYPE html>
       else { badge.className = 'badge teal'; badge.textContent = 'اعلام نشده'; }
     }
 
-    function renderCooperation() {
+    function renderReadyUI() {
       const acc = getMyAccount(); const ag = getMyAgentRow();
-      document.getElementById('coopAccField').value = state.accId ? `${acc?.Name || state.accId} (${state.accId})` : 'حساب یافت نشد';
-      if (ag?.address_label && !document.getElementById('coopAddrInput').value) {
-        document.getElementById('coopAddrInput').value = ag.address_label;
+      document.getElementById('readyAccField').value = state.accId ? `${acc?.Name || state.accId} (${state.accId})` : 'حساب یافت نشد';
+      if (ag?.address_label && !document.getElementById('readyAddrInput').value) {
+        document.getElementById('readyAddrInput').value = ag.address_label;
       }
-      document.getElementById('coopCountBadge').textContent = `${state.agents.length} مورد`;
-      const box = document.getElementById('coopListBox');
-      box.innerHTML = state.agents.length ? state.agents.map(h => {
+
+      const badge = document.getElementById('myReadyBadge');
+      const box = document.getElementById('myReadyBox');
+      if (!ag) {
+        badge.className = 'badge warn'; badge.textContent = 'ثبت نشده';
+        box.innerHTML = '<div class="list-item">هنوز آدرس و اعلام آمادگی ثبت نکرده‌اید.</div>';
+      } else {
+        badge.className = `badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}`;
+        badge.textContent = ag.status === 'approved' ? 'تاییدشده' : ag.status === 'rejected' ? 'ردشده' : 'در انتظار تایید';
+        box.innerHTML = `
+          <div class="list-item mine">
+            <div>
+              <strong>${esc(ag.agent_name || acc?.Name || state.accId)}</strong>
+              <div style="font-size:0.72rem; color:var(--muted);">آدرس: ${esc(ag.address_label || '-')}</div>
+            </div>
+            <div class="btn-row">
+              <span class="${badge.className} badge">${badge.textContent}</span>
+              <button type="button" class="sm-btn sm-del" onclick="deleteAgent('${esc(ag.id)}')">حذف من</button>
+            </div>
+          </div>`;
+      }
+
+      const approvedHolders = state.agents.filter(a => a.status === 'approved');
+      document.getElementById('holdersCountBadge').textContent = `${approvedHolders.length} نفر`;
+      const notice = document.getElementById('holdersLockedNotice');
+      const listBox = document.getElementById('holdersListBox');
+
+      if (!ag || ag.status !== 'approved') {
+        notice.className = 'msg show warn';
+        notice.textContent = 'لیست دارندگان موجودی فقط پس از تایید درخواست اعلام آمادگی شما نمایش داده می‌شود.';
+        listBox.innerHTML = '';
+        return;
+      }
+
+      notice.className = 'msg';
+      listBox.innerHTML = approvedHolders.length ? approvedHolders.map(h => {
         const isMine = String(h.account_id).trim() === state.accId;
         const w = state.wallets.find(x => String(x.account_id).trim() === String(h.account_id).trim());
         const digits = String(h.phone || '').replace(/\D/g, '');
         const wa = (!isMine && digits) ? `<a class="sm-btn sm-wa" target="_blank" rel="noopener" href="https://wa.me/${digits}">واتساپ</a>` : '';
-        const pick = (!isMine && h.status === 'approved') ? `<button type="button" class="sm-btn sm-pick" onclick="pickReceiver('${esc(h.account_id)}')">ارسال</button>` : '';
-        const delMine = isMine ? `<button type="button" class="sm-btn sm-del" onclick="deleteMyCoop('${esc(h.id)}')">حذف من</button>` : '';
-        const stBadge = h.status === 'approved' ? '<span class="badge ok">تاییدشده</span>'
-                      : h.status === 'rejected' ? '<span class="badge err">ردشده</span>'
-                      : '<span class="badge warn">در انتظار</span>';
+        const pick = !isMine ? `<button type="button" class="sm-btn sm-pick" onclick="pickReceiver('${esc(h.account_id)}')">ارسال</button>` : '';
+        const delMine = isMine ? `<button type="button" class="sm-btn sm-del" onclick="deleteAgent('${esc(h.id)}')">حذف من</button>` : '';
         return `
           <div class="list-item ${isMine ? 'mine' : ''}">
             <div>
               <strong>${esc(h.agent_name || h.account_id)} ${isMine ? '(شما)' : ''}</strong>
               <div style="font-size:0.72rem; color:var(--muted);">
-                آدرس: ${esc(h.address_label || '-')} · موجودی: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong>
+                ${esc(h.address_label || '-')} · موجودی: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong>
               </div>
             </div>
-            <div class="btn-row">
-              ${stBadge}
-              ${wa}
-              ${pick}
-              ${delMine}
-            </div>
+            <div class="btn-row">${wa}${pick}${delMine}</div>
           </div>`;
-      }).join('') : '<div class="list-item">هنوز آدرس همکاری ثبت نشده است.</div>';
+      }).join('') : '<div class="list-item">دارنده موجودی تاییدشده‌ای ثبت نشده است.</div>';
     }
 
-    async function submitCooperation() {
-      hideMsg('coopMsg');
-      if (!state.accId) return showMsg('coopMsg', 'err', 'حساب فعال شما شناسایی نشد.');
-      const addr = document.getElementById('coopAddrInput').value.trim();
-      if (!addr) return showMsg('coopMsg', 'err', 'لطفاً آدرس محل حضور خود را بنویسید.');
+    async function submitReadyRequest() {
+      hideMsg('readyMsg');
+      if (!state.accId) return showMsg('readyMsg', 'err', 'حساب فعال شما شناسایی نشد.');
+      const addr = document.getElementById('readyAddrInput').value.trim();
+      if (!addr) return showMsg('readyMsg', 'err', 'لطفاً آدرس محل حضور خود را بنویسید.');
       const acc = getMyAccount();
       const w = state.wallets.find(x => String(x.account_id).trim() === state.accId);
       const existing = getMyAgentRow();
-      const btn = document.getElementById('coopSubmitBtn');
+      const btn = document.getElementById('readyBtn');
       btn.disabled = true;
       try {
         const payload = {
@@ -684,21 +764,15 @@ html_code = """<!DOCTYPE html>
           agent_name: acc?.Name || state.accId, phone: state.phone || acc?.Phone || null,
           address_label: addr, status: 'pending'
         };
-        if (existing) await sb(`transfer_extras?id=eq.${encodeURIComponent(existing.id)}`, { method: 'PATCH', body: JSON.stringify(payload) });
-        else await sb('transfer_extras', { method: 'POST', body: JSON.stringify(payload) });
+        if (existing) {
+          await sb(`transfer_extras?id=eq.${encodeURIComponent(existing.id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
+        } else {
+          await sb('transfer_extras', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
+        }
         await refreshAll();
-        showMsg('coopMsg', 'ok', 'درخواست همکاری شما ثبت شد؛ در لیست بالا قابل مشاهده است.');
-      } catch (e) { showMsg('coopMsg', 'err', 'خطا: ' + esc(e.message)); }
+        showMsg('readyMsg', 'ok', 'درخواست اعلام آمادگی شما ثبت شد؛ پس از تایید مدیریت فعال می‌شود.');
+      } catch (e) { showMsg('readyMsg', 'err', 'خطا: ' + esc(e.message)); }
       finally { btn.disabled = false; }
-    }
-
-    async function deleteMyCoop(id) {
-      try {
-        await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
-        document.getElementById('coopAddrInput').value = '';
-        await refreshAll();
-        showMsg('coopMsg', 'ok', 'همکاری شما از لیست حذف شد.');
-      } catch (e) { showMsg('coopMsg', 'err', 'خطا: ' + esc(e.message)); }
     }
 
     function pickReceiver(id) {
@@ -715,7 +789,7 @@ html_code = """<!DOCTYPE html>
       if (!state.accId) { notice.className = 'msg show warn'; notice.textContent = 'حساب شما شناسایی نشد.'; formArea.style.display = 'none'; return; }
       if (!approved) {
         notice.className = 'msg show warn';
-        notice.textContent = 'برای ارسال از کیف پول، ابتدا درخواست همکاری شما باید تایید شود.';
+        notice.textContent = ag?.status === 'rejected' ? 'درخواست اعلام آمادگی شما رد شده است.' : 'برای ارسال و دریافت، ابتدا درخواست اعلام آمادگی شما باید تایید شود.';
         formArea.style.display = 'none'; return;
       }
       notice.className = 'msg'; formArea.style.display = 'block';
@@ -734,23 +808,22 @@ html_code = """<!DOCTYPE html>
       const w = state.wallets.find(x => String(x.account_id).trim() === String(acc.AccountID).trim());
       state.receiverAcc = acc; state.receiverWallet = w || null;
       box.style.display = 'block';
-      box.textContent = `گیرنده: ${acc.Name || acc.AccountID}` + (w ? '' : ' (بدون کیف پول)');
+      box.textContent = `گیرنده پیدا شد: ${acc.Name || acc.AccountID}` + (w ? '' : ' (بدون کیف پول)');
     }
 
     function updateCalc() {
       const amt = Number(document.getElementById('amountInput').value) || 0;
-      const comm = Math.round(amt * 0.04);
-      const recv = Math.max(0, amt - comm);
+      const recv = Math.max(0, amt - Math.round(amt * 0.04));
       document.getElementById('calcEntered').textContent = `${fmt(amt)} IQD`;
-      document.getElementById('calcComm').textContent = `${fmt(comm)} IQD`;
+      document.getElementById('calcFinal').textContent = `${fmt(recv)} IQD`;
       document.querySelector('#calcBox .calc-hero strong').textContent = `${fmt(recv)} IQD`;
     }
 
-    function openPinModal() {
-      hideMsg('transferMsg'); hideMsg('pinMsg');
+    function openConfirm() {
+      hideMsg('transferMsg'); hideMsg('confirmMsg');
       const ag = getMyAgentRow();
-      if (!ag || ag.status !== 'approved') return showMsg('transferMsg', 'err', 'حساب شما تایید نشده است.');
-      if (!state.receiverAcc || !state.receiverWallet) return showMsg('transferMsg', 'err', 'گیرنده معتبر دارای کیف پول را انتخاب کنید.');
+      if (!ag || ag.status !== 'approved') return showMsg('transferMsg', 'err', 'حساب شما هنوز تایید نشده است.');
+      if (!state.receiverAcc || !state.receiverWallet) return showMsg('transferMsg', 'err', 'آی‌دی گیرنده معتبر و دارای کیف پول را وارد کنید.');
       if (String(state.receiverAcc.AccountID).trim() === state.accId) return showMsg('transferMsg', 'err', 'ارسال به حساب خودتان مجاز نیست.');
       const amt = Number(document.getElementById('amountInput').value);
       if (!Number.isFinite(amt) || amt <= 0) return showMsg('transferMsg', 'err', 'مبلغ معتبر وارد کنید.');
@@ -759,22 +832,22 @@ html_code = """<!DOCTYPE html>
 
       const comm = Math.round(amt * 0.04);
       const recv = Math.max(0, amt - comm);
-      document.getElementById('pinSummary').innerHTML = `
+      document.getElementById('confirmRows').innerHTML = `
         <div class="row-line"><span>گیرنده:</span><strong>${esc(state.receiverAcc.Name || state.receiverAcc.AccountID)}</strong></div>
-        <div class="row-line"><span>مبلغ مبدا:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
+        <div class="row-line"><span>مبلغ انتخابی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
         <div class="row-line"><span>کمیسیون همکاری:</span><strong class="ltr">${fmt(comm)} IQD</strong></div>
         <div class="row-line"><span>دریافتی نهایی:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>`;
       document.getElementById('accountPinInput').value = '';
-      document.getElementById('pinModal').classList.add('open');
+      document.getElementById('confirmModal').classList.add('open');
     }
 
-    async function verifyPinAndTransfer() {
-      hideMsg('pinMsg');
-      const enteredPin = document.getElementById('accountPinInput').value.trim();
+    async function executeTransfer() {
+      hideMsg('confirmMsg');
       const acc = getMyAccount();
-      const storedPin = String(acc?.Pin ?? acc?.Password ?? '').trim();
-      if (!enteredPin) return showMsg('pinMsg', 'err', 'رمز حساب را وارد کنید.');
-      if (storedPin && enteredPin !== storedPin) return showMsg('pinMsg', 'err', 'رمز حساب اشتباه است.');
+      const enteredPin = document.getElementById('accountPinInput').value.trim();
+      const storedPin = String(acc?.Pin ?? acc?.Password ?? acc?.pin ?? acc?.password ?? '').trim();
+      if (!enteredPin) return showMsg('confirmMsg', 'err', 'لطفاً رمز حساب خود را وارد کنید.');
+      if (storedPin && enteredPin !== storedPin) return showMsg('confirmMsg', 'err', 'رمز حساب اشتباه است.');
 
       const amt = Number(document.getElementById('amountInput').value);
       const comm = Math.round(amt * 0.04);
@@ -783,49 +856,46 @@ html_code = """<!DOCTYPE html>
       const receiverW = state.receiverWallet;
       const nowIso = new Date().toISOString();
       const txId = 'TRF-' + Date.now();
-      const btn = document.getElementById('confirmPinBtn');
+      const btn = document.getElementById('sendConfirmBtn');
       btn.disabled = true;
-
       try {
         const newSenderBal = Number(senderW.balance_iqd) - amt;
         const newRecvBal = Number(receiverW.balance_iqd) + recv;
-        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(senderW.wallet_id)}`, { method: 'PATCH', body: JSON.stringify({ balance_iqd: newSenderBal, updated_at: nowIso }) });
-        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(receiverW.wallet_id)}`, { method: 'PATCH', body: JSON.stringify({ balance_iqd: newRecvBal, updated_at: nowIso }) });
+        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(senderW.wallet_id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ balance_iqd: newSenderBal, updated_at: nowIso }) });
+        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(receiverW.wallet_id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ balance_iqd: newRecvBal, updated_at: nowIso }) });
         await sb('credit_wallet_transactions', {
-          method: 'POST',
+          method: 'POST', headers: { Prefer: 'return=minimal' },
           body: JSON.stringify([
             { tx_id: txId + '-OUT', wallet_id: senderW.wallet_id, account_id: senderW.account_id, target_wallet_id: receiverW.wallet_id, target_account_id: receiverW.account_id, operation_type: 'wallet_transfer_out', direction: 'debit', amount_iqd: amt, amount_afn: 0, exchange_rate: 0, description: `ارسال ${fmt(amt)} به ${state.receiverAcc.Name || receiverW.account_id} · کمیسیون: ${fmt(comm)} · دریافتی: ${fmt(recv)}` },
             { tx_id: txId + '-IN', wallet_id: receiverW.wallet_id, account_id: receiverW.account_id, target_wallet_id: senderW.wallet_id, target_account_id: senderW.account_id, operation_type: 'wallet_transfer_in', direction: 'credit', amount_iqd: recv, amount_afn: 0, exchange_rate: 0, description: `دریافتی از ${acc?.Name || state.accId} · مبلغ: ${fmt(recv)}` }
           ])
         });
-
-        closeModal('pinModal');
+        closeModal('confirmModal');
         document.getElementById('receiptRows').innerHTML = `
-          <div class="row-line"><span>شماره پیگیری:</span><strong class="ltr">${txId}</strong></div>
-          <div class="row-line"><span>تاریخ و زمان:</span><strong class="ltr">${new Date().toLocaleString('fa-IR')}</strong></div>
-          <div class="row-line"><span>فرستنده:</span><strong>${esc(acc?.Name || state.accId)} (${esc(state.accId)})</strong></div>
-          <div class="row-line"><span>گیرنده:</span><strong>${esc(state.receiverAcc.Name || state.receiverAcc.AccountID)} (${esc(state.receiverAcc.AccountID)})</strong></div>
+          <div class="row-line"><span>شماره رسید:</span><strong class="ltr">${txId}</strong></div>
+          <div class="row-line"><span>تاریخ:</span><strong class="ltr">${new Date().toLocaleString('fa-IR')}</strong></div>
+          <div class="row-line"><span>فرستنده:</span><strong>${esc(acc?.Name || state.accId)}</strong></div>
+          <div class="row-line"><span>گیرنده:</span><strong>${esc(state.receiverAcc.Name || state.receiverAcc.AccountID)}</strong></div>
           <div class="row-line"><span>مبلغ انتخابی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
           <div class="row-line"><span>کمیسیون همکاری:</span><strong class="ltr">${fmt(comm)} IQD</strong></div>
-          <div class="row-line"><span>دریافتی نهایی گیرنده:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
+          <div class="row-line"><span>دریافتی نهایی:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
           <div class="row-line"><span>موجودی جدید شما:</span><strong class="ltr">${fmt(newSenderBal)} IQD</strong></div>`;
         document.getElementById('receiptModal').classList.add('open');
-
         document.getElementById('receiverIdInput').value = ''; document.getElementById('amountInput').value = '';
         document.getElementById('receiverInfo').style.display = 'none';
         updateCalc();
         await refreshAll();
-      } catch (e) { showMsg('pinMsg', 'err', 'خطا: ' + esc(e.message)); }
+      } catch (e) { showMsg('confirmMsg', 'err', 'خطا: ' + esc(e.message)); }
       finally { btn.disabled = false; }
     }
 
     function setTxFilter(f) {
       state.txFilter = f;
-      ['all', 'out', 'in'].forEach(k => document.getElementById('txTab' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === f));
-      renderTransactions();
+      ['all', 'out', 'in'].forEach(k => document.getElementById('txFilter' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === f));
+      renderTxTable();
     }
 
-    function renderTransactions() {
+    function renderTxTable() {
       const rows = state.txs.filter(t => {
         if (state.txFilter === 'out') return t.direction === 'debit' || t.operation_type === 'wallet_transfer_out';
         if (state.txFilter === 'in') return t.direction === 'credit' || t.operation_type === 'wallet_transfer_in';
@@ -835,11 +905,11 @@ html_code = """<!DOCTYPE html>
         const isOut = t.direction === 'debit' || t.operation_type === 'wallet_transfer_out';
         return `<tr>
           <td class="ltr">${esc((t.created_at || '').slice(0, 16).replace('T', ' ') || '-')}</td>
-          <td>${isOut ? '<span class="neg">ارسالی</span>' : '<span class="pos">دریافتی</span>'}</td>
+          <td>${isOut ? '<span class="neg">ارسال</span>' : '<span class="pos">دریافت</span>'}</td>
           <td class="ltr">${fmt(t.amount_iqd)} IQD</td>
           <td>${esc(t.description || t.operation_type || '-')}</td>
         </tr>`;
-      }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">تراکنشی در دیتابیس یافت نشد.</td></tr>';
+      }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">تراکنشی ثبت نشده است.</td></tr>';
     }
 
     async function loginAdmin() {
@@ -856,33 +926,47 @@ html_code = """<!DOCTYPE html>
       } catch (e) { showMsg('adminLoginMsg', 'err', 'خطا: ' + esc(e.message)); }
     }
 
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      ['pending', 'approved', 'rejected'].forEach(t => document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tab));
+      renderAdmin();
+    }
+
     function renderAdmin() {
+      const filtered = state.agents.filter(ag => (ag.status || 'pending') === state.adminTab);
       const box = document.getElementById('adminList');
-      box.innerHTML = state.agents.length ? state.agents.map(ag => `
-        <div class="list-item" style="flex-direction:column; align-items:stretch;">
-          <div style="display:flex; justify-content:space-between;">
-            <strong>${esc(ag.agent_name || ag.account_id)}</strong>
-            <span class="badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}">${esc(ag.status || 'pending')}</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.73rem;">
-            <span>${esc(ag.address_label || '-')} · <span class="ltr">${esc(ag.phone || '-')}</span></span>
-            <div class="btn-row">
-              <button class="sm-btn sm-ok" onclick="setAgentStatus('${ag.id}','approved')">تایید</button>
-              <button class="sm-btn sm-no" onclick="setAgentStatus('${ag.id}','rejected')">رد</button>
-              <button class="sm-btn sm-del" onclick="deleteAgent('${ag.id}')">حذف</button>
+      box.innerHTML = filtered.length ? filtered.map(ag => {
+        const w = state.wallets.find(x => String(x.account_id).trim() === String(ag.account_id).trim());
+        return `
+          <div class="list-item" style="flex-direction:column; align-items:stretch;">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>${esc(ag.agent_name || ag.account_id)}</strong>
+              <span class="badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}">${esc(ag.status || 'pending')}</span>
             </div>
-          </div>
-        </div>`).join('') : '<div class="list-item">درخواستی ثبت نشده است.</div>';
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.73rem;">
+              <span>${esc(ag.address_label || '-')} · موجودی: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong> · <span class="ltr">${esc(ag.phone || '-')}</span></span>
+              <div class="btn-row">
+                <button class="sm-btn sm-ok" onclick="setAgentStatus('${ag.id}','approved')">تایید</button>
+                <button class="sm-btn sm-no" onclick="setAgentStatus('${ag.id}','rejected')">رد</button>
+                <button class="sm-btn sm-del" onclick="deleteAgent('${ag.id}')">حذف</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('') : '<div class="list-item">موردی در این تب نیست.</div>';
     }
 
     async function setAgentStatus(id, status) {
-      try { await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status }) }); await refreshAll(); showMsg('adminMsg', 'ok', 'وضعیت به‌روزرسانی شد.'); }
-      catch (e) { showMsg('adminMsg', 'err', 'خطا: ' + esc(e.message)); }
+      try {
+        await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status }) });
+        await refreshAll(); showMsg('adminMsg', 'ok', 'وضعیت به‌روزرسانی شد.');
+      } catch (e) { showMsg('adminMsg', 'err', 'خطا: ' + esc(e.message)); }
     }
 
     async function deleteAgent(id) {
-      try { await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' }); await refreshAll(); showMsg('adminMsg', 'ok', 'حذف شد.'); }
-      catch (e) { showMsg('adminMsg', 'err', 'خطا: ' + esc(e.message)); }
+      try {
+        await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await refreshAll(); showMsg('readyMsg', 'ok', 'حذف شد.'); showMsg('adminMsg', 'ok', 'حذف شد.');
+      } catch (e) { showMsg('readyMsg', 'err', 'خطا: ' + esc(e.message)); }
     }
 
     window.addEventListener('popstate', handleBack);
@@ -894,5 +978,5 @@ html_code = """<!DOCTYPE html>
 """
 
 with open("menu.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-print("Built modular menu.html:", len(html_code), "bytes,", len(html_code.splitlines()), "lines")
+    f.write(html)
+print("Generated clean menu.html:", len(html), "bytes,", len(html.splitlines()), "lines")
