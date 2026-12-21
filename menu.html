@@ -1,73 +1,399 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>خدمات - امانت‌داری کریمی</title>
+  <title>خدمات و نمایندگی - امانت‌داری کریمی</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
+    :root {
+      --bg: linear-gradient(150deg, #e3f1ed 0%, #eaf2f7 52%, #e0ece9 100%);
+      --glass: rgba(255, 255, 255, 0.9);
+      --border: rgba(255, 255, 255, 0.98);
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
+      --blue: #0284c7;
+      --blue-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --shadow: 0 12px 28px -12px rgba(15, 118, 110, 0.16);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
+
     body {
-      background: linear-gradient(145deg, #e3f1ed 0%, #eaf2f7 52%, #e0ece9 100%);
+      background: var(--bg);
       min-height: 100vh;
-      color: #1e293b;
-      padding: 14px;
+      color: var(--text);
+      padding: 12px 12px 32px;
     }
+
     .app {
-      max-width: 500px;
+      max-width: 540px;
       margin: 0 auto;
     }
+
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
+
     .top-bar h1 {
       font-size: 1.05rem;
       font-weight: 800;
+      color: var(--text);
     }
-    .back-btn {
+
+    .top-bar p {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-pill {
       border: 1px solid rgba(13, 148, 136, 0.25);
-      background: #ccfbf1;
-      color: #0f766e;
-      padding: 7px 12px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      padding: 7px 11px;
       border-radius: 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
     }
-    .empty-box {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px dashed #cbd5e1;
-      border-radius: 18px;
-      padding: 28px 16px;
-      text-align: center;
-      color: #64748b;
-      font-size: 0.86rem;
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
     }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .card {
+      display: none;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.85rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .calc-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin: 10px 0 12px;
+      font-size: 0.79rem;
+      line-height: 1.75;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .calc-row strong.pos { color: var(--green); }
+    .calc-row strong.neg { color: var(--red); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .msg {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+      line-height: 1.55;
+    }
+    .msg.show { display: block; }
+    .msg.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .msg.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .msg.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    .agent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .agent-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .status-strip {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ltr { direction: ltr; unicode-bidi: embed; }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="top-bar">
-      <h1>خدمات</h1>
-      <button type="button" class="back-btn" onclick="goBack()">بازگشت ←</button>
+      <div>
+        <h1>خدمات و نمایندگی</h1>
+        <p>امانت‌داری کریمی · انتقال کیف پول و امتیاز نماینده</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-pill" onclick="loadData()">بروزرسانی</button>
+        <button type="button" class="btn-pill" onclick="goBack()">بازگشت ←</button>
+      </div>
     </header>
 
-    <!-- بخش‌های جدید این صفحه اینجا قرار می‌گیرند -->
-    <main id="contentArea" class="empty-box">
-      صفحه آمادهٔ اضافه کردن بخش‌های جدید است.
-    </main>
+    <div class="status-strip">
+      <span id="dbStatus">در حال اتصال به دیتابیس...</span>
+      <span id="walletCountBadge">0 کیف پول</span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" id="tabTransfer" class="tab-btn active" onclick="switchTab('transfer')">💸 انتقال کیف پول</button>
+      <button type="button" id="tabRegister" class="tab-btn" onclick="switchTab('register')">🤝 معرفی نماینده</button>
+      <button type="button" id="tabAgents" class="tab-btn" onclick="switchTab('agents')">📋 نمایندگان</button>
+    </div>
+
+    <!-- تب ۱: انتقال از یک کیف پول به کیف پول دیگر با محاسبه ۲٪ مشتری + ۲٪ سیستم -->
+    <section id="panelTransfer" class="card active">
+      <div class="card-title">
+        <span>انتقال بین کیف پول‌ها (IQD)</span>
+        <span class="badge">2% مشتری + 2% سیستم</span>
+      </div>
+
+      <div class="field">
+        <label for="agentSelect">انتخاب نماینده (اختیاری)</label>
+        <select id="agentSelect" class="select" onchange="onAgentChange()">
+          <option value="">بدون نماینده (انتقال عادی)</option>
+        </select>
+      </div>
+
+      <div class="two-col field">
+        <div>
+          <label for="senderWalletSelect">کیف پول فرستنده (نماینده / حساب)</label>
+          <select id="senderWalletSelect" class="select" onchange="updatePreview()"></select>
+        </div>
+        <div>
+          <label for="receiverWalletSelect">کیف پول گیرنده (مشتری)</label>
+          <select id="receiverWalletSelect" class="select" onchange="updatePreview()"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amountInput">مبلغ پایه انتقال (دینار عراقی)</label>
+        <input id="amountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 10000" oninput="updatePreview()">
+      </div>
+
+      <div class="field">
+        <label for="noteInput">توضیح (اختیاری)</label>
+        <input id="noteInput" type="text" class="input" placeholder="توضیح کوتاه برای رسید">
+      </div>
+
+      <div class="calc-box" id="previewBox">
+        <div class="calc-row"><span>مبلغ پایه:</span><strong class="ltr">0 IQD</strong></div>
+        <div class="calc-row"><span>کسر ۲٪ از مشتری (دریافتی گیرنده):</span><strong class="neg ltr">0 IQD</strong></div>
+        <div class="calc-row"><span>پاداش ۲٪ از مشتری به نماینده:</span><strong class="pos ltr">+0 IQD</strong></div>
+        <div class="calc-row"><span>پاداش ۲٪ از طرف سیستم به نماینده:</span><strong class="pos ltr">+0 IQD</strong></div>
+        <div class="calc-row"><span>جمع کل امتیاز نماینده (۴٪):</span><strong class="pos ltr">+0 IQD</strong></div>
+      </div>
+
+      <button type="button" id="transferBtn" class="primary-btn" onclick="executeTransfer()">
+        ثبت انتقال و واریز امتیاز نماینده
+      </button>
+      <div id="transferMsg" class="msg"></div>
+    </section>
+
+    <!-- تب ۲: معرفی فرد به عنوان نماینده -->
+    <section id="panelRegister" class="card">
+      <div class="card-title">
+        <span>معرفی خود به عنوان نماینده</span>
+        <span class="badge">امتیاز 2% + 2%</span>
+      </div>
+
+      <div class="field">
+        <label for="regAccountSelect">انتخاب حساب کاربری / کیف پول</label>
+        <select id="regAccountSelect" class="select"></select>
+      </div>
+
+      <div class="two-col field">
+        <div>
+          <label for="regNameInput">نام نماینده</label>
+          <input id="regNameInput" type="text" class="input" placeholder="نام و نام خانوادگی">
+        </div>
+        <div>
+          <label for="regPhoneInput">شماره تماس / واتساپ</label>
+          <input id="regPhoneInput" type="text" class="input ltr" placeholder="0780...">
+        </div>
+      </div>
+
+      <div class="two-col field">
+        <div>
+          <label for="regClientPctInput">درصد از مشتری (%)</label>
+          <input id="regClientPctInput" type="number" min="0" max="50" step="0.1" class="input ltr" value="2">
+        </div>
+        <div>
+          <label for="regSystemPctInput">درصد از طرف سیستم (%)</label>
+          <input id="regSystemPctInput" type="number" min="0" max="50" step="0.1" class="input ltr" value="2">
+        </div>
+      </div>
+
+      <button type="button" id="regBtn" class="primary-btn" onclick="registerAgent()">
+        ثبت به‌عنوان نماینده
+      </button>
+      <div id="regMsg" class="msg"></div>
+    </section>
+
+    <!-- تب ۳: لیست نمایندگان ثبت‌شده -->
+    <section id="panelAgents" class="card">
+      <div class="card-title">
+        <span>لیست نمایندگان فعال</span>
+        <span id="agentsCountBadge" class="badge">0 نفر</span>
+      </div>
+      <div id="agentsList" class="agent-list">
+        <div class="agent-item">در حال بارگذاری...</div>
+      </div>
+    </section>
   </div>
 
   <script>
     const DB = { url: '', key: '' };
+    const state = {
+      wallets: [],
+      accounts: [],
+      agents: []
+    };
 
     // دریافت تنظیمات اتصال به دیتابیس (از برنامه اصلی، حافظه مرورگر یا /api/config)
     async function connectDb() {
@@ -79,17 +405,17 @@
           DB.key = String(p.SUPABASE_ANON_KEY).trim();
           return DB;
         }
-      } catch (e) {}
+      } catch (_) {}
 
       try {
-        const u = localStorage.getItem('SUPABASE_URL') || localStorage.getItem('supabaseUrl') || '';
-        const k = localStorage.getItem('SUPABASE_ANON_KEY') || localStorage.getItem('supabaseKey') || '';
+        const u = localStorage.getItem('SUPABASE_URL') || localStorage.getItem('supabaseUrl') || localStorage.getItem('admin_sb_url') || '';
+        const k = localStorage.getItem('SUPABASE_ANON_KEY') || localStorage.getItem('supabaseKey') || localStorage.getItem('admin_sb_key') || '';
         if (u && k) {
           DB.url = u.trim();
           DB.key = k.trim();
           return DB;
         }
-      } catch (e) {}
+      } catch (_) {}
 
       try {
         const r = await fetch('/api/config', { cache: 'no-store' });
@@ -100,33 +426,386 @@
             DB.key = String(j.supabaseKey).trim();
           }
         }
-      } catch (e) {}
+      } catch (_) {}
 
       return DB;
     }
 
-    // بازگشت به برنامه اصلی (چه در iframe/مودال باشد چه در صفحه جداگانه)
     function goBack() {
       try {
         if (window.parent && window.parent !== window) {
           if (typeof window.parent.closeMenuModal === 'function') return window.parent.closeMenuModal();
           if (typeof window.parent.closeMenu === 'function') return window.parent.closeMenu();
         }
-      } catch (e) {}
-
+      } catch (_) {}
       try {
         if (window.opener && !window.opener.closed) {
           window.opener.focus();
           return window.close();
         }
-      } catch (e) {}
-
+      } catch (_) {}
       if (window.history.length > 1) return window.history.go(-1);
       window.location.href = 'index.html';
     }
 
+    function switchTab(name) {
+      ['transfer', 'register', 'agents'].forEach(t => {
+        document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === name);
+        document.getElementById('panel' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === name);
+      });
+    }
+
+    function fmt(n) {
+      const v = Number(n);
+      return Number.isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '0';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showMsg(id, type, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'msg show ' + type;
+      el.innerHTML = text;
+    }
+
+    async function sbFetch(path, opts = {}) {
+      const db = await connectDb();
+      if (!db.url || !db.key) throw new Error('تنظیمات Supabase یافت نشد.');
+      const res = await fetch(db.url + '/rest/v1/' + path, {
+        ...opts,
+        headers: {
+          apikey: db.key,
+          Authorization: 'Bearer ' + db.key,
+          'Content-Type': 'application/json',
+          ...(opts.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`HTTP ${res.status}: ${txt || res.statusText}`);
+      }
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    async function loadData() {
+      const statusEl = document.getElementById('dbStatus');
+      try {
+        await connectDb();
+        const [wallets, accounts] = await Promise.all([
+          sbFetch('credit_wallets?select=wallet_id,account_id,balance_iqd&order=balance_iqd.desc'),
+          sbFetch('accounts?select=AccountID,Name,Phone')
+        ]);
+
+        state.wallets = Array.isArray(wallets) ? wallets : [];
+        state.accounts = Array.isArray(accounts) ? accounts : [];
+
+        // خواندن لیست نمایندگان از جدول agent_referrals (در صورت وجود) + fallback به localStorage
+        let agents = [];
+        try {
+          const rows = await sbFetch('agent_referrals?select=*&order=created_at.desc');
+          if (Array.isArray(rows)) agents = rows;
+        } catch (_) {
+          try {
+            agents = JSON.parse(localStorage.getItem('karimi_agents_v1') || '[]');
+          } catch (_) {}
+        }
+        state.agents = Array.isArray(agents) ? agents : [];
+
+        statusEl.textContent = 'متصل به Supabase';
+        document.getElementById('walletCountBadge').textContent = `${state.wallets.length} کیف پول`;
+        renderSelects();
+        renderAgentsList();
+        updatePreview();
+      } catch (err) {
+        statusEl.textContent = 'خطای اتصال: ' + err.message;
+      }
+    }
+
+    function getAccountName(accId) {
+      const acc = state.accounts.find(a => String(a.AccountID) === String(accId));
+      return acc?.Name || accId || 'نامشخص';
+    }
+
+    function renderSelects() {
+      const walletOpts = state.wallets.map(w => {
+        const name = getAccountName(w.account_id);
+        return `<option value="${esc(w.wallet_id)}" data-acc="${esc(w.account_id)}">${esc(name)} (${esc(w.wallet_id)}) — ${fmt(w.balance_iqd)} IQD</option>`;
+      }).join('');
+
+      const senderSel = document.getElementById('senderWalletSelect');
+      const receiverSel = document.getElementById('receiverWalletSelect');
+      const prevS = senderSel.value;
+      const prevR = receiverSel.value;
+      senderSel.innerHTML = walletOpts || '<option value="">کیف پولی یافت نشد</option>';
+      receiverSel.innerHTML = walletOpts || '<option value="">کیف پولی یافت نشد</option>';
+      if (prevS) senderSel.value = prevS;
+      if (prevR) receiverSel.value = prevR;
+
+      const regSel = document.getElementById('regAccountSelect');
+      regSel.innerHTML = state.accounts.map(a =>
+        `<option value="${esc(a.AccountID)}" data-name="${esc(a.Name || '')}" data-phone="${esc(a.Phone || '')}">${esc(a.Name || a.AccountID)} (${esc(a.AccountID)})</option>`
+      ).join('') || '<option value="">حسابی یافت نشد</option>';
+
+      const agentSel = document.getElementById('agentSelect');
+      const prevA = agentSel.value;
+      agentSel.innerHTML = '<option value="">بدون نماینده (انتقال عادی)</option>' +
+        state.agents.map((ag, i) =>
+          `<option value="${i}" data-wallet="${esc(ag.wallet_id || '')}" data-acc="${esc(ag.account_id || '')}" data-c-pct="${ag.client_pct ?? 2}" data-s-pct="${ag.system_pct ?? 2}">${esc(ag.agent_name || ag.account_id)} (${ag.client_pct ?? 2}% + ${ag.system_pct ?? 2}%)</option>`
+        ).join('');
+      if (prevA) agentSel.value = prevA;
+    }
+
+    function onAgentChange() {
+      const idx = document.getElementById('agentSelect').value;
+      if (idx !== '' && state.agents[Number(idx)]) {
+        const ag = state.agents[Number(idx)];
+        if (ag.wallet_id) {
+          const sSel = document.getElementById('senderWalletSelect');
+          if ([...sSel.options].some(o => o.value === ag.wallet_id)) {
+            sSel.value = ag.wallet_id;
+          }
+        }
+      }
+      updatePreview();
+    }
+
+    function getActivePercentages() {
+      const idx = document.getElementById('agentSelect').value;
+      if (idx !== '' && state.agents[Number(idx)]) {
+        const ag = state.agents[Number(idx)];
+        return {
+          clientPct: Number(ag.client_pct ?? 2) || 0,
+          systemPct: Number(ag.system_pct ?? 2) || 0,
+          agent: ag
+        };
+      }
+      return { clientPct: 2, systemPct: 2, agent: null };
+    }
+
+    function updatePreview() {
+      const amount = Number(document.getElementById('amountInput').value) || 0;
+      const { clientPct, systemPct } = getActivePercentages();
+      const fromClient = (amount * clientPct) / 100;
+      const fromSystem = (amount * systemPct) / 100;
+      const receiverGets = Math.max(0, amount - fromClient);
+      const totalAgentBonus = fromClient + fromSystem;
+
+      document.getElementById('previewBox').innerHTML = `
+        <div class="calc-row"><span>مبلغ پایه:</span><strong class="ltr">${fmt(amount)} IQD</strong></div>
+        <div class="calc-row"><span>کسر ${clientPct}% از مشتری (دریافتی گیرنده):</span><strong class="neg ltr">${fmt(receiverGets)} IQD</strong></div>
+        <div class="calc-row"><span>پاداش ${clientPct}% از مشتری به نماینده:</span><strong class="pos ltr">+${fmt(fromClient)} IQD</strong></div>
+        <div class="calc-row"><span>پاداش ${systemPct}% از طرف سیستم به نماینده:</span><strong class="pos ltr">+${fmt(fromSystem)} IQD</strong></div>
+        <div class="calc-row"><span>جمع کل امتیاز نماینده:</span><strong class="pos ltr">+${fmt(totalAgentBonus)} IQD</strong></div>
+      `;
+    }
+
+    async function registerAgent() {
+      const accId = document.getElementById('regAccountSelect').value;
+      const name = document.getElementById('regNameInput').value.trim();
+      const phone = document.getElementById('regPhoneInput').value.trim();
+      const clientPct = Number(document.getElementById('regClientPctInput').value);
+      const systemPct = Number(document.getElementById('regSystemPctInput').value);
+
+      if (!accId || !name) {
+        showMsg('regMsg', 'err', 'حساب کاربری و نام نماینده را وارد کنید.');
+        return;
+      }
+
+      const wallet = state.wallets.find(w => String(w.account_id) === String(accId));
+      const payload = {
+        account_id: accId,
+        wallet_id: wallet ? wallet.wallet_id : `CW-${accId}`,
+        agent_name: name,
+        phone: phone || null,
+        client_pct: Number.isFinite(clientPct) ? clientPct : 2,
+        system_pct: Number.isFinite(systemPct) ? systemPct : 2,
+        created_at: new Date().toISOString()
+      };
+
+      const btn = document.getElementById('regBtn');
+      btn.disabled = true;
+      try {
+        try {
+          await sbFetch('agent_referrals', {
+            method: 'POST',
+            headers: { Prefer: 'return=representation' },
+            body: JSON.stringify(payload)
+          });
+          showMsg('regMsg', 'ok', 'نماینده با موفقیت در دیتابیس ثبت شد.');
+        } catch (_) {
+          const list = JSON.parse(localStorage.getItem('karimi_agents_v1') || '[]');
+          list.unshift(payload);
+          localStorage.setItem('karimi_agents_v1', JSON.stringify(list));
+          showMsg('regMsg', 'warn', 'جدول agent_referrals یافت نشد؛ نماینده به صورت محلی ذخیره شد.');
+        }
+        document.getElementById('regNameInput').value = '';
+        document.getElementById('regPhoneInput').value = '';
+        await loadData();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderAgentsList() {
+      const box = document.getElementById('agentsList');
+      document.getElementById('agentsCountBadge').textContent = `${state.agents.length} نفر`;
+      if (!state.agents.length) {
+        box.innerHTML = '<div class="agent-item">هنوز نماینده‌ای ثبت نشده است.</div>';
+        return;
+      }
+      box.innerHTML = state.agents.map(ag => `
+        <div class="agent-item">
+          <div>
+            <strong>${esc(ag.agent_name || ag.account_id)}</strong>
+            <div style="color:var(--muted); font-size:0.72rem;" class="ltr">${esc(ag.wallet_id || '')} · ${esc(ag.phone || 'بدون شماره')}</div>
+          </div>
+          <span class="badge">${esc(ag.client_pct ?? 2)}% مشتری + ${esc(ag.system_pct ?? 2)}% سیستم</span>
+        </div>
+      `).join('');
+    }
+
+    async function executeTransfer() {
+      const senderId = document.getElementById('senderWalletSelect').value;
+      const receiverId = document.getElementById('receiverWalletSelect').value;
+      const amount = Number(document.getElementById('amountInput').value);
+      const note = document.getElementById('noteInput').value.trim();
+
+      if (!senderId || !receiverId) {
+        showMsg('transferMsg', 'err', 'کیف پول فرستنده و گیرنده را انتخاب کنید.');
+        return;
+      }
+      if (senderId === receiverId) {
+        showMsg('transferMsg', 'err', 'کیف پول فرستنده و گیرنده نمی‌تواند یکسان باشد.');
+        return;
+      }
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showMsg('transferMsg', 'err', 'مبلغ معتبر وارد کنید.');
+        return;
+      }
+
+      const senderW = state.wallets.find(w => w.wallet_id === senderId);
+      const receiverW = state.wallets.find(w => w.wallet_id === receiverId);
+      if (!senderW || !receiverW) {
+        showMsg('transferMsg', 'err', 'اطلاعات کیف پول‌ها یافت نشد.');
+        return;
+      }
+
+      const { clientPct, systemPct, agent } = getActivePercentages();
+      const fromClient = (amount * clientPct) / 100;
+      const fromSystem = (amount * systemPct) / 100;
+      const receiverGets = Math.max(0, amount - fromClient);
+      const totalAgentBonus = fromClient + fromSystem;
+
+      if (Number(senderW.balance_iqd) < amount) {
+        showMsg('transferMsg', 'err', 'موجودی کیف پول فرستنده کافی نیست.');
+        return;
+      }
+
+      const agentWalletId = agent?.wallet_id || senderId;
+      const agentW = state.wallets.find(w => w.wallet_id === agentWalletId) || senderW;
+      const nowIso = new Date().toISOString();
+      const txBase = 'AGT-' + Date.now();
+
+      const btn = document.getElementById('transferBtn');
+      btn.disabled = true;
+
+      try {
+        const newSenderBal = Number(senderW.balance_iqd) - amount;
+        const newReceiverBal = Number(receiverW.balance_iqd) + receiverGets;
+
+        await sbFetch(`credit_wallets?wallet_id=eq.${encodeURIComponent(senderId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ balance_iqd: newSenderBal, updated_at: nowIso })
+        });
+
+        await sbFetch(`credit_wallets?wallet_id=eq.${encodeURIComponent(receiverId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ balance_iqd: newReceiverBal, updated_at: nowIso })
+        });
+
+        const currentAgentBal = (agentW.wallet_id === senderId) ? newSenderBal :
+          (agentW.wallet_id === receiverId) ? newReceiverBal : Number(agentW.balance_iqd);
+        const newAgentBal = currentAgentBal + totalAgentBonus;
+
+        await sbFetch(`credit_wallets?wallet_id=eq.${encodeURIComponent(agentW.wallet_id)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ balance_iqd: newAgentBal, updated_at: nowIso })
+        });
+
+        const desc = `انتقال ${fmt(amount)} IQD به ${receiverId} | کسر ${clientPct}% (${fmt(fromClient)}) | امتیاز نماینده: ${fmt(fromSystem)} سیستم + ${fmt(fromClient)} مشتری` + (note ? ` | ${note}` : '');
+
+        await sbFetch('credit_wallet_transactions', {
+          method: 'POST',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify([
+            {
+              tx_id: txBase + '-OUT',
+              wallet_id: senderId,
+              account_id: senderW.account_id,
+              target_wallet_id: receiverId,
+              target_account_id: receiverW.account_id,
+              operation_type: 'agent_wallet_transfer_out',
+              direction: 'debit',
+              amount_iqd: amount,
+              amount_afn: 0,
+              exchange_rate: 0,
+              description: desc
+            },
+            {
+              tx_id: txBase + '-IN',
+              wallet_id: receiverId,
+              account_id: receiverW.account_id,
+              target_wallet_id: senderId,
+              target_account_id: senderW.account_id,
+              operation_type: 'agent_wallet_transfer_in',
+              direction: 'credit',
+              amount_iqd: receiverGets,
+              amount_afn: 0,
+              exchange_rate: 0,
+              description: `دریافت انتقال پس از کسر ${clientPct}% (${fmt(fromClient)} IQD)`
+            },
+            {
+              tx_id: txBase + '-BONUS',
+              wallet_id: agentW.wallet_id,
+              account_id: agentW.account_id,
+              target_wallet_id: receiverId,
+              target_account_id: receiverW.account_id,
+              operation_type: 'agent_commission_bonus',
+              direction: 'credit',
+              amount_iqd: totalAgentBonus,
+              amount_afn: 0,
+              exchange_rate: 0,
+              description: `امتیاز نماینده: ${clientPct}% مشتری (${fmt(fromClient)}) + ${systemPct}% سیستم (${fmt(fromSystem)})`
+            }
+          ])
+        });
+
+        document.getElementById('amountInput').value = '';
+        document.getElementById('noteInput').value = '';
+        await loadData();
+        showMsg('transferMsg', 'ok', `انتقال انجام شد. به گیرنده ${fmt(receiverGets)} IQD و به حساب نماینده ${fmt(totalAgentBonus)} IQD امتیاز واریز شد.`);
+      } catch (err) {
+        showMsg('transferMsg', 'err', 'خطا در انجام انتقال: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     window.addEventListener('popstate', goBack);
-    connectDb();
+    loadData();
   </script>
 </body>
 </html>
+"""
+
+with open("menu.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Generated menu.html:", len(html_code), "bytes")
