@@ -27,7 +27,7 @@
       --shadow: 0 14px 30px -12px rgba(15, 118, 110, 0.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-grad); min-height: 100vh; color: var(--text); padding: 12px 12px 52px; overflow-x: hidden; }
+    body { background: var(--bg-grad); min-height: 100vh; color: var(--text); padding: 12px 12px 54px; overflow-x: hidden; }
     .app { max-width: 640px; margin: 0 auto; }
 
     .top-bar {
@@ -42,9 +42,10 @@
     .top-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .pill-btn {
       border: 1px solid rgba(13,148,136,0.22); background: var(--teal-soft); color: var(--teal-dark);
-      padding: 6px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      padding: 6px 9px; border-radius: 11px; font-size: 0.71rem; font-weight: 800; cursor: pointer;
     }
     .pill-btn.danger { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+    .pill-btn.admin { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
     .pill-btn.back { background: #0f172a; color: #fff; border-color: #0f172a; }
 
     .card {
@@ -59,7 +60,7 @@
       display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; flex-shrink: 0;
     }
     .session-title { font-size: 0.94rem; font-weight: 900; }
-    .session-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; font-weight: 700; }
+    .session-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-weight: 700; }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: var(--teal-soft); color: var(--teal-dark); white-space: nowrap; }
 
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
@@ -100,6 +101,7 @@
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .msg-box { margin-top: 8px; padding: 8px 10px; border-radius: 11px; font-size: 0.78rem; font-weight: 700; display: none; }
     .msg-box.err { display: block; background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .msg-box.ok { display: block; background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
     .msg-box.warn { display: block; background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
@@ -132,6 +134,7 @@
         <p id="statusSub">در حال اتصال...</p>
       </div>
       <div class="top-actions">
+        <button type="button" class="pill-btn admin" onclick="openRateModal()">تنظیم نرخ</button>
         <button type="button" class="pill-btn" onclick="switchAccount()">تغییر حساب</button>
         <button type="button" class="pill-btn danger" onclick="logoutSession()">خروج</button>
         <button type="button" class="pill-btn" onclick="refreshAll()">بروزرسانی</button>
@@ -154,7 +157,7 @@
         <div id="statCount" class="stat-value ltr">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">جمع فایده (۴٪)</div>
+        <div class="stat-label">جمع حق‌الزحمه</div>
         <div id="statProfit" class="stat-value profit ltr">0 IQD</div>
       </div>
     </div>
@@ -180,15 +183,15 @@
     <section id="transferCard" class="card" style="display:none;">
       <div class="panel-head">
         <h2>انتقال مستقیم بین والت‌ها</h2>
-        <span class="badge">فایده ۴٪</span>
+        <span class="badge">wallet_id</span>
       </div>
 
       <div id="walletNotice" class="msg-box"></div>
 
       <div id="transferForm">
         <div class="field">
-          <label for="targetAccountInput">اکانت آیدی طرف مقابل</label>
-          <input id="targetAccountInput" type="text" class="input ltr" placeholder="AccountID مقصد" oninput="lookupTarget()">
+          <label for="targetWalletInput">کردیت والت آیدی مقصد (wallet_id)</label>
+          <input id="targetWalletInput" type="text" class="input ltr" placeholder="مثلاً CW-XXXX یا wallet_id مقصد" oninput="lookupTargetWallet()">
           <div id="targetInfo" class="info-chip" style="display:none;"></div>
         </div>
 
@@ -198,7 +201,7 @@
         </div>
 
         <div class="calc-box">
-          <div class="calc-line"><span>فایده (۴٪):</span><strong id="calcFee" class="ltr">0 IQD</strong></div>
+          <div class="calc-line"><span>حق‌الزحمه خدمات:</span><strong id="calcFee" class="ltr">0 IQD</strong></div>
           <div class="calc-line main"><span>مبلغ انتقال به والت مقصد:</span><strong id="calcTransfer" class="ltr">0 IQD</strong></div>
         </div>
 
@@ -217,9 +220,9 @@
           <thead>
             <tr>
               <th>تاریخ</th>
-              <th>مقصد / والت</th>
-              <th>مبلغ</th>
-              <th>فایده</th>
+              <th>والت مقصد</th>
+              <th>مبلغ انتقال</th>
+              <th>حق‌الزحمه</th>
               <th>رسید</th>
             </tr>
           </thead>
@@ -231,6 +234,7 @@
     </section>
   </div>
 
+  <!-- تایید انتقال -->
   <div id="confirmModal" class="modal-bg">
     <div class="modal-sheet">
       <div style="font-size:1rem; font-weight:900; margin-bottom:10px;">تایید انتقال</div>
@@ -247,6 +251,7 @@
     </div>
   </div>
 
+  <!-- رسید رسمی -->
   <div id="receiptModal" class="modal-bg">
     <div class="modal-sheet">
       <div class="receipt-banner">
@@ -262,10 +267,30 @@
     </div>
   </div>
 
+  <!-- تنظیم نرخ حق‌الزحمه (مخصوص مالک) -->
+  <div id="rateModal" class="modal-bg">
+    <div class="modal-sheet">
+      <div style="font-size:1rem; font-weight:900; margin-bottom:6px;">تنظیم نرخ حق‌الزحمه انتقال</div>
+      <div style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">ذخیره مستقیم در app_settings.transfer_config</div>
+      <div class="field" style="text-align:right;">
+        <label for="ratePercentInput">ضریب/نرخ حق‌الزحمه (درصد)</label>
+        <input id="ratePercentInput" type="number" min="0" max="50" step="0.1" class="input ltr" placeholder="مثلاً 4">
+      </div>
+      <div class="field" style="text-align:right;">
+        <label for="ownerPinInput">رمز مالک (owner_settings)</label>
+        <input id="ownerPinInput" type="password" class="input ltr" placeholder="رمز مالک">
+      </div>
+      <div class="modal-grid">
+        <button type="button" id="saveRateBtn" class="send-btn" onclick="saveTransferRate()">ذخیره تنظیمات</button>
+        <button type="button" class="btn-sec" onclick="closeModal('rateModal')">انصراف</button>
+      </div>
+      <div id="rateMsg" class="msg-box"></div>
+    </div>
+  </div>
+
   <script>
     const TRANSFER_TAG = 'انتقال مستقیم والت · امانت‌داری کریمی';
     const SAVED_ACC_KEY = 'KR_MENU_TRANSFER_ACC_ID';
-    const FEE_RATE = 0.04;
     const DB = { url: '', key: '' };
 
     const state = {
@@ -277,6 +302,9 @@
       txCleared: false,
       targetAcc: null,
       targetWallet: null,
+      transferConfig: {},
+      feeRate: 0.04,
+      ownerPin: '',
       lastReceiptText: ''
     };
 
@@ -402,7 +430,7 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function accIdOf(a) { return String(a?.AccountID ?? a?.account_id ?? a?.id ?? '').trim(); }
+    function accIdOf(a) { return String(a?.AccountID ?? '').trim(); }
     function findAccountByIdOrPhone(raw) {
       const v = String(raw || '').trim().toLowerCase();
       if (!v) return null;
@@ -416,6 +444,15 @@
       const targetId = acc ? accIdOf(acc) : state.accId;
       if (!targetId) return null;
       return state.wallets.find(x => String(x.account_id).trim().toLowerCase() === targetId.toLowerCase()) || null;
+    }
+
+    function parseFeeRate(cfg) {
+      if (!cfg || typeof cfg !== 'object') return 0.04;
+      const raw = Number(cfg.wallet_transfer_fee_rate ?? cfg.fee_rate ?? cfg.service_fee_rate);
+      if (Number.isFinite(raw) && raw >= 0 && raw < 1) return raw;
+      const pct = Number(cfg.wallet_transfer_fee_percent ?? cfg.fee_percent);
+      if (Number.isFinite(pct) && pct >= 0 && pct <= 50) return pct / 100;
+      return 0.04;
     }
 
     function switchAccount() {
@@ -455,13 +492,21 @@
         : '<span>حسابی با این مشخصات یافت نشد.</span>';
     }
 
+    async function verifyPinValue(stored, entered) {
+      const s = String(stored || '').trim();
+      if (!s) return true;
+      if (entered === s) return true;
+      const hashed = await sha256Hex(entered);
+      return Boolean(hashed && hashed.toLowerCase() === s.toLowerCase());
+    }
+
     async function submitLogin() {
       hideMsg('loginMsg');
       const raw = document.getElementById('loginIdInput').value.trim();
       const pin = document.getElementById('loginPinInput').value.trim();
       const acc = findAccountByIdOrPhone(raw);
       if (!acc) return showMsg('loginMsg', 'err', 'حساب یافت نشد.');
-      if (!pin || !(await verifyPin(acc, pin))) return showMsg('loginMsg', 'err', 'رمز حساب اشتباه است.');
+      if (!pin || !(await verifyPinValue(acc.PinHash, pin))) return showMsg('loginMsg', 'err', 'رمز حساب اشتباه است.');
 
       state.accId = accIdOf(acc);
       state.forceLogin = false;
@@ -475,7 +520,8 @@
       const m = raw.match(/\[FEE:([0-9.]+)\]/);
       if (m && Number.isFinite(Number(m[1]))) return Number(m[1]);
       const amt = Number(t.amount_iqd) || 0;
-      return amt > 0 ? Math.round((amt / 0.96) * FEE_RATE) : 0;
+      const r = state.feeRate > 0 && state.feeRate < 1 ? state.feeRate : 0.04;
+      return amt > 0 ? Math.round((amt / (1 - r)) * r) : 0;
     }
 
     async function refreshAll() {
@@ -483,12 +529,22 @@
       if (!state.accId && !state.forceLogin) requestParentSession();
       const sub = document.getElementById('statusSub');
       try {
-        const [accs, wallets] = await Promise.all([
-          sb('accounts?select=*'),
-          sb('credit_wallets?select=wallet_id,account_id,balance_iqd,updated_at')
+        const [accs, wallets, settingsRows, ownerRows] = await Promise.all([
+          sb('accounts?select=AccountID,Name,Phone,PinHash'),
+          sb('credit_wallets?select=wallet_id,account_id,balance_iqd,updated_at'),
+          sb('app_settings?id=eq.default&select=id,transfer_config,updated_at'),
+          sb('owner_settings?id=eq.master_owner&select=id,pin')
         ]);
+
         state.accounts = Array.isArray(accs) ? accs : [];
         state.wallets = Array.isArray(wallets) ? wallets : [];
+
+        const sRow = Array.isArray(settingsRows) && settingsRows[0] ? settingsRows[0] : null;
+        state.transferConfig = (sRow && sRow.transfer_config && typeof sRow.transfer_config === 'object') ? sRow.transfer_config : {};
+        state.feeRate = parseFeeRate(state.transferConfig);
+
+        const oRow = Array.isArray(ownerRows) && ownerRows[0] ? ownerRows[0] : null;
+        state.ownerPin = String(oRow?.pin || '').trim();
 
         const myAcc = getMyAccount();
         const ownerId = myAcc ? accIdOf(myAcc) : state.accId;
@@ -496,8 +552,8 @@
           const walletTxs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(ownerId)}&operation_type=eq.wallet_transfer_out&order=created_at.desc&limit=100`);
           state.txs = (Array.isArray(walletTxs) ? walletTxs : []).filter(t => {
             const desc = String(t.description || '');
-            const target = String(t.target_account_id || '').trim().toLowerCase();
-            return (desc.includes(TRANSFER_TAG) || desc.includes('انتقال بین والت‌ها')) && target && target !== ownerId.toLowerCase();
+            const target = String(t.target_wallet_id || '').trim();
+            return (desc.includes(TRANSFER_TAG) || desc.includes('انتقال بین والت‌ها')) && Boolean(target);
           });
         } else {
           state.txs = [];
@@ -507,7 +563,8 @@
         renderSession();
         renderStats();
         renderTxTable();
-        lookupTarget();
+        lookupTargetWallet();
+        updateCalc();
       } catch (_) {
         sub.textContent = 'خطای اتصال';
       }
@@ -551,29 +608,28 @@
       document.getElementById('statProfit').textContent = `${fmt(totalProfit)} IQD`;
     }
 
-    function lookupTarget() {
-      const raw = document.getElementById('targetAccountInput').value.trim();
+    function lookupTargetWallet() {
+      const raw = document.getElementById('targetWalletInput').value.trim();
       const box = document.getElementById('targetInfo');
       state.targetAcc = null;
       state.targetWallet = null;
       if (!raw) { box.style.display = 'none'; return; }
 
-      const acc = findAccountByIdOrPhone(raw);
-      const targetId = acc ? accIdOf(acc) : raw;
-      const w = state.wallets.find(x => String(x.account_id).trim().toLowerCase() === targetId.toLowerCase());
-      if (!acc && !w) {
+      const w = state.wallets.find(x => String(x.wallet_id).trim().toLowerCase() === raw.toLowerCase());
+      if (!w) {
         box.style.display = 'block';
-        box.innerHTML = '<span>اکانت آیدی یا والت مقصد یافت نشد.</span>';
+        box.innerHTML = '<span>کردیت والت آیدی (wallet_id) یافت نشد.</span>';
         return;
       }
-      state.targetAcc = acc || null;
-      state.targetWallet = w || null;
+      const acc = state.accounts.find(a => accIdOf(a).toLowerCase() === String(w.account_id).trim().toLowerCase()) || null;
+      state.targetWallet = w;
+      state.targetAcc = acc;
       box.style.display = 'block';
-      box.innerHTML = `<span>${esc(acc?.Name || `حساب ${targetId}`)}</span><span class="ltr">${esc(w?.wallet_id || targetId)}</span>`;
+      box.innerHTML = `<span>${esc(acc?.Name || `حساب ${w.account_id}`)}</span><span class="ltr">${esc(w.wallet_id)}</span>`;
     }
 
     function calcTransfer(collected) {
-      const fee = Math.round(collected * FEE_RATE);
+      const fee = Math.round(collected * state.feeRate);
       const transferAmt = Math.max(0, collected - fee);
       return { collected, fee, transferAmt };
     }
@@ -589,10 +645,9 @@
       hideMsg('transferMsg');
       hideMsg('confirmMsg');
       const senderW = getMyWallet();
-      const targetId = document.getElementById('targetAccountInput').value.trim();
-      if (!senderW || !state.targetWallet || !targetId) return showMsg('transferMsg', 'err', 'اکانت آیدی یا والت مقصد معتبر نیست.');
-      if (String(senderW.account_id).trim().toLowerCase() === String(state.targetWallet.account_id).trim().toLowerCase()) {
-        return showMsg('transferMsg', 'err', 'انتقال به حساب خودتان مجاز نیست.');
+      if (!senderW || !state.targetWallet) return showMsg('transferMsg', 'err', 'کردیت والت آیدی مقصد معتبر نیست.');
+      if (String(senderW.wallet_id).trim().toLowerCase() === String(state.targetWallet.wallet_id).trim().toLowerCase()) {
+        return showMsg('transferMsg', 'err', 'انتقال به والت خودتان مجاز نیست.');
       }
 
       const collected = Number(document.getElementById('amountInput').value);
@@ -604,29 +659,21 @@
       }
 
       document.getElementById('confirmRows').innerHTML = `
-        <div class="r-line"><span>مقصد:</span><strong>${esc(state.targetAcc?.Name || targetId)}</strong></div>
+        <div class="r-line"><span>گیرنده:</span><strong>${esc(state.targetAcc?.Name || state.targetWallet.account_id)}</strong></div>
         <div class="r-line"><span>والت مقصد:</span><strong class="ltr">${esc(state.targetWallet.wallet_id)}</strong></div>
         <div class="r-line"><span>مبلغ دریافتی:</span><strong class="ltr">${fmt(collected)} IQD</strong></div>
-        <div class="r-line"><span>فایده (۴٪):</span><strong class="ltr">${fmt(fee)} IQD</strong></div>
+        <div class="r-line"><span>حق‌الزحمه خدمات:</span><strong class="ltr">${fmt(fee)} IQD</strong></div>
         <div class="r-line"><span>مبلغ انتقال:</span><strong class="pos ltr">${fmt(transferAmt)} IQD</strong></div>`;
 
       document.getElementById('pinInput').value = '';
       document.getElementById('confirmModal').classList.add('open');
     }
 
-    async function verifyPin(acc, entered) {
-      const stored = String(acc?.PinHash || '').trim();
-      if (!stored) return true;
-      if (entered === stored) return true;
-      const hashed = await sha256Hex(entered);
-      return Boolean(hashed && hashed.toLowerCase() === stored.toLowerCase());
-    }
-
     async function executeTransfer() {
       hideMsg('confirmMsg');
       const acc = getMyAccount();
       const pin = document.getElementById('pinInput').value.trim();
-      if (!pin || !(await verifyPin(acc, pin))) return showMsg('confirmMsg', 'err', 'رمز حساب اشتباه است.');
+      if (!pin || !(await verifyPinValue(acc?.PinHash, pin))) return showMsg('confirmMsg', 'err', 'رمز حساب اشتباه است.');
 
       const senderW = getMyWallet();
       const receiverW = state.targetWallet;
@@ -699,7 +746,7 @@
           transferAmt
         });
 
-        document.getElementById('targetAccountInput').value = '';
+        document.getElementById('targetWalletInput').value = '';
         document.getElementById('amountInput').value = '';
         document.getElementById('targetInfo').style.display = 'none';
         state.targetAcc = null;
@@ -714,6 +761,57 @@
       }
     }
 
+    function openRateModal() {
+      hideMsg('rateMsg');
+      document.getElementById('ratePercentInput').value = String(Number((state.feeRate * 100).toFixed(2)));
+      document.getElementById('ownerPinInput').value = '';
+      document.getElementById('rateModal').classList.add('open');
+    }
+
+    async function saveTransferRate() {
+      hideMsg('rateMsg');
+      const pct = Number(document.getElementById('ratePercentInput').value);
+      const pin = document.getElementById('ownerPinInput').value.trim();
+      if (!Number.isFinite(pct) || pct < 0 || pct > 50) {
+        return showMsg('rateMsg', 'err', 'مقدار نرخ باید بین 0 تا 50 باشد.');
+      }
+      if (!pin || !(await verifyPinValue(state.ownerPin, pin))) {
+        return showMsg('rateMsg', 'err', 'رمز مالک اشتباه است.');
+      }
+
+      const btn = document.getElementById('saveRateBtn');
+      btn.disabled = true;
+      try {
+        const newRate = Number((pct / 100).toFixed(4));
+        const nextConfig = {
+          ...(state.transferConfig || {}),
+          wallet_transfer_fee_rate: newRate,
+          wallet_transfer_fee_percent: Number(pct.toFixed(2)),
+          updated_at: new Date().toISOString()
+        };
+
+        await sb('app_settings?id=eq.default', {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            transfer_config: nextConfig,
+            updated_at: new Date().toISOString()
+          })
+        });
+
+        state.transferConfig = nextConfig;
+        state.feeRate = newRate;
+        updateCalc();
+        renderStats();
+        showMsg('rateMsg', 'ok', 'نرخ حق‌الزحمه در app_settings ذخیره شد.');
+        setTimeout(() => closeModal('rateModal'), 700);
+      } catch (_) {
+        showMsg('rateMsg', 'err', 'خطا در ذخیره تنظیمات.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function openReceipt(r) {
       const dateStr = new Date(r.created_at || Date.now()).toLocaleString('fa-IR');
       state.lastReceiptText =
@@ -723,7 +821,7 @@
         `فرستنده: ${r.senderName} (${r.senderWallet || '-'})\n` +
         `گیرنده: ${r.receiverName} (${r.receiverWallet || '-'})\n` +
         `مبلغ دریافتی: ${fmt(r.collected)} IQD\n` +
-        `فایده (۴٪): ${fmt(r.fee)} IQD\n` +
+        `حق‌الزحمه خدمات: ${fmt(r.fee)} IQD\n` +
         `مبلغ انتقال: ${fmt(r.transferAmt)} IQD`;
 
       document.getElementById('receiptRows').innerHTML = `
@@ -734,7 +832,7 @@
         <div class="r-line"><span>گیرنده:</span><strong>${esc(r.receiverName)}</strong></div>
         <div class="r-line"><span>والت مقصد:</span><strong class="ltr">${esc(r.receiverWallet || '-')}</strong></div>
         <div class="r-line"><span>مبلغ دریافتی:</span><strong class="ltr">${fmt(r.collected)} IQD</strong></div>
-        <div class="r-line"><span>فایده (۴٪):</span><strong class="ltr">${fmt(r.fee)} IQD</strong></div>
+        <div class="r-line"><span>حق‌الزحمه خدمات:</span><strong class="ltr">${fmt(r.fee)} IQD</strong></div>
         <div class="r-line"><span>مبلغ انتقال:</span><strong class="pos ltr">${fmt(r.transferAmt)} IQD</strong></div>`;
 
       document.getElementById('receiptModal').classList.add('open');
@@ -773,12 +871,10 @@
     function renderTxTable() {
       if (state.txCleared) return;
       document.getElementById('txBody').innerHTML = state.txs.length ? state.txs.map((t, idx) => {
-        const targetAcc = state.accounts.find(a => accIdOf(a).toLowerCase() === String(t.target_account_id || '').trim().toLowerCase());
-        const targetLabel = targetAcc?.Name || t.target_wallet_id || t.target_account_id || '-';
         const fee = extractFeeFromTx(t);
         return `<tr class="tx-row" onclick="openReceiptByIndex(${idx})">
           <td class="ltr">${esc((t.created_at || '').slice(0, 16).replace('T', ' ') || '-')}</td>
-          <td>${esc(targetLabel)}</td>
+          <td class="ltr">${esc(t.target_wallet_id || '-')}</td>
           <td class="neg ltr">${fmt(t.amount_iqd)} IQD</td>
           <td class="pos ltr">${fmt(fee)} IQD</td>
           <td><span class="badge">رسید</span></td>
