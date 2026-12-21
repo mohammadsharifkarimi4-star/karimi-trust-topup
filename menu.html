@@ -1,14 +1,14 @@
-html_code = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>اعلام آمادگی و انتقال - امانت‌داری کریمی</title>
+  <title>شبکه همکاری و انتقال - امانت‌داری کریمی</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
       --bg: linear-gradient(145deg, #e3f1ed 0%, #eaf2f7 52%, #e0ece9 100%);
-      --glass: rgba(255, 255, 255, 0.93);
+      --glass: rgba(255, 255, 255, 0.94);
       --border: rgba(255, 255, 255, 0.99);
       --teal: #0d9488;
       --teal-dark: #0f766e;
@@ -28,17 +28,23 @@ html_code = """<!DOCTYPE html>
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); min-height: 100vh; color: var(--text); padding: 12px 12px 36px; }
-    .app { max-width: 540px; margin: 0 auto; }
+    body { background: var(--bg); min-height: 100vh; color: var(--text); padding: 12px 12px 42px; }
+    .app { max-width: 600px; margin: 0 auto; }
 
     .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .brand { cursor: pointer; user-select: none; }
-    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand h1 { font-size: 1.06rem; font-weight: 900; }
     .brand p { font-size: 0.72rem; color: var(--muted); }
     .top-actions { display: flex; gap: 6px; }
     .pill-btn {
       border: 1px solid rgba(13, 148, 136, 0.25); background: var(--teal-soft); color: var(--teal-dark);
       padding: 7px 11px; border-radius: 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+
+    .session-strip {
+      background: var(--glass); border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.78rem; box-shadow: var(--shadow);
     }
 
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -54,8 +60,12 @@ html_code = """<!DOCTYPE html>
     .panel { display: none; background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); }
     .panel.active { display: block; }
     .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; margin-bottom: 11px; border-bottom: 1px solid var(--line); }
-    .panel-head h2 { font-size: 0.94rem; font-weight: 800; color: var(--teal-dark); }
+    .panel-head h2 { font-size: 0.95rem; font-weight: 900; color: var(--teal-dark); }
     .mini-btn { background: #f1f5f9; color: var(--text); border: 1px solid var(--line); padding: 5px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { flex: 1; min-width: 120px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: #fff; font-size: 0.76rem; font-weight: 800; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--teal-soft); color: var(--teal-dark); border-color: #99f6e4; }
 
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 4px; }
@@ -64,22 +74,25 @@ html_code = """<!DOCTYPE html>
     .info-pill { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 8px 10px; font-size: 0.77rem; color: var(--teal-dark); margin-top: 5px; font-weight: 700; }
 
     .calc-card { background: linear-gradient(145deg, #f0fdfa 0%, #e0f2fe 100%); border: 1px solid #99f6e4; border-radius: 16px; padding: 12px; margin: 10px 0 12px; }
-    .calc-hero { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.9); border-radius: 12px; padding: 9px 11px; margin-bottom: 6px; }
-    .calc-hero span { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
-    .calc-hero strong { font-size: 1rem; font-weight: 900; color: var(--blue); }
-    .calc-sub { font-size: 0.73rem; color: var(--muted); }
+    .calc-hero { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.93); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .calc-hero span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .calc-hero strong { font-size: 1.05rem; font-weight: 900; color: var(--blue); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .calc-chip { background: rgba(255,255,255,0.85); border-radius: 11px; padding: 8px 10px; font-size: 0.74rem; }
+    .calc-chip small { display: block; color: var(--muted); font-weight: 700; }
+    .calc-chip strong { font-size: 0.88rem; font-weight: 900; }
 
     .primary-btn { width: 100%; padding: 11px 14px; border: none; border-radius: 13px; background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%); color: #fff; font-size: 0.88rem; font-weight: 800; cursor: pointer; }
     .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .msg { margin-top: 9px; padding: 9px 11px; border-radius: 11px; font-size: 0.78rem; font-weight: 700; display: none; line-height: 1.5; }
+    .msg { margin-top: 9px; padding: 9px 11px; border-radius: 11px; font-size: 0.78rem; font-weight: 700; display: none; line-height: 1.55; }
     .msg.show { display: block; }
     .msg.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
     .msg.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
     .msg.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
 
-    .list-box { display: flex; flex-direction: column; gap: 7px; }
-    .list-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
+    .list-box { display: flex; flex-direction: column; gap: 8px; }
+    .list-item { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
     .badge.ok { background: var(--green-soft); color: var(--green); }
     .badge.warn { background: var(--amber-soft); color: var(--amber); }
@@ -95,7 +108,9 @@ html_code = """<!DOCTYPE html>
     .sm-pick { background: var(--blue-soft); color: var(--blue); }
 
     .chart-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px; margin-top: 14px; }
-    .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 70px; padding: 8px 6px 2px; background: #f8fafc; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 7px 0; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--blue)); transition: width 0.3s ease; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 74px; padding: 8px 6px 2px; background: #f8fafc; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 2px; }
     .bar-rect { width: 100%; min-height: 3px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, var(--blue), var(--teal)); }
     .bar-lbl { font-size: 0.6rem; color: var(--muted); }
@@ -107,7 +122,7 @@ html_code = """<!DOCTYPE html>
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 410px; background: #fff; border-radius: 22px; padding: 18px 16px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28); text-align: center; }
+    .modal-card { width: 100%; max-width: 420px; background: #fff; border-radius: 22px; padding: 18px 16px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28); text-align: center; }
     .receipt-banner { background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%); color: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .receipt-banner .chk { font-size: 1.6rem; font-weight: 900; }
     .receipt-rows { background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%); border: 1px solid #99f6e4; border-radius: 14px; padding: 11px 12px; text-align: right; font-size: 0.8rem; line-height: 2; margin-bottom: 12px; }
@@ -122,8 +137,8 @@ html_code = """<!DOCTYPE html>
     <header class="top-bar">
       <!-- ۵ ضربه روی عنوان بخش مدیریت را باز می‌کند -->
       <div class="brand" onclick="handleSecretTap()">
-        <h1>اعلام آمادگی و انتقال</h1>
-        <p id="dbStatusText">امانت‌داری کریمی</p>
+        <h1>شبکه همکاری و انتقال</h1>
+        <p id="dbStatusText">در حال همگام‌سازی حساب...</p>
       </div>
       <div class="top-actions">
         <button type="button" class="pill-btn" onclick="refreshAll()">بروزرسانی</button>
@@ -131,81 +146,118 @@ html_code = """<!DOCTYPE html>
       </div>
     </header>
 
+    <div class="session-strip">
+      <div>
+        <strong id="sessionNameLbl">حساب فعال</strong>
+        <div id="sessionMetaLbl" style="font-size:0.7rem; color:var(--muted);">در حال اتصال...</div>
+      </div>
+      <span id="sessionStatusBadge" class="badge warn">بررسی وضعیت</span>
+    </div>
+
     <div id="homeMenu" class="menu-grid">
       <div class="menu-tile" onclick="openView('readyView')">
         <div class="tile-icon">🙋</div>
-        <div class="tile-title">اعلام آمادگی</div>
+        <div class="tile-title">اعلام آمادگی و موجودی‌داران</div>
         <div class="tile-sub">ثبت آدرس و لیست تاییدشده‌ها</div>
       </div>
       <div class="menu-tile" onclick="openView('transferView')">
         <div class="tile-icon">💸</div>
-        <div class="tile-title">ارسال به حساب دیگر</div>
-        <div class="tile-sub">انتقال با کسر ۴٪ و رسید</div>
+        <div class="tile-title">ارسال و دریافت</div>
+        <div class="tile-sub">انتقال با حساب تاییدشده</div>
       </div>
     </div>
 
-    <!-- اعلام آمادگی + لیست تاییدشده‌ها -->
+    <!-- صفحه ۱: اعلام آمادگی + لیست دارندگان موجودی تاییدشده -->
     <section id="readyView" class="panel">
       <div class="panel-head">
-        <h2>اعلام آمادگی و دوستان حاضر</h2>
+        <h2>اعلام آمادگی و دارندگان موجودی</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
 
       <div class="field">
-        <label>حساب شما (پیش‌فرض)</label>
+        <label>حساب شما</label>
         <input id="readyAccField" type="text" class="input" readonly>
       </div>
       <div class="field">
-        <label for="readyAddrSelect">آدرس محل حضور شما</label>
-        <select id="readyAddrSelect" class="select"></select>
+        <label for="readyAddrInput">آدرس محل حضور خود را بنویسید</label>
+        <input id="readyAddrInput" type="text" class="input" placeholder="مثلاً نجف - حی الامیر یا کابل - غرب">
       </div>
       <button type="button" id="readyBtn" class="primary-btn" onclick="submitReadyRequest()">ارسال درخواست اعلام آمادگی</button>
       <div id="readyMsg" class="msg"></div>
 
       <div style="margin-top:16px;">
         <div class="panel-head" style="margin-bottom:8px;">
-          <h2>لیست تاییدشده‌ها</h2>
-          <span id="approvedCountBadge" class="badge teal">0 نفر</span>
+          <h2>وضعیت درخواست شما</h2>
+          <span id="myReadyBadge" class="badge warn">ثبت نشده</span>
         </div>
-        <div id="approvedList" class="list-box"></div>
+        <div id="myReadyBox" class="list-box"></div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="panel-head" style="margin-bottom:8px;">
+          <h2>لیست دارندگان موجودی (تاییدشده‌ها)</h2>
+          <span id="holdersCountBadge" class="badge teal">0 نفر</span>
+        </div>
+        <div id="holdersLockedNotice" class="msg warn"></div>
+        <div id="holdersListBox" class="list-box"></div>
       </div>
     </section>
 
-    <!-- انتقال بین کیف‌ها -->
+    <!-- صفحه ۲: ارسال و دریافت (فقط برای حساب تاییدشده؛ هر کس می‌تواند ارسال کند) -->
     <section id="transferView" class="panel">
       <div class="panel-head">
-        <h2>انتقال با حساب پیش‌فرض</h2>
+        <h2>ارسال و دریافت</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
 
-      <div class="field">
-        <label>فرستنده</label>
-        <input id="senderField" type="text" class="input" readonly>
-        <div id="senderBalInfo" class="info-pill">موجودی: 0 IQD</div>
-      </div>
-      <div class="field">
-        <label for="receiverIdInput">آی‌دی حساب گیرنده (AccountID)</label>
-        <input id="receiverIdInput" type="text" class="input ltr" placeholder="آی‌دی گیرنده" oninput="lookupReceiver()">
-        <div id="receiverInfo" class="info-pill" style="display:none;"></div>
-      </div>
-      <div class="field">
-        <label for="amountInput">مبلغ (دینار)</label>
-        <input id="amountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 5000" oninput="updateCalc()">
-      </div>
+      <div id="transferLockedNotice" class="msg warn"></div>
 
-      <div class="calc-card" id="calcBox">
-        <div class="calc-hero">
-          <span>دریافتی طرف مقابل</span>
-          <strong class="ltr">0 IQD</strong>
+      <div id="transferFormArea">
+        <div class="field">
+          <label>حساب تاییدشده شما</label>
+          <input id="senderField" type="text" class="input" readonly>
+          <div id="senderBalInfo" class="info-pill">موجودی: 0 IQD</div>
         </div>
-        <div class="calc-sub">مبلغ ارسالی: <strong class="ltr">0 IQD</strong> · ۴٪ در نظر گرفته می‌شود.</div>
-      </div>
 
-      <button type="button" class="primary-btn" onclick="openConfirm()">بررسی و ارسال</button>
-      <div id="transferMsg" class="msg"></div>
+        <div class="field">
+          <label for="receiverIdInput">آی‌دی حساب طرف مقابل (AccountID)</label>
+          <input id="receiverIdInput" type="text" class="input ltr" placeholder="آی‌دی گیرنده یا نماینده را بنویسید" oninput="lookupReceiver()">
+          <div id="receiverInfo" class="info-pill" style="display:none;"></div>
+        </div>
+
+        <div class="field">
+          <label for="amountInput">مبلغ مورد نظر (دینار)</label>
+          <input id="amountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 10000" oninput="updateCalc()">
+        </div>
+
+        <div class="calc-card" id="calcBox">
+          <div class="calc-hero">
+            <span>مبلغ دریافتی طرف مقابل</span>
+            <strong class="ltr">0 IQD</strong>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-chip">
+              <small>مبلغ انتخابی شما</small>
+              <strong class="ltr" id="calcEntered">0 IQD</strong>
+            </div>
+            <div class="calc-chip">
+              <small>دریافتی نهایی</small>
+              <strong class="pos ltr" id="calcFinal">0 IQD</strong>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="openConfirmBtn" class="primary-btn" onclick="openConfirm()">بررسی و ارسال</button>
+        <div id="transferMsg" class="msg"></div>
+      </div>
 
       <div class="chart-card">
-        <div style="font-size:0.8rem; font-weight:800;">نمودار انتقال‌های کیف به کیف</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.8rem;">پیشرفت سطح همکاری و نمودار انتقال</strong>
+          <span id="tierBadge" class="badge teal">سطح ۱</span>
+        </div>
+        <div class="progress-track"><div id="tierBar" class="progress-fill"></div></div>
+        <div id="tierText" style="font-size:0.72rem; color:var(--muted);"></div>
         <div id="txChart" class="bar-chart"></div>
       </div>
 
@@ -226,10 +278,10 @@ html_code = """<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- مدیریت (۵ ضربه روی عنوان) -->
+    <!-- صفحه ۳: مدیریت (۵ ضربه روی عنوان) — بخش مدیریت و غیرمدیریت کاملاً جدا -->
     <section id="adminView" class="panel">
       <div class="panel-head">
-        <h2>مدیریت درخواست‌ها</h2>
+        <h2>پنل مدیریت (اختصاصی مالک)</h2>
         <button type="button" class="mini-btn" onclick="showHome()">منو ↩</button>
       </div>
 
@@ -242,11 +294,16 @@ html_code = """<!DOCTYPE html>
           <label for="adminPin">رمز مالک</label>
           <input id="adminPin" type="password" class="input ltr">
         </div>
-        <button type="button" class="primary-btn" onclick="loginAdmin()">ورود</button>
+        <button type="button" class="primary-btn" onclick="loginAdmin()">ورود به مدیریت</button>
         <div id="adminLoginMsg" class="msg"></div>
       </div>
 
       <div id="adminPanel" style="display:none;">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabPending" onclick="switchAdminTab('pending')">درخواست‌های در انتظار</button>
+          <button type="button" class="tab-btn" id="tabApproved" onclick="switchAdminTab('approved')">تاییدشده‌ها</button>
+          <button type="button" class="tab-btn" id="tabRejected" onclick="switchAdminTab('rejected')">ردشده‌ها</button>
+        </div>
         <div id="adminList" class="list-box"></div>
         <div id="adminMsg" class="msg"></div>
       </div>
@@ -283,11 +340,11 @@ html_code = """<!DOCTYPE html>
     const DB = { url: '', key: '' };
     const state = {
       view: 'homeMenu',
+      adminTab: 'pending',
       accId: '',
       phone: '',
       accounts: [],
       wallets: [],
-      addresses: [],
       agents: [],
       txs: [],
       receiverAcc: null,
@@ -297,24 +354,135 @@ html_code = """<!DOCTYPE html>
       adminAuthed: false
     };
 
+    function pickFromObj(obj) {
+      if (!obj || typeof obj !== 'object') return { acc: '', ph: '' };
+      const acc = obj.ACTIVE_ACCOUNT_ID || obj.activeAccountId || obj.CURRENT_ACCOUNT_ID || obj.currentAccountId ||
+                  obj.AccountID || obj.account_id || obj.acc_id ||
+                  obj.session?.AccountID || obj.session?.account_id || obj.session?.activeAccountId ||
+                  obj.user?.AccountID || obj.user?.account_id || obj.profile?.AccountID || '';
+      const ph  = obj.ACTIVE_USER_PHONE || obj.activeUserPhone || obj.CURRENT_USER_PHONE || obj.currentUserPhone ||
+                  obj.Phone || obj.phone || obj.session?.phone || obj.user?.Phone || obj.user?.phone || '';
+      return { acc: String(acc || '').trim(), ph: String(ph || '').trim() };
+    }
+
     function resolveSession() {
       let acc = '', ph = '';
-      try {
-        const p = window.parent || window;
-        acc = p.CURRENT_ACCOUNT_ID || p.currentAccountId || p.ACTIVE_ACCOUNT_ID || '';
-        ph = p.CURRENT_USER_PHONE || p.currentUserPhone || '';
-      } catch (_) {}
+
+      // 1) Query params (highest explicit priority when opening menu.html?account_id=...)
       try {
         const q = new URLSearchParams(location.search);
-        if (!acc) acc = q.get('account_id') || q.get('acc_id') || '';
-        if (!ph) ph = q.get('phone') || '';
+        acc = q.get('account_id') || q.get('acc_id') || q.get('AccountID') || q.get('active_account_id') || '';
+        ph  = q.get('phone') || q.get('user_phone') || '';
       } catch (_) {}
+
+      // 2) window.name payload (if index.html passed JSON/query string)
+      if (!acc) {
+        try {
+          if (window.name && window.name.trim().startsWith('{')) {
+            const pName = pickFromObj(JSON.parse(window.name));
+            acc = pName.acc; ph = ph || pName.ph;
+          }
+        } catch (_) {}
+      }
+
+      // 3) Parent / opener globals & DOM attributes
       try {
-        if (!acc) acc = localStorage.getItem('ACTIVE_ACCOUNT_ID') || localStorage.getItem('current_account_id') || localStorage.getItem('account_id') || '';
-        if (!ph) ph = localStorage.getItem('ACTIVE_USER_PHONE') || localStorage.getItem('user_phone') || '';
+        const hosts = [window.parent, window.opener, window.top].filter(Boolean);
+        for (const h of hosts) {
+          if (h === window) continue;
+          const pGlobal = pickFromObj(h);
+          if (pGlobal.acc) { acc = acc || pGlobal.acc; ph = ph || pGlobal.ph; break; }
+          try {
+            const root = h.document?.body || h.document?.documentElement;
+            const dAcc = root?.getAttribute?.('data-account-id') || root?.getAttribute?.('data-active-account-id') || '';
+            const dPh  = root?.getAttribute?.('data-user-phone') || '';
+            if (dAcc) { acc = acc || dAcc; ph = ph || dPh; break; }
+          } catch (_) {}
+        }
       } catch (_) {}
+
+      // 4) sessionStorage (tab-scoped active session)
+      if (!acc) {
+        try {
+          const sKeys = ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id', 'karimi_session', 'session', 'auth_session'];
+          for (const k of sKeys) {
+            const raw = sessionStorage.getItem(k);
+            if (!raw) continue;
+            if (raw.trim().startsWith('{')) {
+              const parsed = pickFromObj(JSON.parse(raw));
+              if (parsed.acc) { acc = parsed.acc; ph = ph || parsed.ph; break; }
+            } else if (raw.trim()) {
+              acc = raw.trim(); break;
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 5) localStorage (exact keys first, then JSON session objects)
+      if (!acc) {
+        try {
+          const exactKeys = ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id', 'CURRENT_ACCOUNT_ID', 'karimi_active_account'];
+          for (const k of exactKeys) {
+            const v = localStorage.getItem(k);
+            if (v && v.trim()) { acc = v.trim(); break; }
+          }
+          if (!ph) {
+            ph = localStorage.getItem('ACTIVE_USER_PHONE') || localStorage.getItem('user_phone') || localStorage.getItem('CURRENT_USER_PHONE') || '';
+          }
+          if (!acc) {
+            for (const k of Object.keys(localStorage)) {
+              if (!/session|auth|user|account|karimi|trust/i.test(k)) continue;
+              const raw = localStorage.getItem(k);
+              if (!raw || raw[0] !== '{') continue;
+              const obj = JSON.parse(raw);
+              const parsed = pickFromObj(obj);
+              if (parsed.acc) { acc = parsed.acc; ph = ph || parsed.ph; break; }
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 6) Cookie fallback
+      if (!acc) {
+        try {
+          const m = document.cookie.match(/(?:^|;\s*)(?:active_account_id|account_id|AccountID)=([^;]+)/i);
+          if (m) acc = decodeURIComponent(m[1]).trim();
+        } catch (_) {}
+      }
+
+      const prevAcc = state.accId;
       state.accId = String(acc || '').trim();
       state.phone = String(ph || '').trim();
+
+      // Persist resolved active session in sessionStorage for intra-menu reloads
+      try {
+        if (state.accId) {
+          sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId);
+          if (state.phone) sessionStorage.setItem('ACTIVE_USER_PHONE', state.phone);
+        } else {
+          sessionStorage.removeItem('ACTIVE_ACCOUNT_ID');
+        }
+      } catch (_) {}
+
+      // Clear stale receiver/form state if active account changed
+      if (prevAcc && prevAcc !== state.accId) {
+        state.receiverAcc = null;
+        state.receiverWallet = null;
+        const rInp = document.getElementById('receiverIdInput');
+        const aInp = document.getElementById('amountInput');
+        const addrInp = document.getElementById('readyAddrInput');
+        if (rInp) rInp.value = '';
+        if (aInp) aInp.value = '';
+        if (addrInp) addrInp.value = '';
+      }
+    }
+
+    function requestParentSession() {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'REQUEST_SESSION', source: 'menu.html' }, '*');
+        }
+      } catch (_) {}
     }
 
     async function connectDb() {
@@ -385,8 +553,40 @@ html_code = """<!DOCTYPE html>
       if (state.taps >= 5) { state.taps = 0; openView('adminView'); }
     }
 
+    window.addEventListener('message', ev => {
+      const d = ev?.data;
+      if (!d || typeof d !== 'object') return;
+      const payload = d.session || d.payload || d;
+      const parsed = pickFromObj(payload);
+      if (parsed.acc || d.type === 'SESSION_SYNC' || d.type === 'SET_SESSION') {
+        state.accId = parsed.acc;
+        if (parsed.ph) state.phone = parsed.ph;
+        try {
+          if (state.accId) {
+            sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId);
+            if (state.phone) sessionStorage.setItem('ACTIVE_USER_PHONE', state.phone);
+          }
+        } catch (_) {}
+        refreshAll();
+      }
+    });
+
+    window.addEventListener('storage', ev => {
+      if (!ev || /session|auth|user|account/i.test(ev.key || '')) {
+        refreshAll();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        requestParentSession();
+        refreshAll();
+      }
+    });
+
     async function refreshAll() {
       resolveSession();
+      if (!state.accId) requestParentSession();
       const st = document.getElementById('dbStatusText');
       try {
         const [extras, accs, wallets] = await Promise.all([
@@ -395,21 +595,21 @@ html_code = """<!DOCTYPE html>
           sb('credit_wallets?select=wallet_id,account_id,balance_iqd')
         ]);
         const rows = Array.isArray(extras) ? extras : [];
-        state.addresses = [...new Set(rows.map(r => (r.address_label || '').trim()).filter(Boolean))];
         state.agents = rows.filter(r => r.entry_type === 'agent');
         state.accounts = Array.isArray(accs) ? accs : [];
         state.wallets = Array.isArray(wallets) ? wallets : [];
-
-        if (!state.accId && state.accounts.length) state.accId = String(state.accounts[0].AccountID || '');
 
         if (state.accId) {
           const txs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(state.accId)}&order=created_at.desc&limit=25`);
           state.txs = (Array.isArray(txs) ? txs : []).filter(t =>
             ['wallet_transfer_out', 'wallet_transfer_in'].includes(t.operation_type)
           );
+        } else {
+          state.txs = [];
         }
 
         st.textContent = 'متصل به Supabase';
+        renderSessionStrip();
         renderReadyUI();
         renderTransferUI();
         renderTxChartAndTable();
@@ -419,60 +619,122 @@ html_code = """<!DOCTYPE html>
       }
     }
 
-    function renderReadyUI() {
-      const acc = state.accounts.find(a => String(a.AccountID) === state.accId);
-      document.getElementById('readyAccField').value = `${acc?.Name || state.accId} (${state.accId})`;
-      const sel = document.getElementById('readyAddrSelect');
-      sel.innerHTML = '<option value="">آدرس را انتخاب کنید</option>' +
-        state.addresses.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+    function getMyAccount() { return state.accounts.find(a => String(a.AccountID).trim() === state.accId) || null; }
+    function getMyAgentRow() { return state.agents.find(a => String(a.account_id).trim() === state.accId) || null; }
 
-      const approved = state.agents.filter(a => a.status === 'approved');
-      document.getElementById('approvedCountBadge').textContent = `${approved.length} نفر`;
-      const box = document.getElementById('approvedList');
-      box.innerHTML = approved.length
-        ? approved.map(ag => {
-            const digits = String(ag.phone || '').replace(/\D/g, '');
-            const waBtn = digits ? `<a class="sm-btn sm-wa" target="_blank" rel="noopener" href="https://wa.me/${digits}">واتساپ</a>` : '';
+    function renderSessionStrip() {
+      const acc = getMyAccount();
+      const ag = getMyAgentRow();
+      const w = state.wallets.find(x => String(x.account_id).trim() === state.accId);
+      const name = acc?.Name || (state.accId ? `حساب ${state.accId}` : 'حساب شناسایی نشد');
+      document.getElementById('sessionNameLbl').textContent = name;
+      document.getElementById('sessionMetaLbl').textContent = state.accId
+        ? `ID: ${state.accId} · موجودی: ${fmt(w ? w.balance_iqd : 0)} IQD`
+        : 'لطفاً از صفحه اصلی وارد حساب خود شوید';
+
+      const badge = document.getElementById('sessionStatusBadge');
+      if (ag?.status === 'approved') { badge.className = 'badge ok'; badge.textContent = 'تاییدشده'; }
+      else if (ag?.status === 'rejected') { badge.className = 'badge err'; badge.textContent = 'ردشده'; }
+      else if (ag) { badge.className = 'badge warn'; badge.textContent = 'در انتظار تایید'; }
+      else { badge.className = 'badge teal'; badge.textContent = 'اعلام نشده'; }
+    }
+
+    function renderReadyUI() {
+      const acc = getMyAccount();
+      const ag = getMyAgentRow();
+      document.getElementById('readyAccField').value = state.accId ? `${acc?.Name || state.accId} (${state.accId})` : 'حساب یافت نشد';
+      if (ag?.address_label && !document.getElementById('readyAddrInput').value) {
+        document.getElementById('readyAddrInput').value = ag.address_label;
+      }
+
+      const badge = document.getElementById('myReadyBadge');
+      const box = document.getElementById('myReadyBox');
+      if (!ag) {
+        badge.className = 'badge warn'; badge.textContent = 'ثبت نشده';
+        box.innerHTML = '<div class="list-item">هنوز آدرس و اعلام آمادگی ثبت نکرده‌اید.</div>';
+      } else {
+        badge.className = `badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}`;
+        badge.textContent = ag.status === 'approved' ? 'تاییدشده' : ag.status === 'rejected' ? 'ردشده' : 'در انتظار تایید';
+        box.innerHTML = `
+          <div class="list-item">
+            <div>
+              <strong>${esc(ag.agent_name || acc?.Name || state.accId)}</strong>
+              <div style="font-size:0.72rem; color:var(--muted);">آدرس: ${esc(ag.address_label || '-')}</div>
+            </div>
+            <span class="${badge.className} badge">${badge.textContent}</span>
+          </div>
+        `;
+      }
+
+      const approvedHolders = state.agents.filter(a => a.status === 'approved');
+      document.getElementById('holdersCountBadge').textContent = `${approvedHolders.length} نفر`;
+      const notice = document.getElementById('holdersLockedNotice');
+      const listBox = document.getElementById('holdersListBox');
+
+      if (!ag || ag.status !== 'approved') {
+        notice.className = 'msg show warn';
+        notice.textContent = 'لیست دارندگان موجودی فقط پس از تایید درخواست اعلام آمادگی شما نمایش داده می‌شود.';
+        listBox.innerHTML = '';
+        return;
+      }
+
+      notice.className = 'msg';
+      listBox.innerHTML = approvedHolders.length
+        ? approvedHolders.map(h => {
+            const w = state.wallets.find(x => String(x.account_id).trim() === String(h.account_id).trim());
+            const digits = String(h.phone || '').replace(/\D/g, '');
+            const wa = digits ? `<a class="sm-btn sm-wa" target="_blank" rel="noopener" href="https://wa.me/${digits}">واتساپ</a>` : '';
             return `
               <div class="list-item">
                 <div>
-                  <strong>${esc(ag.agent_name || ag.account_id)}</strong>
-                  <div style="font-size:0.72rem; color:var(--muted);">${esc(ag.address_label || '')}</div>
+                  <strong>${esc(h.agent_name || h.account_id)}</strong>
+                  <div style="font-size:0.72rem; color:var(--muted);">
+                    ${esc(h.address_label || '-')} · موجودی: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong>
+                  </div>
                 </div>
                 <div class="btn-row">
-                  ${waBtn}
-                  <button type="button" class="sm-btn sm-pick" onclick="pickReceiver('${esc(ag.account_id)}')">ارسال</button>
+                  ${wa}
+                  <button type="button" class="sm-btn sm-pick" onclick="pickReceiver('${esc(h.account_id)}')">ارسال</button>
                 </div>
               </div>
             `;
           }).join('')
-        : '<div class="list-item">هنوز فرد تاییدشده‌ای ثبت نشده است.</div>';
+        : '<div class="list-item">دارنده موجودی تاییدشده‌ای ثبت نشده است.</div>';
     }
 
     async function submitReadyRequest() {
       hideMsg('readyMsg');
-      const addr = document.getElementById('readyAddrSelect').value.trim();
-      if (!addr) return showMsg('readyMsg', 'err', 'آدرس را انتخاب کنید.');
-      const acc = state.accounts.find(a => String(a.AccountID) === state.accId);
-      const w = state.wallets.find(x => String(x.account_id) === state.accId);
+      if (!state.accId) return showMsg('readyMsg', 'err', 'حساب فعال شما شناسایی نشد. ابتدا وارد حساب خود شوید.');
+      const addr = document.getElementById('readyAddrInput').value.trim();
+      if (!addr) return showMsg('readyMsg', 'err', 'لطفاً آدرس محل حضور خود را بنویسید.');
+
+      const acc = getMyAccount();
+      const w = state.wallets.find(x => String(x.account_id).trim() === state.accId);
+      const existing = getMyAgentRow();
 
       const btn = document.getElementById('readyBtn');
       btn.disabled = true;
       try {
-        await sb('transfer_extras', {
-          method: 'POST', headers: { Prefer: 'return=minimal' },
-          body: JSON.stringify({
-            entry_type: 'agent',
-            account_id: state.accId,
-            wallet_id: w ? w.wallet_id : `CW-${state.accId}`,
-            agent_name: acc?.Name || state.accId,
-            phone: state.phone || acc?.Phone || null,
-            address_label: addr,
-            status: 'pending'
-          })
-        });
+        const payload = {
+          entry_type: 'agent',
+          account_id: state.accId,
+          wallet_id: w ? w.wallet_id : `CW-${state.accId}`,
+          agent_name: acc?.Name || state.accId,
+          phone: state.phone || acc?.Phone || null,
+          address_label: addr,
+          status: 'pending'
+        };
+        if (existing) {
+          await sb(`transfer_extras?id=eq.${encodeURIComponent(existing.id)}`, {
+            method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload)
+          });
+        } else {
+          await sb('transfer_extras', {
+            method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload)
+          });
+        }
         await refreshAll();
-        showMsg('readyMsg', 'ok', 'درخواست اعلام آمادگی شما ثبت شد و پس از تایید مدیریت نمایش داده می‌شود.');
+        showMsg('readyMsg', 'ok', 'درخواست اعلام آمادگی شما ثبت شد؛ پس از تایید مدیریت فعال می‌شود.');
       } catch (e) {
         showMsg('readyMsg', 'err', 'خطا: ' + esc(e.message));
       } finally {
@@ -487,10 +749,32 @@ html_code = """<!DOCTYPE html>
     }
 
     function renderTransferUI() {
-      const acc = state.accounts.find(a => String(a.AccountID) === state.accId);
-      const w = state.wallets.find(x => String(x.account_id) === state.accId);
+      const acc = getMyAccount();
+      const ag = getMyAgentRow();
+      const approved = Boolean(ag && ag.status === 'approved');
+      const notice = document.getElementById('transferLockedNotice');
+      const formArea = document.getElementById('transferFormArea');
+
+      if (!state.accId) {
+        notice.className = 'msg show warn';
+        notice.textContent = 'حساب شما شناسایی نشد. ابتدا وارد حساب خود شوید.';
+        formArea.style.display = 'none';
+        return;
+      }
+      if (!approved) {
+        notice.className = 'msg show warn';
+        notice.textContent = ag?.status === 'rejected'
+          ? 'درخواست اعلام آمادگی شما رد شده است.'
+          : 'برای ارسال و دریافت، ابتدا باید درخواست اعلام آمادگی شما توسط مدیریت تایید شود.';
+        formArea.style.display = 'none';
+        return;
+      }
+
+      notice.className = 'msg';
+      formArea.style.display = 'block';
+      const w = state.wallets.find(x => String(x.account_id).trim() === state.accId);
       document.getElementById('senderField').value = `${acc?.Name || state.accId} (${state.accId})`;
-      document.getElementById('senderBalInfo').textContent = `موجودی: ${fmt(w ? w.balance_iqd : 0)} IQD`;
+      document.getElementById('senderBalInfo').textContent = `موجودی: ${fmt(w ? w.balance_iqd : 0)} IQD · آدرس: ${ag.address_label || '-'}`;
     }
 
     function lookupReceiver() {
@@ -499,39 +783,37 @@ html_code = """<!DOCTYPE html>
       state.receiverAcc = null; state.receiverWallet = null;
       if (!id) { box.style.display = 'none'; return; }
       const acc = state.accounts.find(a => String(a.AccountID).trim() === id);
-      if (!acc) { box.style.display = 'block'; box.textContent = 'حسابی یافت نشد.'; return; }
-      const w = state.wallets.find(x => String(x.account_id) === String(acc.AccountID));
+      if (!acc) { box.style.display = 'block'; box.textContent = 'حساب یافت نشد.'; return; }
+      const w = state.wallets.find(x => String(x.account_id).trim() === String(acc.AccountID).trim());
       state.receiverAcc = acc; state.receiverWallet = w || null;
       box.style.display = 'block';
-      box.textContent = `گیرنده: ${acc.Name || acc.AccountID}` + (w ? '' : ' (بدون کیف پول)');
+      box.textContent = `گیرنده پیدا شد: ${acc.Name || acc.AccountID}` + (w ? '' : ' (بدون کیف پول)');
     }
 
     function updateCalc() {
       const amt = Number(document.getElementById('amountInput').value) || 0;
       const recv = Math.max(0, amt - Math.round(amt * 0.04));
-      document.getElementById('calcBox').innerHTML = `
-        <div class="calc-hero">
-          <span>دریافتی طرف مقابل</span>
-          <strong class="ltr">${fmt(recv)} IQD</strong>
-        </div>
-        <div class="calc-sub">مبلغ ارسالی: <strong class="ltr">${fmt(amt)} IQD</strong> · ۴٪ در نظر گرفته می‌شود.</div>
-      `;
+      document.getElementById('calcEntered').textContent = `${fmt(amt)} IQD`;
+      document.getElementById('calcFinal').textContent = `${fmt(recv)} IQD`;
+      document.querySelector('#calcBox .calc-hero strong').textContent = `${fmt(recv)} IQD`;
     }
 
     function openConfirm() {
       hideMsg('transferMsg'); hideMsg('confirmMsg');
+      const ag = getMyAgentRow();
+      if (!ag || ag.status !== 'approved') return showMsg('transferMsg', 'err', 'حساب شما هنوز تایید نشده است.');
       if (!state.receiverAcc || !state.receiverWallet) return showMsg('transferMsg', 'err', 'آی‌دی گیرنده معتبر و دارای کیف پول را وارد کنید.');
-      if (String(state.receiverAcc.AccountID) === state.accId) return showMsg('transferMsg', 'err', 'ارسال به حساب خودتان مجاز نیست.');
+      if (String(state.receiverAcc.AccountID).trim() === state.accId) return showMsg('transferMsg', 'err', 'ارسال به حساب خودتان مجاز نیست.');
       const amt = Number(document.getElementById('amountInput').value);
       if (!Number.isFinite(amt) || amt <= 0) return showMsg('transferMsg', 'err', 'مبلغ معتبر وارد کنید.');
-      const senderW = state.wallets.find(x => String(x.account_id) === state.accId);
+      const senderW = state.wallets.find(x => String(x.account_id).trim() === state.accId);
       if (!senderW || Number(senderW.balance_iqd) < amt) return showMsg('transferMsg', 'err', 'موجودی کافی نیست.');
 
       const recv = Math.max(0, amt - Math.round(amt * 0.04));
       document.getElementById('confirmRows').innerHTML = `
         <div class="row-line"><span>گیرنده:</span><strong>${esc(state.receiverAcc.Name || state.receiverAcc.AccountID)}</strong></div>
-        <div class="row-line"><span>مبلغ ارسالی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
-        <div class="row-line"><span>دریافتی طرف مقابل:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
+        <div class="row-line"><span>مبلغ انتخابی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
+        <div class="row-line"><span>مبلغ دریافتی طرف مقابل:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
       `;
       document.getElementById('confirmModal').classList.add('open');
     }
@@ -539,7 +821,7 @@ html_code = """<!DOCTYPE html>
     async function executeTransfer() {
       const amt = Number(document.getElementById('amountInput').value);
       const recv = Math.max(0, amt - Math.round(amt * 0.04));
-      const senderW = state.wallets.find(x => String(x.account_id) === state.accId);
+      const senderW = state.wallets.find(x => String(x.account_id).trim() === state.accId);
       const receiverW = state.receiverWallet;
       const nowIso = new Date().toISOString();
       const txId = 'TRF-' + Date.now();
@@ -580,8 +862,8 @@ html_code = """<!DOCTYPE html>
         document.getElementById('receiptRows').innerHTML = `
           <div class="row-line"><span>شماره رسید:</span><strong class="ltr">${txId}</strong></div>
           <div class="row-line"><span>گیرنده:</span><strong>${esc(state.receiverAcc.Name || state.receiverAcc.AccountID)}</strong></div>
-          <div class="row-line"><span>مبلغ ارسالی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
-          <div class="row-line"><span>دریافتی طرف مقابل:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
+          <div class="row-line"><span>مبلغ انتخابی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
+          <div class="row-line"><span>مبلغ دریافتی طرف مقابل:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
           <div class="row-line"><span>موجودی جدید شما:</span><strong class="ltr">${fmt(newSenderBal)} IQD</strong></div>
         `;
         document.getElementById('receiptModal').classList.add('open');
@@ -599,6 +881,15 @@ html_code = """<!DOCTYPE html>
     }
 
     function renderTxChartAndTable() {
+      const outTotal = state.txs
+        .filter(t => t.operation_type === 'wallet_transfer_out')
+        .reduce((s, t) => s + (Number(t.amount_iqd) || 0), 0);
+      const goal = 500000;
+      const pct = Math.min(100, Math.round((outTotal / goal) * 100));
+      document.getElementById('tierBar').style.width = `${pct}%`;
+      document.getElementById('tierBadge').textContent = outTotal >= goal ? 'سطح ویژه' : `${pct}%`;
+      document.getElementById('tierText').textContent = `حجم انتقال شما: ${fmt(outTotal)} از ${fmt(goal)} IQD`;
+
       const bars = state.txs.slice(0, 7).reverse();
       const maxVal = Math.max(1, ...bars.map(b => Number(b.amount_iqd) || 0));
       document.getElementById('txChart').innerHTML = bars.length
@@ -631,26 +922,38 @@ html_code = """<!DOCTYPE html>
       } catch (e) { showMsg('adminLoginMsg', 'err', 'خطا: ' + esc(e.message)); }
     }
 
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      ['pending', 'approved', 'rejected'].forEach(t => {
+        document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+      });
+      renderAdmin();
+    }
+
     function renderAdmin() {
+      const filtered = state.agents.filter(ag => (ag.status || 'pending') === state.adminTab);
       const box = document.getElementById('adminList');
-      box.innerHTML = state.agents.length
-        ? state.agents.map(ag => `
-            <div class="list-item" style="flex-direction:column; align-items:stretch;">
-              <div style="display:flex; justify-content:space-between;">
-                <strong>${esc(ag.agent_name || ag.account_id)}</strong>
-                <span class="badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}">${esc(ag.status || 'pending')}</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.73rem;">
-                <span>${esc(ag.address_label || '-')} · <span class="ltr">${esc(ag.phone || '-')}</span></span>
-                <div class="btn-row">
-                  <button class="sm-btn sm-ok" onclick="setAgentStatus('${ag.id}','approved')">تایید</button>
-                  <button class="sm-btn sm-no" onclick="setAgentStatus('${ag.id}','rejected')">رد</button>
-                  <button class="sm-btn sm-del" onclick="deleteAgent('${ag.id}')">حذف</button>
+      box.innerHTML = filtered.length
+        ? filtered.map(ag => {
+            const w = state.wallets.find(x => String(x.account_id).trim() === String(ag.account_id).trim());
+            return `
+              <div class="list-item" style="flex-direction:column; align-items:stretch;">
+                <div style="display:flex; justify-content:space-between;">
+                  <strong>${esc(ag.agent_name || ag.account_id)}</strong>
+                  <span class="badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}">${esc(ag.status || 'pending')}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.73rem;">
+                  <span>${esc(ag.address_label || '-')} · موجودی: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong> · <span class="ltr">${esc(ag.phone || '-')}</span></span>
+                  <div class="btn-row">
+                    <button class="sm-btn sm-ok" onclick="setAgentStatus('${ag.id}','approved')">تایید</button>
+                    <button class="sm-btn sm-no" onclick="setAgentStatus('${ag.id}','rejected')">رد</button>
+                    <button class="sm-btn sm-del" onclick="deleteAgent('${ag.id}')">حذف</button>
+                  </div>
                 </div>
               </div>
-            </div>
-          `).join('')
-        : '<div class="list-item">درخواستی ثبت نشده است.</div>';
+            `;
+          }).join('')
+        : '<div class="list-item">موردی در این تب نیست.</div>';
     }
 
     async function setAgentStatus(id, status) {
@@ -672,13 +975,8 @@ html_code = """<!DOCTYPE html>
     }
 
     window.addEventListener('popstate', handleBack);
+    requestParentSession();
     refreshAll();
   </script>
 </body>
 </html>
-"""
-
-with open("menu.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("Updated menu.html cleanly:", len(html_code), "bytes")
