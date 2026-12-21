@@ -38,8 +38,8 @@
     }
     .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.3; }
     .brand p { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
-    .top-actions { display: flex; gap: 6px; }
-    .pill-btn { border: 1px solid rgba(13,148,136,0.24); background: var(--teal-soft); color: var(--teal-dark); padding: 7px 11px; border-radius: 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn { border: 1px solid rgba(13,148,136,0.24); background: var(--teal-soft); color: var(--teal-dark); padding: 7px 10px; border-radius: 12px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
     .pill-btn.back { background: #0f172a; color: #fff; border-color: #0f172a; }
     .card { background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 20px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
     .session-row { display: flex; align-items: center; gap: 10px; }
@@ -52,6 +52,7 @@
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; }
     .input { width: 100%; padding: 9px 11px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.86rem; outline: none; }
+    .input:focus { border-color: var(--teal); }
     .info-chip { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 8px 10px; margin-top: 5px; font-size: 0.8rem; font-weight: 800; color: var(--teal-dark); }
     .calc-box { background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%); border: 1px solid #99f6e4; border-radius: 14px; padding: 11px 12px; margin: 10px 0; display: flex; align-items: center; justify-content: space-between; }
     .calc-box span { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
@@ -90,6 +91,7 @@
         <p id="statusSub">در حال اتصال...</p>
       </div>
       <div class="top-actions">
+        <button type="button" class="pill-btn" onclick="switchAccount()">تغییر حساب</button>
         <button type="button" class="pill-btn" onclick="refreshAll()">بروزرسانی</button>
         <button type="button" class="pill-btn back" onclick="handleBackAction()">بازگشت ←</button>
       </div>
@@ -104,13 +106,31 @@
       <span id="senderWalletBadge" class="badge ltr">-</span>
     </div>
 
-    <section class="card">
+    <section id="loginCard" class="card" style="display:none;">
+      <div class="panel-head">
+        <h2>ورود یک‌باره به حساب</h2>
+        <span class="badge">accounts</span>
+      </div>
+      <div class="field">
+        <label for="loginIdInput">شناسه حساب یا شماره تماس</label>
+        <input id="loginIdInput" type="text" class="input ltr" placeholder="AccountID یا Phone" oninput="previewLoginAccount()">
+        <div id="loginPreview" class="info-chip" style="display:none;"></div>
+      </div>
+      <div class="field">
+        <label for="loginPinInput">رمز حساب</label>
+        <input id="loginPinInput" type="password" class="input ltr" placeholder="رمز حساب">
+      </div>
+      <button type="button" class="send-btn" onclick="submitLogin()">ورود و ذخیره</button>
+      <div id="loginMsg" class="msg-box"></div>
+    </section>
+
+    <section id="transferCard" class="card" style="display:none;">
       <div class="panel-head">
         <h2>انتقال موجودی بین والت‌ها</h2>
         <span class="badge">پیش‌فرض</span>
       </div>
 
-      <div id="sessionNotice" class="msg-box"></div>
+      <div id="walletNotice" class="msg-box"></div>
 
       <div id="transferForm">
         <div class="field">
@@ -190,11 +210,13 @@
 
   <script>
     const TRANSFER_TAG = 'انتقال بین والت‌ها · امانت‌داری کریمی';
+    const SAVED_ACC_KEY = 'KR_MENU_TRANSFER_ACC_ID';
     const FEE_RATE = 0.04;
     const DB = { url: '', key: '' };
 
     const state = {
       accId: '',
+      forceLogin: false,
       accounts: [],
       wallets: [],
       txs: [],
@@ -242,6 +264,7 @@
     }
 
     function resolveSession() {
+      if (state.forceLogin) return;
       let acc = '';
       try {
         const q = new URLSearchParams(location.search);
@@ -249,8 +272,8 @@
       } catch (_) {}
       if (!acc) {
         try {
-          for (const k of ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id']) {
-            const v = sessionStorage.getItem(k) || localStorage.getItem(k);
+          for (const k of [SAVED_ACC_KEY, 'ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id']) {
+            const v = localStorage.getItem(k) || sessionStorage.getItem(k);
             if (v && v.trim()) { acc = v.trim(); break; }
           }
         } catch (_) {}
@@ -326,12 +349,56 @@
     }
 
     function accIdOf(a) { return String(a?.AccountID ?? a?.account_id ?? a?.id ?? '').trim(); }
-    function getMyAccount() { return state.accounts.find(a => accIdOf(a).toLowerCase() === state.accId.toLowerCase()) || null; }
-    function getMyWallet() { return state.wallets.find(x => String(x.account_id).trim().toLowerCase() === state.accId.toLowerCase()) || null; }
+    function findAccountByIdOrPhone(raw) {
+      const v = String(raw || '').trim().toLowerCase();
+      if (!v) return null;
+      return state.accounts.find(a =>
+        accIdOf(a).toLowerCase() === v || String(a?.Phone || '').trim().toLowerCase() === v
+      ) || null;
+    }
+    function getMyAccount() { return findAccountByIdOrPhone(state.accId); }
+    function getMyWallet() {
+      const acc = getMyAccount();
+      const targetId = acc ? accIdOf(acc) : state.accId;
+      if (!targetId) return null;
+      return state.wallets.find(x => String(x.account_id).trim().toLowerCase() === targetId.toLowerCase()) || null;
+    }
+
+    function switchAccount() {
+      state.forceLogin = true;
+      state.accId = '';
+      try { localStorage.removeItem(SAVED_ACC_KEY); } catch (_) {}
+      renderSession();
+      document.getElementById('loginIdInput').focus();
+    }
+
+    function previewLoginAccount() {
+      const raw = document.getElementById('loginIdInput').value.trim();
+      const box = document.getElementById('loginPreview');
+      if (!raw) { box.style.display = 'none'; return; }
+      const acc = findAccountByIdOrPhone(raw);
+      box.style.display = 'block';
+      box.textContent = acc ? `حساب: ${acc.Name || accIdOf(acc)}` : 'حسابی با این مشخصات یافت نشد.';
+    }
+
+    async function submitLogin() {
+      hideMsg('loginMsg');
+      const raw = document.getElementById('loginIdInput').value.trim();
+      const pin = document.getElementById('loginPinInput').value.trim();
+      const acc = findAccountByIdOrPhone(raw);
+      if (!acc) return showMsg('loginMsg', 'err', 'حساب یافت نشد.');
+      if (!pin || !(await verifyPin(acc, pin))) return showMsg('loginMsg', 'err', 'رمز حساب اشتباه است.');
+
+      state.accId = accIdOf(acc);
+      state.forceLogin = false;
+      try { localStorage.setItem(SAVED_ACC_KEY, state.accId); } catch (_) {}
+      document.getElementById('loginPinInput').value = '';
+      await refreshAll();
+    }
 
     async function refreshAll() {
       resolveSession();
-      if (!state.accId) requestParentSession();
+      if (!state.accId && !state.forceLogin) requestParentSession();
       const sub = document.getElementById('statusSub');
       try {
         const [accs, wallets] = await Promise.all([
@@ -341,8 +408,10 @@
         state.accounts = Array.isArray(accs) ? accs : [];
         state.wallets = Array.isArray(wallets) ? wallets : [];
 
-        if (state.accId) {
-          const walletTxs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(state.accId)}&order=created_at.desc&limit=50`);
+        const myAcc = getMyAccount();
+        const ownerId = myAcc ? accIdOf(myAcc) : state.accId;
+        if (ownerId) {
+          const walletTxs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(ownerId)}&order=created_at.desc&limit=50`);
           state.txs = (Array.isArray(walletTxs) ? walletTxs : []).filter(t =>
             String(t.description || '').includes(TRANSFER_TAG)
           );
@@ -362,18 +431,30 @@
     function renderSession() {
       const acc = getMyAccount();
       const w = getMyWallet();
-      const name = acc?.Name || (state.accId ? `حساب ${state.accId}` : 'حساب پیش‌فرض');
+      const name = acc?.Name || (state.accId ? `حساب ${state.accId}` : 'ورود به حساب');
       document.getElementById('sessionAvatar').textContent = (name || 'ک').trim().charAt(0);
       document.getElementById('sessionName').textContent = name;
       document.getElementById('sessionMeta').textContent = `موجودی: ${fmt(w ? w.balance_iqd : 0)} IQD`;
       document.getElementById('senderWalletBadge').textContent = w?.wallet_id || '-';
 
+      const loginCard = document.getElementById('loginCard');
+      const transferCard = document.getElementById('transferCard');
       const form = document.getElementById('transferForm');
-      if (!state.accId || !w) {
-        showMsg('sessionNotice', 'warn', 'حساب یا والت فعال یافت نشد.');
+
+      if (!state.accId || state.forceLogin) {
+        loginCard.style.display = 'block';
+        transferCard.style.display = 'none';
+        return;
+      }
+
+      loginCard.style.display = 'none';
+      transferCard.style.display = 'block';
+
+      if (!w) {
+        showMsg('walletNotice', 'warn', 'برای این حساب کیف پول فعال ثبت نشده است.');
         form.style.display = 'none';
       } else {
-        hideMsg('sessionNotice');
+        hideMsg('walletNotice');
         form.style.display = 'block';
       }
     }
@@ -385,8 +466,9 @@
       state.targetWallet = null;
       if (!raw) { box.style.display = 'none'; return; }
 
-      const acc = state.accounts.find(a => accIdOf(a).toLowerCase() === raw.toLowerCase());
-      const w = state.wallets.find(x => String(x.account_id).trim().toLowerCase() === raw.toLowerCase());
+      const acc = findAccountByIdOrPhone(raw);
+      const targetId = acc ? accIdOf(acc) : raw;
+      const w = state.wallets.find(x => String(x.account_id).trim().toLowerCase() === targetId.toLowerCase());
       if (!acc && !w) {
         box.style.display = 'block';
         box.textContent = 'اکانت آیدی یافت نشد.';
@@ -395,7 +477,7 @@
       state.targetAcc = acc || null;
       state.targetWallet = w || null;
       box.style.display = 'block';
-      box.textContent = acc?.Name || `حساب ${raw}`;
+      box.textContent = acc?.Name || `حساب ${targetId}`;
     }
 
     function calcTransfer(collected) {
@@ -600,7 +682,7 @@
       if (!d || typeof d !== 'object') return;
       const acc = extractAccId(d);
       if (acc || d.type === 'SESSION_SYNC') {
-        if (acc) state.accId = acc;
+        if (acc) { state.accId = acc; state.forceLogin = false; }
         refreshAll();
       }
     });
