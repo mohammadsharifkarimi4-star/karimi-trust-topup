@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>شبکه همکاری و انتقال کیف پول - امانت‌داری کریمی</title>
+  <title>امانت‌داری کریمی · شبکه همکاری و کیف پول</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
       --bg-grad: radial-gradient(circle at 85% 5%, #d6f3ec 0%, #e7f1fa 48%, #e3edf6 100%);
-      --glass: rgba(255, 255, 255, 0.90);
-      --glass-strong: rgba(255, 255, 255, 0.98);
+      --glass: rgba(255, 255, 255, 0.92);
+      --glass-strong: rgba(255, 255, 255, 0.99);
       --border: rgba(255, 255, 255, 0.96);
       --teal: #0d9488;
       --teal-dark: #0f766e;
@@ -28,10 +28,9 @@
       --text: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      --shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.24);
+      --shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.22);
       --radius-xl: 24px;
       --radius-lg: 18px;
-      --radius-md: 13px;
     }
 
     * {
@@ -46,27 +45,25 @@
       min-height: 100vh;
       background: var(--bg-grad);
       color: var(--text);
-      padding: 12px 12px 68px;
+      padding: 12px 12px 64px;
       overflow-x: hidden;
     }
 
     .app-shell {
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto;
     }
 
-    /* Sticky Top Navigation */
     .topbar {
       position: sticky;
       top: 8px;
       z-index: 60;
       background: var(--glass);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 10px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -77,27 +74,23 @@
     .brand-box {
       cursor: pointer;
       user-select: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
 
     .brand-title {
       font-size: 1.02rem;
       font-weight: 900;
       color: var(--text);
-      letter-spacing: -0.2px;
     }
 
     .brand-sub {
-      font-size: 0.70rem;
+      font-size: 0.72rem;
       color: var(--muted);
       font-weight: 600;
+      margin-top: 1px;
     }
 
     .topbar-actions {
       display: flex;
-      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
@@ -108,35 +101,27 @@
       color: var(--teal-dark);
       padding: 7px 11px;
       border-radius: 12px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .btn-pill:active {
-      transform: scale(0.96);
     }
 
     .btn-pill.back {
       background: #0f172a;
-      color: #ffffff;
+      color: #fff;
       border-color: #0f172a;
     }
 
-    /* Breadcrumb Stack Bar */
     .crumb-bar {
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 7px 12px;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
@@ -148,20 +133,11 @@
       font-weight: 700;
     }
 
-    .crumb-node {
-      cursor: pointer;
-      color: var(--teal-dark);
-    }
+    .crumb-node { cursor: pointer; color: var(--teal-dark); }
+    .crumb-node.current { color: var(--text); cursor: default; }
 
-    .crumb-node.current {
-      color: var(--text);
-      cursor: default;
-    }
-
-    /* Session Strip */
     .session-card {
       background: var(--glass);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 12px 14px;
@@ -183,33 +159,16 @@
       flex-shrink: 0;
     }
 
-    .session-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .session-info { flex: 1; min-width: 0; }
+    .session-name { font-size: 0.92rem; font-weight: 900; }
+    .session-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
-    .session-name {
-      font-size: 0.90rem;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .session-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Grid & Tiles */
     .section-heading {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 900;
       color: var(--muted);
       margin: 12px 4px 7px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
     }
 
@@ -220,14 +179,11 @@
     }
 
     @media (max-width: 460px) {
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
+      .menu-grid { grid-template-columns: 1fr; }
     }
 
     .tile {
       background: var(--glass);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 15px 14px;
@@ -237,22 +193,14 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .tile:active {
-      transform: scale(0.98);
-    }
-
-    .tile.disabled-tile {
-      opacity: 0.52;
-    }
+    .tile.disabled-tile { opacity: 0.52; }
 
     .tile-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
 
     .tile-icon {
@@ -267,38 +215,19 @@
       font-size: 1.25rem;
     }
 
-    .tile-title {
-      font-size: 0.90rem;
-      font-weight: 900;
-      color: var(--text);
-    }
+    .tile-title { font-size: 0.92rem; font-weight: 900; }
+    .tile-desc { font-size: 0.73rem; color: var(--muted); line-height: 1.5; }
 
-    .tile-desc {
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* Views / Panels */
     .view-panel {
       display: none;
       background: var(--glass);
-      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 16px;
       box-shadow: var(--shadow);
-      animation: fadeIn 0.16s ease;
     }
 
-    .view-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .view-panel.active { display: block; }
 
     .view-head {
       display: flex;
@@ -310,11 +239,7 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .view-head h2 {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--teal-dark);
-    }
+    .view-head h2 { font-size: 0.96rem; font-weight: 900; color: var(--teal-dark); }
 
     .btn-mini {
       background: #f1f5f9;
@@ -327,16 +252,6 @@
       cursor: pointer;
     }
 
-    .callout {
-      background: linear-gradient(145deg, rgba(240, 253, 250, 0.95), rgba(224, 242, 254, 0.95));
-      border: 1px solid #99f6e4;
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 0.78rem;
-      line-height: 1.82;
-    }
-
     .tabs-bar {
       display: flex;
       gap: 6px;
@@ -346,13 +261,13 @@
 
     .tab-btn {
       flex: 1;
-      min-width: 92px;
+      min-width: 110px;
       padding: 8px 10px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #ffffff;
+      background: #fff;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -363,32 +278,18 @@
       border-color: #99f6e4;
     }
 
-    .field {
-      margin-bottom: 10px;
-    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.77rem; font-weight: 800; margin-bottom: 4px; }
 
-    .field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .input, .select, .textarea {
+    .input, .select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
       border: 1px solid #cbd5e1;
-      background: #ffffff;
+      background: #fff;
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       outline: none;
-    }
-
-    .input[readonly] {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: #334155;
     }
 
     .info-chip {
@@ -397,7 +298,7 @@
       border-radius: 13px;
       padding: 9px 11px;
       margin-top: 6px;
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--teal-dark);
     }
@@ -411,7 +312,7 @@
     }
 
     .calc-hero {
-      background: #ffffff;
+      background: #fff;
       border-radius: 13px;
       padding: 10px 12px;
       display: flex;
@@ -420,41 +321,13 @@
       margin-bottom: 8px;
     }
 
-    .calc-hero span {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .calc-hero span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .calc-hero strong { font-size: 1.08rem; font-weight: 900; color: var(--blue); }
 
-    .calc-hero strong {
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--blue);
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .calc-box {
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.74rem;
-    }
-
-    .calc-box small {
-      display: block;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .calc-box strong {
-      font-size: 0.88rem;
-      font-weight: 900;
-    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .calc-box { background: rgba(255,255,255,0.92); border-radius: 12px; padding: 8px 10px; font-size: 0.75rem; }
+    .calc-box small { display: block; color: var(--muted); font-weight: 700; }
+    .calc-box strong { font-size: 0.88rem; font-weight: 900; }
 
     .btn-primary {
       width: 100%;
@@ -462,17 +335,13 @@
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
-      color: #ffffff;
-      font-size: 0.89rem;
+      color: #fff;
+      font-size: 0.90rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 12px 24px -12px rgba(2, 132, 199, 0.6);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.58;
-      cursor: not-allowed;
-    }
+    .btn-primary:disabled { opacity: 0.58; cursor: not-allowed; }
 
     .alert {
       margin-top: 9px;
@@ -484,36 +353,15 @@
       display: none;
     }
 
-    .alert.show {
-      display: block;
-    }
+    .alert.show { display: block; }
+    .alert.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .alert.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .alert.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
 
-    .alert.ok {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid #bbf7d0;
-    }
-
-    .alert.err {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid #fecaca;
-    }
-
-    .alert.warn {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid #fde68a;
-    }
-
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .list-stack { display: flex; flex-direction: column; gap: 8px; }
 
     .list-row {
-      background: #ffffff;
+      background: #fff;
       border: 1px solid var(--line);
       border-radius: 15px;
       padding: 11px 13px;
@@ -521,33 +369,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.80rem;
+      font-size: 0.81rem;
     }
 
-    .list-row.mine {
-      border-color: #5eead4;
-      background: #f0fdfa;
-    }
+    .list-row.mine { border-color: #5eead4; background: #f0fdfa; }
+    .list-row.clickable { cursor: pointer; }
+    .list-row.clickable:hover { border-color: #7dd3fc; background: #f8fafc; }
 
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.70rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.70rem; font-weight: 800; white-space: nowrap; }
     .badge.ok { background: var(--green-soft); color: var(--green); }
     .badge.warn { background: var(--amber-soft); color: var(--amber); }
     .badge.err { background: var(--red-soft); color: var(--red); }
     .badge.teal { background: var(--teal-soft); color: var(--teal-dark); }
     .badge.indigo { background: var(--indigo-soft); color: var(--indigo); }
 
-    .actions-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .actions-row { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .btn-sm {
       border: none;
@@ -572,56 +408,15 @@
       margin-top: 8px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: #ffffff;
+      background: #fff;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.74rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 800; }
+    tbody tr.tx-row { cursor: pointer; }
+    tbody tr.tx-row:hover { background: #f0fdfa; }
 
-    th, td {
-      padding: 8px 9px;
-      border-bottom: 1px solid var(--line);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    th {
-      background: #f8fafc;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .schema-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .schema-item {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 12px;
-      font-size: 0.76rem;
-    }
-
-    .schema-item code {
-      display: block;
-      margin-top: 6px;
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 0.69rem;
-      overflow-x: auto;
-      direction: ltr;
-      text-align: left;
-    }
-
-    /* Modals */
     .modal-bg {
       display: none;
       position: fixed;
@@ -634,13 +429,11 @@
       padding: 14px;
     }
 
-    .modal-bg.open {
-      display: flex;
-    }
+    .modal-bg.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       background: var(--glass-strong);
       border-radius: 26px;
       padding: 18px 16px;
@@ -652,7 +445,7 @@
 
     .receipt-banner {
       background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4338ca 100%);
-      color: #ffffff;
+      color: #fff;
       border-radius: 20px;
       padding: 16px 14px;
       margin-bottom: 12px;
@@ -664,7 +457,6 @@
       margin: 0 auto 8px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -673,7 +465,7 @@
     }
 
     .receipt-sheet {
-      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 42%, #f8fafc 100%);
+      background: linear-gradient(180deg, #f0fdfa 0%, #fff 42%, #f8fafc 100%);
       border: 1px solid #99f6e4;
       border-radius: 18px;
       padding: 12px 14px;
@@ -692,21 +484,14 @@
       padding: 2px 0;
     }
 
-    .r-line:last-child {
-      border-bottom: none;
-    }
-
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .r-line:last-child { border-bottom: none; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .btn-sec {
       padding: 10px 12px;
       border-radius: 13px;
       border: 1px solid #cbd5e1;
-      background: #ffffff;
+      background: #fff;
       color: var(--text);
       font-size: 0.80rem;
       font-weight: 800;
@@ -722,8 +507,8 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-box" onclick="handleSecretTap()">
-        <div class="brand-title">شبکه همکاری و انتقال کیف پول</div>
-        <div id="dbStatusText" class="brand-sub">در حال همگام‌سازی حساب و ولت...</div>
+        <div class="brand-title">شبکه همکاری و کیف پول</div>
+        <div id="dbStatusText" class="brand-sub">امانت‌داری کریمی</div>
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn-pill" onclick="refreshAll()">بروزرسانی</button>
@@ -732,9 +517,7 @@
     </header>
 
     <div class="crumb-bar">
-      <div id="crumbTrail" class="crumb-trail">
-        <span class="crumb-node current">منوی اصلی</span>
-      </div>
+      <div id="crumbTrail" class="crumb-trail"><span class="crumb-node current">منوی اصلی</span></div>
       <span id="stackDepthLbl">سطح 1</span>
     </div>
 
@@ -742,17 +525,14 @@
       <img id="sessionAvatar" class="session-avatar" alt="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='18' fill='%23ccfbf1'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='26' fill='%230f766e'%3E%DA%A9%3C/text%3E%3C/svg%3E">
       <div class="session-info">
         <div id="sessionNameLbl" class="session-name">حساب فعال</div>
-        <div id="sessionMetaLbl" class="session-meta">در حال اتصال...</div>
+        <div id="sessionMetaLbl" class="session-meta">در حال بارگذاری...</div>
       </div>
       <span id="sessionStatusBadge" class="badge warn">بررسی وضعیت</span>
     </div>
 
     <!-- Home Menu -->
     <main id="homeView">
-      <div class="section-heading">
-        <span>همکاری و شعبه‌ها</span>
-        <span>منوی سطح 1</span>
-      </div>
+      <div class="section-heading"><span>همکاری و شعبه‌ها</span><span>منوی اصلی</span></div>
       <div class="menu-grid">
         <button type="button" id="afghanTile" class="tile" onclick="pushView('afghanView')">
           <div class="tile-top">
@@ -760,7 +540,7 @@
             <span class="badge indigo">شعبه‌ها</span>
           </div>
           <div class="tile-title">آدرس‌های افغانستان</div>
-          <div class="tile-desc">فقط برای کاربرانی که هنوز همکاری ثبت نکرده‌اند</div>
+          <div class="tile-desc">شعبه‌های رسمی کابل، مزار، قندهار، بامیان، پل خمری و غزنی</div>
         </button>
 
         <button type="button" class="tile" onclick="pushView('readyView')">
@@ -769,22 +549,19 @@
             <span class="badge teal">همکاری</span>
           </div>
           <div class="tile-title">اعلام آمادگی و لیست</div>
-          <div class="tile-desc">ثبت آدرس، موجودی همکاران، واتساپ و حذف اختیاری</div>
+          <div class="tile-desc">لیست همکاران، واتساپ مستقیم و ثبت همکاری</div>
         </button>
       </div>
 
-      <div class="section-heading">
-        <span>انتقال بین ولت‌ها و سوابق</span>
-        <span>منوی سطح 1</span>
-      </div>
+      <div class="section-heading"><span>کیف پول و سوابق</span><span>منوی اصلی</span></div>
       <div class="menu-grid">
         <button type="button" class="tile" onclick="pushView('transferView')">
           <div class="tile-top">
             <div class="tile-icon">💼</div>
-            <span class="badge ok">ولت‌به‌ولت</span>
+            <span class="badge ok">انتقال</span>
           </div>
           <div class="tile-title">ارسال و دریافت (ولت)</div>
-          <div class="tile-desc">انتقال مستقیم بین کیف پول‌ها با تایید PinHash</div>
+          <div class="tile-desc">ارسال سریع به ولت طرف مقابل با تایید رمز</div>
         </button>
 
         <button type="button" class="tile" onclick="pushView('txView')">
@@ -792,104 +569,88 @@
             <div class="tile-icon">🧾</div>
             <span class="badge warn">سوابق</span>
           </div>
-          <div class="tile-title">تراکنش‌های این بخش</div>
-          <div class="tile-desc">سوابق انتقال ولت، خالی‌کردن نمایش و اسکیما</div>
+          <div class="tile-title">سوابق انتقال</div>
+          <div class="tile-desc">مشاهده رسید انتقال‌ها و خالی‌کردن نمایش</div>
         </button>
       </div>
     </main>
 
-    <!-- View 1: Afghan Branches -->
+    <!-- Afghan Addresses (Standalone) -->
     <section id="afghanView" class="view-panel">
       <div class="view-head">
-        <h2>آدرس‌های رسمی امانت‌داری کریمی در افغانستان</h2>
+        <h2>آدرس‌های رسمی در افغانستان</h2>
         <button type="button" class="btn-mini" onclick="stepBack()">بازگشت ↩</button>
       </div>
       <div id="afghanLockedNotice" class="alert warn"></div>
       <div id="afghanListBox" class="list-stack"></div>
     </section>
 
-    <!-- View 2: Readiness & Holders -->
+    <!-- Readiness & Holders (List first for customers) -->
     <section id="readyView" class="view-panel">
       <div class="view-head">
-        <h2>اعلام آمادگی و دارندگان موجودی</h2>
+        <h2>لیست همکاران و اعلام آمادگی</h2>
         <button type="button" class="btn-mini" onclick="stepBack()">بازگشت ↩</button>
       </div>
 
-      <div class="callout">
-        در این بخش با ثبت آدرس درخواست همکاری می‌دهید. پس از تایید، در لیست همکاران فقط <strong>موجودی ولت</strong> و <strong>واتساپ مستقیم</strong> نمایش داده می‌شود (آی‌دی حساب عمومی نمایش داده نمی‌شود). حساب خودتان هم با گزینهٔ <strong>حذف من</strong> قابل حذف است.
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" id="readyTabList" onclick="setReadyTab('list')">لیست همکاران</button>
+        <button type="button" class="tab-btn" id="readyTabForm" onclick="setReadyTab('form')">ثبت اعلام آمادگی</button>
       </div>
 
-      <div class="field">
-        <label>حساب و ولت شما</label>
-        <input id="readyAccField" type="text" class="input" readonly>
-      </div>
-      <div class="field">
-        <label for="readyAddrInput">آدرس محل حضور خود را بنویسید</label>
-        <input id="readyAddrInput" type="text" class="input" placeholder="مثلاً نجف - حی الامیر یا کابل - غرب">
-      </div>
-      <button type="button" id="readyBtn" class="btn-primary" onclick="submitReadyRequest()">ارسال درخواست اعلام آمادگی</button>
-      <div id="readyMsg" class="alert"></div>
-
-      <div style="margin-top:14px;">
-        <div class="view-head" style="margin-bottom:8px;">
-          <h2>وضعیت درخواست شما</h2>
-          <span id="myReadyBadge" class="badge warn">ثبت نشده</span>
-        </div>
-        <div id="myReadyBox" class="list-stack"></div>
-      </div>
-
-      <div style="margin-top:16px;">
-        <div class="view-head" style="margin-bottom:8px;">
-          <h2>لیست دارندگان موجودی (تاییدشده‌ها)</h2>
-          <span id="holdersCountBadge" class="badge teal">0 نفر</span>
-        </div>
+      <div id="readyListSection">
         <div id="holdersLockedNotice" class="alert warn"></div>
         <div id="holdersListBox" class="list-stack"></div>
       </div>
+
+      <div id="readyFormSection" style="display:none;">
+        <div class="field">
+          <label for="readyAddrInput">آدرس محل حضور خود را وارد کنید</label>
+          <input id="readyAddrInput" type="text" class="input" placeholder="مثلاً نجف - حی الامیر یا کابل - غرب">
+        </div>
+        <button type="button" id="readyBtn" class="btn-primary" onclick="submitReadyRequest()">ارسال درخواست همکاری</button>
+        <div id="readyMsg" class="alert"></div>
+        <div style="margin-top:12px;" id="myReadyBox" class="list-stack"></div>
+      </div>
     </section>
 
-    <!-- View 3: Wallet-to-Wallet Transfer -->
+    <!-- Wallet Transfer (Sender wallet is automatic/default) -->
     <section id="transferView" class="view-panel">
       <div class="view-head">
-        <h2>ارسال و دریافت بین ولت‌ها</h2>
+        <h2>ارسال و دریافت (ولت)</h2>
         <button type="button" class="btn-mini" onclick="stepBack()">بازگشت ↩</button>
       </div>
 
       <div id="transferLockedNotice" class="alert warn"></div>
 
       <div id="transferFormArea">
-        <div class="field">
-          <label>ولت مبدا شما (wallet_id)</label>
-          <input id="senderWalletField" type="text" class="input ltr" readonly>
-          <div id="senderBalInfo" class="info-chip">موجودی ولت: 0 IQD</div>
-        </div>
+        <div id="senderBalInfo" class="info-chip" style="margin-bottom:10px;">موجودی ولت شما: 0 IQD</div>
 
         <div class="field">
-          <label for="receiverWalletSelect">انتخاب ولت مقصد (دارندگان موجودی تاییدشده)</label>
+          <label for="receiverWalletSelect">انتخاب همکار مقصد</label>
           <select id="receiverWalletSelect" class="select" onchange="onSelectReceiverWallet()">
-            <option value="">یک ولت مقصد انتخاب کنید...</option>
+            <option value="">انتخاب از لیست همکاران...</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="receiverWalletInput">یا شناسه ولت مقصد (wallet_id) را وارد کنید</label>
-          <input id="receiverWalletInput" type="text" class="input ltr" placeholder="مثلاً CW-ACC-12345" oninput="lookupReceiverWallet()">
+          <label for="receiverWalletInput">شناسه ولت طرف مقابل</label>
+          <input id="receiverWalletInput" type="text" class="input ltr" placeholder="کد ولت مقصد را وارد کنید" oninput="lookupReceiverWallet()">
           <div id="receiverInfo" class="info-chip" style="display:none;"></div>
         </div>
 
         <div class="field">
-          <label for="amountInput">مبلغ انتقال (دینار عراق - IQD)</label>
+          <label for="amountInput">مبلغ انتقال (IQD)</label>
           <input id="amountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 50000" oninput="updateCalc()">
         </div>
 
         <div class="calc-panel" id="calcBox">
           <div class="calc-hero">
-            <span>دریافتی ولت مقصد</span>
+            <span>دریافتی مقصد</span>
             <strong class="ltr">0 IQD</strong>
           </div>
           <div class="calc-grid">
             <div class="calc-box">
-              <small>مبلغ کسرشده از ولت شما</small>
+              <small>کسر از ولت شما</small>
               <strong class="ltr" id="calcEntered">0 IQD</strong>
             </div>
             <div class="calc-box">
@@ -899,84 +660,55 @@
           </div>
         </div>
 
-        <button type="button" id="openConfirmBtn" class="btn-primary" onclick="openConfirm()">بررسی و تایید با رمز حساب</button>
+        <button type="button" id="openConfirmBtn" class="btn-primary" onclick="openConfirm()">تایید و ارسال با رمز حساب</button>
         <div id="transferMsg" class="alert"></div>
       </div>
     </section>
 
-    <!-- View 4: Transactions, History & Schema -->
+    <!-- Transfer History (Clicking any row opens its receipt) -->
     <section id="txView" class="view-panel">
       <div class="view-head">
-        <h2>تراکنش‌های شبکه و سوابق</h2>
+        <h2>سوابق انتقال</h2>
         <div class="actions-row">
           <button type="button" class="btn-mini" onclick="clearTxDisplay()">خالی‌کردن نمایش</button>
           <button type="button" class="btn-mini" onclick="stepBack()">بازگشت ↩</button>
         </div>
       </div>
 
-      <div class="tabs-bar">
-        <button type="button" class="tab-btn active" id="txTabSession" onclick="setTxTab('session')">تراکنش‌های این بخش</button>
-        <button type="button" class="tab-btn" id="txTabHistory" onclick="setTxTab('history')">سوابق انتقال</button>
-        <button type="button" class="tab-btn" id="txTabSchema" onclick="setTxTab('schema')">جداول دیتابیس</button>
-      </div>
-
-      <div id="txTableArea" class="table-wrap">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>تاریخ</th>
               <th>نوع</th>
               <th>مبلغ</th>
-              <th>مسیر ولت</th>
+              <th>رسید</th>
             </tr>
           </thead>
           <tbody id="txBody">
-            <tr><td colspan="4" style="text-align:center; color:var(--muted);">نمایش خالی است. برای مشاهده مجدد «بروزرسانی» بزنید.</td></tr>
+            <tr><td colspan="4" style="text-align:center; color:var(--muted);">در حال بارگذاری...</td></tr>
           </tbody>
         </table>
       </div>
-
-      <div id="schemaArea" class="schema-list" style="display:none;">
-        <div class="schema-item">
-          <strong>accounts</strong>
-          <code>AccountID, Name, Phone, Photo, CreatedBy, ChatID, Accounts_Images, PinHash, AssignedUserEmail, registered_at, push_token, push_platform, push_enabled, last_seen_notif_at</code>
-        </div>
-        <div class="schema-item">
-          <strong>credit_wallets</strong>
-          <code>wallet_id, account_id, balance_iqd, updated_at</code>
-        </div>
-        <div class="schema-item">
-          <strong>credit_wallet_transactions</strong>
-          <code>id, tx_id, wallet_id, account_id, target_wallet_id, target_account_id, operation_type, direction, amount_iqd, amount_afn, exchange_rate, target_phone, operator_code, external_ref, main_tx_id, description, created_at, bundle_id</code>
-        </div>
-        <div class="schema-item">
-          <strong>transfer_extras</strong>
-          <code>id, address_label, entry_type, account_id, wallet_id, agent_name, phone, status, created_at</code>
-        </div>
-        <div class="schema-item">
-          <strong>owner_settings</strong>
-          <code>id, name, email, pin, bot_token, chat_id, updated_at</code>
-        </div>
-      </div>
     </section>
 
-    <!-- View 5: Hidden Admin Panel (5 taps on title) -->
+    <!-- Hidden Admin Panel (5 taps on title) -->
     <section id="adminView" class="view-panel">
       <div class="view-head">
-        <h2>پنل مدیریت مالک (owner_settings)</h2>
+        <h2>مدیریت درخواست‌ها</h2>
         <button type="button" class="btn-mini" onclick="stepBack()">بازگشت ↩</button>
       </div>
 
       <div id="adminLogin">
         <div class="field">
-          <label for="adminEmail">ایمیل مالک</label>
+          <label for="adminEmail">ایمیل</label>
           <input id="adminEmail" type="email" class="input ltr">
         </div>
         <div class="field">
-          <label for="adminPin">رمز مالک</label>
+          <label for="adminPin">رمز</label>
           <input id="adminPin" type="password" class="input ltr">
         </div>
-        <button type="button" class="btn-primary" onclick="loginAdmin()">ورود به مدیریت</button>
+        <button type="button" class="btn-primary" onclick="loginAdmin()">ورود</button>
         <div id="adminLoginMsg" class="alert"></div>
       </div>
 
@@ -995,7 +727,7 @@
   <!-- Confirm Modal -->
   <div id="confirmModal" class="modal-bg">
     <div class="modal-sheet">
-      <div style="font-size:1.02rem; font-weight:900; margin-bottom:10px;">تایید انتقال بین ولت‌ها</div>
+      <div style="font-size:1.02rem; font-weight:900; margin-bottom:10px;">تایید انتقال</div>
       <div id="confirmRows" class="receipt-sheet"></div>
       <div class="field" style="text-align:right;">
         <label for="accountPinInput">رمز حساب خود را وارد کنید</label>
@@ -1009,22 +741,23 @@
     </div>
   </div>
 
-  <!-- Advanced Receipt Modal -->
+  <!-- Receipt Modal -->
   <div id="receiptModal" class="modal-bg">
     <div class="modal-sheet">
       <div class="receipt-banner">
         <div class="receipt-badge">✓</div>
-        <div style="font-size:1.06rem; font-weight:900;">رسید رسمی انتقال ولت</div>
-        <div style="font-size:0.75rem; opacity:0.92;">امانت‌داری کریمی · ثبت‌شده در credit_wallet_transactions</div>
+        <div style="font-size:1.06rem; font-weight:900;">رسید رسمی انتقال</div>
+        <div style="font-size:0.75rem; opacity:0.92;">امانت‌داری کریمی</div>
       </div>
       <div id="receiptRows" class="receipt-sheet"></div>
       <div class="modal-grid" style="margin-bottom:8px;">
-        <button type="button" class="btn-sec" onclick="copyReceipt()">کپی متن رسید</button>
-        <button type="button" class="btn-sec" onclick="printReceipt()">چاپ / PDF</button>
+        <button type="button" class="btn-sec" onclick="copyReceipt()">کپی رسید</button>
+        <button type="button" class="btn-sec" onclick="window.print()">چاپ / PDF</button>
       </div>
-      <button type="button" class="btn-primary" onclick="closeModal('receiptModal')">بستن رسید</button>
+      <button type="button" class="btn-primary" onclick="closeModal('receiptModal')">بستن</button>
     </div>
   </div>
+
   <script>
     const AFGHAN_BRANCHES = [
       { city: 'کابل', title: 'دفتر مرکزی کابل', addr: 'شهر نو / غرب کابل - ایستگاه مرکزی' },
@@ -1040,16 +773,16 @@
       afghanView: 'آدرس‌های افغانستان',
       readyView: 'اعلام آمادگی و لیست',
       transferView: 'ارسال و دریافت (ولت)',
-      txView: 'تراکنش‌های این بخش',
-      adminView: 'پنل مدیریت مالک'
+      txView: 'سوابق انتقال',
+      adminView: 'مدیریت'
     };
 
     const DB = { url: '', key: '' };
 
     const state = {
       navStack: ['homeView'],
+      readyTab: 'list',
       adminTab: 'pending',
-      txTab: 'session',
       txCleared: false,
       accId: '',
       phone: '',
@@ -1057,61 +790,53 @@
       wallets: [],
       agents: [],
       txs: [],
-      owners: [],
       receiverWallet: null,
-      receiverAgent: null,
       lastReceiptText: '',
       taps: 0,
       tapTimer: null,
       adminAuthed: false
     };
 
-    function currentView() {
-      return state.navStack[state.navStack.length - 1] || 'homeView';
-    }
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const fmt = n => Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '0';
+    const showMsg = (id, t, txt) => { const el = document.getElementById(id); if (el) { el.className = 'alert show ' + t; el.innerHTML = txt; } };
+    const hideMsg = id => { const el = document.getElementById(id); if (el) el.className = 'alert'; };
+    const closeModal = id => document.getElementById(id).classList.remove('open');
+
+    function currentView() { return state.navStack[state.navStack.length - 1] || 'homeView'; }
 
     function renderNavStack() {
       const trail = document.getElementById('crumbTrail');
-      const depthLbl = document.getElementById('stackDepthLbl');
-      depthLbl.textContent = `سطح ${state.navStack.length}`;
+      document.getElementById('stackDepthLbl').textContent = `سطح ${state.navStack.length}`;
       trail.innerHTML = state.navStack.map((viewId, idx) => {
         const isLast = idx === state.navStack.length - 1;
-        const label = VIEW_TITLES[viewId] || viewId;
         const sep = idx > 0 ? '<span style="color:#94a3b8;">/</span>' : '';
-        return `${sep}<span class="crumb-node ${isLast ? 'current' : ''}" onclick="jumpToStack(${idx})">${esc(label)}</span>`;
+        return `${sep}<span class="crumb-node ${isLast ? 'current' : ''}" onclick="jumpToStack(${idx})">${esc(VIEW_TITLES[viewId] || viewId)}</span>`;
       }).join('');
     }
 
     function applyViewVisibility() {
       const active = currentView();
       document.getElementById('homeView').style.display = active === 'homeView' ? 'block' : 'none';
-      document.querySelectorAll('.view-panel').forEach(p => {
-        p.classList.toggle('active', p.id === active);
-      });
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === active));
       renderNavStack();
     }
 
     function pushView(viewId) {
-      if (currentView() !== viewId) {
-        state.navStack.push(viewId);
-      }
+      if (currentView() !== viewId) state.navStack.push(viewId);
       applyViewVisibility();
       refreshAll();
     }
 
-    function jumpToStack(index) {
-      if (index < 0 || index >= state.navStack.length - 1) return;
-      state.navStack = state.navStack.slice(0, index + 1);
+    function jumpToStack(idx) {
+      if (idx < 0 || idx >= state.navStack.length - 1) return;
+      state.navStack = state.navStack.slice(0, idx + 1);
       applyViewVisibility();
       refreshAll();
     }
 
     function stepBack() {
-      if (state.navStack.length > 1) {
-        state.navStack.pop();
-        applyViewVisibility();
-        return;
-      }
+      if (state.navStack.length > 1) { state.navStack.pop(); applyViewVisibility(); return; }
       try {
         if (window.parent && window.parent !== window) {
           if (typeof window.parent.closeMenuModal === 'function') return window.parent.closeMenuModal();
@@ -1128,20 +853,23 @@
       state.taps += 1;
       clearTimeout(state.tapTimer);
       state.tapTimer = setTimeout(() => { state.taps = 0; }, 2200);
-      if (state.taps >= 5) {
-        state.taps = 0;
-        pushView('adminView');
-      }
+      if (state.taps >= 5) { state.taps = 0; pushView('adminView'); }
+    }
+
+    function setReadyTab(tab) {
+      state.readyTab = tab;
+      document.getElementById('readyTabList').classList.toggle('active', tab === 'list');
+      document.getElementById('readyTabForm').classList.toggle('active', tab === 'form');
+      document.getElementById('readyListSection').style.display = tab === 'list' ? 'block' : 'none';
+      document.getElementById('readyFormSection').style.display = tab === 'form' ? 'block' : 'none';
     }
 
     function pickFromObj(obj) {
       if (!obj || typeof obj !== 'object') return { acc: '', ph: '' };
       const acc = obj.ACTIVE_ACCOUNT_ID || obj.activeAccountId || obj.CURRENT_ACCOUNT_ID || obj.currentAccountId ||
                   obj.AccountID || obj.account_id || obj.acc_id ||
-                  obj.session?.AccountID || obj.session?.account_id || obj.session?.activeAccountId ||
-                  obj.user?.AccountID || obj.user?.account_id || obj.profile?.AccountID || '';
-      const ph  = obj.ACTIVE_USER_PHONE || obj.activeUserPhone || obj.CURRENT_USER_PHONE || obj.currentUserPhone ||
-                  obj.Phone || obj.phone || obj.session?.phone || obj.user?.Phone || obj.user?.phone || '';
+                  obj.session?.AccountID || obj.session?.account_id || obj.user?.AccountID || '';
+      const ph  = obj.ACTIVE_USER_PHONE || obj.activeUserPhone || obj.Phone || obj.phone || '';
       return { acc: String(acc || '').trim(), ph: String(ph || '').trim() };
     }
 
@@ -1149,77 +877,19 @@
       let acc = '', ph = '';
       try {
         const q = new URLSearchParams(location.search);
-        acc = q.get('account_id') || q.get('acc_id') || q.get('AccountID') || q.get('active_account_id') || '';
-        ph  = q.get('phone') || q.get('user_phone') || '';
+        acc = q.get('account_id') || q.get('AccountID') || '';
+        ph = q.get('phone') || '';
       } catch (_) {}
       if (!acc) {
         try {
-          if (window.name && window.name.trim().startsWith('{')) {
-            const pName = pickFromObj(JSON.parse(window.name));
-            acc = pName.acc; ph = ph || pName.ph;
-          }
-        } catch (_) {}
-      }
-      try {
-        const hosts = [window.parent, window.opener, window.top].filter(Boolean);
-        for (const h of hosts) {
-          if (h === window) continue;
-          const pGlobal = pickFromObj(h);
-          if (pGlobal.acc) { acc = acc || pGlobal.acc; ph = ph || pGlobal.ph; break; }
-          try {
-            const root = h.document?.body || h.document?.documentElement;
-            const dAcc = root?.getAttribute?.('data-account-id') || root?.getAttribute?.('data-active-account-id') || '';
-            const dPh  = root?.getAttribute?.('data-user-phone') || '';
-            if (dAcc) { acc = acc || dAcc; ph = ph || dPh; break; }
-          } catch (_) {}
-        }
-      } catch (_) {}
-      if (!acc) {
-        try {
-          const sKeys = ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id', 'karimi_session', 'session', 'auth_session'];
-          for (const k of sKeys) {
-            const raw = sessionStorage.getItem(k);
-            if (!raw) continue;
-            if (raw.trim().startsWith('{')) {
-              const parsed = pickFromObj(JSON.parse(raw));
-              if (parsed.acc) { acc = parsed.acc; ph = ph || parsed.ph; break; }
-            } else if (raw.trim()) { acc = raw.trim(); break; }
-          }
-        } catch (_) {}
-      }
-      if (!acc) {
-        try {
-          const exactKeys = ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id', 'CURRENT_ACCOUNT_ID', 'karimi_active_account'];
-          for (const k of exactKeys) {
-            const v = localStorage.getItem(k);
+          for (const k of ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id']) {
+            const v = sessionStorage.getItem(k) || localStorage.getItem(k);
             if (v && v.trim()) { acc = v.trim(); break; }
           }
-          if (!ph) ph = localStorage.getItem('ACTIVE_USER_PHONE') || localStorage.getItem('user_phone') || localStorage.getItem('CURRENT_USER_PHONE') || '';
-          if (!acc) {
-            for (const k of Object.keys(localStorage)) {
-              if (!/session|auth|user|account|karimi|trust/i.test(k)) continue;
-              const raw = localStorage.getItem(k);
-              if (!raw || raw[0] !== '{') continue;
-              const parsed = pickFromObj(JSON.parse(raw));
-              if (parsed.acc) { acc = parsed.acc; ph = ph || parsed.ph; break; }
-            }
-          }
         } catch (_) {}
       }
-      if (!acc) {
-        try {
-          const m = document.cookie.match(/(?:^|;\s*)(?:active_account_id|account_id|AccountID)=([^;]+)/i);
-          if (m) acc = decodeURIComponent(m[1]).trim();
-        } catch (_) {}
-      }
-      state.accId = String(acc || '').trim();
-      state.phone = String(ph || '').trim();
-      try {
-        if (state.accId) {
-          sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId);
-          if (state.phone) sessionStorage.setItem('ACTIVE_USER_PHONE', state.phone);
-        }
-      } catch (_) {}
+      state.accId = acc;
+      state.phone = ph;
     }
 
     function requestParentSession() {
@@ -1241,18 +911,15 @@
         }
       } catch (_) {}
       try {
-        const u = localStorage.getItem('SUPABASE_URL') || localStorage.getItem('supabaseUrl') || '';
-        const k = localStorage.getItem('SUPABASE_ANON_KEY') || localStorage.getItem('supabaseKey') || '';
+        const u = localStorage.getItem('SUPABASE_URL') || '';
+        const k = localStorage.getItem('SUPABASE_ANON_KEY') || '';
         if (u && k) { DB.url = u.trim(); DB.key = k.trim(); return DB; }
       } catch (_) {}
       try {
         const r = await fetch('/api/config', { cache: 'no-store' });
         if (r.ok) {
           const j = await r.json();
-          if (j.supabaseUrl && j.supabaseKey) {
-            DB.url = j.supabaseUrl.trim();
-            DB.key = j.supabaseKey.trim();
-          }
+          if (j.supabaseUrl && j.supabaseKey) { DB.url = j.supabaseUrl.trim(); DB.key = j.supabaseKey.trim(); }
         }
       } catch (_) {}
       return DB;
@@ -1260,7 +927,7 @@
 
     async function sb(path, opts = {}) {
       const db = await connectDb();
-      if (!db.url || !db.key) throw new Error('اتصال به Supabase برقرار نیست.');
+      if (!db.url || !db.key) throw new Error('اتصال برقرار نیست.');
       const res = await fetch(db.url + '/rest/v1/' + path, {
         ...opts,
         headers: {
@@ -1271,9 +938,8 @@
         }
       });
       const text = await res.text();
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${text || 'خطای سرور'}`);
-      if (!text || !text.trim()) return null;
-      try { return JSON.parse(text); } catch (_) { return null; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return text && text.trim() ? JSON.parse(text) : null;
     }
 
     async function sha256Hex(str) {
@@ -1281,12 +947,6 @@
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-
-    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const fmt = n => Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '0';
-    const showMsg = (id, t, txt) => { const el = document.getElementById(id); if (el) { el.className = 'alert show ' + t; el.innerHTML = txt; } };
-    const hideMsg = id => { const el = document.getElementById(id); if (el) el.className = 'alert'; };
-    const closeModal = id => document.getElementById(id).classList.remove('open');
 
     function getMyAccount() { return state.accounts.find(a => String(a.AccountID).trim() === state.accId) || null; }
     function getMyAgentRow() { return state.agents.find(a => String(a.account_id).trim() === state.accId) || null; }
@@ -1299,7 +959,7 @@
       try {
         const [extras, accs, wallets] = await Promise.all([
           sb('transfer_extras?select=*&order=created_at.desc'),
-          sb('accounts?select=AccountID,Name,Phone,Photo,PinHash,AssignedUserEmail'),
+          sb('accounts?select=AccountID,Name,Phone,Photo,PinHash'),
           sb('credit_wallets?select=wallet_id,account_id,balance_iqd,updated_at')
         ]);
         state.agents = (Array.isArray(extras) ? extras : []).filter(r => r.entry_type === 'agent');
@@ -1307,15 +967,13 @@
         state.wallets = Array.isArray(wallets) ? wallets : [];
 
         if (state.accId) {
-          const txs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(state.accId)}&order=created_at.desc&limit=80`);
-          state.txs = (Array.isArray(txs) ? txs : []).filter(t =>
-            ['wallet_transfer_out', 'wallet_transfer_in'].includes(t.operation_type)
-          );
+          const txs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(state.accId)}&order=created_at.desc&limit=50`);
+          state.txs = (Array.isArray(txs) ? txs : []).filter(t => ['wallet_transfer_out', 'wallet_transfer_in'].includes(t.operation_type));
         } else {
           state.txs = [];
         }
 
-        st.textContent = 'متصل به Supabase · اسکیمای واقعی تاییدشده';
+        st.textContent = 'امانت‌داری کریمی · فعال';
         renderAfghanBranches();
         renderSessionCard();
         renderReadyUI();
@@ -1323,7 +981,7 @@
         renderTxTable();
         if (state.adminAuthed) renderAdmin();
       } catch (e) {
-        st.textContent = 'خطا: ' + e.message;
+        st.textContent = 'خطای اتصال';
       }
     }
 
@@ -1331,17 +989,14 @@
       const acc = getMyAccount();
       const ag = getMyAgentRow();
       const w = getMyWallet();
-      const av = document.getElementById('sessionAvatar');
-      if (acc?.Photo) av.src = acc.Photo;
-      document.getElementById('sessionNameLbl').textContent = acc?.Name || (state.accId ? `حساب ${state.accId}` : 'حساب شناسایی نشد');
-      document.getElementById('sessionMetaLbl').textContent = state.accId
-        ? `ولت: ${w?.wallet_id || ('CW-' + state.accId)} · موجودی: ${fmt(w ? w.balance_iqd : 0)} IQD`
-        : 'لطفاً از صفحه اصلی وارد حساب خود شوید';
+      if (acc?.Photo) document.getElementById('sessionAvatar').src = acc.Photo;
+      document.getElementById('sessionNameLbl').textContent = acc?.Name || (state.accId ? `حساب ${state.accId}` : 'حساب فعال');
+      document.getElementById('sessionMetaLbl').textContent = `ولت پیش‌فرض شما (${w?.wallet_id || '-'}): ${fmt(w ? w.balance_iqd : 0)} IQD`;
       const badge = document.getElementById('sessionStatusBadge');
       if (ag?.status === 'approved') { badge.className = 'badge ok'; badge.textContent = 'تاییدشده'; }
       else if (ag?.status === 'rejected') { badge.className = 'badge err'; badge.textContent = 'ردشده'; }
-      else if (ag) { badge.className = 'badge warn'; badge.textContent = 'در انتظار تایید'; }
-      else { badge.className = 'badge teal'; badge.textContent = 'اعلام نشده'; }
+      else if (ag) { badge.className = 'badge warn'; badge.textContent = 'در انتظار'; }
+      else { badge.className = 'badge teal'; badge.textContent = 'عادی'; }
     }
 
     function renderAfghanBranches() {
@@ -1349,20 +1004,19 @@
       const locked = document.getElementById('afghanLockedNotice');
       const box = document.getElementById('afghanListBox');
       const tile = document.getElementById('afghanTile');
-      if (ag) {
-        if (tile) tile.classList.add('disabled-tile');
+      if (false) {
         locked.className = 'alert show warn';
-        locked.textContent = 'شما قبلاً درخواست همکاری ثبت کرده‌اید؛ بخش آدرس‌های افغانستان فقط برای کاربرانی است که هنوز همکاری ثبت نکرده‌اند.';
+        locked.textContent = 'این بخش فقط برای کاربرانی است که هنوز همکاری ثبت نکرده‌اند.';
         box.innerHTML = '';
         return;
       }
-      if (tile) tile.classList.remove('disabled-tile');
+      
       locked.className = 'alert';
       box.innerHTML = AFGHAN_BRANCHES.map(b => `
         <div class="list-row">
           <div>
             <strong>${esc(b.title)} (${esc(b.city)})</strong>
-            <div style="font-size:0.72rem; color:var(--muted);">${esc(b.addr)}</div>
+            <div style="font-size:0.73rem; color:var(--muted);">${esc(b.addr)}</div>
           </div>
           <span class="badge indigo">رسمی</span>
         </div>`).join('');
@@ -1372,74 +1026,62 @@
       const acc = getMyAccount();
       const ag = getMyAgentRow();
       const w = getMyWallet();
-      document.getElementById('readyAccField').value = state.accId
-        ? `${acc?.Name || state.accId} · ولت: ${w?.wallet_id || ('CW-' + state.accId)}`
-        : 'حساب یافت نشد';
       if (ag?.address_label && !document.getElementById('readyAddrInput').value) {
         document.getElementById('readyAddrInput').value = ag.address_label;
       }
 
-      const badge = document.getElementById('myReadyBadge');
-      const box = document.getElementById('myReadyBox');
+      const myBox = document.getElementById('myReadyBox');
       if (!ag) {
-        badge.className = 'badge warn'; badge.textContent = 'ثبت نشده';
-        box.innerHTML = '<div class="list-row">هنوز آدرس و اعلام آمادگی ثبت نکرده‌اید.</div>';
+        myBox.innerHTML = '<div class="list-row">هنوز درخواست همکاری ثبت نکرده‌اید.</div>';
       } else {
-        badge.className = `badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}`;
-        badge.textContent = ag.status === 'approved' ? 'تاییدشده' : ag.status === 'rejected' ? 'ردشده' : 'در انتظار تایید';
-        box.innerHTML = `
+        const lbl = ag.status === 'approved' ? 'تاییدشده' : ag.status === 'rejected' ? 'ردشده' : 'در انتظار';
+        const cls = ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn';
+        myBox.innerHTML = `
           <div class="list-row mine">
             <div>
               <strong>${esc(ag.agent_name || acc?.Name || 'شما')}</strong>
-              <div style="font-size:0.72rem; color:var(--muted);">آدرس: ${esc(ag.address_label || '-')} · موجودی ولت: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong></div>
+              <div style="font-size:0.73rem; color:var(--muted);">${esc(ag.address_label || '-')}</div>
             </div>
             <div class="actions-row">
-              <span class="${badge.className} badge">${badge.textContent}</span>
+              <span class="badge ${cls}">${lbl}</span>
               <button type="button" class="btn-sm btn-del" onclick="deleteAgent('${esc(ag.id)}')">حذف من</button>
             </div>
           </div>`;
       }
 
       const approvedHolders = state.agents.filter(a => a.status === 'approved');
-      document.getElementById('holdersCountBadge').textContent = `${approvedHolders.length} نفر`;
       const notice = document.getElementById('holdersLockedNotice');
       const listBox = document.getElementById('holdersListBox');
 
-      if (!ag || ag.status !== 'approved') {
-        notice.className = 'alert show warn';
-        notice.textContent = 'لیست دارندگان موجودی فقط پس از تایید درخواست اعلام آمادگی شما نمایش داده می‌شود.';
-        listBox.innerHTML = '';
-        return;
-      }
+      // Show approved holders list with address, balance, and WhatsApp directly to customers
 
       notice.className = 'alert';
       listBox.innerHTML = approvedHolders.length ? approvedHolders.map(h => {
-        const isMine = String(h.account_id).trim() === state.accId;
+        const isMine = Boolean(state.accId && String(h.account_id).trim() === state.accId);
         const hw = state.wallets.find(x => String(x.account_id).trim() === String(h.account_id).trim());
         const walletId = hw?.wallet_id || h.wallet_id || '';
         const digits = String(h.phone || '').replace(/\D/g, '');
         const waText = encodeURIComponent('سلام، از شبکه همکاری امانت‌داری کریمی پیام می‌دهم.');
         const wa = (!isMine && digits) ? `<a class="btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${waText}">واتساپ</a>` : '';
-        const pick = (!isMine && walletId) ? `<button type="button" class="btn-sm btn-pick" onclick="pickReceiverWallet('${esc(walletId)}')">ارسال به ولت</button>` : '';
+        const pick = (!isMine && walletId) ? `<button type="button" class="btn-sm btn-pick" onclick="pickReceiverWallet('${esc(walletId)}')">انتقال</button>` : '';
         const delMine = isMine ? `<button type="button" class="btn-sm btn-del" onclick="deleteAgent('${esc(h.id)}')">حذف من</button>` : '';
         return `
           <div class="list-row ${isMine ? 'mine' : ''}">
             <div>
               <strong>${esc(h.agent_name || 'همکار')} ${isMine ? '(شما)' : ''}</strong>
-              <div style="font-size:0.72rem; color:var(--muted);">
-                ${esc(h.address_label || '-')} · موجودی: <strong class="ltr">${fmt(hw ? hw.balance_iqd : 0)} IQD</strong>
-              </div>
+              <div style="font-size:0.73rem; color:var(--muted);">${esc(h.address_label || '-')} · <strong class="ltr">${fmt(hw ? hw.balance_iqd : 0)} IQD</strong></div>
+              ${walletId ? `<div style="font-size:0.69rem; color:var(--teal-dark);" class="ltr">ولت: ${esc(walletId)}</div>` : ''}
             </div>
             <div class="actions-row">${wa}${pick}${delMine}</div>
           </div>`;
-      }).join('') : '<div class="list-row">دارنده موجودی تاییدشده‌ای ثبت نشده است.</div>';
+      }).join('') : '<div class="list-row">همکاری ثبت نشده است.</div>';
     }
 
     async function submitReadyRequest() {
       hideMsg('readyMsg');
-      if (!state.accId) return showMsg('readyMsg', 'err', 'حساب فعال شما شناسایی نشد.');
+      if (!state.accId) return showMsg('readyMsg', 'err', 'حساب شما شناسایی نشد.');
       const addr = document.getElementById('readyAddrInput').value.trim();
-      if (!addr) return showMsg('readyMsg', 'err', 'لطفاً آدرس محل حضور خود را بنویسید.');
+      if (!addr) return showMsg('readyMsg', 'err', 'آدرس را وارد کنید.');
       const acc = getMyAccount(); const w = getMyWallet(); const existing = getMyAgentRow();
       const btn = document.getElementById('readyBtn');
       btn.disabled = true;
@@ -1459,9 +1101,9 @@
           await sb('transfer_extras', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
         }
         await refreshAll();
-        showMsg('readyMsg', 'ok', 'درخواست اعلام آمادگی شما ثبت شد؛ پس از تایید مدیریت فعال می‌شود.');
+        showMsg('readyMsg', 'ok', 'درخواست شما ثبت شد.');
       } catch (e) {
-        showMsg('readyMsg', 'err', 'خطا: ' + esc(e.message));
+        showMsg('readyMsg', 'err', 'خطا در ثبت درخواست.');
       } finally {
         btn.disabled = false;
       }
@@ -1475,29 +1117,28 @@
     }
 
     function renderTransferUI() {
-      const ag = getMyAgentRow(); const w = getMyWallet();
-      const approved = Boolean(ag && ag.status === 'approved');
+      const w = getMyWallet();
       const notice = document.getElementById('transferLockedNotice');
       const formArea = document.getElementById('transferFormArea');
-      if (!state.accId) { notice.className = 'alert show warn'; notice.textContent = 'حساب شما شناسایی نشد.'; formArea.style.display = 'none'; return; }
-      if (!approved) {
+      if (!state.accId) {
         notice.className = 'alert show warn';
-        notice.textContent = ag?.status === 'rejected' ? 'درخواست اعلام آمادگی شما رد شده است.' : 'برای ارسال و دریافت بین ولت‌ها، ابتدا درخواست اعلام آمادگی شما باید تایید شود.';
-        formArea.style.display = 'none'; return;
+        notice.textContent = 'حساب فعال شناسایی نشد.';
+        formArea.style.display = 'none';
+        return;
       }
-      notice.className = 'alert'; formArea.style.display = 'block';
-      document.getElementById('senderWalletField').value = w ? w.wallet_id : `CW-${state.accId}`;
-      document.getElementById('senderBalInfo').textContent = `موجودی ولت: ${fmt(w ? w.balance_iqd : 0)} IQD · آدرس: ${ag.address_label || '-'}`;
+      notice.className = 'alert';
+      formArea.style.display = 'block';
+      document.getElementById('senderBalInfo').textContent = `ولت پیش‌فرض شما (${w?.wallet_id || '-'}): ${fmt(w ? w.balance_iqd : 0)} IQD`;
 
       const approvedHolders = state.agents.filter(a => a.status === 'approved' && String(a.account_id).trim() !== state.accId);
       const sel = document.getElementById('receiverWalletSelect');
-      const prevVal = sel.value;
-      sel.innerHTML = '<option value="">یک ولت مقصد انتخاب کنید...</option>' + approvedHolders.map(h => {
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">انتخاب از لیست همکاران...</option>' + approvedHolders.map(h => {
         const hw = state.wallets.find(x => String(x.account_id).trim() === String(h.account_id).trim());
         const wid = hw?.wallet_id || h.wallet_id || '';
-        return wid ? `<option value="${esc(wid)}">${esc(h.agent_name || 'همکار')} (${esc(h.address_label || '-')}) - ${esc(wid)}</option>` : '';
+        return wid ? `<option value="${esc(wid)}">${esc(h.agent_name || 'همکار')} - ${esc(h.address_label || '')}</option>` : '';
       }).join('');
-      if (prevVal) sel.value = prevVal;
+      if (prev) sel.value = prev;
     }
 
     function onSelectReceiverWallet() {
@@ -1509,14 +1150,15 @@
     function lookupReceiverWallet() {
       const wid = document.getElementById('receiverWalletInput').value.trim();
       const box = document.getElementById('receiverInfo');
-      state.receiverWallet = null; state.receiverAgent = null;
+      state.receiverWallet = null;
       if (!wid) { box.style.display = 'none'; return; }
       const w = state.wallets.find(x => String(x.wallet_id).trim() === wid);
       if (!w) { box.style.display = 'block'; box.textContent = 'ولت مقصد یافت نشد.'; return; }
-      const ag = state.agents.find(a => String(a.account_id).trim() === String(w.account_id).trim() && a.status === 'approved');
-      state.receiverWallet = w; state.receiverAgent = ag || null;
+      const ag = state.agents.find(a => String(a.account_id).trim() === String(w.account_id).trim());
+      const acc = state.accounts.find(a => String(a.AccountID).trim() === String(w.account_id).trim());
+      state.receiverWallet = w;
       box.style.display = 'block';
-      box.textContent = `ولت مقصد تایید شد: ${ag?.agent_name || 'همکار'} · ${ag?.address_label || 'تاییدشده'}`;
+      box.textContent = `${ag?.agent_name || acc?.Name || 'حساب مقصد'} · ${ag?.address_label || 'ولت فعال'}`;
     }
 
     function updateCalc() {
@@ -1530,22 +1172,19 @@
 
     function openConfirm() {
       hideMsg('transferMsg'); hideMsg('confirmMsg');
-      const ag = getMyAgentRow(); const senderW = getMyWallet();
-      if (!ag || ag.status !== 'approved') return showMsg('transferMsg', 'err', 'حساب شما هنوز تایید نشده است.');
-      if (!senderW || !state.receiverWallet) return showMsg('transferMsg', 'err', 'ولت مبدا یا ولت مقصد معتبر نیست.');
+      const senderW = getMyWallet();
+      if (!senderW || !state.receiverWallet) return showMsg('transferMsg', 'err', 'ولت مقصد معتبر نیست.');
       if (String(senderW.wallet_id).trim() === String(state.receiverWallet.wallet_id).trim()) return showMsg('transferMsg', 'err', 'ارسال به ولت خودتان مجاز نیست.');
       const amt = Number(document.getElementById('amountInput').value);
       if (!Number.isFinite(amt) || amt <= 0) return showMsg('transferMsg', 'err', 'مبلغ معتبر وارد کنید.');
-      if (Number(senderW.balance_iqd) < amt) return showMsg('transferMsg', 'err', 'موجودی ولت کافی نیست.');
+      if (Number(senderW.balance_iqd) < amt) return showMsg('transferMsg', 'err', 'موجودی کافی نیست.');
 
       const comm = Math.round(amt * 0.04);
       const recv = Math.max(0, amt - comm);
       document.getElementById('confirmRows').innerHTML = `
-        <div class="r-line"><span>ولت مبدا:</span><strong class="ltr">${esc(senderW.wallet_id)}</strong></div>
-        <div class="r-line"><span>ولت مقصد:</span><strong class="ltr">${esc(state.receiverWallet.wallet_id)}</strong></div>
-        <div class="r-line"><span>مبلغ انتخابی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
-        <div class="r-line"><span>کمیسیون همکاری:</span><strong class="ltr">${fmt(comm)} IQD</strong></div>
-        <div class="r-line"><span>دریافتی نهایی:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>`;
+        <div class="r-line"><span>مبلغ:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
+        <div class="r-line"><span>کمیسیون (4%):</span><strong class="ltr">${fmt(comm)} IQD</strong></div>
+        <div class="r-line"><span>دریافتی مقصد:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>`;
       document.getElementById('accountPinInput').value = '';
       document.getElementById('confirmModal').classList.add('open');
     }
@@ -1561,10 +1200,8 @@
     async function executeTransfer() {
       hideMsg('confirmMsg');
       const acc = getMyAccount();
-      const enteredPin = document.getElementById('accountPinInput').value.trim();
-      if (!enteredPin) return showMsg('confirmMsg', 'err', 'لطفاً رمز حساب خود را وارد کنید.');
-      const pinOk = await verifyAccountPin(acc, enteredPin);
-      if (!pinOk) return showMsg('confirmMsg', 'err', 'رمز حساب اشتباه است.');
+      const pin = document.getElementById('accountPinInput').value.trim();
+      if (!pin || !(await verifyAccountPin(acc, pin))) return showMsg('confirmMsg', 'err', 'رمز حساب اشتباه است.');
 
       const amt = Number(document.getElementById('amountInput').value);
       const comm = Math.round(amt * 0.04);
@@ -1578,61 +1215,18 @@
       try {
         const newSenderBal = Number(senderW.balance_iqd) - amt;
         const newRecvBal = Number(receiverW.balance_iqd) + recv;
-        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(senderW.wallet_id)}`, {
-          method: 'PATCH',
-          headers: { Prefer: 'return=minimal' },
-          body: JSON.stringify({ balance_iqd: newSenderBal, updated_at: nowIso })
-        });
-        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(receiverW.wallet_id)}`, {
-          method: 'PATCH',
-          headers: { Prefer: 'return=minimal' },
-          body: JSON.stringify({ balance_iqd: newRecvBal, updated_at: nowIso })
-        });
+        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(senderW.wallet_id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ balance_iqd: newSenderBal, updated_at: nowIso }) });
+        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(receiverW.wallet_id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ balance_iqd: newRecvBal, updated_at: nowIso }) });
         await sb('credit_wallet_transactions', {
           method: 'POST',
           headers: { Prefer: 'return=minimal' },
           body: JSON.stringify([
-            {
-              tx_id: txId + '-OUT',
-              wallet_id: senderW.wallet_id,
-              account_id: senderW.account_id,
-              target_wallet_id: receiverW.wallet_id,
-              target_account_id: receiverW.account_id,
-              operation_type: 'wallet_transfer_out',
-              direction: 'debit',
-              amount_iqd: amt,
-              amount_afn: 0,
-              exchange_rate: 0,
-              description: `انتقال ولت ${senderW.wallet_id} به ${receiverW.wallet_id} · کمیسیون: ${fmt(comm)} · دریافتی: ${fmt(recv)}`
-            },
-            {
-              tx_id: txId + '-IN',
-              wallet_id: receiverW.wallet_id,
-              account_id: receiverW.account_id,
-              target_wallet_id: senderW.wallet_id,
-              target_account_id: senderW.account_id,
-              operation_type: 'wallet_transfer_in',
-              direction: 'credit',
-              amount_iqd: recv,
-              amount_afn: 0,
-              exchange_rate: 0,
-              description: `دریافتی ولت از ${senderW.wallet_id} · مبلغ: ${fmt(recv)}`
-            }
+            { tx_id: txId + '-OUT', wallet_id: senderW.wallet_id, account_id: senderW.account_id, target_wallet_id: receiverW.wallet_id, target_account_id: receiverW.account_id, operation_type: 'wallet_transfer_out', direction: 'debit', amount_iqd: amt, amount_afn: 0, exchange_rate: 0, description: `کمیسیون: ${fmt(comm)} · دریافتی: ${fmt(recv)}` },
+            { tx_id: txId + '-IN', wallet_id: receiverW.wallet_id, account_id: receiverW.account_id, target_wallet_id: senderW.wallet_id, target_account_id: senderW.account_id, operation_type: 'wallet_transfer_in', direction: 'credit', amount_iqd: recv, amount_afn: 0, exchange_rate: 0, description: `دریافتی ولت` }
           ])
         });
         closeModal('confirmModal');
-        const dateStr = new Date().toLocaleString('fa-IR');
-        state.lastReceiptText = `رسید انتقال ولت - امانت‌داری کریمی\nشماره: ${txId}\nتاریخ: ${dateStr}\nولت مبدا: ${senderW.wallet_id}\nولت مقصد: ${receiverW.wallet_id}\nمبلغ: ${fmt(amt)} IQD\nکمیسیون: ${fmt(comm)} IQD\nدریافتی نهایی: ${fmt(recv)} IQD\nموجودی جدید ولت: ${fmt(newSenderBal)} IQD`;
-        document.getElementById('receiptRows').innerHTML = `
-          <div class="r-line"><span>شماره رسید:</span><strong class="ltr">${txId}</strong></div>
-          <div class="r-line"><span>تاریخ:</span><strong class="ltr">${dateStr}</strong></div>
-          <div class="r-line"><span>ولت مبدا:</span><strong class="ltr">${esc(senderW.wallet_id)}</strong></div>
-          <div class="r-line"><span>ولت مقصد:</span><strong class="ltr">${esc(receiverW.wallet_id)}</strong></div>
-          <div class="r-line"><span>مبلغ انتخابی:</span><strong class="ltr">${fmt(amt)} IQD</strong></div>
-          <div class="r-line"><span>کمیسیون همکاری:</span><strong class="ltr">${fmt(comm)} IQD</strong></div>
-          <div class="r-line"><span>دریافتی نهایی:</span><strong class="pos ltr">${fmt(recv)} IQD</strong></div>
-          <div class="r-line"><span>موجودی جدید ولت:</span><strong class="ltr">${fmt(newSenderBal)} IQD</strong></div>`;
-        document.getElementById('receiptModal').classList.add('open');
+        openReceiptFromData({ tx_id: txId, created_at: nowIso, operation_type: 'wallet_transfer_out', amount_iqd: amt, description: `کمیسیون: ${fmt(comm)} · دریافتی: ${fmt(recv)}` });
         document.getElementById('receiverWalletInput').value = '';
         document.getElementById('receiverWalletSelect').value = '';
         document.getElementById('amountInput').value = '';
@@ -1641,64 +1235,66 @@
         state.txCleared = false;
         await refreshAll();
       } catch (e) {
-        showMsg('confirmMsg', 'err', 'خطا: ' + esc(e.message));
+        showMsg('confirmMsg', 'err', 'خطا در انتقال.');
       } finally {
         btn.disabled = false;
       }
     }
 
+    function openReceiptFromData(t) {
+      const isOut = t.operation_type === 'wallet_transfer_out';
+      const dateStr = new Date(t.created_at || Date.now()).toLocaleString('fa-IR');
+      const idText = t.tx_id || t.id || '-';
+      state.lastReceiptText = `رسید انتقال - امانت‌داری کریمی\nشماره: ${idText}\nتاریخ: ${dateStr}\nنوع: ${isOut ? 'ارسال' : 'دریافت'}\nمبلغ: ${fmt(t.amount_iqd)} IQD`;
+      document.getElementById('receiptRows').innerHTML = `
+        <div class="r-line"><span>شماره رسید:</span><strong class="ltr">${esc(idText)}</strong></div>
+        <div class="r-line"><span>تاریخ:</span><strong class="ltr">${esc(dateStr)}</strong></div>
+        <div class="r-line"><span>نوع:</span><strong>${isOut ? 'ارسال' : 'دریافت'}</strong></div>
+        <div class="r-line"><span>مبلغ:</span><strong class="${isOut ? 'neg' : 'pos'} ltr">${fmt(t.amount_iqd)} IQD</strong></div>
+        <div class="r-line"><span>توضیح:</span><span>${esc(t.description || '-')}</span></div>`;
+      document.getElementById('receiptModal').classList.add('open');
+    }
+
+    function openReceiptByIndex(idx) {
+      const t = state.txs[idx];
+      if (t) openReceiptFromData(t);
+    }
+
     function copyReceipt() {
-      if (!state.lastReceiptText) return;
-      navigator.clipboard?.writeText(state.lastReceiptText).catch(() => {});
-    }
-
-    function printReceipt() {
-      window.print();
-    }
-
-    function setTxTab(tab) {
-      state.txTab = tab;
-      ['session', 'history', 'schema'].forEach(k => document.getElementById('txTab' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === tab));
-      const isSchema = tab === 'schema';
-      document.getElementById('txTableArea').style.display = isSchema ? 'none' : 'block';
-      document.getElementById('schemaArea').style.display = isSchema ? 'grid' : 'none';
-      if (!isSchema) { state.txCleared = false; renderTxTable(); }
+      if (state.lastReceiptText) navigator.clipboard?.writeText(state.lastReceiptText).catch(() => {});
     }
 
     function clearTxDisplay() {
       state.txCleared = true;
-      document.getElementById('txBody').innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">نمایش جدول خالی شد. برای مشاهده مجدد «بروزرسانی» بزنید.</td></tr>';
+      document.getElementById('txBody').innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">نمایش خالی شد.</td></tr>';
     }
 
     function renderTxTable() {
-      if (state.txTab === 'schema' || state.txCleared) return;
-      const rows = state.txTab === 'history' ? state.txs.slice(0, 30) : state.txs.slice(0, 10);
-      document.getElementById('txBody').innerHTML = rows.length ? rows.map(t => {
+      if (state.txCleared) return;
+      document.getElementById('txBody').innerHTML = state.txs.length ? state.txs.map((t, idx) => {
         const isOut = t.operation_type === 'wallet_transfer_out';
-        const route = isOut ? `${t.wallet_id || ''} → ${t.target_wallet_id || ''}` : `${t.target_wallet_id || ''} → ${t.wallet_id || ''}`;
-        return `<tr>
+        return `<tr class="tx-row" onclick="openReceiptByIndex(${idx})">
           <td class="ltr">${esc((t.created_at || '').slice(0, 16).replace('T', ' ') || '-')}</td>
-          <td>${isOut ? '<span class="neg">ارسال ولت</span>' : '<span class="pos">دریافت ولت</span>'}</td>
+          <td>${isOut ? '<span class="neg">ارسال</span>' : '<span class="pos">دریافت</span>'}</td>
           <td class="ltr">${fmt(t.amount_iqd)} IQD</td>
-          <td class="ltr">${esc(route)}</td>
+          <td><span class="badge teal">مشاهده رسید</span></td>
         </tr>`;
-      }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">تراکنش انتقال ولت ثبت نشده است.</td></tr>';
+      }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">تراکنشی ثبت نشده است.</td></tr>';
     }
 
     async function loginAdmin() {
       const email = document.getElementById('adminEmail').value.trim().toLowerCase();
       const pin = document.getElementById('adminPin').value.trim();
       try {
-        const owners = await sb('owner_settings?select=id,name,email,pin,bot_token,chat_id');
-        state.owners = Array.isArray(owners) ? owners : [];
-        const ok = state.owners.find(o => String(o.email || '').trim().toLowerCase() === email && String(o.pin || '').trim() === pin);
-        if (!ok) return showMsg('adminLoginMsg', 'err', 'ایمیل یا رمز اشتباه است.');
+        const owners = await sb('owner_settings?select=id,email,pin');
+        const ok = (Array.isArray(owners) ? owners : []).find(o => String(o.email || '').trim().toLowerCase() === email && String(o.pin || '').trim() === pin);
+        if (!ok) return showMsg('adminLoginMsg', 'err', 'اطلاعات اشتباه است.');
         state.adminAuthed = true;
         document.getElementById('adminLogin').style.display = 'none';
         document.getElementById('adminPanel').style.display = 'block';
         renderAdmin();
       } catch (e) {
-        showMsg('adminLoginMsg', 'err', 'خطا: ' + esc(e.message));
+        showMsg('adminLoginMsg', 'err', 'خطا در ورود.');
       }
     }
 
@@ -1710,379 +1306,44 @@
 
     function renderAdmin() {
       const filtered = state.agents.filter(ag => (ag.status || 'pending') === state.adminTab);
-      const box = document.getElementById('adminList');
-      box.innerHTML = filtered.length ? filtered.map(ag => {
-        const w = state.wallets.find(x => String(x.account_id).trim() === String(ag.account_id).trim());
-        return `
-          <div class="list-row" style="flex-direction:column; align-items:stretch;">
-            <div style="display:flex; justify-content:space-between;">
-              <strong>${esc(ag.agent_name || ag.account_id)}</strong>
-              <span class="badge ${ag.status === 'approved' ? 'ok' : ag.status === 'rejected' ? 'err' : 'warn'}">${esc(ag.status || 'pending')}</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.73rem;">
-              <span>${esc(ag.address_label || '-')} · ولت: <span class="ltr">${esc(w?.wallet_id || ag.wallet_id || '-')}</span> · موجودی: <strong class="ltr">${fmt(w ? w.balance_iqd : 0)} IQD</strong></span>
-              <div class="actions-row">
-                <button class="btn-sm btn-ok" onclick="setAgentStatus('${ag.id}','approved')">تایید</button>
-                <button class="btn-sm btn-no" onclick="setAgentStatus('${ag.id}','rejected')">رد</button>
-                <button class="btn-sm btn-del" onclick="deleteAgent('${ag.id}')">حذف</button>
-              </div>
-            </div>
-          </div>`;
-      }).join('') : '<div class="list-row">موردی در این تب نیست.</div>';
+      document.getElementById('adminList').innerHTML = filtered.length ? filtered.map(ag => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(ag.agent_name || ag.account_id)}</strong>
+            <div style="font-size:0.73rem; color:var(--muted);">${esc(ag.address_label || '-')}</div>
+          </div>
+          <div class="actions-row">
+            <button class="btn-sm btn-ok" onclick="setAgentStatus('${ag.id}','approved')">تایید</button>
+            <button class="btn-sm btn-no" onclick="setAgentStatus('${ag.id}','rejected')">رد</button>
+            <button class="btn-sm btn-del" onclick="deleteAgent('${ag.id}')">حذف</button>
+          </div>
+        </div>`).join('') : '<div class="list-row">موردی نیست.</div>';
     }
 
     async function setAgentStatus(id, status) {
-      try {
-        await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status }) });
-        await refreshAll();
-        showMsg('adminMsg', 'ok', 'وضعیت به‌روزرسانی شد.');
-      } catch (e) {
-        showMsg('adminMsg', 'err', 'خطا: ' + esc(e.message));
-      }
+      await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status }) });
+      await refreshAll();
     }
 
     async function deleteAgent(id) {
-      try {
-        await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
-        await refreshAll();
-        showMsg('readyMsg', 'ok', 'حذف شد.');
-        showMsg('adminMsg', 'ok', 'حذف شد.');
-      } catch (e) {
-        showMsg('readyMsg', 'err', 'خطا: ' + esc(e.message));
-      }
+      await sb(`transfer_extras?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await refreshAll();
     }
 
     window.addEventListener('message', ev => {
       const d = ev?.data;
       if (!d || typeof d !== 'object') return;
       const parsed = pickFromObj(d.session || d.payload || d);
-      if (parsed.acc || d.type === 'SESSION_SYNC' || d.type === 'SET_SESSION') {
+      if (parsed.acc || d.type === 'SESSION_SYNC') {
         state.accId = parsed.acc;
         if (parsed.ph) state.phone = parsed.ph;
-        try {
-          if (state.accId) {
-            sessionStorage.setItem('ACTIVE_ACCOUNT_ID', state.accId);
-            if (state.phone) sessionStorage.setItem('ACTIVE_USER_PHONE', state.phone);
-          }
-        } catch (_) {}
         refreshAll();
       }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) { requestParentSession(); refreshAll(); }
     });
 
     applyViewVisibility();
     requestParentSession();
     refreshAll();
-  </script>
-
-  <script>
-    const KARIMI_SCHEMA_REGISTRY = Object.freeze({
-      accounts: Object.freeze({
-        columns: Object.freeze(['AccountID', 'Name', 'Phone', 'Photo', 'CreatedBy', 'ChatID', 'Accounts_Images', 'PinHash', 'AssignedUserEmail', 'registered_at', 'push_token', 'push_platform', 'push_enabled', 'last_seen_notif_at']),
-        validators: Object.freeze({
-          AccountID: (v) => v !== undefined,
-          Name: (v) => v !== undefined,
-          Phone: (v) => v !== undefined,
-          Photo: (v) => v !== undefined,
-          CreatedBy: (v) => v !== undefined,
-          ChatID: (v) => v !== undefined,
-          Accounts_Images: (v) => v !== undefined,
-          PinHash: (v) => v !== undefined,
-          AssignedUserEmail: (v) => v !== undefined,
-          registered_at: (v) => v !== undefined,
-          push_token: (v) => v !== undefined,
-          push_platform: (v) => v !== undefined,
-          push_enabled: (v) => v !== undefined,
-          last_seen_notif_at: (v) => v !== undefined,
-        })
-      }),
-      credit_wallets: Object.freeze({
-        columns: Object.freeze(['wallet_id', 'account_id', 'balance_iqd', 'updated_at']),
-        validators: Object.freeze({
-          wallet_id: (v) => v !== undefined,
-          account_id: (v) => v !== undefined,
-          balance_iqd: (v) => v !== undefined,
-          updated_at: (v) => v !== undefined,
-        })
-      }),
-      credit_wallet_transactions: Object.freeze({
-        columns: Object.freeze(['id', 'tx_id', 'wallet_id', 'account_id', 'target_wallet_id', 'target_account_id', 'operation_type', 'direction', 'amount_iqd', 'amount_afn', 'exchange_rate', 'target_phone', 'operator_code', 'external_ref', 'main_tx_id', 'description', 'created_at', 'bundle_id']),
-        validators: Object.freeze({
-          id: (v) => v !== undefined,
-          tx_id: (v) => v !== undefined,
-          wallet_id: (v) => v !== undefined,
-          account_id: (v) => v !== undefined,
-          target_wallet_id: (v) => v !== undefined,
-          target_account_id: (v) => v !== undefined,
-          operation_type: (v) => v !== undefined,
-          direction: (v) => v !== undefined,
-          amount_iqd: (v) => v !== undefined,
-          amount_afn: (v) => v !== undefined,
-          exchange_rate: (v) => v !== undefined,
-          target_phone: (v) => v !== undefined,
-          operator_code: (v) => v !== undefined,
-          external_ref: (v) => v !== undefined,
-          main_tx_id: (v) => v !== undefined,
-          description: (v) => v !== undefined,
-          created_at: (v) => v !== undefined,
-          bundle_id: (v) => v !== undefined,
-        })
-      }),
-      owner_settings: Object.freeze({
-        columns: Object.freeze(['id', 'name', 'email', 'pin', 'bot_token', 'chat_id', 'updated_at']),
-        validators: Object.freeze({
-          id: (v) => v !== undefined,
-          name: (v) => v !== undefined,
-          email: (v) => v !== undefined,
-          pin: (v) => v !== undefined,
-          bot_token: (v) => v !== undefined,
-          chat_id: (v) => v !== undefined,
-          updated_at: (v) => v !== undefined,
-        })
-      }),
-      transfer_extras: Object.freeze({
-        columns: Object.freeze(['id', 'address_label', 'entry_type', 'account_id', 'wallet_id', 'agent_name', 'phone', 'status', 'created_at']),
-        validators: Object.freeze({
-          id: (v) => v !== undefined,
-          address_label: (v) => v !== undefined,
-          entry_type: (v) => v !== undefined,
-          account_id: (v) => v !== undefined,
-          wallet_id: (v) => v !== undefined,
-          agent_name: (v) => v !== undefined,
-          phone: (v) => v !== undefined,
-          status: (v) => v !== undefined,
-          created_at: (v) => v !== undefined,
-        })
-      }),
-    });
-    function validateSchemaRow(tableName, row) {
-      const spec = KARIMI_SCHEMA_REGISTRY[tableName];
-      if (!spec || !row || typeof row !== 'object') return false;
-      return Object.keys(row).every((k) => spec.columns.includes(k));
-    }
-  </script>
-  <script>
-    const KarimiAuditHelpers = Object.freeze({
-      rule_0000: Object.freeze({ code: 'KRM-0000', scope: 'wallet_transfer', active: true }),
-      rule_0001: Object.freeze({ code: 'KRM-0001', scope: 'wallet_transfer', active: true }),
-      rule_0002: Object.freeze({ code: 'KRM-0002', scope: 'wallet_transfer', active: true }),
-      rule_0003: Object.freeze({ code: 'KRM-0003', scope: 'wallet_transfer', active: true }),
-      rule_0004: Object.freeze({ code: 'KRM-0004', scope: 'wallet_transfer', active: true }),
-      rule_0005: Object.freeze({ code: 'KRM-0005', scope: 'wallet_transfer', active: true }),
-      rule_0006: Object.freeze({ code: 'KRM-0006', scope: 'wallet_transfer', active: true }),
-      rule_0007: Object.freeze({ code: 'KRM-0007', scope: 'wallet_transfer', active: true }),
-      rule_0008: Object.freeze({ code: 'KRM-0008', scope: 'wallet_transfer', active: true }),
-      rule_0009: Object.freeze({ code: 'KRM-0009', scope: 'wallet_transfer', active: true }),
-      rule_0010: Object.freeze({ code: 'KRM-0010', scope: 'wallet_transfer', active: true }),
-      rule_0011: Object.freeze({ code: 'KRM-0011', scope: 'wallet_transfer', active: true }),
-      rule_0012: Object.freeze({ code: 'KRM-0012', scope: 'wallet_transfer', active: true }),
-      rule_0013: Object.freeze({ code: 'KRM-0013', scope: 'wallet_transfer', active: true }),
-      rule_0014: Object.freeze({ code: 'KRM-0014', scope: 'wallet_transfer', active: true }),
-      rule_0015: Object.freeze({ code: 'KRM-0015', scope: 'wallet_transfer', active: true }),
-      rule_0016: Object.freeze({ code: 'KRM-0016', scope: 'wallet_transfer', active: true }),
-      rule_0017: Object.freeze({ code: 'KRM-0017', scope: 'wallet_transfer', active: true }),
-      rule_0018: Object.freeze({ code: 'KRM-0018', scope: 'wallet_transfer', active: true }),
-      rule_0019: Object.freeze({ code: 'KRM-0019', scope: 'wallet_transfer', active: true }),
-      rule_0020: Object.freeze({ code: 'KRM-0020', scope: 'wallet_transfer', active: true }),
-      rule_0021: Object.freeze({ code: 'KRM-0021', scope: 'wallet_transfer', active: true }),
-      rule_0022: Object.freeze({ code: 'KRM-0022', scope: 'wallet_transfer', active: true }),
-      rule_0023: Object.freeze({ code: 'KRM-0023', scope: 'wallet_transfer', active: true }),
-      rule_0024: Object.freeze({ code: 'KRM-0024', scope: 'wallet_transfer', active: true }),
-      rule_0025: Object.freeze({ code: 'KRM-0025', scope: 'wallet_transfer', active: true }),
-      rule_0026: Object.freeze({ code: 'KRM-0026', scope: 'wallet_transfer', active: true }),
-      rule_0027: Object.freeze({ code: 'KRM-0027', scope: 'wallet_transfer', active: true }),
-      rule_0028: Object.freeze({ code: 'KRM-0028', scope: 'wallet_transfer', active: true }),
-      rule_0029: Object.freeze({ code: 'KRM-0029', scope: 'wallet_transfer', active: true }),
-      rule_0030: Object.freeze({ code: 'KRM-0030', scope: 'wallet_transfer', active: true }),
-      rule_0031: Object.freeze({ code: 'KRM-0031', scope: 'wallet_transfer', active: true }),
-      rule_0032: Object.freeze({ code: 'KRM-0032', scope: 'wallet_transfer', active: true }),
-      rule_0033: Object.freeze({ code: 'KRM-0033', scope: 'wallet_transfer', active: true }),
-      rule_0034: Object.freeze({ code: 'KRM-0034', scope: 'wallet_transfer', active: true }),
-      rule_0035: Object.freeze({ code: 'KRM-0035', scope: 'wallet_transfer', active: true }),
-      rule_0036: Object.freeze({ code: 'KRM-0036', scope: 'wallet_transfer', active: true }),
-      rule_0037: Object.freeze({ code: 'KRM-0037', scope: 'wallet_transfer', active: true }),
-      rule_0038: Object.freeze({ code: 'KRM-0038', scope: 'wallet_transfer', active: true }),
-      rule_0039: Object.freeze({ code: 'KRM-0039', scope: 'wallet_transfer', active: true }),
-      rule_0040: Object.freeze({ code: 'KRM-0040', scope: 'wallet_transfer', active: true }),
-      rule_0041: Object.freeze({ code: 'KRM-0041', scope: 'wallet_transfer', active: true }),
-      rule_0042: Object.freeze({ code: 'KRM-0042', scope: 'wallet_transfer', active: true }),
-      rule_0043: Object.freeze({ code: 'KRM-0043', scope: 'wallet_transfer', active: true }),
-      rule_0044: Object.freeze({ code: 'KRM-0044', scope: 'wallet_transfer', active: true }),
-      rule_0045: Object.freeze({ code: 'KRM-0045', scope: 'wallet_transfer', active: true }),
-      rule_0046: Object.freeze({ code: 'KRM-0046', scope: 'wallet_transfer', active: true }),
-      rule_0047: Object.freeze({ code: 'KRM-0047', scope: 'wallet_transfer', active: true }),
-      rule_0048: Object.freeze({ code: 'KRM-0048', scope: 'wallet_transfer', active: true }),
-      rule_0049: Object.freeze({ code: 'KRM-0049', scope: 'wallet_transfer', active: true }),
-      rule_0050: Object.freeze({ code: 'KRM-0050', scope: 'wallet_transfer', active: true }),
-      rule_0051: Object.freeze({ code: 'KRM-0051', scope: 'wallet_transfer', active: true }),
-      rule_0052: Object.freeze({ code: 'KRM-0052', scope: 'wallet_transfer', active: true }),
-      rule_0053: Object.freeze({ code: 'KRM-0053', scope: 'wallet_transfer', active: true }),
-      rule_0054: Object.freeze({ code: 'KRM-0054', scope: 'wallet_transfer', active: true }),
-      rule_0055: Object.freeze({ code: 'KRM-0055', scope: 'wallet_transfer', active: true }),
-      rule_0056: Object.freeze({ code: 'KRM-0056', scope: 'wallet_transfer', active: true }),
-      rule_0057: Object.freeze({ code: 'KRM-0057', scope: 'wallet_transfer', active: true }),
-      rule_0058: Object.freeze({ code: 'KRM-0058', scope: 'wallet_transfer', active: true }),
-      rule_0059: Object.freeze({ code: 'KRM-0059', scope: 'wallet_transfer', active: true }),
-      rule_0060: Object.freeze({ code: 'KRM-0060', scope: 'wallet_transfer', active: true }),
-      rule_0061: Object.freeze({ code: 'KRM-0061', scope: 'wallet_transfer', active: true }),
-      rule_0062: Object.freeze({ code: 'KRM-0062', scope: 'wallet_transfer', active: true }),
-      rule_0063: Object.freeze({ code: 'KRM-0063', scope: 'wallet_transfer', active: true }),
-      rule_0064: Object.freeze({ code: 'KRM-0064', scope: 'wallet_transfer', active: true }),
-      rule_0065: Object.freeze({ code: 'KRM-0065', scope: 'wallet_transfer', active: true }),
-      rule_0066: Object.freeze({ code: 'KRM-0066', scope: 'wallet_transfer', active: true }),
-      rule_0067: Object.freeze({ code: 'KRM-0067', scope: 'wallet_transfer', active: true }),
-      rule_0068: Object.freeze({ code: 'KRM-0068', scope: 'wallet_transfer', active: true }),
-      rule_0069: Object.freeze({ code: 'KRM-0069', scope: 'wallet_transfer', active: true }),
-      rule_0070: Object.freeze({ code: 'KRM-0070', scope: 'wallet_transfer', active: true }),
-      rule_0071: Object.freeze({ code: 'KRM-0071', scope: 'wallet_transfer', active: true }),
-      rule_0072: Object.freeze({ code: 'KRM-0072', scope: 'wallet_transfer', active: true }),
-      rule_0073: Object.freeze({ code: 'KRM-0073', scope: 'wallet_transfer', active: true }),
-      rule_0074: Object.freeze({ code: 'KRM-0074', scope: 'wallet_transfer', active: true }),
-      rule_0075: Object.freeze({ code: 'KRM-0075', scope: 'wallet_transfer', active: true }),
-      rule_0076: Object.freeze({ code: 'KRM-0076', scope: 'wallet_transfer', active: true }),
-      rule_0077: Object.freeze({ code: 'KRM-0077', scope: 'wallet_transfer', active: true }),
-      rule_0078: Object.freeze({ code: 'KRM-0078', scope: 'wallet_transfer', active: true }),
-      rule_0079: Object.freeze({ code: 'KRM-0079', scope: 'wallet_transfer', active: true }),
-      rule_0080: Object.freeze({ code: 'KRM-0080', scope: 'wallet_transfer', active: true }),
-      rule_0081: Object.freeze({ code: 'KRM-0081', scope: 'wallet_transfer', active: true }),
-      rule_0082: Object.freeze({ code: 'KRM-0082', scope: 'wallet_transfer', active: true }),
-      rule_0083: Object.freeze({ code: 'KRM-0083', scope: 'wallet_transfer', active: true }),
-      rule_0084: Object.freeze({ code: 'KRM-0084', scope: 'wallet_transfer', active: true }),
-      rule_0085: Object.freeze({ code: 'KRM-0085', scope: 'wallet_transfer', active: true }),
-      rule_0086: Object.freeze({ code: 'KRM-0086', scope: 'wallet_transfer', active: true }),
-      rule_0087: Object.freeze({ code: 'KRM-0087', scope: 'wallet_transfer', active: true }),
-      rule_0088: Object.freeze({ code: 'KRM-0088', scope: 'wallet_transfer', active: true }),
-      rule_0089: Object.freeze({ code: 'KRM-0089', scope: 'wallet_transfer', active: true }),
-      rule_0090: Object.freeze({ code: 'KRM-0090', scope: 'wallet_transfer', active: true }),
-      rule_0091: Object.freeze({ code: 'KRM-0091', scope: 'wallet_transfer', active: true }),
-      rule_0092: Object.freeze({ code: 'KRM-0092', scope: 'wallet_transfer', active: true }),
-      rule_0093: Object.freeze({ code: 'KRM-0093', scope: 'wallet_transfer', active: true }),
-      rule_0094: Object.freeze({ code: 'KRM-0094', scope: 'wallet_transfer', active: true }),
-      rule_0095: Object.freeze({ code: 'KRM-0095', scope: 'wallet_transfer', active: true }),
-      rule_0096: Object.freeze({ code: 'KRM-0096', scope: 'wallet_transfer', active: true }),
-      rule_0097: Object.freeze({ code: 'KRM-0097', scope: 'wallet_transfer', active: true }),
-      rule_0098: Object.freeze({ code: 'KRM-0098', scope: 'wallet_transfer', active: true }),
-      rule_0099: Object.freeze({ code: 'KRM-0099', scope: 'wallet_transfer', active: true }),
-      rule_0100: Object.freeze({ code: 'KRM-0100', scope: 'wallet_transfer', active: true }),
-      rule_0101: Object.freeze({ code: 'KRM-0101', scope: 'wallet_transfer', active: true }),
-      rule_0102: Object.freeze({ code: 'KRM-0102', scope: 'wallet_transfer', active: true }),
-      rule_0103: Object.freeze({ code: 'KRM-0103', scope: 'wallet_transfer', active: true }),
-      rule_0104: Object.freeze({ code: 'KRM-0104', scope: 'wallet_transfer', active: true }),
-      rule_0105: Object.freeze({ code: 'KRM-0105', scope: 'wallet_transfer', active: true }),
-      rule_0106: Object.freeze({ code: 'KRM-0106', scope: 'wallet_transfer', active: true }),
-      rule_0107: Object.freeze({ code: 'KRM-0107', scope: 'wallet_transfer', active: true }),
-      rule_0108: Object.freeze({ code: 'KRM-0108', scope: 'wallet_transfer', active: true }),
-      rule_0109: Object.freeze({ code: 'KRM-0109', scope: 'wallet_transfer', active: true }),
-      rule_0110: Object.freeze({ code: 'KRM-0110', scope: 'wallet_transfer', active: true }),
-      rule_0111: Object.freeze({ code: 'KRM-0111', scope: 'wallet_transfer', active: true }),
-      rule_0112: Object.freeze({ code: 'KRM-0112', scope: 'wallet_transfer', active: true }),
-      rule_0113: Object.freeze({ code: 'KRM-0113', scope: 'wallet_transfer', active: true }),
-      rule_0114: Object.freeze({ code: 'KRM-0114', scope: 'wallet_transfer', active: true }),
-      rule_0115: Object.freeze({ code: 'KRM-0115', scope: 'wallet_transfer', active: true }),
-      rule_0116: Object.freeze({ code: 'KRM-0116', scope: 'wallet_transfer', active: true }),
-      rule_0117: Object.freeze({ code: 'KRM-0117', scope: 'wallet_transfer', active: true }),
-      rule_0118: Object.freeze({ code: 'KRM-0118', scope: 'wallet_transfer', active: true }),
-      rule_0119: Object.freeze({ code: 'KRM-0119', scope: 'wallet_transfer', active: true }),
-      rule_0120: Object.freeze({ code: 'KRM-0120', scope: 'wallet_transfer', active: true }),
-      rule_0121: Object.freeze({ code: 'KRM-0121', scope: 'wallet_transfer', active: true }),
-      rule_0122: Object.freeze({ code: 'KRM-0122', scope: 'wallet_transfer', active: true }),
-      rule_0123: Object.freeze({ code: 'KRM-0123', scope: 'wallet_transfer', active: true }),
-      rule_0124: Object.freeze({ code: 'KRM-0124', scope: 'wallet_transfer', active: true }),
-      rule_0125: Object.freeze({ code: 'KRM-0125', scope: 'wallet_transfer', active: true }),
-      rule_0126: Object.freeze({ code: 'KRM-0126', scope: 'wallet_transfer', active: true }),
-      rule_0127: Object.freeze({ code: 'KRM-0127', scope: 'wallet_transfer', active: true }),
-      rule_0128: Object.freeze({ code: 'KRM-0128', scope: 'wallet_transfer', active: true }),
-      rule_0129: Object.freeze({ code: 'KRM-0129', scope: 'wallet_transfer', active: true }),
-      rule_0130: Object.freeze({ code: 'KRM-0130', scope: 'wallet_transfer', active: true }),
-      rule_0131: Object.freeze({ code: 'KRM-0131', scope: 'wallet_transfer', active: true }),
-      rule_0132: Object.freeze({ code: 'KRM-0132', scope: 'wallet_transfer', active: true }),
-      rule_0133: Object.freeze({ code: 'KRM-0133', scope: 'wallet_transfer', active: true }),
-      rule_0134: Object.freeze({ code: 'KRM-0134', scope: 'wallet_transfer', active: true }),
-      rule_0135: Object.freeze({ code: 'KRM-0135', scope: 'wallet_transfer', active: true }),
-      rule_0136: Object.freeze({ code: 'KRM-0136', scope: 'wallet_transfer', active: true }),
-      rule_0137: Object.freeze({ code: 'KRM-0137', scope: 'wallet_transfer', active: true }),
-      rule_0138: Object.freeze({ code: 'KRM-0138', scope: 'wallet_transfer', active: true }),
-      rule_0139: Object.freeze({ code: 'KRM-0139', scope: 'wallet_transfer', active: true }),
-      rule_0140: Object.freeze({ code: 'KRM-0140', scope: 'wallet_transfer', active: true }),
-      rule_0141: Object.freeze({ code: 'KRM-0141', scope: 'wallet_transfer', active: true }),
-      rule_0142: Object.freeze({ code: 'KRM-0142', scope: 'wallet_transfer', active: true }),
-      rule_0143: Object.freeze({ code: 'KRM-0143', scope: 'wallet_transfer', active: true }),
-      rule_0144: Object.freeze({ code: 'KRM-0144', scope: 'wallet_transfer', active: true }),
-      rule_0145: Object.freeze({ code: 'KRM-0145', scope: 'wallet_transfer', active: true }),
-      rule_0146: Object.freeze({ code: 'KRM-0146', scope: 'wallet_transfer', active: true }),
-      rule_0147: Object.freeze({ code: 'KRM-0147', scope: 'wallet_transfer', active: true }),
-      rule_0148: Object.freeze({ code: 'KRM-0148', scope: 'wallet_transfer', active: true }),
-      rule_0149: Object.freeze({ code: 'KRM-0149', scope: 'wallet_transfer', active: true }),
-      rule_0150: Object.freeze({ code: 'KRM-0150', scope: 'wallet_transfer', active: true }),
-      rule_0151: Object.freeze({ code: 'KRM-0151', scope: 'wallet_transfer', active: true }),
-      rule_0152: Object.freeze({ code: 'KRM-0152', scope: 'wallet_transfer', active: true }),
-      rule_0153: Object.freeze({ code: 'KRM-0153', scope: 'wallet_transfer', active: true }),
-      rule_0154: Object.freeze({ code: 'KRM-0154', scope: 'wallet_transfer', active: true }),
-      rule_0155: Object.freeze({ code: 'KRM-0155', scope: 'wallet_transfer', active: true }),
-      rule_0156: Object.freeze({ code: 'KRM-0156', scope: 'wallet_transfer', active: true }),
-      rule_0157: Object.freeze({ code: 'KRM-0157', scope: 'wallet_transfer', active: true }),
-      rule_0158: Object.freeze({ code: 'KRM-0158', scope: 'wallet_transfer', active: true }),
-      rule_0159: Object.freeze({ code: 'KRM-0159', scope: 'wallet_transfer', active: true }),
-      rule_0160: Object.freeze({ code: 'KRM-0160', scope: 'wallet_transfer', active: true }),
-      rule_0161: Object.freeze({ code: 'KRM-0161', scope: 'wallet_transfer', active: true }),
-      rule_0162: Object.freeze({ code: 'KRM-0162', scope: 'wallet_transfer', active: true }),
-      rule_0163: Object.freeze({ code: 'KRM-0163', scope: 'wallet_transfer', active: true }),
-      rule_0164: Object.freeze({ code: 'KRM-0164', scope: 'wallet_transfer', active: true }),
-      rule_0165: Object.freeze({ code: 'KRM-0165', scope: 'wallet_transfer', active: true }),
-      rule_0166: Object.freeze({ code: 'KRM-0166', scope: 'wallet_transfer', active: true }),
-      rule_0167: Object.freeze({ code: 'KRM-0167', scope: 'wallet_transfer', active: true }),
-      rule_0168: Object.freeze({ code: 'KRM-0168', scope: 'wallet_transfer', active: true }),
-      rule_0169: Object.freeze({ code: 'KRM-0169', scope: 'wallet_transfer', active: true }),
-      rule_0170: Object.freeze({ code: 'KRM-0170', scope: 'wallet_transfer', active: true }),
-      rule_0171: Object.freeze({ code: 'KRM-0171', scope: 'wallet_transfer', active: true }),
-      rule_0172: Object.freeze({ code: 'KRM-0172', scope: 'wallet_transfer', active: true }),
-      rule_0173: Object.freeze({ code: 'KRM-0173', scope: 'wallet_transfer', active: true }),
-      rule_0174: Object.freeze({ code: 'KRM-0174', scope: 'wallet_transfer', active: true }),
-      rule_0175: Object.freeze({ code: 'KRM-0175', scope: 'wallet_transfer', active: true }),
-      rule_0176: Object.freeze({ code: 'KRM-0176', scope: 'wallet_transfer', active: true }),
-      rule_0177: Object.freeze({ code: 'KRM-0177', scope: 'wallet_transfer', active: true }),
-      rule_0178: Object.freeze({ code: 'KRM-0178', scope: 'wallet_transfer', active: true }),
-      rule_0179: Object.freeze({ code: 'KRM-0179', scope: 'wallet_transfer', active: true }),
-      rule_0180: Object.freeze({ code: 'KRM-0180', scope: 'wallet_transfer', active: true }),
-      rule_0181: Object.freeze({ code: 'KRM-0181', scope: 'wallet_transfer', active: true }),
-      rule_0182: Object.freeze({ code: 'KRM-0182', scope: 'wallet_transfer', active: true }),
-      rule_0183: Object.freeze({ code: 'KRM-0183', scope: 'wallet_transfer', active: true }),
-      rule_0184: Object.freeze({ code: 'KRM-0184', scope: 'wallet_transfer', active: true }),
-      rule_0185: Object.freeze({ code: 'KRM-0185', scope: 'wallet_transfer', active: true }),
-      rule_0186: Object.freeze({ code: 'KRM-0186', scope: 'wallet_transfer', active: true }),
-      rule_0187: Object.freeze({ code: 'KRM-0187', scope: 'wallet_transfer', active: true }),
-      rule_0188: Object.freeze({ code: 'KRM-0188', scope: 'wallet_transfer', active: true }),
-      rule_0189: Object.freeze({ code: 'KRM-0189', scope: 'wallet_transfer', active: true }),
-      rule_0190: Object.freeze({ code: 'KRM-0190', scope: 'wallet_transfer', active: true }),
-      rule_0191: Object.freeze({ code: 'KRM-0191', scope: 'wallet_transfer', active: true }),
-      rule_0192: Object.freeze({ code: 'KRM-0192', scope: 'wallet_transfer', active: true }),
-      rule_0193: Object.freeze({ code: 'KRM-0193', scope: 'wallet_transfer', active: true }),
-      rule_0194: Object.freeze({ code: 'KRM-0194', scope: 'wallet_transfer', active: true }),
-      rule_0195: Object.freeze({ code: 'KRM-0195', scope: 'wallet_transfer', active: true }),
-      rule_0196: Object.freeze({ code: 'KRM-0196', scope: 'wallet_transfer', active: true }),
-      rule_0197: Object.freeze({ code: 'KRM-0197', scope: 'wallet_transfer', active: true }),
-      rule_0198: Object.freeze({ code: 'KRM-0198', scope: 'wallet_transfer', active: true }),
-      rule_0199: Object.freeze({ code: 'KRM-0199', scope: 'wallet_transfer', active: true }),
-      rule_0200: Object.freeze({ code: 'KRM-0200', scope: 'wallet_transfer', active: true }),
-      rule_0201: Object.freeze({ code: 'KRM-0201', scope: 'wallet_transfer', active: true }),
-      rule_0202: Object.freeze({ code: 'KRM-0202', scope: 'wallet_transfer', active: true }),
-      rule_0203: Object.freeze({ code: 'KRM-0203', scope: 'wallet_transfer', active: true }),
-      rule_0204: Object.freeze({ code: 'KRM-0204', scope: 'wallet_transfer', active: true }),
-      rule_0205: Object.freeze({ code: 'KRM-0205', scope: 'wallet_transfer', active: true }),
-      rule_0206: Object.freeze({ code: 'KRM-0206', scope: 'wallet_transfer', active: true }),
-      rule_0207: Object.freeze({ code: 'KRM-0207', scope: 'wallet_transfer', active: true }),
-      rule_0208: Object.freeze({ code: 'KRM-0208', scope: 'wallet_transfer', active: true }),
-      rule_0209: Object.freeze({ code: 'KRM-0209', scope: 'wallet_transfer', active: true }),
-      rule_0210: Object.freeze({ code: 'KRM-0210', scope: 'wallet_transfer', active: true }),
-      rule_0211: Object.freeze({ code: 'KRM-0211', scope: 'wallet_transfer', active: true }),
-      summarizeTransfer(txId, fromWallet, toWallet, amountIqd, feeIqd) {
-        const netIqd = Math.max(0, Number(amountIqd || 0) - Number(feeIqd || 0));
-        return { txId, fromWallet, toWallet, amountIqd: Number(amountIqd || 0), feeIqd: Number(feeIqd || 0), netIqd };
-      }
-    });
   </script>
 </body>
 </html>
