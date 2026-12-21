@@ -1,52 +1,279 @@
-with open("menu-v3.html", "r", encoding="utf-8") as f:
-    src = f.read()
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>امانت‌داری کریمی · انتقال بین والت‌ها</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 85% 5%, #d6f3ec 0%, #e7f1fa 48%, #e3edf6 100%);
+      --glass: rgba(255, 255, 255, 0.94);
+      --glass-strong: rgba(255, 255, 255, 0.99);
+      --border: rgba(255, 255, 255, 0.96);
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
+      --blue: #0284c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.22);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100vh; background: var(--bg-grad); color: var(--text); padding: 12px 12px 64px; overflow-x: hidden; }
+    .app-shell { max-width: 680px; margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 8px; z-index: 60;
+      background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 10px 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
+    }
+    .brand-title { font-size: 1rem; font-weight: 900; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .topbar-actions { display: flex; gap: 6px; }
+    .btn-pill { border: 1px solid rgba(13,148,136,0.25); background: var(--teal-soft); color: var(--teal-dark); padding: 7px 11px; border-radius: 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .btn-pill.back { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .session-card {
+      background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 12px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
+    }
+    .session-avatar { width: 44px; height: 44px; border-radius: 14px; object-fit: cover; border: 2px solid #99f6e4; background: #f0fdfa; flex-shrink: 0; }
+    .session-info { flex: 1; min-width: 0; }
+    .session-name { font-size: 0.92rem; font-weight: 900; }
+    .session-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .card-panel { background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { font-size: 0.96rem; font-weight: 900; color: var(--teal-dark); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; }
+    .input { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid #cbd5e1; background: #fff; color: var(--text); font-size: 0.86rem; outline: none; }
+    .info-chip { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 13px; padding: 9px 11px; margin-top: 6px; font-size: 0.80rem; font-weight: 800; color: var(--teal-dark); }
+    .calc-box { background: linear-gradient(145deg, #f0fdfa 0%, #e0f2fe 100%); border: 1px solid #99f6e4; border-radius: 16px; padding: 12px; margin: 12px 0; display: flex; align-items: center; justify-content: space-between; }
+    .calc-box span { font-size: 0.80rem; color: var(--muted); font-weight: 700; }
+    .calc-box strong { font-size: 1.04rem; font-weight: 900; color: var(--green); }
+    .btn-primary { width: 100%; padding: 12px 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%); color: #fff; font-size: 0.92rem; font-weight: 900; cursor: pointer; }
+    .btn-primary:disabled { opacity: 0.58; cursor: not-allowed; }
+    .alert { margin-top: 9px; padding: 10px 12px; border-radius: 12px; font-size: 0.79rem; font-weight: 800; line-height: 1.65; display: none; }
+    .alert.show { display: block; }
+    .alert.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .alert.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 800; }
+    tbody tr.tx-row { cursor: pointer; }
+    tbody tr.tx-row:hover { background: #f0fdfa; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.70rem; font-weight: 800; white-space: nowrap; }
+    .badge.teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(6px); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal-sheet { width: 100%; max-width: 450px; background: var(--glass-strong); border-radius: 26px; padding: 18px 16px; box-shadow: 0 30px 64px rgba(15,23,42,0.36); text-align: center; max-height: 92vh; overflow-y: auto; }
+    .receipt-banner { background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4338ca 100%); color: #fff; border-radius: 20px; padding: 16px 14px; margin-bottom: 12px; }
+    .receipt-badge { width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; }
+    .receipt-sheet { background: linear-gradient(180deg, #f0fdfa 0%, #fff 42%, #f8fafc 100%); border: 1px solid #99f6e4; border-radius: 18px; padding: 12px 14px; text-align: right; font-size: 0.80rem; line-height: 2.15; margin-bottom: 12px; }
+    .r-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #cbd5e1; padding: 2px 0; }
+    .r-line:last-child { border-bottom: none; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-sec { padding: 10px 12px; border-radius: 13px; border: 1px solid #cbd5e1; background: #fff; color: var(--text); font-size: 0.80rem; font-weight: 800; cursor: pointer; }
+    .btn-mini { background: #f1f5f9; color: var(--text); border: 1px solid var(--line); padding: 6px 11px; border-radius: 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .pos { color: var(--green); font-weight: 900; }
+    .neg { color: var(--red); font-weight: 900; }
+    .ltr { direction: ltr; unicode-bidi: embed; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">امانت‌داری کریمی</div>
+        <div id="statusSub" class="brand-sub">در حال اتصال...</div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-pill" onclick="refreshAll()">بروزرسانی</button>
+        <button type="button" class="btn-pill back" onclick="stepBack()">بازگشت ←</button>
+      </div>
+    </header>
 
-# 1. Remove paymentMethod selector block cleanly
-old_pm = """        <div class="field">
-          <label for="paymentMethod">نحوه دریافت مبلغ از مشتری</label>
-          <select id="paymentMethod" class="select">
-            <option value="نقدی">نقدی</option>
-            <option value="کارتی">کارتی</option>
-            <option value="حواله / سایر">حواله / سایر</option>
-          </select>
+    <div class="session-card">
+      <img id="sessionAvatar" class="session-avatar" alt="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='18' fill='%23ccfbf1'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='26' fill='%230f766e'%3E%DA%A9%3C/text%3E%3C/svg%3E">
+      <div class="session-info">
+        <div id="sessionName" class="session-name">حساب فعال</div>
+        <div id="sessionMeta" class="session-meta">موجودی: 0 IQD</div>
+      </div>
+      <span class="badge teal">پیش‌فرض</span>
+    </div>
+
+    <section class="card-panel">
+      <div class="panel-head">
+        <h2>انتقال بین والت‌ها</h2>
+        <span id="senderWalletLbl" class="badge teal ltr">-</span>
+      </div>
+
+      <div id="lockedNotice" class="alert warn"></div>
+
+      <div id="transferForm">
+        <div class="field">
+          <label for="targetAccountIdInput">اکانت آیدی طرف مقابل</label>
+          <input id="targetAccountIdInput" type="text" class="input ltr" placeholder="AccountID مقصد را وارد کنید" oninput="lookupTarget()">
+          <div id="targetNameBox" class="info-chip" style="display:none;"></div>
         </div>
 
-"""
-if old_pm in src:
-    src = src.replace(old_pm, "")
+        <div class="field">
+          <label for="collectedAmountInput">مبلغ دریافتی (IQD)</label>
+          <input id="collectedAmountInput" type="number" min="1" step="any" class="input ltr" placeholder="مثلاً 100000" oninput="updateCalc()">
+        </div>
 
-# 2. Ensure /api/config is tried first (matching GitHub api/config.js: supabaseUrl, supabaseKey)
-old_connect = """    async function connectDb() {
-      if (DB.url && DB.key) return DB;
+        <div class="calc-box">
+          <span>مبلغ انتقال</span>
+          <strong id="calcTransfer" class="ltr">0 IQD</strong>
+        </div>
+
+        <button type="button" id="openConfirmBtn" class="btn-primary" onclick="openConfirm()">تایید و انتقال</button>
+        <div id="transferMsg" class="alert"></div>
+      </div>
+    </section>
+
+    <section class="card-panel">
+      <div class="panel-head">
+        <h2>سوابق و رسیدها</h2>
+        <button type="button" class="btn-mini" onclick="clearTxView()">خالی‌کردن نمایش</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>تاریخ</th>
+              <th>نوع</th>
+              <th>مبلغ</th>
+              <th>رسید</th>
+            </tr>
+          </thead>
+          <tbody id="txBody">
+            <tr><td colspan="4" style="text-align:center; color:var(--muted);">در حال بارگذاری...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="confirmModal" class="modal-bg">
+    <div class="modal-sheet">
+      <div style="font-size:1.02rem; font-weight:900; margin-bottom:10px;">تایید انتقال</div>
+      <div id="confirmRows" class="receipt-sheet"></div>
+      <div class="field" style="text-align:right;">
+        <label for="accountPinInput">رمز حساب</label>
+        <input id="accountPinInput" type="password" class="input ltr" placeholder="رمز حساب">
+      </div>
+      <div class="modal-grid">
+        <button type="button" id="sendConfirmBtn" class="btn-primary" onclick="executeTransfer()">تایید و ارسال</button>
+        <button type="button" class="btn-sec" onclick="closeModal('confirmModal')">انصراف</button>
+      </div>
+      <div id="confirmMsg" class="alert"></div>
+    </div>
+  </div>
+
+  <div id="receiptModal" class="modal-bg">
+    <div class="modal-sheet">
+      <div class="receipt-banner">
+        <div class="receipt-badge">✓</div>
+        <div style="font-size:1.06rem; font-weight:900;">رسید رسمی انتقال</div>
+        <div style="font-size:0.75rem; opacity:0.92;">امانت‌داری کریمی</div>
+      </div>
+      <div id="receiptRows" class="receipt-sheet"></div>
+      <div class="modal-grid" style="margin-bottom:8px;">
+        <button type="button" class="btn-sec" onclick="copyReceipt()">کپی رسید</button>
+        <button type="button" class="btn-sec" onclick="window.print()">چاپ / PDF</button>
+      </div>
+      <button type="button" class="btn-primary" onclick="closeModal('receiptModal')">بستن</button>
+    </div>
+  </div>
+
+  <script>
+    const DB = { url: '', key: '' };
+    const FEE_RATE = 0.04;
+
+    const state = {
+      accId: '',
+      accounts: [],
+      wallets: [],
+      txs: [],
+      txCleared: false,
+      targetAccount: null,
+      targetWallet: null,
+      lastReceiptText: ''
+    };
+
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const fmt = n => Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '0';
+    const showMsg = (id, t, txt) => { const el = document.getElementById(id); if (el) { el.className = 'alert show ' + t; el.innerHTML = txt; } };
+    const hideMsg = id => { const el = document.getElementById(id); if (el) el.className = 'alert'; };
+    const closeModal = id => document.getElementById(id).classList.remove('open');
+
+    function stepBack() {
       try {
-        const p = window.parent || window;
-        if (p.SUPABASE_URL && p.SUPABASE_ANON_KEY) {
-          DB.url = String(p.SUPABASE_URL).trim();
-          DB.key = String(p.SUPABASE_ANON_KEY).trim();
-          return DB;
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeMenuModal === 'function') return window.parent.closeMenuModal();
+          if (typeof window.parent.closeMenu === 'function') return window.parent.closeMenu();
+          window.parent.postMessage({ type: 'CLOSE_MENU', source: 'menu.html' }, '*');
+          return;
         }
       } catch (_) {}
+      if (window.history.length > 1) return window.history.go(-1);
+      window.location.href = 'index.html';
+    }
+
+    function pickAcc(obj) {
+      if (!obj || typeof obj !== 'object') return '';
+      return String(
+        obj.ACTIVE_ACCOUNT_ID || obj.activeAccountId || obj.CURRENT_ACCOUNT_ID || obj.currentAccountId ||
+        obj.AccountID || obj.account_id || obj.acc_id || obj.session?.AccountID || obj.session?.account_id || ''
+      ).trim();
+    }
+
+    function resolveSession() {
+      let acc = '';
       try {
-        const u = localStorage.getItem('SUPABASE_URL') || '';
-        const k = localStorage.getItem('SUPABASE_ANON_KEY') || '';
-        if (u && k) { DB.url = u.trim(); DB.key = k.trim(); return DB; }
+        const q = new URLSearchParams(location.search);
+        acc = q.get('account_id') || q.get('AccountID') || '';
       } catch (_) {}
+      if (!acc) {
+        try {
+          for (const k of ['ACTIVE_ACCOUNT_ID', 'current_account_id', 'account_id']) {
+            const v = sessionStorage.getItem(k) || localStorage.getItem(k);
+            if (v && v.trim()) { acc = v.trim(); break; }
+          }
+        } catch (_) {}
+      }
+      if (!acc) {
+        try {
+          const p = window.parent;
+          if (p && p !== window) acc = pickAcc(p) || pickAcc(p.session) || pickAcc(p.state);
+        } catch (_) {}
+      }
+      state.accId = String(acc || '').trim();
+    }
+
+    function requestParentSession() {
       try {
-        const r = await fetch('/api/config', { cache: 'no-store' });
-        if (r.ok) {
-          const j = await r.json();
-          if (j.supabaseUrl && j.supabaseKey) { DB.url = j.supabaseUrl.trim(); DB.key = j.supabaseKey.trim(); }
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'REQUEST_SESSION', source: 'menu.html' }, '*');
         }
       } catch (_) {}
-      return DB;
-    }"""
+    }
 
-new_connect = """    async function connectDb() {
+    async function connectDb() {
       if (DB.url && DB.key) return DB;
       const bases = [];
-      try {
-        if (window.location.origin && window.location.origin.startsWith('http')) bases.push(window.location.origin);
-      } catch (_) {}
+      try { if (location.origin && location.origin.startsWith('http')) bases.push(location.origin); } catch (_) {}
       try {
         const ref = document.referrer ? new URL(document.referrer).origin : '';
         if (ref && ref.startsWith('http') && !bases.includes(ref)) bases.push(ref);
@@ -70,65 +297,312 @@ new_connect = """    async function connectDb() {
           return DB;
         }
       } catch (_) {}
-      try {
-        const u = localStorage.getItem('SUPABASE_URL') || '';
-        const k = localStorage.getItem('SUPABASE_ANON_KEY') || '';
-        if (u && k) { DB.url = u.trim(); DB.key = k.trim(); return DB; }
-      } catch (_) {}
       return DB;
-    }"""
+    }
 
-assert old_connect in src, "old_connect not found"
-src = src.replace(old_connect, new_connect)
+    async function sb(path, opts = {}) {
+      const db = await connectDb();
+      if (!db.url || !db.key) throw new Error('اتصال برقرار نیست.');
+      const res = await fetch(db.url + '/rest/v1/' + path, {
+        ...opts,
+        headers: {
+          apikey: db.key,
+          Authorization: 'Bearer ' + db.key,
+          'Content-Type': 'application/json',
+          ...(opts.headers || {})
+        }
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return text && text.trim() ? JSON.parse(text) : null;
+    }
 
-# 3. Support both AccountID and account_id / id in accounts query & lookup
-src = src.replace(
-    "sb('accounts?select=AccountID,Name,Phone,Photo,PinHash')",
-    "sb('accounts?select=*')"
-)
-old_get_acc = "function getMyAccount() { return state.accounts.find(a => String(a.AccountID).trim() === state.accId) || null; }"
-new_get_acc = """function accIdOf(a) { return String(a?.AccountID ?? a?.account_id ?? a?.id ?? '').trim(); }
-    function getMyAccount() { return state.accounts.find(a => accIdOf(a) === state.accId) || null; }"""
-assert old_get_acc in src
-src = src.replace(old_get_acc, new_get_acc)
+    async function sha256Hex(str) {
+      if (!window.crypto?.subtle) return '';
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
-src = src.replace(
-    "const recvAcc = state.accounts.find(a => String(a.AccountID).trim() === String(state.receiverWallet.account_id).trim());",
-    "const recvAcc = state.accounts.find(a => accIdOf(a) === String(state.receiverWallet.account_id).trim());"
-)
-src = src.replace(
-    "const recvAcc = state.accounts.find(a => String(a.AccountID).trim() === String(receiverW.account_id).trim());",
-    "const recvAcc = state.accounts.find(a => accIdOf(a) === String(receiverW.account_id).trim());"
-)
+    function accIdOf(a) { return String(a?.AccountID ?? a?.account_id ?? a?.id ?? '').trim(); }
+    function getMyAccount() { return state.accounts.find(a => accIdOf(a) === state.accId) || null; }
+    function getMyWallet() { return state.wallets.find(x => String(x.account_id).trim() === state.accId) || null; }
 
-# 4. Remove paymentMethod references in openConfirm, executeTransfer, openReceipt
-src = src.replace("      const method = document.getElementById('paymentMethod').value;\n", "")
-src = src.replace(
-    '<div class="r-line"><span>دریافتی از مشتری (${esc(method)}):</span><strong class="pos ltr">${fmt(collected)} IQD</strong></div>',
-    '<div class="r-line"><span>دریافتی از مشتری:</span><strong class="pos ltr">${fmt(collected)} IQD</strong></div>'
-)
-src = src.replace(
-    "const desc = `دریافتی مشتری (${method}): ${fmt(collected)} IQD · کسر/واریز 96%: ${fmt(net)} IQD · کارمزد 4%: ${fmt(fee)} IQD`;",
-    "const desc = `دریافتی مشتری: ${fmt(collected)} IQD · کسر/واریز 96%: ${fmt(net)} IQD · کارمزد 4%: ${fmt(fee)} IQD`;"
-)
-src = src.replace("          method,\n", "")
-src = src.replace(
-    "`دریافتی از مشتری (${r.method}): ${fmt(r.collected)} IQD\\n` +",
-    "`دریافتی از مشتری: ${fmt(r.collected)} IQD\\n` +"
-)
-src = src.replace(
-    '<div class="r-line"><span>دریافتی مشتری (${esc(r.method)}):</span><strong class="pos ltr">${fmt(r.collected)} IQD</strong></div>',
-    '<div class="r-line"><span>دریافتی مشتری:</span><strong class="pos ltr">${fmt(r.collected)} IQD</strong></div>'
-)
-src = src.replace("        method: 'نقدی / کارتی',\n", "")
+    async function refreshAll() {
+      resolveSession();
+      if (!state.accId) requestParentSession();
+      const sub = document.getElementById('statusSub');
+      try {
+        const [accs, wallets] = await Promise.all([
+          sb('accounts?select=*'),
+          sb('credit_wallets?select=wallet_id,account_id,balance_iqd,updated_at')
+        ]);
+        state.accounts = Array.isArray(accs) ? accs : [];
+        state.wallets = Array.isArray(wallets) ? wallets : [];
 
-# 5. Clean error message on connectDb failure
-src = src.replace(
-    "        sub.textContent = 'خطای اتصال';",
-    "        sub.textContent = 'خطای اتصال به /api/config';"
-)
+        if (state.accId) {
+          const txs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(state.accId)}&order=created_at.desc&limit=50`);
+          state.txs = (Array.isArray(txs) ? txs : []).filter(t => ['wallet_transfer_out', 'wallet_transfer_in'].includes(t.operation_type));
+        } else {
+          state.txs = [];
+        }
 
-with open("menu-v3.html", "w", encoding="utf-8") as f:
-    f.write(src)
+        sub.textContent = 'متصل';
+        renderSession();
+        renderTxTable();
+        lookupTarget();
+      } catch (_) {
+        sub.textContent = 'خطای اتصال';
+      }
+    }
 
-print("Updated menu-v3.html: /api/config first, no paymentMethod, clean wallet/account/tx usage.")
+    function renderSession() {
+      const acc = getMyAccount();
+      const w = getMyWallet();
+      const notice = document.getElementById('lockedNotice');
+      const form = document.getElementById('transferForm');
+
+      if (acc?.Photo) document.getElementById('sessionAvatar').src = acc.Photo;
+      document.getElementById('sessionName').textContent = acc?.Name || (state.accId ? `حساب ${state.accId}` : 'حساب فعال');
+      document.getElementById('sessionMeta').textContent = `موجودی: ${fmt(w ? w.balance_iqd : 0)} IQD`;
+      document.getElementById('senderWalletLbl').textContent = w?.wallet_id || '-';
+
+      if (!state.accId || !w) {
+        notice.className = 'alert show warn';
+        notice.textContent = 'حساب یا والت فعال یافت نشد.';
+        form.style.display = 'none';
+      } else {
+        notice.className = 'alert';
+        form.style.display = 'block';
+      }
+    }
+
+    function lookupTarget() {
+      const raw = document.getElementById('targetAccountIdInput').value.trim();
+      const box = document.getElementById('targetNameBox');
+      state.targetAccount = null;
+      state.targetWallet = null;
+      if (!raw) { box.style.display = 'none'; return; }
+
+      const acc = state.accounts.find(a => accIdOf(a).toLowerCase() === raw.toLowerCase());
+      const w = state.wallets.find(x => String(x.account_id).trim().toLowerCase() === raw.toLowerCase());
+      if (!acc && !w) {
+        box.style.display = 'block';
+        box.textContent = 'اکانت آیدی یافت نشد.';
+        return;
+      }
+      state.targetAccount = acc || null;
+      state.targetWallet = w || null;
+      box.style.display = 'block';
+      box.textContent = acc?.Name || `حساب ${raw}`;
+    }
+
+    function calcTransfer(collected) {
+      const fee = Math.round(collected * FEE_RATE);
+      const transferAmt = Math.max(0, collected - fee);
+      return { collected, fee, transferAmt };
+    }
+
+    function updateCalc() {
+      const amt = Number(document.getElementById('collectedAmountInput').value) || 0;
+      const { transferAmt } = calcTransfer(amt);
+      document.getElementById('calcTransfer').textContent = `${fmt(transferAmt)} IQD`;
+    }
+
+    function openConfirm() {
+      hideMsg('transferMsg');
+      hideMsg('confirmMsg');
+      const senderW = getMyWallet();
+      const targetId = document.getElementById('targetAccountIdInput').value.trim();
+      if (!senderW || !state.targetWallet || !targetId) return showMsg('transferMsg', 'err', 'اکانت آیدی مقصد معتبر نیست.');
+      if (String(senderW.account_id).trim() === String(state.targetWallet.account_id).trim()) {
+        return showMsg('transferMsg', 'err', 'ارسال به حساب خودتان مجاز نیست.');
+      }
+
+      const collected = Number(document.getElementById('collectedAmountInput').value);
+      if (!Number.isFinite(collected) || collected <= 0) return showMsg('transferMsg', 'err', 'مبلغ دریافتی را وارد کنید.');
+
+      const { fee, transferAmt } = calcTransfer(collected);
+      if (Number(senderW.balance_iqd) < transferAmt) {
+        return showMsg('transferMsg', 'err', `موجودی شما برای انتقال ${fmt(transferAmt)} IQD کافی نیست.`);
+      }
+
+      document.getElementById('confirmRows').innerHTML = `
+        <div class="r-line"><span>مقصد:</span><strong>${esc(state.targetAccount?.Name || targetId)}</strong></div>
+        <div class="r-line"><span>مبلغ دریافتی:</span><strong class="ltr">${fmt(collected)} IQD</strong></div>
+        <div class="r-line"><span>مبلغ انتقال:</span><strong class="pos ltr">${fmt(transferAmt)} IQD</strong></div>`;
+
+      document.getElementById('accountPinInput').value = '';
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    async function verifyAccountPin(acc, enteredPin) {
+      const stored = String(acc?.PinHash || '').trim();
+      if (!stored) return true;
+      if (enteredPin === stored) return true;
+      const hashed = await sha256Hex(enteredPin);
+      return Boolean(hashed && hashed.toLowerCase() === stored.toLowerCase());
+    }
+
+    async function executeTransfer() {
+      hideMsg('confirmMsg');
+      const acc = getMyAccount();
+      const pin = document.getElementById('accountPinInput').value.trim();
+      if (!pin || !(await verifyAccountPin(acc, pin))) return showMsg('confirmMsg', 'err', 'رمز حساب اشتباه است.');
+
+      const senderW = getMyWallet();
+      const receiverW = state.targetWallet;
+      const collected = Number(document.getElementById('collectedAmountInput').value);
+      const { fee, transferAmt } = calcTransfer(collected);
+      const nowIso = new Date().toISOString();
+      const txId = 'KR-' + Date.now();
+      const btn = document.getElementById('sendConfirmBtn');
+      btn.disabled = true;
+
+      try {
+        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(senderW.wallet_id)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ balance_iqd: Number(senderW.balance_iqd) - transferAmt, updated_at: nowIso })
+        });
+
+        await sb(`credit_wallets?wallet_id=eq.${encodeURIComponent(receiverW.wallet_id)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ balance_iqd: Number(receiverW.balance_iqd) + transferAmt, updated_at: nowIso })
+        });
+
+        await sb('credit_wallet_transactions', {
+          method: 'POST',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify([
+            {
+              tx_id: txId + '-OUT',
+              wallet_id: senderW.wallet_id,
+              account_id: senderW.account_id,
+              target_wallet_id: receiverW.wallet_id,
+              target_account_id: receiverW.account_id,
+              operation_type: 'wallet_transfer_out',
+              direction: 'debit',
+              amount_iqd: transferAmt,
+              amount_afn: 0,
+              exchange_rate: 0,
+              description: `دریافتی: ${fmt(collected)} IQD · انتقال: ${fmt(transferAmt)} IQD · کارمزد: ${fmt(fee)} IQD`
+            },
+            {
+              tx_id: txId + '-IN',
+              wallet_id: receiverW.wallet_id,
+              account_id: receiverW.account_id,
+              target_wallet_id: senderW.wallet_id,
+              target_account_id: senderW.account_id,
+              operation_type: 'wallet_transfer_in',
+              direction: 'credit',
+              amount_iqd: transferAmt,
+              amount_afn: 0,
+              exchange_rate: 0,
+              description: `واریز انتقال: ${fmt(transferAmt)} IQD`
+            }
+          ])
+        });
+
+        closeModal('confirmModal');
+        openReceipt({
+          tx_id: txId,
+          created_at: nowIso,
+          senderName: acc?.Name || senderW.account_id,
+          receiverName: state.targetAccount?.Name || receiverW.account_id,
+          collected,
+          transferAmt
+        });
+
+        document.getElementById('targetAccountIdInput').value = '';
+        document.getElementById('collectedAmountInput').value = '';
+        document.getElementById('targetNameBox').style.display = 'none';
+        state.targetAccount = null;
+        state.targetWallet = null;
+        state.txCleared = false;
+        updateCalc();
+        await refreshAll();
+      } catch (_) {
+        showMsg('confirmMsg', 'err', 'خطا در ثبت انتقال.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openReceipt(r) {
+      const dateStr = new Date(r.created_at || Date.now()).toLocaleString('fa-IR');
+      state.lastReceiptText =
+        `رسید رسمی انتقال - امانت‌داری کریمی\n` +
+        `شماره رسید: ${r.tx_id}\n` +
+        `تاریخ: ${dateStr}\n` +
+        `فرستنده: ${r.senderName}\n` +
+        `گیرنده: ${r.receiverName}\n` +
+        `مبلغ دریافتی: ${fmt(r.collected)} IQD\n` +
+        `مبلغ انتقال: ${fmt(r.transferAmt)} IQD`;
+
+      document.getElementById('receiptRows').innerHTML = `
+        <div class="r-line"><span>شماره رسید:</span><strong class="ltr">${esc(r.tx_id)}</strong></div>
+        <div class="r-line"><span>تاریخ:</span><strong class="ltr">${esc(dateStr)}</strong></div>
+        <div class="r-line"><span>فرستنده:</span><strong>${esc(r.senderName)}</strong></div>
+        <div class="r-line"><span>گیرنده:</span><strong>${esc(r.receiverName)}</strong></div>
+        <div class="r-line"><span>مبلغ دریافتی:</span><strong class="ltr">${fmt(r.collected)} IQD</strong></div>
+        <div class="r-line"><span>مبلغ انتقال:</span><strong class="pos ltr">${fmt(r.transferAmt)} IQD</strong></div>`;
+
+      document.getElementById('receiptModal').classList.add('open');
+    }
+
+    function openReceiptByIndex(idx) {
+      const t = state.txs[idx];
+      if (!t) return;
+      const transferAmt = Number(t.amount_iqd) || 0;
+      const collected = Math.round(transferAmt / 0.96);
+      const myAcc = getMyAccount();
+      const targetAcc = state.accounts.find(a => accIdOf(a) === String(t.target_account_id).trim());
+      const isOut = t.operation_type === 'wallet_transfer_out';
+      openReceipt({
+        tx_id: t.tx_id || t.id || '-',
+        created_at: t.created_at,
+        senderName: isOut ? (myAcc?.Name || t.account_id) : (targetAcc?.Name || t.target_account_id || '-'),
+        receiverName: isOut ? (targetAcc?.Name || t.target_account_id || '-') : (myAcc?.Name || t.account_id),
+        collected,
+        transferAmt
+      });
+    }
+
+    function copyReceipt() {
+      if (state.lastReceiptText) navigator.clipboard?.writeText(state.lastReceiptText).catch(() => {});
+    }
+
+    function clearTxView() {
+      state.txCleared = true;
+      document.getElementById('txBody').innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">نمایش خالی شد.</td></tr>';
+    }
+
+    function renderTxTable() {
+      if (state.txCleared) return;
+      document.getElementById('txBody').innerHTML = state.txs.length ? state.txs.map((t, idx) => {
+        const isOut = t.operation_type === 'wallet_transfer_out';
+        return `<tr class="tx-row" onclick="openReceiptByIndex(${idx})">
+          <td class="ltr">${esc((t.created_at || '').slice(0, 16).replace('T', ' ') || '-')}</td>
+          <td>${isOut ? '<span class="neg">خروجی</span>' : '<span class="pos">ورودی</span>'}</td>
+          <td class="ltr">${fmt(t.amount_iqd)} IQD</td>
+          <td><span class="badge teal">رسید</span></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">تراکنشی ثبت نشده است.</td></tr>';
+    }
+
+    window.addEventListener('message', ev => {
+      const d = ev?.data;
+      if (!d || typeof d !== 'object') return;
+      const acc = pickAcc(d.session || d.payload || d);
+      if (acc || d.type === 'SESSION_SYNC') {
+        if (acc) state.accId = acc;
+        refreshAll();
+      }
+    });
+
+    requestParentSession();
+    refreshAll();
+  </script>
+</body>
+</html>
