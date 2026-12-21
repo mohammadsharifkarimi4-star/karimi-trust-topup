@@ -7,14 +7,15 @@
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --bg-grad: linear-gradient(145deg, #dff1ec 0%, #e7f0f8 50%, #dcebe7 100%);
-      --glass: rgba(255, 255, 255, 0.90);
-      --glass-strong: rgba(255, 255, 255, 0.99);
-      --border: rgba(255, 255, 255, 0.96);
+      --bg-grad: linear-gradient(145deg, #dff2ec 0%, #e9f2fa 48%, #dcedeb 100%);
+      --glass: rgba(255, 255, 255, 0.86);
+      --glass-strong: rgba(255, 255, 255, 0.98);
+      --border: rgba(255, 255, 255, 0.94);
       --teal: #0d9488;
       --teal-dark: #0f766e;
       --teal-soft: #ccfbf1;
       --blue: #0284c7;
+      --blue-soft: #e0f2fe;
       --green: #15803d;
       --green-soft: #dcfce7;
       --red: #b91c1c;
@@ -23,145 +24,637 @@
       --amber-soft: #fef3c7;
       --text: #0f172a;
       --muted: #64748b;
-      --line: #e2e8f0;
-      --shadow: 0 14px 30px -12px rgba(15, 118, 110, 0.16);
+      --line: rgba(148, 163, 184, 0.28);
+      --shadow: 0 16px 34px -14px rgba(15, 118, 110, 0.18);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-grad); min-height: 100vh; color: var(--text); padding: 12px 12px 54px; overflow-x: hidden; }
-    .app { max-width: 640px; margin: 0 auto; }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-grad);
+      color: var(--text);
+    }
+
+    body {
+      padding: 10px 10px 36px;
+    }
+
+    /* تمام‌صفحه و مدرن */
+    .app {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      body { padding: 16px 20px 44px; }
+      .app { max-width: 960px; }
+    }
+
+    /* هدر شیک و جمع‌وجور */
     .top-bar {
-      position: sticky; top: 8px; z-index: 40;
-      background: var(--glass); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 10px 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
     }
-    .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.3; }
-    .brand p { font-size: 0.72rem; color: var(--teal-dark); font-weight: 800; }
-    .top-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
-    .pill-btn {
-      border: 1px solid rgba(13,148,136,0.22); background: var(--teal-soft); color: var(--teal-dark);
-      padding: 6px 9px; border-radius: 11px; font-size: 0.71rem; font-weight: 800; cursor: pointer;
-    }
-    .pill-btn.danger { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
-    .pill-btn.admin { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
-    .pill-btn.back { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    .card {
-      background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--border);
-      border-radius: 22px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      user-select: none;
+      cursor: pointer;
     }
-    .session-row { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 46px; height: 46px; border-radius: 15px;
-      background: linear-gradient(135deg, var(--teal-soft) 0%, #e0f2fe 100%);
-      color: var(--teal-dark); border: 1px solid #99f6e4;
-      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; flex-shrink: 0;
-    }
-    .session-title { font-size: 0.94rem; font-weight: 900; }
-    .session-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-weight: 700; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: var(--teal-soft); color: var(--teal-dark); white-space: nowrap; }
 
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(13, 148, 136, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.96rem;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(13, 148, 136, 0.2);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--teal-dark);
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 12px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.danger { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+    .icon-btn.back { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* کارت پروفایل و موجودی */
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 48%, #0284c7 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 38px -16px rgba(15, 118, 110, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      top: -60px;
+      left: -50px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hero-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.12rem;
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-size: 0.96rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-wallet-id {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-balance-label {
+      font-size: 0.75rem;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+
+    .hero-balance-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-top: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    /* آمار زیبا */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
     .stat-card {
-      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 800; }
-    .stat-value { font-size: 1.02rem; font-weight: 900; margin-top: 4px; color: var(--teal-dark); }
-    .stat-value.profit { color: var(--green); }
 
-    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .panel-head h2 { font-size: 0.94rem; font-weight: 800; color: var(--teal-dark); }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; }
-    .input { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.86rem; outline: none; }
-    .input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.12); }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .stat-value.teal { color: var(--teal-dark); }
+    .stat-value.green { color: var(--green); }
+    .stat-value.blue { color: var(--blue); }
+
+    /* کارت‌های اصلی */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      white-space: nowrap;
+    }
+
+    .badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
 
     .info-chip {
-      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 13px;
-      padding: 8px 11px; margin-top: 6px; font-size: 0.78rem; font-weight: 800; color: var(--teal-dark);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+
+    .info-chip.err {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      color: var(--red);
+    }
+
     .calc-box {
       background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
-      border: 1px solid #99f6e4; border-radius: 16px; padding: 11px 13px; margin: 10px 0;
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin: 12px 0;
     }
-    .calc-line { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; padding: 3px 0; }
+
+    .calc-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      padding: 4px 0;
+    }
+
     .calc-line span { color: var(--muted); font-weight: 700; }
     .calc-line strong { font-weight: 900; }
-    .calc-line.main strong { font-size: 1.02rem; color: var(--green); }
+    .calc-line.main {
+      margin-top: 4px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(15, 118, 110, 0.25);
+    }
+    .calc-line.main strong { font-size: 1.08rem; color: var(--green); }
 
     .send-btn {
-      width: 100%; padding: 11px 14px; border: none; border-radius: 14px;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 15px;
       background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
-      color: #fff; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -8px rgba(13, 148, 136, 0.45);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+
+    .send-btn:active { transform: scale(0.985); }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .msg-box { margin-top: 8px; padding: 8px 10px; border-radius: 11px; font-size: 0.78rem; font-weight: 700; display: none; }
+
+    .msg-box {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      display: none;
+    }
+
     .msg-box.err { display: block; background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
     .msg-box.ok { display: block; background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
     .msg-box.warn { display: block; background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-    th { background: #f8fafc; color: var(--muted); font-weight: 800; }
-    tbody tr.tx-row { cursor: pointer; }
-    tbody tr.tx-row:hover { background: #f0fdfa; }
-    .pos { color: var(--green); font-weight: 900; }
-    .neg { color: var(--red); font-weight: 900; }
-    .ltr { direction: ltr; unicode-bidi: embed; }
-    .mini-btn { background: #f1f5f9; border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    /* جدول همیشه نمایش داده‌شده بدون اسکرول افقی اضافی */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(5px); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
+    .tx-item {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tx-item:hover {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .tx-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .tx-amt {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .tx-fee {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 2px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 16px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .ltr { direction: ltr; unicode-bidi: embed; }
+
+    /* مودال‌ها */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
     .modal-bg.open { display: flex; }
-    .modal-sheet { width: 100%; max-width: 440px; background: var(--glass-strong); border-radius: 24px; padding: 18px 16px; text-align: center; max-height: 92vh; overflow-y: auto; }
-    .receipt-banner { background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%); color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 10px; }
-    .receipt-sheet { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 16px; padding: 12px; text-align: right; font-size: 0.8rem; line-height: 2.1; margin-bottom: 10px; }
-    .r-line { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #cbd5e1; padding: 2px 0; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: var(--glass-strong);
+      border-radius: 26px;
+      padding: 18px 16px;
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.45);
+    }
+
+    .receipt-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .receipt-sheet {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: right;
+      font-size: 0.8rem;
+      line-height: 2.1;
+      margin-bottom: 12px;
+    }
+
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 2px 0;
+    }
     .r-line:last-child { border-bottom: none; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-sec { padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sec {
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="top-bar">
-      <div class="brand">
-        <h1>امانت‌داری کریمی</h1>
-        <p id="statusSub">در حال اتصال...</p>
+      <!-- پنج بار لمس روی لوگو/نام => ورود مخفی مالک برای تنظیم نرخ -->
+      <div class="brand" id="secretBrandTrigger" onclick="handleSecretTap()" title="امانت‌داری کریمی">
+        <div class="brand-logo">ک</div>
+        <div class="brand-text">
+          <h1>امانت‌داری کریمی</h1>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="statusSub">در حال اتصال...</span>
+          </div>
+        </div>
       </div>
+
       <div class="top-actions">
-        <button type="button" class="pill-btn admin" onclick="openRateModal()">تنظیم نرخ</button>
-        <button type="button" class="pill-btn" onclick="switchAccount()">تغییر حساب</button>
-        <button type="button" class="pill-btn danger" onclick="logoutSession()">خروج</button>
-        <button type="button" class="pill-btn" onclick="refreshAll()">بروزرسانی</button>
-        <button type="button" class="pill-btn back" onclick="handleBackAction()">بازگشت ←</button>
+        <button type="button" class="icon-btn" onclick="switchAccount()">تغییر</button>
+        <button type="button" class="icon-btn danger" onclick="logoutSession()">خروج</button>
+        <button type="button" class="icon-btn" onclick="refreshAll()">تازه‌سازی</button>
+        <button type="button" class="icon-btn back" onclick="handleBackAction()">بازگشت ←</button>
       </div>
     </header>
 
-    <div class="card session-row">
-      <div id="sessionAvatar" class="avatar">ک</div>
-      <div style="flex:1; min-width:0;">
-        <div id="sessionName" class="session-title">حساب پیش‌فرض</div>
-        <div id="sessionMeta" class="session-sub">موجودی والت: 0 IQD</div>
+    <!-- کارت اصلی موجودی والت -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-user">
+          <div id="sessionAvatar" class="hero-avatar">ک</div>
+          <div style="min-width:0;">
+            <div id="sessionName" class="hero-name">ورود به حساب</div>
+            <span id="senderWalletBadge" class="hero-wallet-id ltr">-</span>
+          </div>
+        </div>
+        <span class="badge" style="background:rgba(255,255,255,0.22); color:#fff;">انتقال مستقیم</span>
       </div>
-      <span id="senderWalletBadge" class="badge ltr">-</span>
-    </div>
+      <div class="hero-balance-label">موجودی فعلی کیف پول</div>
+      <div id="heroBalance" class="hero-balance-val ltr">0 IQD</div>
+    </section>
 
-    <div class="stats-grid">
+    <!-- کارت‌های آمار -->
+    <section class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">تعداد انتقال‌های خروجی</div>
-        <div id="statCount" class="stat-value ltr">0</div>
+        <span class="stat-label">تعداد انتقال‌های موفق</span>
+        <strong id="statCount" class="stat-value teal ltr">0</strong>
       </div>
       <div class="stat-card">
-        <div class="stat-label">جمع حق‌الزحمه</div>
-        <div id="statProfit" class="stat-value profit ltr">0 IQD</div>
+        <span class="stat-label">جمع حق‌الزحمه خدمات</span>
+        <strong id="statProfit" class="stat-value green ltr">0 IQD</strong>
       </div>
-    </div>
+      <div class="stat-card">
+        <span class="stat-label">مجموع مبلغ منتقل‌شده</span>
+        <strong id="statVolume" class="stat-value blue ltr">0 IQD</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">انتقال‌های امروز</span>
+        <strong id="statToday" class="stat-value teal ltr">0</strong>
+      </div>
+    </section>
 
+    <!-- کارت ورود یک‌باره -->
     <section id="loginCard" class="card" style="display:none;">
       <div class="panel-head">
         <h2>ورود به حساب</h2>
@@ -176,22 +669,23 @@
         <label for="loginPinInput">رمز حساب</label>
         <input id="loginPinInput" type="password" class="input ltr" placeholder="رمز حساب">
       </div>
-      <button type="button" class="send-btn" onclick="submitLogin()">ورود و ذخیره</button>
+      <button type="button" class="send-btn" onclick="submitLogin()">ورود و ذخیره در دستگاه</button>
       <div id="loginMsg" class="msg-box"></div>
     </section>
 
+    <!-- کارت انتقال فقط بین والت‌ها -->
     <section id="transferCard" class="card" style="display:none;">
       <div class="panel-head">
-        <h2>انتقال مستقیم بین والت‌ها</h2>
-        <span class="badge">wallet_id</span>
+        <h2>انتقال بین کیف پول‌ها</h2>
+        <span class="badge blue">کردیت والت</span>
       </div>
 
       <div id="walletNotice" class="msg-box"></div>
 
       <div id="transferForm">
         <div class="field">
-          <label for="targetWalletInput">کردیت والت آیدی مقصد (wallet_id)</label>
-          <input id="targetWalletInput" type="text" class="input ltr" placeholder="مثلاً CW-XXXX یا wallet_id مقصد" oninput="lookupTargetWallet()">
+          <label for="targetWalletInput">شناسه کیف پول مقصد (wallet_id)</label>
+          <input id="targetWalletInput" type="text" class="input ltr" placeholder="شناسه دقیق والت مقصد" oninput="lookupTargetWallet()">
           <div id="targetInfo" class="info-chip" style="display:none;"></div>
         </div>
 
@@ -205,39 +699,27 @@
           <div class="calc-line main"><span>مبلغ انتقال به والت مقصد:</span><strong id="calcTransfer" class="ltr">0 IQD</strong></div>
         </div>
 
-        <button type="button" id="openConfirmBtn" class="send-btn" onclick="openConfirm()">تایید و انتقال</button>
+        <button type="button" id="openConfirmBtn" class="send-btn" onclick="openConfirm()">بررسی و انتقال</button>
         <div id="transferMsg" class="msg-box"></div>
       </div>
     </section>
 
+    <!-- لیست دائمی تراکنش‌ها (بدون دکمه خالی کردن) -->
     <section class="card">
       <div class="panel-head">
-        <h2>تراکنش‌های انتقال خروجی والت</h2>
-        <button type="button" class="mini-btn" onclick="clearTxView()">خالی‌کردن</button>
+        <h2>تاریخچه انتقال‌های والت</h2>
+        <span id="txCountBadge" class="badge green ltr">0 مورد</span>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>تاریخ</th>
-              <th>والت مقصد</th>
-              <th>مبلغ انتقال</th>
-              <th>حق‌الزحمه</th>
-              <th>رسید</th>
-            </tr>
-          </thead>
-          <tbody id="txBody">
-            <tr><td colspan="5" style="text-align:center; color:var(--muted);">در حال بارگذاری...</td></tr>
-          </tbody>
-        </table>
+      <div id="txList" class="tx-list">
+        <div class="empty-box">در حال بارگذاری تراکنش‌ها...</div>
       </div>
     </section>
   </div>
 
-  <!-- تایید انتقال -->
+  <!-- مودال تایید انتقال -->
   <div id="confirmModal" class="modal-bg">
     <div class="modal-sheet">
-      <div style="font-size:1rem; font-weight:900; margin-bottom:10px;">تایید انتقال</div>
+      <div style="font-size:1rem; font-weight:900; margin-bottom:10px;">تایید نهایی انتقال</div>
       <div id="confirmRows" class="receipt-sheet"></div>
       <div class="field" style="text-align:right;">
         <label for="pinInput">رمز حساب</label>
@@ -251,11 +733,11 @@
     </div>
   </div>
 
-  <!-- رسید رسمی -->
+  <!-- مودال رسید رسمی -->
   <div id="receiptModal" class="modal-bg">
     <div class="modal-sheet">
       <div class="receipt-banner">
-        <div style="font-size:1.05rem; font-weight:900;">رسید رسمی انتقال</div>
+        <div style="font-size:1.05rem; font-weight:900;">رسید رسمی انتقال والت</div>
         <div style="font-size:0.74rem; opacity:0.9;">امانت‌داری کریمی</div>
       </div>
       <div id="receiptRows" class="receipt-sheet"></div>
@@ -267,21 +749,21 @@
     </div>
   </div>
 
-  <!-- تنظیم نرخ حق‌الزحمه (مخصوص مالک) -->
+  <!-- مودال مخفی تنظیم نرخ حق‌الزحمه (فقط با ۵ بار لمس روی لوگو) -->
   <div id="rateModal" class="modal-bg">
     <div class="modal-sheet">
-      <div style="font-size:1rem; font-weight:900; margin-bottom:6px;">تنظیم نرخ حق‌الزحمه انتقال</div>
-      <div style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">ذخیره مستقیم در app_settings.transfer_config</div>
+      <div style="font-size:1rem; font-weight:900; margin-bottom:4px;">تنظیم محرمانه حق‌الزحمه</div>
+      <div style="font-size:0.74rem; color:var(--muted); margin-bottom:12px;">ذخیره در app_settings.transfer_config</div>
       <div class="field" style="text-align:right;">
-        <label for="ratePercentInput">ضریب/نرخ حق‌الزحمه (درصد)</label>
+        <label for="ratePercentInput">نرخ حق‌الزحمه (درصد)</label>
         <input id="ratePercentInput" type="number" min="0" max="50" step="0.1" class="input ltr" placeholder="مثلاً 4">
       </div>
       <div class="field" style="text-align:right;">
-        <label for="ownerPinInput">رمز مالک (owner_settings)</label>
+        <label for="ownerPinInput">رمز مالک</label>
         <input id="ownerPinInput" type="password" class="input ltr" placeholder="رمز مالک">
       </div>
       <div class="modal-grid">
-        <button type="button" id="saveRateBtn" class="send-btn" onclick="saveTransferRate()">ذخیره تنظیمات</button>
+        <button type="button" id="saveRateBtn" class="send-btn" onclick="saveTransferRate()">ذخیره</button>
         <button type="button" class="btn-sec" onclick="closeModal('rateModal')">انصراف</button>
       </div>
       <div id="rateMsg" class="msg-box"></div>
@@ -299,13 +781,14 @@
       accounts: [],
       wallets: [],
       txs: [],
-      txCleared: false,
       targetAcc: null,
       targetWallet: null,
       transferConfig: {},
       feeRate: 0.04,
       ownerPin: '',
-      lastReceiptText: ''
+      lastReceiptText: '',
+      secretTaps: 0,
+      secretTimer: null
     };
 
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -313,6 +796,18 @@
     const showMsg = (id, t, txt) => { const el = document.getElementById(id); if (el) { el.className = 'msg-box ' + t; el.innerHTML = txt; } };
     const hideMsg = id => { const el = document.getElementById(id); if (el) el.className = 'msg-box'; };
     const closeModal = id => document.getElementById(id).classList.remove('open');
+
+    /* دکمه مخفی مالک: ۵ بار لمس سریع روی لوگو/نام امانت‌داری کریمی */
+    function handleSecretTap() {
+      state.secretTaps += 1;
+      clearTimeout(state.secretTimer);
+      if (state.secretTaps >= 5) {
+        state.secretTaps = 0;
+        openRateModal();
+        return;
+      }
+      state.secretTimer = setTimeout(() => { state.secretTaps = 0; }, 1600);
+    }
 
     function handleBackAction() {
       try {
@@ -460,7 +955,7 @@
       state.accId = '';
       renderSession();
       renderStats();
-      renderTxTable();
+      renderTxList();
       document.getElementById('loginIdInput').focus();
     }
 
@@ -478,7 +973,7 @@
       hideMsg('loginMsg');
       renderSession();
       renderStats();
-      renderTxTable();
+      renderTxList();
     }
 
     function previewLoginAccount() {
@@ -486,7 +981,8 @@
       const box = document.getElementById('loginPreview');
       if (!raw) { box.style.display = 'none'; return; }
       const acc = findAccountByIdOrPhone(raw);
-      box.style.display = 'block';
+      box.style.display = 'flex';
+      box.className = acc ? 'info-chip' : 'info-chip err';
       box.innerHTML = acc
         ? `<span>${esc(acc.Name || accIdOf(acc))}</span><span class="ltr">${esc(accIdOf(acc))}</span>`
         : '<span>حسابی با این مشخصات یافت نشد.</span>';
@@ -549,7 +1045,7 @@
         const myAcc = getMyAccount();
         const ownerId = myAcc ? accIdOf(myAcc) : state.accId;
         if (ownerId && !state.forceLogin) {
-          const walletTxs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(ownerId)}&operation_type=eq.wallet_transfer_out&order=created_at.desc&limit=100`);
+          const walletTxs = await sb(`credit_wallet_transactions?account_id=eq.${encodeURIComponent(ownerId)}&operation_type=eq.wallet_transfer_out&order=created_at.desc&limit=200`);
           state.txs = (Array.isArray(walletTxs) ? walletTxs : []).filter(t => {
             const desc = String(t.description || '');
             const target = String(t.target_wallet_id || '').trim();
@@ -562,7 +1058,7 @@
         sub.textContent = 'متصل';
         renderSession();
         renderStats();
-        renderTxTable();
+        renderTxList();
         lookupTargetWallet();
         updateCalc();
       } catch (_) {
@@ -576,8 +1072,8 @@
       const name = acc?.Name || (state.accId && !state.forceLogin ? `حساب ${state.accId}` : 'ورود به حساب');
       document.getElementById('sessionAvatar').textContent = (name || 'ک').trim().charAt(0);
       document.getElementById('sessionName').textContent = name;
-      document.getElementById('sessionMeta').textContent = `موجودی والت: ${fmt(w ? w.balance_iqd : 0)} IQD`;
-      document.getElementById('senderWalletBadge').textContent = w?.wallet_id || '-';
+      document.getElementById('heroBalance').textContent = `${fmt(w ? w.balance_iqd : 0)} IQD`;
+      document.getElementById('senderWalletBadge').textContent = w?.wallet_id || 'بدون والت';
 
       const loginCard = document.getElementById('loginCard');
       const transferCard = document.getElementById('transferCard');
@@ -604,8 +1100,15 @@
     function renderStats() {
       const count = state.txs.length;
       const totalProfit = state.txs.reduce((sum, t) => sum + extractFeeFromTx(t), 0);
-      document.getElementById('statCount').textContent = String(count);
+      const totalVolume = state.txs.reduce((sum, t) => sum + (Number(t.amount_iqd) || 0), 0);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayCount = state.txs.filter(t => String(t.created_at || '').slice(0, 10) === todayKey).length;
+
+      document.getElementById('statCount').textContent = fmt(count);
       document.getElementById('statProfit').textContent = `${fmt(totalProfit)} IQD`;
+      document.getElementById('statVolume').textContent = `${fmt(totalVolume)} IQD`;
+      document.getElementById('statToday').textContent = fmt(todayCount);
+      document.getElementById('txCountBadge').textContent = `${fmt(count)} مورد`;
     }
 
     function lookupTargetWallet() {
@@ -617,15 +1120,17 @@
 
       const w = state.wallets.find(x => String(x.wallet_id).trim().toLowerCase() === raw.toLowerCase());
       if (!w) {
-        box.style.display = 'block';
-        box.innerHTML = '<span>کردیت والت آیدی (wallet_id) یافت نشد.</span>';
+        box.style.display = 'flex';
+        box.className = 'info-chip err';
+        box.innerHTML = '<span>کیف پول مقصد با این شناسه یافت نشد.</span>';
         return;
       }
       const acc = state.accounts.find(a => accIdOf(a).toLowerCase() === String(w.account_id).trim().toLowerCase()) || null;
       state.targetWallet = w;
       state.targetAcc = acc;
-      box.style.display = 'block';
-      box.innerHTML = `<span>${esc(acc?.Name || `حساب ${w.account_id}`)}</span><span class="ltr">${esc(w.wallet_id)}</span>`;
+      box.style.display = 'flex';
+      box.className = 'info-chip';
+      box.innerHTML = `<span>${esc(acc?.Name || `والت ${w.wallet_id}`)}</span><span class="ltr">${esc(w.wallet_id)}</span>`;
     }
 
     function calcTransfer(collected) {
@@ -645,9 +1150,9 @@
       hideMsg('transferMsg');
       hideMsg('confirmMsg');
       const senderW = getMyWallet();
-      if (!senderW || !state.targetWallet) return showMsg('transferMsg', 'err', 'کردیت والت آیدی مقصد معتبر نیست.');
+      if (!senderW || !state.targetWallet) return showMsg('transferMsg', 'err', 'شناسه کیف پول مقصد معتبر نیست.');
       if (String(senderW.wallet_id).trim().toLowerCase() === String(state.targetWallet.wallet_id).trim().toLowerCase()) {
-        return showMsg('transferMsg', 'err', 'انتقال به والت خودتان مجاز نیست.');
+        return showMsg('transferMsg', 'err', 'انتقال به کیف پول خودتان مجاز نیست.');
       }
 
       const collected = Number(document.getElementById('amountInput').value);
@@ -655,11 +1160,11 @@
 
       const { fee, transferAmt } = calcTransfer(collected);
       if (Number(senderW.balance_iqd) < transferAmt) {
-        return showMsg('transferMsg', 'err', `موجودی والت شما برای انتقال ${fmt(transferAmt)} IQD کافی نیست.`);
+        return showMsg('transferMsg', 'err', `موجودی کیف پول برای انتقال ${fmt(transferAmt)} IQD کافی نیست.`);
       }
 
       document.getElementById('confirmRows').innerHTML = `
-        <div class="r-line"><span>گیرنده:</span><strong>${esc(state.targetAcc?.Name || state.targetWallet.account_id)}</strong></div>
+        <div class="r-line"><span>گیرنده:</span><strong>${esc(state.targetAcc?.Name || state.targetWallet.wallet_id)}</strong></div>
         <div class="r-line"><span>والت مقصد:</span><strong class="ltr">${esc(state.targetWallet.wallet_id)}</strong></div>
         <div class="r-line"><span>مبلغ دریافتی:</span><strong class="ltr">${fmt(collected)} IQD</strong></div>
         <div class="r-line"><span>حق‌الزحمه خدمات:</span><strong class="ltr">${fmt(fee)} IQD</strong></div>
@@ -751,7 +1256,6 @@
         document.getElementById('targetInfo').style.display = 'none';
         state.targetAcc = null;
         state.targetWallet = null;
-        state.txCleared = false;
         updateCalc();
         await refreshAll();
       } catch (_) {
@@ -803,8 +1307,8 @@
         state.feeRate = newRate;
         updateCalc();
         renderStats();
-        showMsg('rateMsg', 'ok', 'نرخ حق‌الزحمه در app_settings ذخیره شد.');
-        setTimeout(() => closeModal('rateModal'), 700);
+        showMsg('rateMsg', 'ok', 'نرخ حق‌الزحمه ذخیره شد.');
+        setTimeout(() => closeModal('rateModal'), 650);
       } catch (_) {
         showMsg('rateMsg', 'err', 'خطا در ذخیره تنظیمات.');
       } finally {
@@ -863,23 +1367,33 @@
       if (state.lastReceiptText) navigator.clipboard?.writeText(state.lastReceiptText).catch(() => {});
     }
 
-    function clearTxView() {
-      state.txCleared = true;
-      document.getElementById('txBody').innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">نمایش خالی شد.</td></tr>';
-    }
-
-    function renderTxTable() {
-      if (state.txCleared) return;
-      document.getElementById('txBody').innerHTML = state.txs.length ? state.txs.map((t, idx) => {
+    function renderTxList() {
+      const box = document.getElementById('txList');
+      if (!state.txs.length) {
+        box.innerHTML = '<div class="empty-box">هنوز انتقال خروجی ثبت نشده است.</div>';
+        return;
+      }
+      box.innerHTML = state.txs.map((t, idx) => {
         const fee = extractFeeFromTx(t);
-        return `<tr class="tx-row" onclick="openReceiptByIndex(${idx})">
-          <td class="ltr">${esc((t.created_at || '').slice(0, 16).replace('T', ' ') || '-')}</td>
-          <td class="ltr">${esc(t.target_wallet_id || '-')}</td>
-          <td class="neg ltr">${fmt(t.amount_iqd)} IQD</td>
-          <td class="pos ltr">${fmt(fee)} IQD</td>
-          <td><span class="badge">رسید</span></td>
-        </tr>`;
-      }).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">تراکنش انتقال خروجی ثبت نشده است.</td></tr>';
+        const targetAcc = state.accounts.find(a => accIdOf(a).toLowerCase() === String(t.target_account_id || '').trim().toLowerCase());
+        const title = targetAcc?.Name || t.target_wallet_id || '-';
+        const dateStr = (t.created_at || '').slice(0, 16).replace('T', ' ') || '-';
+        return `
+          <div class="tx-item" onclick="openReceiptByIndex(${idx})">
+            <div class="tx-left">
+              <div class="tx-ico">↗</div>
+              <div style="min-width:0;">
+                <div class="tx-title">${esc(title)}</div>
+                <div class="tx-sub ltr">${esc(t.target_wallet_id || '-')} · ${esc(dateStr)}</div>
+              </div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amt ltr">-${fmt(t.amount_iqd)} IQD</div>
+              <div class="tx-fee ltr">حق‌الزحمه: ${fmt(fee)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     window.addEventListener('message', ev => {
