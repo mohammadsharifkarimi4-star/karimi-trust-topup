@@ -8,9 +8,9 @@
   <style>
     :root {
       --bg-grad: linear-gradient(145deg, #d7f0ea 0%, #e7f1fb 50%, #d9eeec 100%);
-      --glass: rgba(255, 255, 255, 0.86);
+      --glass: rgba(255, 255, 255, 0.88);
       --glass-strong: rgba(255, 255, 255, 0.98);
-      --border: rgba(255, 255, 255, 0.95);
+      --border: rgba(255, 255, 255, 0.96);
       --teal: #0d9488;
       --teal-dark: #0f766e;
       --teal-soft: #ccfbf1;
@@ -44,7 +44,7 @@
       color: var(--text);
     }
 
-    body { padding: 10px 10px 38px; }
+    body { padding: 10px 10px 42px; }
 
     .app {
       width: 100%;
@@ -56,7 +56,7 @@
     }
 
     @media (min-width: 768px) {
-      body { padding: 16px 20px 44px; }
+      body { padding: 16px 20px 48px; }
       .app { max-width: 920px; }
     }
 
@@ -147,7 +147,7 @@
 
     .icon-btn {
       border: 1px solid rgba(13, 148, 136, 0.2);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--teal-dark);
       height: 36px;
       padding: 0 11px;
@@ -184,12 +184,20 @@
       padding-bottom: 9px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
     }
 
     .panel-head h2 {
       font-size: 0.94rem;
       font-weight: 900;
       color: var(--teal-dark);
+    }
+
+    .head-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -209,14 +217,14 @@
     .rates-table {
       width: 100%;
       border-collapse: collapse;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--line);
     }
 
     .rates-table th, .rates-table td {
-      padding: 9px 10px;
+      padding: 10px 10px;
       font-size: 0.78rem;
       border-bottom: 1px solid var(--line);
       text-align: right;
@@ -234,31 +242,22 @@
       text-align: left;
       font-weight: 900;
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
     .rates-table td.sub {
       color: var(--muted);
       font-size: 0.7rem;
       font-weight: 700;
+      margin-top: 2px;
+      display: block;
     }
 
-    .fee-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 9px;
+    .fee-summary {
+      font-size: 0.69rem;
+      color: var(--teal-dark);
+      font-weight: 700;
+      margin-top: 3px;
     }
-
-    .fee-chip {
-      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
-      border: 1px solid #99f6e4;
-      border-radius: 13px;
-      padding: 7px 8px;
-      text-align: center;
-    }
-
-    .fee-chip small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 700; }
-    .fee-chip strong { font-size: 0.8rem; font-weight: 900; color: var(--teal-dark); }
 
     /* فرم‌ها */
     .grid-2 {
@@ -294,6 +293,35 @@
       box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
     }
 
+    /* سوییچ ورودی دوطرفه */
+    .dir-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(226, 232, 240, 0.6);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .dir-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .dir-btn.active {
+      background: #fff;
+      color: var(--teal-dark);
+      box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.16);
+    }
+
     .calc-box {
       background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
       border: 1px solid #99f6e4;
@@ -319,30 +347,48 @@
     }
     .calc-line.main strong { font-size: 1.05rem; color: var(--green); }
 
-    /* آدرس‌ها */
-    .addr-list {
+    /* آدرس‌ها - لیست عمودی */
+    .addr-vertical-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-left: 2px;
     }
 
-    .addr-pill {
+    .addr-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background: rgba(255, 255, 255, 0.94);
       border: 1.5px solid #cbd5e1;
       border-radius: 13px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
+      padding: 9px 12px;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .addr-pill.active {
+    .addr-item:hover { border-color: var(--teal); }
+    .addr-item.active {
       background: var(--teal-soft);
       border-color: var(--teal);
       color: var(--teal-dark);
-      box-shadow: 0 6px 14px -8px rgba(13, 148, 136, 0.45);
+    }
+    .addr-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      flex-shrink: 0;
+    }
+    .addr-item.active .addr-dot {
+      background: var(--teal);
+      border-color: var(--teal-dark);
     }
 
     .preview-box {
@@ -402,16 +448,16 @@
       z-index: 999;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
     }
     .modal-bg.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
-      max-width: 470px;
+      max-width: 520px;
       background: var(--glass-strong);
       border-radius: 26px;
-      padding: 16px 15px;
+      padding: 16px 14px;
       max-height: 92vh;
       overflow-y: auto;
       box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.45);
@@ -427,6 +473,45 @@
     }
 
     .modal-head h3 { font-size: 0.96rem; font-weight: 900; color: var(--teal-dark); }
+
+    .admin-pair-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+
+    .admin-pair-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .admin-pair-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
 
     .admin-addr-item {
       display: flex;
@@ -485,106 +570,69 @@
     <section class="card anim-card">
       <div class="panel-head">
         <h2>جدول نرخ‌های روز</h2>
-        <span class="badge">زنده</span>
+        <div class="head-meta">
+          <span id="ratesUpdatedAt" class="badge blue ltr">بروزرسانی: -</span>
+          <span class="badge">زنده</span>
+        </div>
       </div>
 
       <table class="rates-table">
         <thead>
           <tr>
-            <th>تبدیل</th>
-            <th>مسیر</th>
-            <th style="text-align:left;">نرخ</th>
+            <th>مسیر تبدیل</th>
+            <th style="text-align:left;">نرخ نمایشی</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="ratesTableBody">
           <tr>
-            <td><strong>دینار به افغانی</strong></td>
-            <td class="sub">اینجا ← افغانستان</td>
-            <td id="rIqdToAfn" class="val ltr">0</td>
-          </tr>
-          <tr>
-            <td><strong>افغانی به دینار</strong></td>
-            <td class="sub">افغانستان ← اینجا</td>
-            <td id="rAfnToIqd" class="val ltr">0</td>
-          </tr>
-          <tr>
-            <td><strong>دینار به دلار</strong></td>
-            <td class="sub">دینار ← دلار</td>
-            <td id="rIqdToUsd" class="val ltr">0</td>
-          </tr>
-          <tr>
-            <td><strong>دینار به تومان</strong></td>
-            <td class="sub">دینار ← تومان</td>
-            <td id="rIqdToToman" class="val ltr">0</td>
-          </tr>
-          <tr>
-            <td><strong>دلار به افغانی</strong></td>
-            <td class="sub">دلار ← افغانی</td>
-            <td id="rUsdToAfn" class="val ltr">0</td>
+            <td colspan="2" class="empty-text" style="text-align:center;">در حال بارگذاری نرخ‌ها...</td>
           </tr>
         </tbody>
       </table>
-
-      <div class="fee-strip">
-        <div class="fee-chip">
-          <small>درصد پرچون</small>
-          <strong id="rRetailPct" class="ltr">0%</strong>
-        </div>
-        <div class="fee-chip">
-          <small>درصد عمده</small>
-          <strong id="rWholesalePct" class="ltr">0%</strong>
-        </div>
-        <div class="fee-chip">
-          <small>مرز عمده/پرچون</small>
-          <strong id="rThreshold" class="ltr">0</strong>
-        </div>
-      </div>
     </section>
 
-    <!-- ماشین‌حساب تبدیل ارز -->
+    <!-- ماشین‌حساب تبدیل ارز دوطرفه -->
     <section class="card anim-card">
       <div class="panel-head">
         <h2>ماشین‌حساب تبدیل ارز</h2>
-        <span id="tierBadge" class="badge blue">پرچون</span>
+        <span id="tierBadge" class="badge blue">بدون کارمزد</span>
       </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label for="pairSelect">نوع تبدیل</label>
-          <select id="pairSelect" class="select" onchange="onCalcChange()">
-            <option value="iqd_to_afn">دینار به افغانی (اینجا ← افغانستان)</option>
-            <option value="afn_to_iqd">افغانی به دینار (افغانستان ← اینجا)</option>
-            <option value="iqd_to_usd">دینار به دلار</option>
-            <option value="iqd_to_toman">دینار به تومان</option>
-            <option value="usd_to_afn">دلار به افغانی</option>
-          </select>
-        </div>
+      <div class="field">
+        <label for="pairSelect">انتخاب مسیر تبدیل</label>
+        <select id="pairSelect" class="select" onchange="onPairChange()"></select>
+      </div>
 
-        <div class="field">
-          <label for="calcAmount">مبلغ ورودی</label>
-          <input id="calcAmount" type="number" min="0" step="any" class="input ltr" placeholder="مثلاً 50000" oninput="onCalcChange()">
-        </div>
+      <!-- انتخاب جهت ورود مبلغ (دوطرفه) -->
+      <div class="dir-toggle">
+        <button type="button" id="dirForwardBtn" class="dir-btn active" onclick="setInputSide('source')">ورود مبلغ مبدأ</button>
+        <button type="button" id="dirReverseBtn" class="dir-btn" onclick="setInputSide('target')">ورود مبلغ مقصد</button>
+      </div>
+
+      <div class="field">
+        <label id="calcAmountLabel" for="calcAmount">مبلغ ورودی</label>
+        <input id="calcAmount" type="number" min="0" step="any" class="input ltr" placeholder="مثلاً 1000000" oninput="onCalcChange()">
       </div>
 
       <div class="calc-box">
-        <div class="calc-line"><span>نرخ اعمال‌شده:</span><strong id="outRate" class="ltr">0</strong></div>
-        <div class="calc-line"><span>هزینه خدمات (<span id="outFeePct">0%</span>):</span><strong id="outFee" class="ltr">0</strong></div>
-        <div class="calc-line main"><span>نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
+        <div class="calc-line"><span>نرخ محاسباتی سیستم:</span><strong id="outRate" class="ltr">0</strong></div>
+        <div class="calc-line"><span>کارمزد (<span id="outFeePct">0%</span>):</span><strong id="outFee" class="ltr">0</strong></div>
+        <div class="calc-line main"><span id="outResultLabel">نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
       </div>
     </section>
 
-    <!-- آدرس‌های قابل انتخاب (مدیریت‌شده از پنل ادمین) -->
+    <!-- آدرس‌ها به صورت لیست عمودی -->
     <section class="card anim-card">
       <div class="panel-head">
         <h2>آدرس‌ها</h2>
         <span id="addrCountBadge" class="badge green ltr">0 مورد</span>
       </div>
-      <div id="addrList" class="addr-list">
+      <div id="addrList" class="addr-vertical-list">
         <span class="empty-text">در حال بارگذاری آدرس‌ها...</span>
       </div>
     </section>
 
-    <!-- فرم ارسال سریع به واتس‌اپ (بدون ذخیره در دیتابیس) -->
+    <!-- فرم ارسال سریع در واتس‌اپ (بدون ذخیره در دیتابیس) -->
     <section class="card anim-card">
       <div class="panel-head">
         <h2>ثبت و ارسال در واتس‌اپ</h2>
@@ -616,12 +664,12 @@
       <!-- فقط برای غیرتومان -->
       <div class="field" id="addressSelectWrap">
         <label for="reqAddress">آدرس / مکان</label>
-        <select id="reqAddress" class="select" onchange="updatePreview()">
+        <select id="reqAddress" class="select" onchange="syncAddrListFromSelect()">
           <option value="">انتخاب آدرس...</option>
         </select>
       </div>
 
-      <!-- فقط وقتی ارز خروجی تومان باشد -->
+      <!-- فقط وقتی ارز مقصد تومان باشد -->
       <div id="tomanFields" style="display:none;">
         <div class="field">
           <label for="cardOrSheba">شماره کارت یا شماره شبا</label>
@@ -644,11 +692,11 @@
   <div id="adminModal" class="modal-bg">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3>مدیریت نرخ‌ها، درصد و آدرس‌ها</h3>
+        <h3>مدیریت نرخ‌ها، کارمزد و آدرس‌ها</h3>
         <button type="button" class="mini-btn del" onclick="closeModal('adminModal')">بستن</button>
       </div>
 
-      <!-- مرحله ورود رمز مالک -->
+      <!-- ورود رمز مالک -->
       <div id="adminAuthBox">
         <div class="field">
           <label for="ownerPinInput">رمز مالک</label>
@@ -658,38 +706,19 @@
         <div id="adminAuthMsg" class="msg-box"></div>
       </div>
 
-      <!-- محتوای مدیریت پس از تایید رمز -->
+      <!-- پنل مدیریت -->
       <div id="adminPanelBox" style="display:none;">
-        <div class="grid-2">
-          <div class="field"><label>دینار به افغانی</label><input id="admIqdToAfn" type="number" step="any" class="input ltr"></div>
-          <div class="field"><label>افغانی به دینار</label><input id="admAfnToIqd" type="number" step="any" class="input ltr"></div>
-          <div class="field"><label>دینار به دلار</label><input id="admIqdToUsd" type="number" step="any" class="input ltr"></div>
-          <div class="field"><label>دینار به تومان</label><input id="admIqdToToman" type="number" step="any" class="input ltr"></div>
-        </div>
-        <div class="field">
-          <label>دلار به افغانی</label>
-          <input id="admUsdToAfn" type="number" step="any" class="input ltr">
-        </div>
+        <div id="adminPairsContainer"></div>
 
-        <hr style="border:none; border-top:1px solid var(--line); margin:10px 0;">
-
-        <div class="grid-2">
-          <div class="field"><label>درصد پرچون (%)</label><input id="admRetailPct" type="number" min="0" max="50" step="0.1" class="input ltr"></div>
-          <div class="field"><label>درصد عمده (%)</label><input id="admWholesalePct" type="number" min="0" max="50" step="0.1" class="input ltr"></div>
-        </div>
-        <div class="field">
-          <label>محدوده / مرز عمده و پرچون (مبلغ)</label>
-          <input id="admThreshold" type="number" min="0" step="any" class="input ltr" placeholder="مثلاً 100000">
-        </div>
-        <button type="button" id="saveRatesBtn" class="send-btn teal-btn" onclick="saveRatesConfig()">ذخیره نرخ‌ها و درصد</button>
+        <button type="button" id="saveRatesBtn" class="send-btn teal-btn" onclick="saveRatesConfig()">ذخیره همه نرخ‌ها و تنظیمات</button>
         <div id="adminRatesMsg" class="msg-box"></div>
 
-        <hr style="border:none; border-top:1px solid var(--line); margin:14px 0;">
+        <hr style="border:none; border-top:1px solid var(--line); margin:16px 0;">
 
         <div style="font-size:0.86rem; font-weight:900; color:var(--teal-dark); margin-bottom:8px;">مدیریت آدرس‌ها</div>
         <div class="grid-2" style="grid-template-columns: 1fr auto;">
           <input id="admAddrInput" type="text" class="input" placeholder="متن آدرس جدید (مثلاً کابل)">
-          <button type="button" class="icon-btn" style="height:auto; padding:0 14px;" onclick="saveAddressItem()">افزودن</button>
+          <button type="button" class="icon-btn" style="height:auto; padding:0 14px;" onclick="saveAddressItem()">افزودن / ذخیره</button>
         </div>
         <div id="adminAddrList" style="margin-top:8px;"></div>
         <div id="adminAddrMsg" class="msg-box"></div>
@@ -700,29 +729,43 @@
   <script>
     const DB = { url: '', key: '' };
 
-    const state = {
-      ratesRowId: null,
-      rates: {
-        iqd_to_afn: 0,
-        afn_to_iqd: 0,
-        iqd_to_usd: 0,
-        iqd_to_toman: 0,
-        usd_to_afn: 0,
+    const PAIR_DEFS = [
+      { key: 'iqd_to_afn',   label: 'دینار به افغانی',   sub: 'اینجا ← افغانستان',   src: 'دینار',  dst: 'افغانی', isToman: false },
+      { key: 'afn_to_iqd',   label: 'افغانی به دینار',   sub: 'افغانستان ← اینجا',   src: 'افغانی', dst: 'دینار',  isToman: false },
+      { key: 'iqd_to_usd',   label: 'دینار به دلار',     sub: 'دینار ← دلار',        src: 'دینار',  dst: 'دلار',   isToman: false },
+      { key: 'iqd_to_toman', label: 'دینار به تومان',    sub: 'دینار ← تومان',       src: 'دینار',  dst: 'تومان',  isToman: true  },
+      { key: 'usd_to_afn',   label: 'دلار به افغانی',    sub: 'دلار ← افغانی',       src: 'دلار',   dst: 'افغانی', isToman: false }
+    ];
+
+    function defaultPairConfig(p) {
+      return {
+        label: p.label,
+        enabled: true,
+        real_rate: 0,
+        display_text: '',
+        no_fee: false,
         retail_fee_pct: 0,
         wholesale_fee_pct: 0,
         wholesale_threshold: 0
-      },
+      };
+    }
+
+    const state = {
+      ratesRowId: null,
+      ratesUpdatedAt: null,
+      pairs: Object.fromEntries(PAIR_DEFS.map(p => [p.key, defaultPairConfig(p)])),
       addresses: [],
       ownerPin: '',
       adminUnlocked: false,
       editingAddrId: null,
       secretTaps: 0,
       secretTimer: null,
+      inputSide: 'source', // 'source' یا 'target'
       calc: { finalAmount: 0, currencyLabel: 'افغانی', isToman: false }
     };
 
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const fmt = n => Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US', { maximumFractionDigits: 4 }) : '0';
+    const fmt = (n, maxFrac = 4) => Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US', { maximumFractionDigits: maxFrac }) : '0';
     const showMsg = (id, t, txt) => { const el = document.getElementById(id); if (el) { el.className = 'msg-box ' + t; el.innerHTML = txt; } };
     const hideMsg = id => { const el = document.getElementById(id); if (el) el.className = 'msg-box'; };
     const closeModal = id => document.getElementById(id).classList.remove('open');
@@ -824,7 +867,12 @@
         const cfgRow = list.find(r => r.record_type === 'rates_config');
         if (cfgRow) {
           state.ratesRowId = cfgRow.id;
-          state.rates = { ...state.rates, ...(cfgRow.payload || {}) };
+          state.ratesUpdatedAt = cfgRow.updated_at || cfgRow.created_at || null;
+          const payload = cfgRow.payload || {};
+          const incomingPairs = payload.pairs || {};
+          PAIR_DEFS.forEach(p => {
+            state.pairs[p.key] = { ...defaultPairConfig(p), ...(incomingPairs[p.key] || {}) };
+          });
         }
         state.addresses = list.filter(r => r.record_type === 'address');
 
@@ -832,25 +880,157 @@
         state.ownerPin = String(oRow?.pin || '').trim();
 
         sub.textContent = 'متصل';
-        renderRates();
+        renderRatesTable();
+        renderPairSelect();
         renderAddresses();
-        onCalcChange();
+        onPairChange();
         if (state.adminUnlocked) renderAdminAddresses();
       } catch (_) {
         sub.textContent = 'خطای اتصال';
       }
     }
 
-    function renderRates() {
-      const r = state.rates;
-      document.getElementById('rIqdToAfn').textContent = fmt(r.iqd_to_afn);
-      document.getElementById('rAfnToIqd').textContent = fmt(r.afn_to_iqd);
-      document.getElementById('rIqdToUsd').textContent = fmt(r.iqd_to_usd);
-      document.getElementById('rIqdToToman').textContent = fmt(r.iqd_to_toman);
-      document.getElementById('rUsdToAfn').textContent = fmt(r.usd_to_afn);
-      document.getElementById('rRetailPct').textContent = fmt(r.retail_fee_pct) + '%';
-      document.getElementById('rWholesalePct').textContent = fmt(r.wholesale_fee_pct) + '%';
-      document.getElementById('rThreshold').textContent = fmt(r.wholesale_threshold);
+    function formatDateTimeFa(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '-';
+      return d.toLocaleString('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderRatesTable() {
+      document.getElementById('ratesUpdatedAt').textContent = 'بروزرسانی: ' + formatDateTimeFa(state.ratesUpdatedAt);
+
+      const tbody = document.getElementById('ratesTableBody');
+      const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
+
+      if (!visible.length) {
+        tbody.innerHTML = '<tr><td colspan="2" class="empty-text" style="text-align:center;">نرخی برای نمایش فعال نیست.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = visible.map(p => {
+        const cfg = state.pairs[p.key];
+        const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
+        const feeText = cfg.no_fee
+          ? 'بدون کارمزد'
+          : `پرچون ${fmt(cfg.retail_fee_pct)}% · عمده ${fmt(cfg.wholesale_fee_pct)}% (مرز ${fmt(cfg.wholesale_threshold, 2)})`;
+        return `
+          <tr>
+            <td>
+              <strong>${esc(p.label)}</strong>
+              <span class="sub">${esc(p.sub)}</span>
+              <div class="fee-summary">${esc(feeText)}</div>
+            </td>
+            <td class="val">${esc(display)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderPairSelect() {
+      const sel = document.getElementById('pairSelect');
+      const prev = sel.value;
+      const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
+
+      sel.innerHTML = visible.map(p => `<option value="${p.key}">${esc(p.label)} (${esc(p.sub)})</option>`).join('');
+      if (visible.some(p => p.key === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function getCurrentPairDef() {
+      const key = document.getElementById('pairSelect').value;
+      return PAIR_DEFS.find(p => p.key === key) || PAIR_DEFS[0];
+    }
+
+    function setInputSide(side) {
+      state.inputSide = side;
+      document.getElementById('dirForwardBtn').classList.toggle('active', side === 'source');
+      document.getElementById('dirReverseBtn').classList.toggle('active', side === 'target');
+      onPairChange();
+    }
+
+    function onPairChange() {
+      const p = getCurrentPairDef();
+      document.getElementById('dirForwardBtn').textContent = `ورود ${p.src} (مبدأ)`;
+      document.getElementById('dirReverseBtn').textContent = `ورود ${p.dst} (مقصد)`;
+
+      if (state.inputSide === 'source') {
+        document.getElementById('calcAmountLabel').textContent = `مبلغ به ${p.src}`;
+        document.getElementById('outResultLabel').textContent = `معادل دریافتی (${p.dst}):`;
+      } else {
+        document.getElementById('calcAmountLabel').textContent = `مبلغ دلخواه به ${p.dst}`;
+        document.getElementById('outResultLabel').textContent = `مبلغ لازم به ${p.src}:`;
+      }
+
+      onCalcChange();
+    }
+
+    function onCalcChange() {
+      const p = getCurrentPairDef();
+      const cfg = state.pairs[p.key] || defaultPairConfig(p);
+      const rate = Number(cfg.real_rate) || 0;
+      const rawAmt = Number(document.getElementById('calcAmount').value) || 0;
+
+      let sourceAmt = 0;
+      let targetAmt = 0;
+      let isWholesale = false;
+      let feePct = 0;
+      let feeVal = 0;
+      let finalDisplayAmt = 0;
+
+      const threshold = Number(cfg.wholesale_threshold) || 0;
+
+      if (state.inputSide === 'source') {
+        sourceAmt = rawAmt;
+        targetAmt = rate > 0 ? sourceAmt * rate : 0;
+        isWholesale = threshold > 0 && sourceAmt >= threshold;
+        feePct = cfg.no_fee ? 0 : (isWholesale ? (Number(cfg.wholesale_fee_pct) || 0) : (Number(cfg.retail_fee_pct) || 0));
+        feeVal = targetAmt * (feePct / 100);
+        finalDisplayAmt = Math.max(0, Math.round((targetAmt - feeVal) * 100) / 100);
+      } else {
+        // کاربر مبلغ مقصد را وارد کرده و سیستم مبلغ مبدأ را حساب می‌کند
+        targetAmt = rawAmt;
+        const baseSource = rate > 0 ? targetAmt / rate : 0;
+        isWholesale = threshold > 0 && baseSource >= threshold;
+        feePct = cfg.no_fee ? 0 : (isWholesale ? (Number(cfg.wholesale_fee_pct) || 0) : (Number(cfg.retail_fee_pct) || 0));
+        const grossSource = (feePct < 100) ? (baseSource / (1 - (feePct / 100))) : baseSource;
+        feeVal = grossSource - baseSource;
+        sourceAmt = Math.max(0, Math.round(grossSource * 100) / 100);
+        finalDisplayAmt = sourceAmt;
+      }
+
+      const tierBadge = document.getElementById('tierBadge');
+      if (cfg.no_fee) {
+        tierBadge.textContent = 'بدون کارمزد';
+        tierBadge.className = 'badge green';
+      } else if (isWholesale) {
+        tierBadge.textContent = 'عمده';
+        tierBadge.className = 'badge amber';
+      } else {
+        tierBadge.textContent = 'پرچون';
+        tierBadge.className = 'badge blue';
+      }
+
+      document.getElementById('outRate').textContent = fmt(rate, 6);
+      document.getElementById('outFeePct').textContent = fmt(feePct) + '%';
+      document.getElementById('outFee').textContent = fmt(feeVal, 2);
+
+      const outCur = state.inputSide === 'source' ? p.dst : p.src;
+      document.getElementById('outResult').textContent = `${fmt(finalDisplayAmt, 2)} ${outCur}`;
+
+      // مقدار حواله برای ارسال در واتس‌اپ همیشه بر اساس مبلغ مقصد (یا تبدیل نهایی) پر می‌شود
+      const waAmt = state.inputSide === 'source' ? finalDisplayAmt : targetAmt;
+      const waCur = p.dst;
+
+      state.calc = { finalAmount: waAmt, currencyLabel: waCur, isToman: p.isToman };
+
+      document.getElementById('reqAmount').value = rawAmt > 0 ? fmt(waAmt, 2) : '';
+      document.getElementById('reqCurrency').value = waCur;
+
+      document.getElementById('tomanFields').style.display = p.isToman ? 'block' : 'none';
+      document.getElementById('addressSelectWrap').style.display = p.isToman ? 'none' : 'block';
+
+      updatePreview();
     }
 
     function renderAddresses() {
@@ -858,7 +1038,7 @@
       const sel = document.getElementById('reqAddress');
       const currentVal = sel.value;
 
-      document.getElementById('addrCountBadge').textContent = `${fmt(state.addresses.length)} مورد`;
+      document.getElementById('addrCountBadge').textContent = `${fmt(state.addresses.length, 0)} مورد`;
 
       if (!state.addresses.length) {
         box.innerHTML = '<span class="empty-text">هنوز آدرسی ثبت نشده است.</span>';
@@ -869,7 +1049,11 @@
       box.innerHTML = state.addresses.map(a => {
         const txt = String(a.title || a.payload?.text || '').trim();
         const active = currentVal === txt ? 'active' : '';
-        return `<button type="button" class="addr-pill ${active}" onclick="pickAddress('${esc(txt).replace(/'/g, "\\'")}')">${esc(txt)}</button>`;
+        return `
+          <div class="addr-item ${active}" onclick="pickAddress('${esc(txt).replace(/'/g, "\\'")}')">
+            <span>${esc(txt)}</span>
+            <span class="addr-dot"></span>
+          </div>`;
       }).join('');
 
       sel.innerHTML = '<option value="">انتخاب آدرس...</option>' + state.addresses.map(a => {
@@ -882,60 +1066,15 @@
 
     function pickAddress(txt) {
       document.getElementById('reqAddress').value = txt;
-      document.querySelectorAll('.addr-pill').forEach(el => {
-        el.classList.toggle('active', el.textContent.trim() === txt);
-      });
-      updatePreview();
+      syncAddrListFromSelect();
     }
 
-    function onCalcChange() {
-      const pair = document.getElementById('pairSelect').value;
-      const rawAmt = Number(document.getElementById('calcAmount').value) || 0;
-      const r = state.rates;
-
-      let rate = 0;
-      let currencyLabel = 'افغانی';
-      let isToman = false;
-
-      if (pair === 'iqd_to_afn') {
-        rate = Number(r.iqd_to_afn) || 0;
-        currencyLabel = 'افغانی';
-      } else if (pair === 'afn_to_iqd') {
-        rate = Number(r.afn_to_iqd) || 0;
-        currencyLabel = 'دینار';
-      } else if (pair === 'iqd_to_usd') {
-        rate = Number(r.iqd_to_usd) || 0;
-        currencyLabel = 'دلار';
-      } else if (pair === 'iqd_to_toman') {
-        rate = Number(r.iqd_to_toman) || 0;
-        currencyLabel = 'تومان';
-        isToman = true;
-      } else if (pair === 'usd_to_afn') {
-        rate = Number(r.usd_to_afn) || 0;
-        currencyLabel = 'افغانی';
-      }
-
-      const converted = rawAmt * rate;
-      const threshold = Number(r.wholesale_threshold) || 0;
-      const isWholesale = threshold > 0 && rawAmt >= threshold;
-      const feePct = isWholesale ? (Number(r.wholesale_fee_pct) || 0) : (Number(r.retail_fee_pct) || 0);
-      const feeVal = converted * (feePct / 100);
-      const finalAmt = Math.max(0, Math.round((converted - feeVal) * 100) / 100);
-
-      document.getElementById('tierBadge').textContent = isWholesale ? 'عمده' : 'پرچون';
-      document.getElementById('outRate').textContent = fmt(rate);
-      document.getElementById('outFeePct').textContent = fmt(feePct) + '%';
-      document.getElementById('outFee').textContent = fmt(feeVal);
-      document.getElementById('outResult').textContent = `${fmt(finalAmt)} ${currencyLabel}`;
-
-      state.calc = { finalAmount: finalAmt, currencyLabel, isToman };
-
-      document.getElementById('reqAmount').value = rawAmt > 0 ? fmt(finalAmt) : '';
-      document.getElementById('reqCurrency').value = currencyLabel;
-
-      document.getElementById('tomanFields').style.display = isToman ? 'block' : 'none';
-      document.getElementById('addressSelectWrap').style.display = isToman ? 'none' : 'block';
-
+    function syncAddrListFromSelect() {
+      const val = document.getElementById('reqAddress').value;
+      document.querySelectorAll('.addr-item').forEach(el => {
+        const text = el.querySelector('span')?.textContent?.trim() || '';
+        el.classList.toggle('active', text === val);
+      });
       updatePreview();
     }
 
@@ -987,12 +1126,12 @@
       document.getElementById('cardOrSheba').value = '';
       document.getElementById('cardOwner').value = '';
       document.getElementById('reqAddress').value = '';
-      document.querySelectorAll('.addr-pill').forEach(el => el.classList.remove('active'));
+      syncAddrListFromSelect();
       onCalcChange();
       showMsg('formMsg', 'ok', 'متن آماده شد و فرم پاک گردید.');
     }
 
-    /* بخش مدیریت مخفی */
+    /* پنل مدیریت */
     function openAdminModal() {
       hideMsg('adminAuthMsg');
       hideMsg('adminRatesMsg');
@@ -1000,7 +1139,7 @@
       document.getElementById('ownerPinInput').value = '';
       document.getElementById('adminAuthBox').style.display = state.adminUnlocked ? 'none' : 'block';
       document.getElementById('adminPanelBox').style.display = state.adminUnlocked ? 'block' : 'none';
-      if (state.adminUnlocked) fillAdminFields();
+      if (state.adminUnlocked) renderAdminPanel();
       document.getElementById('adminModal').classList.add('open');
     }
 
@@ -1013,53 +1152,95 @@
       state.adminUnlocked = true;
       document.getElementById('adminAuthBox').style.display = 'none';
       document.getElementById('adminPanelBox').style.display = 'block';
-      fillAdminFields();
+      renderAdminPanel();
     }
 
-    function fillAdminFields() {
-      const r = state.rates;
-      document.getElementById('admIqdToAfn').value = r.iqd_to_afn ?? 0;
-      document.getElementById('admAfnToIqd').value = r.afn_to_iqd ?? 0;
-      document.getElementById('admIqdToUsd').value = r.iqd_to_usd ?? 0;
-      document.getElementById('admIqdToToman').value = r.iqd_to_toman ?? 0;
-      document.getElementById('admUsdToAfn').value = r.usd_to_afn ?? 0;
-      document.getElementById('admRetailPct').value = r.retail_fee_pct ?? 0;
-      document.getElementById('admWholesalePct').value = r.wholesale_fee_pct ?? 0;
-      document.getElementById('admThreshold').value = r.wholesale_threshold ?? 0;
+    function renderAdminPanel() {
+      const box = document.getElementById('adminPairsContainer');
+      box.innerHTML = PAIR_DEFS.map(p => {
+        const c = state.pairs[p.key] || defaultPairConfig(p);
+        return `
+          <div class="admin-pair-card">
+            <div class="admin-pair-head">
+              <span class="admin-pair-title">${esc(p.label)}</span>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label class="switch-label">
+                  <input type="checkbox" id="adm_en_${p.key}" ${c.enabled !== false ? 'checked' : ''}>
+                  نمایش
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="adm_nf_${p.key}" ${c.no_fee ? 'checked' : ''}>
+                  بدون کارمزد
+                </label>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>نرخ واقعی (محاسباتی)</label>
+                <input id="adm_rr_${p.key}" type="number" step="any" class="input ltr" value="${esc(c.real_rate ?? 0)}" placeholder="مثلاً 0.04013">
+              </div>
+              <div class="field">
+                <label>متن نمایشی نرخ</label>
+                <input id="adm_dt_${p.key}" type="text" class="input" value="${esc(c.display_text ?? '')}" placeholder="مثلاً ۱,۰۰۰,۰۰۰ دینار = ۴۰,۱۳۰ افغانی">
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field" style="margin-bottom:0;">
+                <label>پرچون (%)</label>
+                <input id="adm_rp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.retail_fee_pct ?? 0)}">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>عمده (%)</label>
+                <input id="adm_wp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.wholesale_fee_pct ?? 0)}">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>مرز عمده</label>
+                <input id="adm_th_${p.key}" type="number" min="0" step="any" class="input ltr" value="${esc(c.wholesale_threshold ?? 0)}">
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
       renderAdminAddresses();
     }
 
     async function saveRatesConfig() {
       hideMsg('adminRatesMsg');
-      const payload = {
-        iqd_to_afn: Number(document.getElementById('admIqdToAfn').value) || 0,
-        afn_to_iqd: Number(document.getElementById('admAfnToIqd').value) || 0,
-        iqd_to_usd: Number(document.getElementById('admIqdToUsd').value) || 0,
-        iqd_to_toman: Number(document.getElementById('admIqdToToman').value) || 0,
-        usd_to_afn: Number(document.getElementById('admUsdToAfn').value) || 0,
-        retail_fee_pct: Number(document.getElementById('admRetailPct').value) || 0,
-        wholesale_fee_pct: Number(document.getElementById('admWholesalePct').value) || 0,
-        wholesale_threshold: Number(document.getElementById('admThreshold').value) || 0
-      };
+      const nextPairs = {};
+      PAIR_DEFS.forEach(p => {
+        nextPairs[p.key] = {
+          label: p.label,
+          enabled: document.getElementById(`adm_en_${p.key}`).checked,
+          no_fee: document.getElementById(`adm_nf_${p.key}`).checked,
+          real_rate: Number(document.getElementById(`adm_rr_${p.key}`).value) || 0,
+          display_text: document.getElementById(`adm_dt_${p.key}`).value.trim(),
+          retail_fee_pct: Number(document.getElementById(`adm_rp_${p.key}`).value) || 0,
+          wholesale_fee_pct: Number(document.getElementById(`adm_wp_${p.key}`).value) || 0,
+          wholesale_threshold: Number(document.getElementById(`adm_th_${p.key}`).value) || 0
+        };
+      });
 
+      const payload = { pairs: nextPairs };
+      const nowIso = new Date().toISOString();
       const btn = document.getElementById('saveRatesBtn');
       btn.disabled = true;
+
       try {
         if (state.ratesRowId) {
           await sb(`transfer_extras?id=eq.${encodeURIComponent(state.ratesRowId)}`, {
             method: 'PATCH',
             headers: { Prefer: 'return=minimal' },
-            body: JSON.stringify({ payload, updated_at: new Date().toISOString() })
+            body: JSON.stringify({ payload, updated_at: nowIso })
           });
         } else {
           await sb('transfer_extras', {
             method: 'POST',
             headers: { Prefer: 'return=minimal' },
-            body: JSON.stringify({ record_type: 'rates_config', title: 'default_rates', payload, sort_order: 0, is_active: true })
+            body: JSON.stringify({ record_type: 'rates_config', title: 'default_rates', payload, sort_order: 0, is_active: true, updated_at: nowIso })
           });
         }
         await refreshAll();
-        showMsg('adminRatesMsg', 'ok', 'نرخ‌ها و درصد ذخیره شد.');
+        showMsg('adminRatesMsg', 'ok', 'تمام نرخ‌ها، درصدها و تنظیمات ذخیره شد.');
       } catch (_) {
         showMsg('adminRatesMsg', 'err', 'خطا در ذخیره نرخ‌ها.');
       } finally {
