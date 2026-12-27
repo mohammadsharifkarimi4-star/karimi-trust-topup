@@ -224,6 +224,51 @@
       .static-rates-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+
+    .hero-rate-empty {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .hero-rate-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hero-rate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hero-rate-title { font-size: 1rem; font-weight: 900; }
+    .hero-rate-pill {
+      background: #ffffff;
+      color: var(--indigo);
+      padding: 5px 11px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+    .hero-rate-fees {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .hero-rate-fee-box {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 7px 10px;
+    }
+
     .static-rate-btn {
       width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.34);
@@ -743,46 +788,29 @@
       </button>
     </header>
 
-    <!-- صفحه ۱: داشبورد اصلی با کارت‌های نرخ ثابت و منظم (بدون حرکت مداوم) -->
+    <!-- صفحه ۱: منوی اصلی (فقط نرخ‌ها و کمیسیون‌ها + دکمه محاسبه + لیست آدرس‌های افغانستان) -->
     <main id="viewDashboard" class="view-section active">
       <section class="hero-card">
         <div class="hero-top-row">
-          <div class="hero-title">نرخ‌های روز (ثابت و قابل انتخاب)</div>
+          <div class="hero-title">نرخ‌های روز و کمیسیون‌ها</div>
           <div class="hero-sub">بروزرسانی: <span id="heroUpdatedAt" class="ltr">-</span></div>
         </div>
         <div id="staticRatesGrid" class="static-rates-grid">
-          <div class="static-rate-btn">در حال بارگذاری نرخ‌ها...</div>
+          <div class="hero-rate-empty">در حال بارگذاری نرخ‌ها...</div>
         </div>
       </section>
 
-      <section class="dash-grid">
-        <button type="button" class="dash-tile c-teal" onclick="navigateTo('rates')">
-          <div class="tile-ico">٪</div>
-          <div class="tile-title">نرخ‌های روز و فیصدی</div>
-          <div class="tile-desc">عمده و پرچون واضح و بزرگ</div>
-        </button>
-
-        <button type="button" class="dash-tile c-blue" onclick="navigateTo('calc')">
-          <div class="tile-ico">⇄</div>
-          <div class="tile-title">محاسبه و ثبت</div>
-          <div class="tile-desc">تبدیل دقیق و ثبت مستقیم انتقال</div>
-        </button>
-
-        <button type="button" class="dash-tile c-purple" onclick="navigateTo('addresses')">
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="send-btn indigo-btn" onclick="navigateTo('calc')">محاسبه</button>
+        <button type="button" class="dash-tile c-purple" style="width:100%;" onclick="navigateTo('addresses')">
           <div class="tile-ico">⌖</div>
           <div class="tile-title">لیست آدرس‌های افغانستان</div>
-          <div class="tile-desc">مناطق عادی، کمیسیون اضافه و هماهنگی</div>
+          <div class="tile-desc">مشاهده آدرس‌ها و انتخاب برای ثبت مرحله‌ای</div>
         </button>
-
-        <button type="button" class="dash-tile c-green" onclick="navigateTo('send')">
-          <div class="tile-ico">↗</div>
-          <div class="tile-title">ثبت و ارسال واتس‌اپ</div>
-          <div class="tile-desc">تکمیل مشخصات و ارسال فوری</div>
-        </button>
-      </section>
+      </div>
     </main>
 
-    <!-- صفحه ۲: نرخ‌های روز و فیصدی عمده/پرچون -->
+    <!-- صفحه ۲:  نرخ‌های روز و فیصدی عمده/پرچون -->
     <section id="viewRates" class="view-section">
       <div class="card">
         <div class="panel-head">
@@ -872,26 +900,24 @@
 
         <div id="nonTomanFields">
           <div class="field">
-            <label for="senderName">اسم فرستنده (الزامی)</label>
-            <input id="senderName" type="text" class="input" placeholder="اسم فرستنده را وارد کنید" oninput="updatePreview()">
+            <label for="senderName">اسم فرستنده</label>
+            <input id="senderName" type="text" class="input" placeholder="اسم کوتاه فرستنده" oninput="updatePreview()">
           </div>
 
-          <div class="field">
-            <label for="idType">نوع تذکره گیرنده</label>
-            <select id="idType" class="select" onchange="updatePreview()">
-              <option value="electronic">تذکره الکترونیکی (اسم و لقب یا اسم پدر)</option>
-              <option value="paper">تذکره کاغذی (اسم و اسم پدر)</option>
-            </select>
-          </div>
+          <div class="info-note">در صورت داشتن تذکره برقی، اسم و لقب کفایت می‌کند؛ در صورت تذکره کاغذی، اسم و اسم پدر را وارد کنید.</div>
 
-          <div class="grid-2">
+          <div class="grid-3">
             <div class="field">
-              <label for="receiverName">اسم گیرنده (مطابق تذکره)</label>
-              <input id="receiverName" type="text" class="input" placeholder="اسم و لقب گیرنده" oninput="updatePreview()">
+              <label for="receiverName">اسم</label>
+              <input id="receiverName" type="text" class="input" placeholder="اسم گیرنده" oninput="updatePreview()">
             </div>
             <div class="field">
-              <label for="receiverFather">اسم پدر / لقب</label>
-              <input id="receiverFather" type="text" class="input" placeholder="مثلاً احمد یا وزیر" oninput="updatePreview()">
+              <label for="receiverNickname">لقب</label>
+              <input id="receiverNickname" type="text" class="input" placeholder="لقب (تذکره برقی)" oninput="updatePreview()">
+            </div>
+            <div class="field">
+              <label for="receiverFather">اسم پدر</label>
+              <input id="receiverFather" type="text" class="input" placeholder="اسم پدر (تذکره کاغذی)" oninput="updatePreview()">
             </div>
           </div>
 
@@ -906,13 +932,18 @@
 
         <div id="tomanFields" style="display:none;">
           <div class="field">
-            <label for="cardOrSheba">شماره کارت یا شماره شبا</label>
-            <input id="cardOrSheba" type="text" class="input ltr" placeholder="6037... یا IR..." oninput="updatePreview()">
-          </div>
-          <div class="field">
             <label for="cardOwner">نام صاحب کارت</label>
             <input id="cardOwner" type="text" class="input" placeholder="نام و نام خانوادگی صاحب کارت" oninput="updatePreview()">
           </div>
+          <div class="field">
+            <label for="cardOrSheba">شماره کارت</label>
+            <input id="cardOrSheba" type="text" class="input ltr" placeholder="6037..." oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label id="shebaLabel" for="shebaNumber">شماره شبا (اختیاری)</label>
+            <input id="shebaNumber" type="text" class="input ltr" placeholder="IR..." oninput="updatePreview()">
+          </div>
+          <div id="shebaNotice" class="info-note" style="display:none;">برای مبالغ بالاتر از ۱۵ میلیون تومان، وارد کردن شماره شبا الزامی است.</div>
         </div>
 
         <div id="waPreview" class="preview-box"></div>
@@ -1255,20 +1286,25 @@
       const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
       const box = document.getElementById('staticRatesGrid');
       if (!visible.length) {
-        box.innerHTML = '<div class="static-rate-btn">نرخی فعال نیست.</div>';
+        box.innerHTML = '<div class="hero-rate-empty">نرخی فعال نیست.</div>';
         return;
       }
       box.innerHTML = visible.map(p => {
         const cfg = state.pairs[p.key];
         const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
+        const retailTxt = cfg.no_fee ? 'بدون کارمزد' : `${fmt(cfg.retail_fee_pct)}%`;
+        const wholesaleTxt = cfg.no_fee ? 'بدون کارمزد' : `${fmt(cfg.wholesale_fee_pct)}% (از ${fmt(cfg.wholesale_threshold, 0)} ${p.src})`;
         return `
-          <button type="button" class="static-rate-btn" onclick="navigateTo('calc', '${p.key}')">
-            <div>
-              <div class="static-rate-label">${esc(p.label)}</div>
-              <div class="static-rate-sub">${esc(p.sub)}</div>
+          <div class="hero-rate-card">
+            <div class="hero-rate-head">
+              <div class="hero-rate-title">${esc(p.label)}</div>
+              <div class="hero-rate-pill">${esc(display)}</div>
             </div>
-            <div class="static-rate-val">${esc(display)}</div>
-          </button>`;
+            <div class="hero-rate-fees">
+              <div class="hero-rate-fee-box">پرچون: ${esc(retailTxt)}</div>
+              <div class="hero-rate-fee-box">عمده: ${esc(wholesaleTxt)}</div>
+            </div>
+          </div>`;
       }).join('');
     }
 
@@ -1368,12 +1404,15 @@
         targetAmt = rate > 0 ? sourceAmt * rate : 0;
         isWholesale = threshold > 0 && sourceAmt >= threshold;
         feePct = cfg.no_fee ? 0 : (isWholesale ? (Number(cfg.wholesale_fee_pct) || 0) : (Number(cfg.retail_fee_pct) || 0));
-        feeVal = targetAmt * (feePct / 100);
 
         const minFee = (!cfg.no_fee && rawAmt > 0) ? getMinFeeForCurrency(p.srcCode) : 0;
         if (minFee > 0 && sourceAmt < minFee) {
           minFeeApplied = true;
-          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است (حداقل ${p.srcCode === "IQD" ? "۱۰۰ هزار دینار" : "۱۰۰ دلار"}).`;
+          const minTarget = rate > 0 ? minFee * rate : 0;
+          feeVal = minTarget * (feePct / 100);
+          minFeeText = `مبالغ زیر ${fmt(minFee, 0)} ${p.src} مشمول کارمزد کامل ${fmt(minFee, 0)} ${p.src} (${fmt(feeVal, 2)} ${p.dst}) هستند.`;
+        } else {
+          feeVal = targetAmt * (feePct / 100);
         }
 
         finalDisplayAmt = Math.max(0, roundDownTo5(targetAmt - feeVal));
@@ -1382,14 +1421,19 @@
         const baseSource = rate > 0 ? targetAmt / rate : 0;
         isWholesale = threshold > 0 && baseSource >= threshold;
         feePct = cfg.no_fee ? 0 : (isWholesale ? (Number(cfg.wholesale_fee_pct) || 0) : (Number(cfg.retail_fee_pct) || 0));
-        const grossSource = (feePct < 100) ? (baseSource / (1 - (feePct / 100))) : baseSource;
-        feeVal = grossSource - baseSource;
-        sourceAmt = Math.max(0, roundDownTo5(grossSource));
 
         const minFee = (!cfg.no_fee && rawAmt > 0) ? getMinFeeForCurrency(p.srcCode) : 0;
-        if (minFee > 0 && sourceAmt < minFee) {
+        if (minFee > 0 && baseSource < minFee) {
           minFeeApplied = true;
-          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است (حداقل ${p.srcCode === "IQD" ? "۱۰۰ هزار دینار" : "۱۰۰ دلار"}).`;
+          const minTarget = rate > 0 ? minFee * rate : 0;
+          feeVal = minTarget * (feePct / 100);
+          const grossSource = rate > 0 ? (targetAmt + feeVal) / rate : 0;
+          sourceAmt = Math.max(0, roundDownTo5(grossSource));
+          minFeeText = `مبالغ زیر ${fmt(minFee, 0)} ${p.src} مشمول کارمزد کامل ${fmt(minFee, 0)} ${p.src} (${fmt(feeVal, 2)} ${p.dst}) هستند.`;
+        } else {
+          const grossSource = (feePct < 100) ? (baseSource / (1 - (feePct / 100))) : baseSource;
+          feeVal = grossSource - baseSource;
+          sourceAmt = Math.max(0, roundDownTo5(grossSource));
         }
         finalDisplayAmt = sourceAmt;
       }
@@ -1440,9 +1484,15 @@
       document.getElementById('nonTomanFields').style.display = p.isToman ? 'none' : 'block';
       document.getElementById('sendModeBadge').textContent = p.isToman ? 'کارت / شبا (تومان)' : 'انتقال ساده';
 
+      const shebaReq = p.isToman && waAmt > 15000000;
+      const shebaLabel = document.getElementById('shebaLabel');
+      const shebaNotice = document.getElementById('shebaNotice');
+      if (shebaLabel) shebaLabel.textContent = shebaReq ? 'شماره شبا (الزامی بالای ۱۵ میلیون)' : 'شماره شبا (اختیاری)';
+      if (shebaNotice) shebaNotice.style.display = shebaReq ? 'block' : 'none';
+
       const banner = document.getElementById('paymentSummaryBanner');
       if (rawAmt > 0) {
-        banner.textContent = `این مبلغ ${fmt(waAmt, 2)} ${p.dst} برای شما ارسال می‌شود و شما مبلغ ${fmt(state.calc.sourceAmount, 2)} ${p.src} پرداخت می‌کنید.`;
+        banner.textContent = `مبلغ قابل دریافت: ${fmt(waAmt, 2)} ${p.dst} | مبلغ پرداختی شما: ${fmt(state.calc.sourceAmount, 2)} ${p.src}`;
         banner.classList.add('show');
       } else {
         banner.classList.remove('show');
@@ -1541,21 +1591,25 @@
       const cur = state.calc.currencyLabel || 'افغانی';
 
       if (state.calc.isToman) {
-        const card = document.getElementById('cardOrSheba').value.trim();
-        const owner = document.getElementById('cardOwner').value.trim();
-        return `${amt} تومان\n${card || '---'}\n${owner || '---'}`;
+        const owner = document.getElementById('cardOwner').value.trim() || '---';
+        const card = document.getElementById('cardOrSheba').value.trim() || '---';
+        const sheba = document.getElementById('shebaNumber')?.value.trim() || '';
+        const lines = [`${amt} تومان`, owner, `کارت: ${card}`];
+        if (sheba) lines.push(`شبا: ${sheba}`);
+        return lines.join('\n');
       }
 
       const sender = document.getElementById('senderName').value.trim() || '---';
       const receiver = document.getElementById('receiverName').value.trim() || '---';
-      const fatherOrNick = document.getElementById('receiverFather').value.trim();
-      const idType = document.getElementById('idType')?.value || 'electronic';
-      const receiverPart = fatherOrNick
-        ? (idType === 'paper' ? `${receiver} فرزند ${fatherOrNick}` : `${receiver} ${fatherOrNick}`)
-        : receiver;
+      const nick = document.getElementById('receiverNickname')?.value.trim() || '';
+      const father = document.getElementById('receiverFather')?.value.trim() || '';
+      const receiverParts = [receiver];
+      if (nick) receiverParts.push(nick);
+      if (father) receiverParts.push(`فرزند ${father}`);
+      const receiverFull = receiverParts.join(' ');
       const a = getSelectedAddressMeta();
       const addrText = a ? a.text : '';
-      return `${sender} برای ${receiverPart} ${amt} ${cur} ${addrText}`.trim();
+      return `${sender} برای ${receiverFull} ${amt} ${cur} ${addrText}`.trim();
     }
 
     function updatePreview() {
@@ -1563,9 +1617,12 @@
       const amt = document.getElementById('reqAmount').value.trim();
       const sender = document.getElementById('senderName').value.trim();
       const receiver = document.getElementById('receiverName').value.trim();
+      const nick = document.getElementById('receiverNickname')?.value.trim() || '';
+      const father = document.getElementById('receiverFather')?.value.trim() || '';
       const card = document.getElementById('cardOrSheba').value.trim();
       const owner = document.getElementById('cardOwner').value.trim();
-      const hasContent = Boolean(amt || sender || receiver || card || owner || state.selectedAddrId);
+      const sheba = document.getElementById('shebaNumber')?.value.trim() || '';
+      const hasContent = Boolean(amt || sender || receiver || nick || father || card || owner || sheba || state.selectedAddrId);
       if (!hasContent) {
         box.classList.remove('show');
         box.textContent = '';
@@ -1577,18 +1634,24 @@
 
     function sendToWhatsApp() {
       hideMsg('formMsg');
-      const amt = document.getElementById('reqAmount').value.trim();
-      if (!amt) return showMsg('formMsg', 'err', 'ابتدا مبلغ را در بخش محاسبه وارد کنید.');
+      const amtText = document.getElementById('reqAmount').value.trim();
+      const amtVal = Number(amtText.replace(/,/g, '')) || 0;
+      if (!amtText) return showMsg('formMsg', 'err', 'ابتدا مبلغ را در بخش محاسبه وارد کنید.');
 
       if (state.calc.isToman) {
-        const card = document.getElementById('cardOrSheba').value.trim();
         const owner = document.getElementById('cardOwner').value.trim();
-        if (!card || !owner) return showMsg('formMsg', 'err', 'شماره کارت/شبا و نام صاحب کارت الزامی است.');
+        const card = document.getElementById('cardOrSheba').value.trim();
+        const sheba = document.getElementById('shebaNumber')?.value.trim() || '';
+        if (!owner || !card) return showMsg('formMsg', 'err', 'نام صاحب کارت و شماره کارت الزامی است.');
+        if (amtVal > 15000000 && !sheba) return showMsg('formMsg', 'err', 'برای مبالغ بالاتر از ۱۵ میلیون تومان، شماره شبا الزامی است.');
       } else {
         const sender = document.getElementById('senderName').value.trim();
         const receiver = document.getElementById('receiverName').value.trim();
+        const nick = document.getElementById('receiverNickname')?.value.trim() || '';
+        const father = document.getElementById('receiverFather')?.value.trim() || '';
         if (!sender) return showMsg('formMsg', 'err', 'اسم فرستنده الزامی است.');
-        if (!receiver) return showMsg('formMsg', 'err', 'اسم گیرنده را مطابق تذکره وارد کنید.');
+        if (!receiver) return showMsg('formMsg', 'err', 'اسم گیرنده را وارد کنید.');
+        if (!nick && !father) return showMsg('formMsg', 'err', 'برای تذکره برقی لقب و برای تذکره کاغذی اسم پدر را وارد کنید.');
         if (!state.selectedAddrId) return showMsg('formMsg', 'err', 'لطفاً آدرس را انتخاب کنید.');
       }
 
@@ -1597,11 +1660,12 @@
 
       document.getElementById('senderName').value = '';
       document.getElementById('receiverName').value = '';
+      if (document.getElementById('receiverNickname')) document.getElementById('receiverNickname').value = '';
       document.getElementById('receiverFather').value = '';
-      if (document.getElementById('idType')) document.getElementById('idType').value = 'electronic';
       document.getElementById('calcAmount').value = '';
       document.getElementById('cardOrSheba').value = '';
       document.getElementById('cardOwner').value = '';
+      if (document.getElementById('shebaNumber')) document.getElementById('shebaNumber').value = '';
       state.selectedAddrId = '';
       document.getElementById('reqAddress').value = '';
       renderAddresses();
