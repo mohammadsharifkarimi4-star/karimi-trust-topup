@@ -791,6 +791,7 @@
         </div>
         <div id="ratesLoading" class="loading-overlay"><span class="spinner"></span><span>در حال دریافت نرخ‌ها از سرور...</span></div>
         <div id="ratesCardsContainer" class="rate-cards-list"></div>
+        <button type="button" class="send-btn indigo-btn" style="margin-top:12px;" onclick="navigateTo('calc')">محاسبه و مرحله بعد ←</button>
       </div>
     </section>
 
@@ -827,7 +828,10 @@
           <div class="calc-line main"><span id="outResultLabel">نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
         </div>
 
-        <button type="button" class="send-btn indigo-btn" onclick="navigateTo('send')">ثبت انتقال با این مبلغ ←</button>
+                <div class="grid-2" style="margin-top:6px;">
+          <button type="button" class="send-btn" onclick="onCalcChange()">محاسبه</button>
+          <button type="button" class="send-btn indigo-btn" onclick="navigateTo('send')">ثبت و مرحله بعد ←</button>
+        </div>
       </div>
     </section>
 
@@ -841,6 +845,7 @@
         <div class="info-note">آدرس‌های ثبت‌شده برای اجرای انتقال شما در امانت‌داری کریمی:</div>
         <div id="addrLoading" class="loading-overlay"><span class="spinner"></span><span>در حال دریافت آدرس‌ها...</span></div>
         <div id="addrList" class="addr-vertical-list"></div>
+        <button type="button" class="send-btn indigo-btn" style="margin-top:12px;" onclick="navigateTo('send')">ثبت و مرحله بعد ←</button>
       </div>
     </section>
 
@@ -871,16 +876,22 @@
             <input id="senderName" type="text" class="input" placeholder="اسم فرستنده را وارد کنید" oninput="updatePreview()">
           </div>
 
-          <div class="info-note">در صورت استفاده از تذکره الکترونیکی، نام و لقب گیرنده را دقیق وارد کنید.</div>
+          <div class="field">
+            <label for="idType">نوع تذکره گیرنده</label>
+            <select id="idType" class="select" onchange="updatePreview()">
+              <option value="electronic">تذکره الکترونیکی (اسم و لقب یا اسم پدر)</option>
+              <option value="paper">تذکره کاغذی (اسم و اسم پدر)</option>
+            </select>
+          </div>
 
           <div class="grid-2">
             <div class="field">
-              <label for="receiverName">اسم گیرنده (مطابق تذکره، اسم و لقب)</label>
+              <label for="receiverName">اسم گیرنده (مطابق تذکره)</label>
               <input id="receiverName" type="text" class="input" placeholder="اسم و لقب گیرنده" oninput="updatePreview()">
             </div>
             <div class="field">
-              <label for="receiverFather">اسم پدر (اختیاری)</label>
-              <input id="receiverFather" type="text" class="input" placeholder="مثلاً احمد" oninput="updatePreview()">
+              <label for="receiverFather">اسم پدر / لقب</label>
+              <input id="receiverFather" type="text" class="input" placeholder="مثلاً احمد یا وزیر" oninput="updatePreview()">
             </div>
           </div>
 
@@ -945,15 +956,15 @@
       <div id="adminPanelBox" style="display:none;">
         <div class="admin-pair-card">
           <div class="admin-pair-head">
-            <span class="admin-pair-title">حداقل کمیسیون (زیر ۱۰۰ واحد)</span>
+            <span class="admin-pair-title">آستانه حداقل کمیسیون (۱۰۰ هزار دینار / ۱۰۰ دلار)</span>
           </div>
           <div class="grid-2">
             <div class="field" style="margin-bottom:0;">
-              <label>حداقل کمیسیون دینار (IQD)</label>
-              <input id="admMinFeeIqd" type="number" min="0" step="any" class="input ltr" value="100">
+              <label>آستانه دینار (پیش‌فرض 100000)</label>
+              <input id="admMinFeeIqd" type="number" min="0" step="any" class="input ltr" value="100000">
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label>حداقل کمیسیون دلار (USD)</label>
+              <label>آستانه دلار (پیش‌فرض 100)</label>
               <input id="admMinFeeUsd" type="number" min="0" step="any" class="input ltr" value="100">
             </div>
           </div>
@@ -1027,7 +1038,7 @@
       currentView: 'dashboard',
       ratesRowId: null,
       ratesUpdatedAt: null,
-      minFeeIqd: 100,
+      minFeeIqd: 100000,
       minFeeUsd: 100,
       pairs: Object.fromEntries(PAIR_DEFS.map(p => [p.key, defaultPairConfig(p)])),
       addresses: [],
@@ -1040,6 +1051,12 @@
       inputSide: 'source',
       calc: { sourceAmount: 0, sourceLabel: 'دینار', finalAmount: 0, currencyLabel: 'افغانی', isToman: false, minFeeApplied: false, minFeeText: '' }
     };
+
+    function roundDownTo5(num) {
+      const n = Number(num) || 0;
+      if (n <= 0) return 0;
+      return Math.floor(n / 5) * 5;
+    }
 
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const fmt = (n, maxFrac = 4) => Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US', { maximumFractionDigits: maxFrac }) : '0';
@@ -1356,10 +1373,10 @@
         const minFee = (!cfg.no_fee && rawAmt > 0) ? getMinFeeForCurrency(p.srcCode) : 0;
         if (minFee > 0 && sourceAmt < minFee) {
           minFeeApplied = true;
-          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است؛ حداقل کمیسیون ${fmt(minFee, 0)} ${p.src} اعمال می‌شود.`;
+          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است (حداقل ${p.srcCode === "IQD" ? "۱۰۰ هزار دینار" : "۱۰۰ دلار"}).`;
         }
 
-        finalDisplayAmt = Math.max(0, Math.round((targetAmt - feeVal) * 100) / 100);
+        finalDisplayAmt = Math.max(0, roundDownTo5(targetAmt - feeVal));
       } else {
         targetAmt = rawAmt;
         const baseSource = rate > 0 ? targetAmt / rate : 0;
@@ -1367,12 +1384,12 @@
         feePct = cfg.no_fee ? 0 : (isWholesale ? (Number(cfg.wholesale_fee_pct) || 0) : (Number(cfg.retail_fee_pct) || 0));
         const grossSource = (feePct < 100) ? (baseSource / (1 - (feePct / 100))) : baseSource;
         feeVal = grossSource - baseSource;
-        sourceAmt = Math.max(0, Math.round(grossSource * 100) / 100);
+        sourceAmt = Math.max(0, roundDownTo5(grossSource));
 
         const minFee = (!cfg.no_fee && rawAmt > 0) ? getMinFeeForCurrency(p.srcCode) : 0;
         if (minFee > 0 && sourceAmt < minFee) {
           minFeeApplied = true;
-          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است؛ حداقل کمیسیون ${fmt(minFee, 0)} ${p.src} اعمال می‌شود.`;
+          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است (حداقل ${p.srcCode === "IQD" ? "۱۰۰ هزار دینار" : "۱۰۰ دلار"}).`;
         }
         finalDisplayAmt = sourceAmt;
       }
@@ -1518,26 +1535,27 @@
     }
 
     function buildWhatsAppText() {
-      const amt = document.getElementById('reqAmount').value.trim();
+      const amtRaw = Number(document.getElementById('reqAmount').value.replace(/,/g, '')) || 0;
+      const amtRounded = roundDownTo5(amtRaw);
+      const amt = amtRounded ? fmt(amtRounded, 0) : '0';
       const cur = state.calc.currencyLabel || 'افغانی';
 
       if (state.calc.isToman) {
         const card = document.getElementById('cardOrSheba').value.trim();
         const owner = document.getElementById('cardOwner').value.trim();
-        return `${amt || '0'} تومان\nشماره کارت/شبا: ${card || '---'}\nبه نام: ${owner || '---'}`;
+        return `${amt} تومان\n${card || '---'}\n${owner || '---'}`;
       }
 
-      const sender = document.getElementById('senderName').value.trim();
-      const receiver = document.getElementById('receiverName').value.trim();
-      const father = document.getElementById('receiverFather').value.trim();
-      const receiverFull = father ? `${receiver || '---'} فرزند ${father}` : (receiver || '---');
+      const sender = document.getElementById('senderName').value.trim() || '---';
+      const receiver = document.getElementById('receiverName').value.trim() || '---';
+      const fatherOrNick = document.getElementById('receiverFather').value.trim();
+      const idType = document.getElementById('idType')?.value || 'electronic';
+      const receiverPart = fatherOrNick
+        ? (idType === 'paper' ? `${receiver} فرزند ${fatherOrNick}` : `${receiver} ${fatherOrNick}`)
+        : receiver;
       const a = getSelectedAddressMeta();
       const addrText = a ? a.text : '';
-      let line = `فرستنده: ${sender || '---'} | گیرنده: ${receiverFull} | ${amt || '0'} ${cur} | ${addrText}`.trim();
-      if (a && a.feeType === 'fixed') line += `\nکمیسیون اضافی ثابت: ${fmt(a.fixedAmount, 2)}`;
-      if (a && a.feeType === 'coordinate') line += `\nنیاز به هماهنگی`;
-      if (state.calc.minFeeApplied) line += `\n${state.calc.minFeeText}`;
-      return line;
+      return `${sender} برای ${receiverPart} ${amt} ${cur} ${addrText}`.trim();
     }
 
     function updatePreview() {
@@ -1580,6 +1598,7 @@
       document.getElementById('senderName').value = '';
       document.getElementById('receiverName').value = '';
       document.getElementById('receiverFather').value = '';
+      if (document.getElementById('idType')) document.getElementById('idType').value = 'electronic';
       document.getElementById('calcAmount').value = '';
       document.getElementById('cardOrSheba').value = '';
       document.getElementById('cardOwner').value = '';
