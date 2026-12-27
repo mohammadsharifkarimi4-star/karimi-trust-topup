@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>امانت‌داری کریمی · نرخ‌ها و محاسبه</title>
+  <title>امانت‌داری کریمی · داشبورد نرخ‌ها و محاسبه</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --bg-grad: linear-gradient(145deg, #d7f0ea 0%, #e7f1fb 50%, #d9eeec 100%);
+      --bg-grad: linear-gradient(135deg, #d4f1ea 0%, #e0edff 35%, #f0e7ff 68%, #d7f2ef 100%);
       --glass: rgba(255, 255, 255, 0.88);
       --glass-strong: rgba(255, 255, 255, 0.98);
       --border: rgba(255, 255, 255, 0.96);
@@ -16,6 +16,10 @@
       --teal-soft: #ccfbf1;
       --blue: #0284c7;
       --blue-soft: #e0f2fe;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
       --green: #15803d;
       --green-soft: #dcfce7;
       --red: #b91c1c;
@@ -25,7 +29,8 @@
       --text: #0f172a;
       --muted: #64748b;
       --line: rgba(148, 163, 184, 0.28);
-      --shadow: 0 18px 36px -16px rgba(15, 118, 110, 0.22);
+      --shadow: 0 18px 38px -16px rgba(15, 118, 110, 0.24);
+      --shadow-raised: 0 10px 24px -10px rgba(79, 70, 229, 0.22);
     }
 
     * {
@@ -44,7 +49,9 @@
       color: var(--text);
     }
 
-    body { padding: 10px 10px 42px; }
+    body {
+      padding: 10px 10px 92px;
+    }
 
     .app {
       width: 100%;
@@ -56,20 +63,26 @@
     }
 
     @media (min-width: 768px) {
-      body { padding: 16px 20px 48px; }
-      .app { max-width: 920px; }
+      body { padding: 14px 20px 96px; }
+      .app { max-width: 960px; }
     }
 
-    @keyframes floatIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .anim-card {
-      animation: floatIn 0.35s ease both;
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .view-section.active {
+      display: flex;
+      animation: viewIn 0.28s ease both;
     }
 
-    /* هدر */
+    /* هدر شیشه‌ای */
     .top-bar {
       position: sticky;
       top: 8px;
@@ -97,24 +110,24 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+      background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       flex-shrink: 0;
-      box-shadow: 0 8px 18px -6px rgba(13, 148, 136, 0.45);
+      box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.45);
     }
 
     .brand-text h1 {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -135,37 +148,126 @@
       height: 7px;
       border-radius: 50%;
       background: var(--teal);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
     }
 
     .icon-btn {
-      border: 1px solid rgba(13, 148, 136, 0.2);
-      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      background: rgba(255, 255, 255, 0.95);
       color: var(--teal-dark);
       height: 36px;
-      padding: 0 11px;
+      padding: 0 12px;
       border-radius: 12px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
+      box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.16);
       transition: transform 0.15s ease;
     }
+    .icon-btn:active { transform: scale(0.95); }
 
-    .icon-btn:active { transform: scale(0.96); }
-    .icon-btn.back { background: #0f172a; color: #fff; border-color: #0f172a; }
+    /* کارت داشبورد رنگی */
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 18px 16px;
+      box-shadow: 0 22px 40px -16px rgba(2, 132, 199, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      top: -70px;
+      left: -55px;
+      pointer-events: none;
+    }
+    .hero-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-sub {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
 
-    /* کارت‌ها */
+    /* دکمه‌های اصلی داشبورد */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .dash-tile {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 13px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-raised);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dash-tile:active { transform: scale(0.97); }
+    .dash-tile.c-teal   { background: linear-gradient(145deg, #ffffff 0%, #ccfbf1 100%); }
+    .dash-tile.c-blue   { background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%); }
+    .dash-tile.c-purple { background: linear-gradient(145deg, #ffffff 0%, #ede9fe 100%); }
+    .dash-tile.c-green  { background: linear-gradient(145deg, #ffffff 0%, #dcfce7 100%); }
+
+    .tile-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.25);
+    }
+    .c-teal .tile-ico   { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+    .c-blue .tile-ico   { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .c-purple .tile-ico { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+    .c-green .tile-ico  { background: linear-gradient(135deg, #15803d, #22c55e); }
+
+    .tile-title { font-size: 0.9rem; font-weight: 900; color: var(--text); }
+    .tile-desc  { font-size: 0.71rem; font-weight: 700; color: var(--muted); }
+
+    /* کارت‌های اصلی */
     .card {
       background: var(--glass);
       backdrop-filter: blur(16px);
@@ -186,18 +288,10 @@
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
-
     .panel-head h2 {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--teal-dark);
-    }
-
-    .head-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
 
     .badge {
@@ -209,62 +303,78 @@
       color: var(--teal-dark);
       white-space: nowrap;
     }
-    .badge.blue { background: var(--blue-soft); color: var(--blue); }
-    .badge.green { background: var(--green-soft); color: var(--green); }
-    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .badge.blue   { background: var(--blue-soft); color: var(--blue); }
+    .badge.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge.green  { background: var(--green-soft); color: var(--green); }
+    .badge.amber  { background: var(--amber-soft); color: var(--amber); }
+    .badge.red    { background: var(--red-soft); color: var(--red); }
 
-    /* جدول نرخ‌ها */
-    .rates-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 16px;
+    /* کارت‌های نرخ با نوار سرتاسری پایین */
+    .rate-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rate-full-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.2);
     }
 
-    .rates-table th, .rates-table td {
-      padding: 10px 10px;
-      font-size: 0.78rem;
-      border-bottom: 1px solid var(--line);
-      text-align: right;
+    .rate-full-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
     }
 
-    .rates-table th {
-      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
-      color: var(--teal-dark);
-      font-weight: 900;
-      font-size: 0.74rem;
-    }
-
-    .rates-table tr:last-child td { border-bottom: none; }
-    .rates-table td.val {
-      text-align: left;
+    .rate-name {
+      font-size: 0.9rem;
       font-weight: 900;
       color: var(--text);
-      font-size: 0.82rem;
     }
-    .rates-table td.sub {
-      color: var(--muted);
-      font-size: 0.7rem;
+    .rate-sub {
+      font-size: 0.72rem;
       font-weight: 700;
+      color: var(--muted);
       margin-top: 2px;
-      display: block;
+    }
+    .rate-display-val {
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 6px 10px;
+      border-radius: 11px;
     }
 
-    .fee-summary {
-      font-size: 0.69rem;
+    /* نوار سرتاسری پایین کارت نرخ */
+    .rate-full-bar {
+      width: 100%;
+      padding: 7px 13px;
+      background: linear-gradient(90deg, #f0fdfa 0%, #e0f2fe 50%, #ede9fe 100%);
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.74rem;
+      font-weight: 800;
       color: var(--teal-dark);
-      font-weight: 700;
-      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rate-full-bar.no-fee {
+      background: linear-gradient(90deg, #dcfce7 0%, #f0fdfa 100%);
+      color: var(--green);
     }
 
     /* فرم‌ها */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 
     .field { margin-bottom: 10px; }
     .field label {
@@ -274,139 +384,142 @@
       color: var(--text);
       margin-bottom: 5px;
     }
+    .field small.hint {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 3px;
+    }
 
     .input, .select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
       border: 1.5px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--text);
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     .input:focus, .select:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
     }
 
-    /* سوییچ ورودی دوطرفه */
     .dir-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: rgba(226, 232, 240, 0.6);
+      background: rgba(226, 232, 240, 0.7);
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 10px;
     }
-
     .dir-btn {
       border: none;
       background: transparent;
-      padding: 8px 6px;
+      padding: 9px 6px;
       border-radius: 11px;
       font-size: 0.76rem;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
-
     .dir-btn.active {
-      background: #fff;
-      color: var(--teal-dark);
-      box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.16);
+      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+      color: #fff;
+      box-shadow: 0 6px 14px -6px rgba(2, 132, 199, 0.45);
     }
 
     .calc-box {
-      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 55%, #ede9fe 100%);
       border: 1px solid #99f6e4;
       border-radius: 18px;
-      padding: 11px 13px;
-      margin: 8px 0 6px;
+      padding: 12px 13px;
+      margin: 8px 0 8px;
     }
-
     .calc-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 0.8rem;
-      padding: 3px 0;
+      padding: 4px 0;
     }
-
     .calc-line span { color: var(--muted); font-weight: 700; }
-    .calc-line strong { font-weight: 900; }
+    .calc-line strong { font-weight: 900; text-align: left; }
     .calc-line.main {
-      margin-top: 4px;
-      padding-top: 7px;
-      border-top: 1px dashed rgba(15, 118, 110, 0.25);
+      margin-top: 5px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 118, 110, 0.28);
     }
-    .calc-line.main strong { font-size: 1.05rem; color: var(--green); }
+    .calc-line.main strong { font-size: 1.08rem; color: var(--green); }
 
-    /* آدرس‌ها - لیست عمودی */
+    /* آدرس‌ها - لیست عمودی با وضعیت هزینه */
     .addr-vertical-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 240px;
-      overflow-y: auto;
-      padding-left: 2px;
+      gap: 8px;
     }
-
     .addr-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid #cbd5e1;
-      border-radius: 13px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text);
+      border-radius: 15px;
+      padding: 10px 12px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .addr-item:hover { border-color: var(--teal); }
     .addr-item.active {
       background: var(--teal-soft);
       border-color: var(--teal);
-      color: var(--teal-dark);
+      box-shadow: 0 8px 16px -10px rgba(13, 148, 136, 0.45);
     }
-    .addr-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 2px solid #94a3b8;
-      flex-shrink: 0;
+    .addr-item-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .addr-title { font-size: 0.86rem; font-weight: 900; color: var(--text); }
+    .addr-sub { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+
+    .addr-notice {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: var(--amber);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin: 8px 0;
+      line-height: 1.65;
+      display: none;
     }
-    .addr-item.active .addr-dot {
-      background: var(--teal);
-      border-color: var(--teal-dark);
+    .addr-notice.fixed {
+      background: var(--blue-soft);
+      border-color: #7dd3fc;
+      color: var(--blue);
     }
+    .addr-notice.show { display: block; }
 
     .preview-box {
       background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 14px;
-      padding: 10px 12px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 15px;
+      padding: 11px 12px;
       font-size: 0.82rem;
       font-weight: 800;
       color: var(--text);
       margin: 8px 0 10px;
-      line-height: 1.7;
+      line-height: 1.8;
       white-space: pre-line;
     }
 
     .send-btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border: none;
       border-radius: 15px;
       background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
@@ -417,12 +530,10 @@
       box-shadow: 0 10px 22px -8px rgba(22, 163, 74, 0.45);
       transition: transform 0.15s ease;
     }
-
-    .send-btn.teal-btn {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
-      box-shadow: 0 10px 22px -8px rgba(13, 148, 136, 0.45);
+    .send-btn.indigo-btn {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
+      box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.45);
     }
-
     .send-btn:active { transform: scale(0.985); }
 
     .msg-box {
@@ -434,16 +545,73 @@
       display: none;
     }
     .msg-box.err { display: block; background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
-    .msg-box.ok { display: block; background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .msg-box.ok  { display: block; background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+
+    /* نوار پایین ثابت (سمت راست: منو و خروج/بازگشت) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 8px;
+      right: 10px;
+      left: 10px;
+      z-index: 60;
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.25);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 13px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+      color: #fff;
+    }
+    .nav-btn.exit {
+      background: #0f172a;
+      color: #fff;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+      color: #fff;
+    }
+    .nav-btn:active { transform: scale(0.95); }
 
     .ltr { direction: ltr; unicode-bidi: embed; }
+    .empty-text { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
 
     /* مودال مدیریت */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(6px);
       z-index: 999;
       align-items: center;
@@ -454,7 +622,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: var(--glass-strong);
       border-radius: 26px;
       padding: 16px 14px;
@@ -471,7 +639,6 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--line);
     }
-
     .modal-head h3 { font-size: 0.96rem; font-weight: 900; color: var(--teal-dark); }
 
     .admin-pair-card {
@@ -481,7 +648,6 @@
       padding: 10px 11px;
       margin-bottom: 10px;
     }
-
     .admin-pair-head {
       display: flex;
       justify-content: space-between;
@@ -489,44 +655,30 @@
       margin-bottom: 8px;
       padding-bottom: 6px;
       border-bottom: 1px dashed #cbd5e1;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-
-    .admin-pair-title {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: var(--teal-dark);
-    }
-
+    .admin-pair-title { font-size: 0.84rem; font-weight: 900; color: var(--indigo); }
     .switch-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 0.72rem;
       font-weight: 800;
-      color: var(--text);
       cursor: pointer;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
     }
 
     .admin-addr-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       background: #fff;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 7px 10px;
+      border-radius: 13px;
+      padding: 8px 10px;
       margin-bottom: 6px;
-      font-size: 0.8rem;
-      font-weight: 800;
     }
-
     .mini-btn {
       border: none;
       border-radius: 9px;
@@ -536,18 +688,12 @@
       cursor: pointer;
     }
     .mini-btn.edit { background: var(--blue-soft); color: var(--blue); }
-    .mini-btn.del { background: var(--red-soft); color: var(--red); }
-
-    .empty-text {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .mini-btn.del  { background: var(--red-soft); color: var(--red); }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="top-bar anim-card">
+    <header class="top-bar">
       <!-- پنج بار لمس سریع روی لوگو/نام => ورود مخفی مدیریت -->
       <div class="brand" onclick="handleSecretTap()" title="امانت‌داری کریمی">
         <div class="brand-logo">ک</div>
@@ -560,133 +706,181 @@
         </div>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="icon-btn" onclick="refreshAll()">تازه‌سازی</button>
-        <button type="button" class="icon-btn back" onclick="handleBackAction()">بازگشت ←</button>
-      </div>
+      <button type="button" class="icon-btn" onclick="refreshAll()">تازه‌سازی</button>
     </header>
 
-    <!-- جدول نرخ‌های روز -->
-    <section class="card anim-card">
-      <div class="panel-head">
-        <h2>جدول نرخ‌های روز</h2>
-        <div class="head-meta">
+    <!-- صفحه ۱: داشبورد اصلی (بدون اسکرول شلوغ) -->
+    <main id="viewDashboard" class="view-section active">
+      <section class="hero-card">
+        <div class="hero-title">مرکز نرخ‌ها، محاسبه و ارسال سریع</div>
+        <div class="hero-sub">بروزرسانی نرخ‌ها: <span id="heroUpdatedAt" class="ltr">-</span></div>
+        <div class="hero-badges">
+          <span class="hero-chip" id="heroPairsCount">0 نرخ فعال</span>
+          <span class="hero-chip" id="heroAddrsCount">0 آدرس ثبت‌شده</span>
+        </div>
+      </section>
+
+      <section class="dash-grid">
+        <button type="button" class="dash-tile c-teal" onclick="navigateTo('rates')">
+          <div class="tile-ico">٪</div>
+          <div class="tile-title">نرخ‌های روز</div>
+          <div class="tile-desc">مشاهده نرخ‌ها و تعرفه عمده/پرچون</div>
+        </button>
+
+        <button type="button" class="dash-tile c-blue" onclick="navigateTo('calc')">
+          <div class="tile-ico">⇄</div>
+          <div class="tile-title">ماشین‌حساب دوطرفه</div>
+          <div class="tile-desc">تبدیل دقیق بر اساس نرخ واقعی</div>
+        </button>
+
+        <button type="button" class="dash-tile c-purple" onclick="navigateTo('addresses')">
+          <div class="tile-ico">⌖</div>
+          <div class="tile-title">لیست آدرس‌ها</div>
+          <div class="tile-desc">بررسی مناطق عادی و دارای هزینه داخلی</div>
+        </button>
+
+        <button type="button" class="dash-tile c-green" onclick="navigateTo('send')">
+          <div class="tile-ico">↗</div>
+          <div class="tile-title">ثبت و ارسال</div>
+          <div class="tile-desc">آماده‌سازی متن و ارسال در واتس‌اپ</div>
+        </button>
+      </section>
+    </main>
+
+    <!-- صفحه ۲: نرخ‌های روز -->
+    <section id="viewRates" class="view-section">
+      <div class="card">
+        <div class="panel-head">
+          <h2>جدول نرخ‌های روز</h2>
           <span id="ratesUpdatedAt" class="badge blue ltr">بروزرسانی: -</span>
-          <span class="badge">زنده</span>
         </div>
-      </div>
-
-      <table class="rates-table">
-        <thead>
-          <tr>
-            <th>مسیر تبدیل</th>
-            <th style="text-align:left;">نرخ نمایشی</th>
-          </tr>
-        </thead>
-        <tbody id="ratesTableBody">
-          <tr>
-            <td colspan="2" class="empty-text" style="text-align:center;">در حال بارگذاری نرخ‌ها...</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- ماشین‌حساب تبدیل ارز دوطرفه -->
-    <section class="card anim-card">
-      <div class="panel-head">
-        <h2>ماشین‌حساب تبدیل ارز</h2>
-        <span id="tierBadge" class="badge blue">بدون کارمزد</span>
-      </div>
-
-      <div class="field">
-        <label for="pairSelect">انتخاب مسیر تبدیل</label>
-        <select id="pairSelect" class="select" onchange="onPairChange()"></select>
-      </div>
-
-      <!-- انتخاب جهت ورود مبلغ (دوطرفه) -->
-      <div class="dir-toggle">
-        <button type="button" id="dirForwardBtn" class="dir-btn active" onclick="setInputSide('source')">ورود مبلغ مبدأ</button>
-        <button type="button" id="dirReverseBtn" class="dir-btn" onclick="setInputSide('target')">ورود مبلغ مقصد</button>
-      </div>
-
-      <div class="field">
-        <label id="calcAmountLabel" for="calcAmount">مبلغ ورودی</label>
-        <input id="calcAmount" type="number" min="0" step="any" class="input ltr" placeholder="مثلاً 1000000" oninput="onCalcChange()">
-      </div>
-
-      <div class="calc-box">
-        <div class="calc-line"><span>نرخ محاسباتی سیستم:</span><strong id="outRate" class="ltr">0</strong></div>
-        <div class="calc-line"><span>کارمزد (<span id="outFeePct">0%</span>):</span><strong id="outFee" class="ltr">0</strong></div>
-        <div class="calc-line main"><span id="outResultLabel">نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
+        <div id="ratesCardsContainer" class="rate-cards-list">
+          <div class="empty-text">در حال بارگذاری نرخ‌ها...</div>
+        </div>
       </div>
     </section>
 
-    <!-- آدرس‌ها به صورت لیست عمودی -->
-    <section class="card anim-card">
-      <div class="panel-head">
-        <h2>آدرس‌ها</h2>
-        <span id="addrCountBadge" class="badge green ltr">0 مورد</span>
-      </div>
-      <div id="addrList" class="addr-vertical-list">
-        <span class="empty-text">در حال بارگذاری آدرس‌ها...</span>
+    <!-- صفحه ۳: ماشین‌حساب دوطرفه -->
+    <section id="viewCalc" class="view-section">
+      <div class="card">
+        <div class="panel-head">
+          <h2>ماشین‌حساب تبدیل ارز</h2>
+          <span id="tierBadge" class="badge blue">بدون کارمزد</span>
+        </div>
+
+        <div class="field">
+          <label for="pairSelect">انتخاب مسیر تبدیل</label>
+          <select id="pairSelect" class="select" onchange="onPairChange()"></select>
+        </div>
+
+        <div class="dir-toggle">
+          <button type="button" id="dirForwardBtn" class="dir-btn active" onclick="setInputSide('source')">ورود مبلغ مبدأ</button>
+          <button type="button" id="dirReverseBtn" class="dir-btn" onclick="setInputSide('target')">ورود مبلغ مقصد</button>
+        </div>
+
+        <div class="field">
+          <label id="calcAmountLabel" for="calcAmount">مبلغ ورودی</label>
+          <input id="calcAmount" type="number" min="0" step="any" class="input ltr" placeholder="مبلغ را وارد کنید" oninput="onCalcChange()">
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-line"><span>نرخ نمایشی:</span><strong id="outDisplayRate">-</strong></div>
+          <div class="calc-line"><span>نرخ محاسباتی سیستم:</span><strong id="outRate" class="ltr">0</strong></div>
+          <div class="calc-line"><span>کارمزد (<span id="outFeePct">0%</span>):</span><strong id="outFee" class="ltr">0</strong></div>
+          <div class="calc-line main"><span id="outResultLabel">نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
+        </div>
+
+        <button type="button" class="send-btn indigo-btn" onclick="navigateTo('send')">ادامه به ثبت و ارسال ←</button>
       </div>
     </section>
 
-    <!-- فرم ارسال سریع در واتس‌اپ (بدون ذخیره در دیتابیس) -->
-    <section class="card anim-card">
-      <div class="panel-head">
-        <h2>ثبت و ارسال در واتس‌اپ</h2>
-        <span class="badge amber">بدون ذخیره دائمی</span>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="senderName">اسم فرستنده</label>
-          <input id="senderName" type="text" class="input" placeholder="مثلاً علی" oninput="updatePreview()">
+    <!-- صفحه ۴: لیست آدرس‌ها -->
+    <section id="viewAddresses" class="view-section">
+      <div class="card">
+        <div class="panel-head">
+          <h2>آدرس‌ها و وضعیت هزینه داخلی</h2>
+          <span id="addrCountBadge" class="badge green ltr">0 مورد</span>
         </div>
-        <div class="field">
-          <label for="receiverName">اسم گیرنده</label>
-          <input id="receiverName" type="text" class="input" placeholder="مثلاً حسین" oninput="updatePreview()">
+        <div id="addrList" class="addr-vertical-list">
+          <span class="empty-text">در حال بارگذاری آدرس‌ها...</span>
         </div>
       </div>
+    </section>
 
-      <div class="grid-2">
-        <div class="field">
-          <label for="reqAmount">مبلغ نهایی (خودکار)</label>
-          <input id="reqAmount" type="text" class="input ltr" readonly placeholder="از ماشین‌حساب پر می‌شود">
+    <!-- صفحه ۵: ثبت و ارسال در واتس‌اپ -->
+    <section id="viewSend" class="view-section">
+      <div class="card">
+        <div class="panel-head">
+          <h2>ثبت و ارسال در واتس‌اپ</h2>
+          <span id="sendModeBadge" class="badge amber">بدون ذخیره دائمی</span>
         </div>
-        <div class="field">
-          <label for="reqCurrency">ارز (خودکار)</label>
-          <input id="reqCurrency" type="text" class="input" readonly placeholder="-">
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="reqAmount">مبلغ نهایی (خودکار)</label>
+            <input id="reqAmount" type="text" class="input ltr" readonly placeholder="از ماشین‌حساب پر می‌شود">
+          </div>
+          <div class="field">
+            <label for="reqCurrency">ارز (خودکار)</label>
+            <input id="reqCurrency" type="text" class="input" readonly placeholder="-">
+          </div>
         </div>
+
+        <!-- فیلدهای مخصوص غیرتومان (نام مطابق تذکره + آدرس) -->
+        <div id="nonTomanFields">
+          <div class="field">
+            <label for="senderName">اسم فرستنده (مطابق تذکره، اسم و لقب)</label>
+            <input id="senderName" type="text" class="input" placeholder="اسم و لقب مطابق تذکره" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="receiverName">اسم گیرنده (مطابق تذکره، اسم و لقب)</label>
+            <input id="receiverName" type="text" class="input" placeholder="اسم و لقب مطابق تذکره" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="receiverFather">اسم پدر گیرنده (اختیاری)</label>
+            <input id="receiverFather" type="text" class="input" placeholder="در صورت نیاز وارد کنید" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="reqAddress">انتخاب آدرس / مکان</label>
+            <select id="reqAddress" class="select" onchange="syncAddrSelectionFromSelect()">
+              <option value="">انتخاب آدرس...</option>
+            </select>
+          </div>
+          <div id="addrFeeNotice" class="addr-notice"></div>
+        </div>
+
+        <!-- فیلدهای مخصوص تومان (فقط شماره کارت/شبا و اسم صاحب کارت) -->
+        <div id="tomanFields" style="display:none;">
+          <div class="field">
+            <label for="cardOrSheba">شماره کارت یا شماره شبا</label>
+            <input id="cardOrSheba" type="text" class="input ltr" placeholder="6037... یا IR..." oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="cardOwner">نام صاحب کارت</label>
+            <input id="cardOwner" type="text" class="input" placeholder="نام و نام خانوادگی صاحب کارت" oninput="updatePreview()">
+          </div>
+        </div>
+
+        <div id="waPreview" class="preview-box">پیش‌نمایش متن ارسال در واتس‌اپ اینجا نمایش داده می‌شود...</div>
+
+        <button type="button" class="send-btn" onclick="sendToWhatsApp()">ارسال در واتس‌اپ</button>
+        <div id="formMsg" class="msg-box"></div>
       </div>
-
-      <!-- فقط برای غیرتومان -->
-      <div class="field" id="addressSelectWrap">
-        <label for="reqAddress">آدرس / مکان</label>
-        <select id="reqAddress" class="select" onchange="syncAddrListFromSelect()">
-          <option value="">انتخاب آدرس...</option>
-        </select>
-      </div>
-
-      <!-- فقط وقتی ارز مقصد تومان باشد -->
-      <div id="tomanFields" style="display:none;">
-        <div class="field">
-          <label for="cardOrSheba">شماره کارت یا شماره شبا</label>
-          <input id="cardOrSheba" type="text" class="input ltr" placeholder="6037... یا IR..." oninput="updatePreview()">
-        </div>
-        <div class="field">
-          <label for="cardOwner">نام صاحب کارت</label>
-          <input id="cardOwner" type="text" class="input" placeholder="نام و نام خانوادگی صاحب کارت" oninput="updatePreview()">
-        </div>
-      </div>
-
-      <div id="waPreview" class="preview-box">پیش‌نمایش متن ارسال در واتس‌اپ اینجا نمایش داده می‌شود...</div>
-
-      <button type="button" class="send-btn" onclick="sendToWhatsApp()">ارسال در واتس‌اپ</button>
-      <div id="formMsg" class="msg-box"></div>
     </section>
   </div>
+
+  <!-- نوار پایین ثابت (سمت راست: منو و خروج/بازگشت) -->
+  <nav class="bottom-nav">
+    <div class="nav-group">
+      <button type="button" id="navMenuBtn" class="nav-btn primary active" onclick="navigateTo('dashboard')">منو</button>
+      <button type="button" id="navBackBtn" class="nav-btn exit" onclick="handleBottomBack()">خروج</button>
+    </div>
+    <div class="nav-group">
+      <button type="button" id="navRatesBtn" class="nav-btn" onclick="navigateTo('rates')">نرخ‌ها</button>
+      <button type="button" id="navCalcBtn" class="nav-btn" onclick="navigateTo('calc')">محاسبه</button>
+      <button type="button" id="navSendBtn" class="nav-btn" onclick="navigateTo('send')">ارسال</button>
+    </div>
+  </nav>
 
   <!-- مودال مدیریت مخفی (۵ بار لمس روی لوگو) -->
   <div id="adminModal" class="modal-bg">
@@ -696,31 +890,51 @@
         <button type="button" class="mini-btn del" onclick="closeModal('adminModal')">بستن</button>
       </div>
 
-      <!-- ورود رمز مالک -->
       <div id="adminAuthBox">
         <div class="field">
           <label for="ownerPinInput">رمز مالک</label>
           <input id="ownerPinInput" type="password" class="input ltr" placeholder="رمز مالک">
         </div>
-        <button type="button" class="send-btn teal-btn" onclick="unlockAdmin()">ورود به مدیریت</button>
+        <button type="button" class="send-btn indigo-btn" onclick="unlockAdmin()">ورود به مدیریت</button>
         <div id="adminAuthMsg" class="msg-box"></div>
       </div>
 
-      <!-- پنل مدیریت -->
       <div id="adminPanelBox" style="display:none;">
         <div id="adminPairsContainer"></div>
-
-        <button type="button" id="saveRatesBtn" class="send-btn teal-btn" onclick="saveRatesConfig()">ذخیره همه نرخ‌ها و تنظیمات</button>
+        <button type="button" id="saveRatesBtn" class="send-btn indigo-btn" onclick="saveRatesConfig()">ذخیره همه نرخ‌ها و تنظیمات</button>
         <div id="adminRatesMsg" class="msg-box"></div>
 
         <hr style="border:none; border-top:1px solid var(--line); margin:16px 0;">
 
-        <div style="font-size:0.86rem; font-weight:900; color:var(--teal-dark); margin-bottom:8px;">مدیریت آدرس‌ها</div>
-        <div class="grid-2" style="grid-template-columns: 1fr auto;">
-          <input id="admAddrInput" type="text" class="input" placeholder="متن آدرس جدید (مثلاً کابل)">
-          <button type="button" class="icon-btn" style="height:auto; padding:0 14px;" onclick="saveAddressItem()">افزودن / ذخیره</button>
+        <div style="font-size:0.88rem; font-weight:900; color:var(--indigo); margin-bottom:8px;">مدیریت آدرس‌ها و هزینه داخلی</div>
+
+        <div class="field">
+          <label>نام آدرس / ولسوالی</label>
+          <input id="admAddrInput" type="text" class="input" placeholder="مثلاً کابل یا نام ولسوالی">
         </div>
-        <div id="adminAddrList" style="margin-top:8px;"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>وضعیت هزینه داخلی</label>
+            <select id="admAddrFeeType" class="select" onchange="toggleAdminAddrFeeInput()">
+              <option value="standard">عادی (بدون هزینه اضافه)</option>
+              <option value="fixed">مبلغ ثابت اضافه</option>
+              <option value="coordinate">متغیر (نیاز به هماهنگی)</option>
+            </select>
+          </div>
+          <div class="field" id="admAddrFixedWrap" style="display:none;">
+            <label>مبلغ ثابت اضافه</label>
+            <input id="admAddrFixedAmount" type="number" min="0" step="any" class="input ltr" placeholder="مثلاً 500">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>تذکر / توضیح اضافه (اختیاری)</label>
+          <input id="admAddrNote" type="text" class="input" placeholder="مثلاً هزینه داخلی قبل از اجرا هماهنگ شود">
+        </div>
+
+        <button type="button" class="send-btn indigo-btn" style="padding:10px;" onclick="saveAddressItem()">افزودن / ذخیره آدرس</button>
+        <div id="adminAddrList" style="margin-top:10px;"></div>
         <div id="adminAddrMsg" class="msg-box"></div>
       </div>
     </div>
@@ -751,16 +965,18 @@
     }
 
     const state = {
+      currentView: 'dashboard',
       ratesRowId: null,
       ratesUpdatedAt: null,
       pairs: Object.fromEntries(PAIR_DEFS.map(p => [p.key, defaultPairConfig(p)])),
       addresses: [],
+      selectedAddrId: '',
       ownerPin: '',
       adminUnlocked: false,
       editingAddrId: null,
       secretTaps: 0,
       secretTimer: null,
-      inputSide: 'source', // 'source' یا 'target'
+      inputSide: 'source',
       calc: { finalAmount: 0, currencyLabel: 'افغانی', isToman: false }
     };
 
@@ -781,7 +997,32 @@
       state.secretTimer = setTimeout(() => { state.secretTaps = 0; }, 1600);
     }
 
-    function handleBackAction() {
+    function navigateTo(view) {
+      state.currentView = view;
+      const map = {
+        dashboard: 'viewDashboard',
+        rates: 'viewRates',
+        calc: 'viewCalc',
+        addresses: 'viewAddresses',
+        send: 'viewSend'
+      };
+      Object.values(map).forEach(id => document.getElementById(id).classList.remove('active'));
+      document.getElementById(map[view] || 'viewDashboard').classList.add('active');
+
+      document.getElementById('navMenuBtn').classList.toggle('active', view === 'dashboard');
+      document.getElementById('navRatesBtn').classList.toggle('active', view === 'rates');
+      document.getElementById('navCalcBtn').classList.toggle('active', view === 'calc');
+      document.getElementById('navSendBtn').classList.toggle('active', view === 'send');
+
+      document.getElementById('navBackBtn').textContent = (view === 'dashboard') ? 'خروج' : 'بازگشت';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBottomBack() {
+      if (state.currentView !== 'dashboard') {
+        navigateTo('dashboard');
+        return;
+      }
       try {
         if (window.parent && window.parent !== window) {
           if (typeof window.parent.closeMenuModal === 'function') return window.parent.closeMenuModal();
@@ -855,6 +1096,22 @@
       return Boolean(hashed && hashed.toLowerCase() === s.toLowerCase());
     }
 
+    function formatDateTimeFa(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '-';
+      return d.toLocaleString('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getAddrMeta(a) {
+      const p = a?.payload || {};
+      const feeType = p.fee_type || 'standard'; // standard | fixed | coordinate
+      const fixedAmount = Number(p.fixed_amount) || 0;
+      const note = String(p.note || '').trim();
+      const text = String(a?.title || p.text || '').trim();
+      return { id: String(a.id), text, feeType, fixedAmount, note };
+    }
+
     async function refreshAll() {
       const sub = document.getElementById('statusSub');
       try {
@@ -868,8 +1125,7 @@
         if (cfgRow) {
           state.ratesRowId = cfgRow.id;
           state.ratesUpdatedAt = cfgRow.updated_at || cfgRow.created_at || null;
-          const payload = cfgRow.payload || {};
-          const incomingPairs = payload.pairs || {};
+          const incomingPairs = cfgRow.payload?.pairs || {};
           PAIR_DEFS.forEach(p => {
             state.pairs[p.key] = { ...defaultPairConfig(p), ...(incomingPairs[p.key] || {}) };
           });
@@ -880,7 +1136,7 @@
         state.ownerPin = String(oRow?.pin || '').trim();
 
         sub.textContent = 'متصل';
-        renderRatesTable();
+        renderRatesCards();
         renderPairSelect();
         renderAddresses();
         onPairChange();
@@ -890,39 +1146,39 @@
       }
     }
 
-    function formatDateTimeFa(iso) {
-      if (!iso) return '-';
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return '-';
-      return d.toLocaleString('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-    }
+    function renderRatesCards() {
+      const dt = formatDateTimeFa(state.ratesUpdatedAt);
+      document.getElementById('ratesUpdatedAt').textContent = 'بروزرسانی: ' + dt;
+      document.getElementById('heroUpdatedAt').textContent = dt;
 
-    function renderRatesTable() {
-      document.getElementById('ratesUpdatedAt').textContent = 'بروزرسانی: ' + formatDateTimeFa(state.ratesUpdatedAt);
-
-      const tbody = document.getElementById('ratesTableBody');
       const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
+      document.getElementById('heroPairsCount').textContent = `${fmt(visible.length, 0)} نرخ فعال`;
 
+      const box = document.getElementById('ratesCardsContainer');
       if (!visible.length) {
-        tbody.innerHTML = '<tr><td colspan="2" class="empty-text" style="text-align:center;">نرخی برای نمایش فعال نیست.</td></tr>';
+        box.innerHTML = '<div class="empty-text">نرخی برای نمایش فعال نیست.</div>';
         return;
       }
 
-      tbody.innerHTML = visible.map(p => {
+      box.innerHTML = visible.map(p => {
         const cfg = state.pairs[p.key];
         const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
-        const feeText = cfg.no_fee
-          ? 'بدون کارمزد'
-          : `پرچون ${fmt(cfg.retail_fee_pct)}% · عمده ${fmt(cfg.wholesale_fee_pct)}% (مرز ${fmt(cfg.wholesale_threshold, 2)})`;
+        const barClass = cfg.no_fee ? 'rate-full-bar no-fee' : 'rate-full-bar';
+        const barText = cfg.no_fee
+          ? '<span>بدون کارمزد</span><span>تشویقی / ویژه</span>'
+          : `<span>پرچون: ${fmt(cfg.retail_fee_pct)}% · عمده: ${fmt(cfg.wholesale_fee_pct)}%</span><span class="ltr">مرز عمده: ${fmt(cfg.wholesale_threshold, 2)}</span>`;
+
         return `
-          <tr>
-            <td>
-              <strong>${esc(p.label)}</strong>
-              <span class="sub">${esc(p.sub)}</span>
-              <div class="fee-summary">${esc(feeText)}</div>
-            </td>
-            <td class="val">${esc(display)}</td>
-          </tr>`;
+          <div class="rate-full-card">
+            <div class="rate-full-top">
+              <div>
+                <div class="rate-name">${esc(p.label)}</div>
+                <div class="rate-sub">${esc(p.sub)}</div>
+              </div>
+              <div class="rate-display-val">${esc(display)}</div>
+            </div>
+            <div class="${barClass}">${barText}</div>
+          </div>`;
       }).join('');
     }
 
@@ -930,11 +1186,8 @@
       const sel = document.getElementById('pairSelect');
       const prev = sel.value;
       const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
-
       sel.innerHTML = visible.map(p => `<option value="${p.key}">${esc(p.label)} (${esc(p.sub)})</option>`).join('');
-      if (visible.some(p => p.key === prev)) {
-        sel.value = prev;
-      }
+      if (visible.some(p => p.key === prev)) sel.value = prev;
     }
 
     function getCurrentPairDef() {
@@ -961,7 +1214,6 @@
         document.getElementById('calcAmountLabel').textContent = `مبلغ دلخواه به ${p.dst}`;
         document.getElementById('outResultLabel').textContent = `مبلغ لازم به ${p.src}:`;
       }
-
       onCalcChange();
     }
 
@@ -969,16 +1221,11 @@
       const p = getCurrentPairDef();
       const cfg = state.pairs[p.key] || defaultPairConfig(p);
       const rate = Number(cfg.real_rate) || 0;
+      const displayRate = String(cfg.display_text || '').trim() || fmt(rate, 6);
       const rawAmt = Number(document.getElementById('calcAmount').value) || 0;
-
-      let sourceAmt = 0;
-      let targetAmt = 0;
-      let isWholesale = false;
-      let feePct = 0;
-      let feeVal = 0;
-      let finalDisplayAmt = 0;
-
       const threshold = Number(cfg.wholesale_threshold) || 0;
+
+      let sourceAmt = 0, targetAmt = 0, isWholesale = false, feePct = 0, feeVal = 0, finalDisplayAmt = 0;
 
       if (state.inputSide === 'source') {
         sourceAmt = rawAmt;
@@ -988,7 +1235,6 @@
         feeVal = targetAmt * (feePct / 100);
         finalDisplayAmt = Math.max(0, Math.round((targetAmt - feeVal) * 100) / 100);
       } else {
-        // کاربر مبلغ مقصد را وارد کرده و سیستم مبلغ مبدأ را حساب می‌کند
         targetAmt = rawAmt;
         const baseSource = rate > 0 ? targetAmt / rate : 0;
         isWholesale = threshold > 0 && baseSource >= threshold;
@@ -1011,6 +1257,7 @@
         tierBadge.className = 'badge blue';
       }
 
+      document.getElementById('outDisplayRate').textContent = displayRate;
       document.getElementById('outRate').textContent = fmt(rate, 6);
       document.getElementById('outFeePct').textContent = fmt(feePct) + '%';
       document.getElementById('outFee').textContent = fmt(feeVal, 2);
@@ -1018,17 +1265,15 @@
       const outCur = state.inputSide === 'source' ? p.dst : p.src;
       document.getElementById('outResult').textContent = `${fmt(finalDisplayAmt, 2)} ${outCur}`;
 
-      // مقدار حواله برای ارسال در واتس‌اپ همیشه بر اساس مبلغ مقصد (یا تبدیل نهایی) پر می‌شود
       const waAmt = state.inputSide === 'source' ? finalDisplayAmt : targetAmt;
-      const waCur = p.dst;
-
-      state.calc = { finalAmount: waAmt, currencyLabel: waCur, isToman: p.isToman };
+      state.calc = { finalAmount: waAmt, currencyLabel: p.dst, isToman: p.isToman };
 
       document.getElementById('reqAmount').value = rawAmt > 0 ? fmt(waAmt, 2) : '';
-      document.getElementById('reqCurrency').value = waCur;
+      document.getElementById('reqCurrency').value = p.dst;
 
       document.getElementById('tomanFields').style.display = p.isToman ? 'block' : 'none';
-      document.getElementById('addressSelectWrap').style.display = p.isToman ? 'none' : 'block';
+      document.getElementById('nonTomanFields').style.display = p.isToman ? 'none' : 'block';
+      document.getElementById('sendModeBadge').textContent = p.isToman ? 'کارت / شبا (تومان)' : 'مطابق تذکره';
 
       updatePreview();
     }
@@ -1036,9 +1281,9 @@
     function renderAddresses() {
       const box = document.getElementById('addrList');
       const sel = document.getElementById('reqAddress');
-      const currentVal = sel.value;
 
       document.getElementById('addrCountBadge').textContent = `${fmt(state.addresses.length, 0)} مورد`;
+      document.getElementById('heroAddrsCount').textContent = `${fmt(state.addresses.length, 0)} آدرس ثبت‌شده`;
 
       if (!state.addresses.length) {
         box.innerHTML = '<span class="empty-text">هنوز آدرسی ثبت نشده است.</span>';
@@ -1046,52 +1291,96 @@
         return;
       }
 
-      box.innerHTML = state.addresses.map(a => {
-        const txt = String(a.title || a.payload?.text || '').trim();
-        const active = currentVal === txt ? 'active' : '';
+      box.innerHTML = state.addresses.map(raw => {
+        const a = getAddrMeta(raw);
+        const active = state.selectedAddrId === a.id ? 'active' : '';
+        let badge = '<span class="badge green">نرخ عادی</span>';
+        let sub = a.note || 'اجرا با همان نرخ و درصد سیستم';
+        if (a.feeType === 'fixed') {
+          badge = `<span class="badge blue">+${fmt(a.fixedAmount, 2)} ثابت</span>`;
+          sub = a.note || 'دارای هزینه داخلی ثابت';
+        } else if (a.feeType === 'coordinate') {
+          badge = '<span class="badge amber">نیاز به هماهنگی</span>';
+          sub = a.note || 'هزینه داخلی متغیر است؛ قبل از اجرا هماهنگ شود';
+        }
         return `
-          <div class="addr-item ${active}" onclick="pickAddress('${esc(txt).replace(/'/g, "\\'")}')">
-            <span>${esc(txt)}</span>
-            <span class="addr-dot"></span>
+          <div class="addr-item ${active}" onclick="selectAddressById('${esc(a.id)}')">
+            <div class="addr-item-main">
+              <div class="addr-title">${esc(a.text)}</div>
+              <div class="addr-sub">${esc(sub)}</div>
+            </div>
+            ${badge}
           </div>`;
       }).join('');
 
-      sel.innerHTML = '<option value="">انتخاب آدرس...</option>' + state.addresses.map(a => {
-        const txt = String(a.title || a.payload?.text || '').trim();
-        return `<option value="${esc(txt)}">${esc(txt)}</option>`;
+      sel.innerHTML = '<option value="">انتخاب آدرس...</option>' + state.addresses.map(raw => {
+        const a = getAddrMeta(raw);
+        const suffix = a.feeType === 'fixed' ? ` (+${fmt(a.fixedAmount, 2)} ثابت)` : (a.feeType === 'coordinate' ? ' (نیاز به هماهنگی)' : '');
+        return `<option value="${esc(a.id)}">${esc(a.text + suffix)}</option>`;
       }).join('');
 
-      if (currentVal) sel.value = currentVal;
+      if (state.selectedAddrId) sel.value = state.selectedAddrId;
+      renderAddressFeeNotice();
     }
 
-    function pickAddress(txt) {
-      document.getElementById('reqAddress').value = txt;
-      syncAddrListFromSelect();
-    }
-
-    function syncAddrListFromSelect() {
-      const val = document.getElementById('reqAddress').value;
-      document.querySelectorAll('.addr-item').forEach(el => {
-        const text = el.querySelector('span')?.textContent?.trim() || '';
-        el.classList.toggle('active', text === val);
-      });
+    function selectAddressById(id) {
+      state.selectedAddrId = id;
+      document.getElementById('reqAddress').value = id;
+      document.querySelectorAll('.addr-item').forEach(el => el.classList.remove('active'));
+      renderAddresses();
       updatePreview();
     }
 
+    function syncAddrSelectionFromSelect() {
+      state.selectedAddrId = document.getElementById('reqAddress').value;
+      renderAddresses();
+      updatePreview();
+    }
+
+    function getSelectedAddressMeta() {
+      if (!state.selectedAddrId) return null;
+      const found = state.addresses.find(x => String(x.id) === String(state.selectedAddrId));
+      return found ? getAddrMeta(found) : null;
+    }
+
+    function renderAddressFeeNotice() {
+      const box = document.getElementById('addrFeeNotice');
+      const a = getSelectedAddressMeta();
+      if (!a || a.feeType === 'standard') {
+        box.className = 'addr-notice';
+        box.textContent = '';
+        return;
+      }
+      if (a.feeType === 'fixed') {
+        box.className = 'addr-notice fixed show';
+        box.textContent = `توجه: این منطقه دارای هزینه داخلی ثابت به مبلغ ${fmt(a.fixedAmount, 2)} است.${a.note ? ' (' + a.note + ')' : ''}`;
+      } else {
+        box.className = 'addr-notice show';
+        box.textContent = `تذکر: این آدرس در مناطق اطراف/ولسوالی است و هزینه داخلی آن متغیر است؛ قبل از ارسال نهایی باید هماهنگی شود.${a.note ? ' (' + a.note + ')' : ''}`;
+      }
+    }
+
     function buildWhatsAppText() {
-      const sender = document.getElementById('senderName').value.trim();
-      const receiver = document.getElementById('receiverName').value.trim();
       const amt = document.getElementById('reqAmount').value.trim();
       const cur = state.calc.currencyLabel || 'افغانی';
 
       if (state.calc.isToman) {
         const card = document.getElementById('cardOrSheba').value.trim();
         const owner = document.getElementById('cardOwner').value.trim();
-        return `${sender || '---'} برای ${receiver || '---'} ${amt || '0'} تومان\nشماره کارت/شبا: ${card || '---'}\nبه نام: ${owner || '---'}`;
+        return `${amt || '0'} تومان\nشماره کارت/شبا: ${card || '---'}\nبه نام: ${owner || '---'}`;
       }
 
-      const addr = document.getElementById('reqAddress').value.trim();
-      return `${sender || '---'} برای ${receiver || '---'} ${amt || '0'} ${cur} ${addr || ''}`.trim();
+      const sender = document.getElementById('senderName').value.trim();
+      const receiver = document.getElementById('receiverName').value.trim();
+      const father = document.getElementById('receiverFather').value.trim();
+      const a = getSelectedAddressMeta();
+      const addrText = a ? a.text : '';
+      let line = `${sender || '---'} برای ${receiver || '---'}`;
+      if (father) line += ` (فرزند ${father})`;
+      line += ` ${amt || '0'} ${cur} ${addrText}`.trim();
+      if (a && a.feeType === 'fixed') line += `\n(هزینه داخلی ثابت: ${fmt(a.fixedAmount, 2)})`;
+      if (a && a.feeType === 'coordinate') line += `\n(هزینه داخلی: نیاز به هماهنگی)`;
+      return line;
     }
 
     function updatePreview() {
@@ -1100,11 +1389,7 @@
 
     function sendToWhatsApp() {
       hideMsg('formMsg');
-      const sender = document.getElementById('senderName').value.trim();
-      const receiver = document.getElementById('receiverName').value.trim();
       const amt = document.getElementById('reqAmount').value.trim();
-
-      if (!sender || !receiver) return showMsg('formMsg', 'err', 'اسم فرستنده و گیرنده را وارد کنید.');
       if (!amt) return showMsg('formMsg', 'err', 'ابتدا مبلغ را در ماشین‌حساب وارد کنید.');
 
       if (state.calc.isToman) {
@@ -1112,21 +1397,24 @@
         const owner = document.getElementById('cardOwner').value.trim();
         if (!card || !owner) return showMsg('formMsg', 'err', 'برای تومان، شماره کارت/شبا و نام صاحب کارت الزامی است.');
       } else {
-        const addr = document.getElementById('reqAddress').value.trim();
-        if (!addr) return showMsg('formMsg', 'err', 'لطفاً آدرس را انتخاب کنید.');
+        const sender = document.getElementById('senderName').value.trim();
+        const receiver = document.getElementById('receiverName').value.trim();
+        if (!sender || !receiver) return showMsg('formMsg', 'err', 'اسم فرستنده و گیرنده را مطابق تذکره وارد کنید.');
+        if (!state.selectedAddrId) return showMsg('formMsg', 'err', 'لطفاً آدرس را انتخاب کنید.');
       }
 
       const text = buildWhatsAppText();
-      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
-      window.open(url, '_blank');
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
 
       document.getElementById('senderName').value = '';
       document.getElementById('receiverName').value = '';
+      document.getElementById('receiverFather').value = '';
       document.getElementById('calcAmount').value = '';
       document.getElementById('cardOrSheba').value = '';
       document.getElementById('cardOwner').value = '';
+      state.selectedAddrId = '';
       document.getElementById('reqAddress').value = '';
-      syncAddrListFromSelect();
+      renderAddresses();
       onCalcChange();
       showMsg('formMsg', 'ok', 'متن آماده شد و فرم پاک گردید.');
     }
@@ -1164,43 +1452,21 @@
             <div class="admin-pair-head">
               <span class="admin-pair-title">${esc(p.label)}</span>
               <div style="display:flex; gap:10px; align-items:center;">
-                <label class="switch-label">
-                  <input type="checkbox" id="adm_en_${p.key}" ${c.enabled !== false ? 'checked' : ''}>
-                  نمایش
-                </label>
-                <label class="switch-label">
-                  <input type="checkbox" id="adm_nf_${p.key}" ${c.no_fee ? 'checked' : ''}>
-                  بدون کارمزد
-                </label>
+                <label class="switch-label"><input type="checkbox" id="adm_en_${p.key}" ${c.enabled !== false ? 'checked' : ''}>نمایش</label>
+                <label class="switch-label"><input type="checkbox" id="adm_nf_${p.key}" ${c.no_fee ? 'checked' : ''}>بدون کارمزد</label>
               </div>
             </div>
             <div class="grid-2">
-              <div class="field">
-                <label>نرخ واقعی (محاسباتی)</label>
-                <input id="adm_rr_${p.key}" type="number" step="any" class="input ltr" value="${esc(c.real_rate ?? 0)}" placeholder="مثلاً 0.04013">
-              </div>
-              <div class="field">
-                <label>متن نمایشی نرخ</label>
-                <input id="adm_dt_${p.key}" type="text" class="input" value="${esc(c.display_text ?? '')}" placeholder="مثلاً ۱,۰۰۰,۰۰۰ دینار = ۴۰,۱۳۰ افغانی">
-              </div>
+              <div class="field"><label>نرخ واقعی (محاسباتی)</label><input id="adm_rr_${p.key}" type="number" step="any" class="input ltr" value="${esc(c.real_rate ?? 0)}"></div>
+              <div class="field"><label>متن نمایشی نرخ</label><input id="adm_dt_${p.key}" type="text" class="input" value="${esc(c.display_text ?? '')}"></div>
             </div>
             <div class="grid-3">
-              <div class="field" style="margin-bottom:0;">
-                <label>پرچون (%)</label>
-                <input id="adm_rp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.retail_fee_pct ?? 0)}">
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label>عمده (%)</label>
-                <input id="adm_wp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.wholesale_fee_pct ?? 0)}">
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label>مرز عمده</label>
-                <input id="adm_th_${p.key}" type="number" min="0" step="any" class="input ltr" value="${esc(c.wholesale_threshold ?? 0)}">
-              </div>
+              <div class="field" style="margin-bottom:0;"><label>پرچون (%)</label><input id="adm_rp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.retail_fee_pct ?? 0)}"></div>
+              <div class="field" style="margin-bottom:0;"><label>عمده (%)</label><input id="adm_wp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.wholesale_fee_pct ?? 0)}"></div>
+              <div class="field" style="margin-bottom:0;"><label>مرز عمده</label><input id="adm_th_${p.key}" type="number" min="0" step="any" class="input ltr" value="${esc(c.wholesale_threshold ?? 0)}"></div>
             </div>
           </div>`;
       }).join('');
-
       renderAdminAddresses();
     }
 
@@ -1224,7 +1490,6 @@
       const nowIso = new Date().toISOString();
       const btn = document.getElementById('saveRatesBtn');
       btn.disabled = true;
-
       try {
         if (state.ratesRowId) {
           await sb(`transfer_extras?id=eq.${encodeURIComponent(state.ratesRowId)}`, {
@@ -1240,12 +1505,17 @@
           });
         }
         await refreshAll();
-        showMsg('adminRatesMsg', 'ok', 'تمام نرخ‌ها، درصدها و تنظیمات ذخیره شد.');
+        showMsg('adminRatesMsg', 'ok', 'تمام نرخ‌ها و تنظیمات ذخیره شد.');
       } catch (_) {
         showMsg('adminRatesMsg', 'err', 'خطا در ذخیره نرخ‌ها.');
       } finally {
         btn.disabled = false;
       }
+    }
+
+    function toggleAdminAddrFeeInput() {
+      const t = document.getElementById('admAddrFeeType').value;
+      document.getElementById('admAddrFixedWrap').style.display = (t === 'fixed') ? 'block' : 'none';
     }
 
     function renderAdminAddresses() {
@@ -1254,46 +1524,66 @@
         box.innerHTML = '<div class="empty-text">آدرسی ثبت نشده است.</div>';
         return;
       }
-      box.innerHTML = state.addresses.map(a => {
-        const txt = String(a.title || a.payload?.text || '').trim();
+      box.innerHTML = state.addresses.map(raw => {
+        const a = getAddrMeta(raw);
+        const typeTxt = a.feeType === 'fixed' ? `ثابت: +${fmt(a.fixedAmount, 2)}` : (a.feeType === 'coordinate' ? 'نیاز به هماهنگی' : 'عادی');
         return `
           <div class="admin-addr-item">
-            <span>${esc(txt)}</span>
-            <div style="display:flex; gap:5px;">
-              <button type="button" class="mini-btn edit" onclick="startEditAddress('${esc(a.id)}','${esc(txt).replace(/'/g, "\\'")}')">ویرایش</button>
+            <div style="min-width:0;">
+              <div style="font-size:0.82rem; font-weight:900;">${esc(a.text)}</div>
+              <div style="font-size:0.69rem; color:var(--muted); font-weight:700;">${esc(typeTxt)}${a.note ? ' · ' + esc(a.note) : ''}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="mini-btn edit" onclick="startEditAddress('${esc(a.id)}')">ویرایش</button>
               <button type="button" class="mini-btn del" onclick="deleteAddressItem('${esc(a.id)}')">حذف</button>
             </div>
           </div>`;
       }).join('');
     }
 
-    function startEditAddress(id, txt) {
-      state.editingAddrId = id;
-      document.getElementById('admAddrInput').value = txt;
+    function startEditAddress(id) {
+      const raw = state.addresses.find(x => String(x.id) === String(id));
+      if (!raw) return;
+      const a = getAddrMeta(raw);
+      state.editingAddrId = a.id;
+      document.getElementById('admAddrInput').value = a.text;
+      document.getElementById('admAddrFeeType').value = a.feeType;
+      document.getElementById('admAddrFixedAmount').value = a.fixedAmount || '';
+      document.getElementById('admAddrNote').value = a.note;
+      toggleAdminAddrFeeInput();
       document.getElementById('admAddrInput').focus();
     }
 
     async function saveAddressItem() {
       hideMsg('adminAddrMsg');
       const txt = document.getElementById('admAddrInput').value.trim();
-      if (!txt) return showMsg('adminAddrMsg', 'err', 'متن آدرس را وارد کنید.');
+      const feeType = document.getElementById('admAddrFeeType').value;
+      const fixedAmount = feeType === 'fixed' ? (Number(document.getElementById('admAddrFixedAmount').value) || 0) : 0;
+      const note = document.getElementById('admAddrNote').value.trim();
 
+      if (!txt) return showMsg('adminAddrMsg', 'err', 'نام آدرس را وارد کنید.');
+
+      const payload = { text: txt, fee_type: feeType, fixed_amount: fixedAmount, note };
       try {
         if (state.editingAddrId) {
           await sb(`transfer_extras?id=eq.${encodeURIComponent(state.editingAddrId)}`, {
             method: 'PATCH',
             headers: { Prefer: 'return=minimal' },
-            body: JSON.stringify({ title: txt, payload: { text: txt }, updated_at: new Date().toISOString() })
+            body: JSON.stringify({ title: txt, payload, updated_at: new Date().toISOString() })
           });
           state.editingAddrId = null;
         } else {
           await sb('transfer_extras', {
             method: 'POST',
             headers: { Prefer: 'return=minimal' },
-            body: JSON.stringify({ record_type: 'address', title: txt, payload: { text: txt }, sort_order: state.addresses.length + 1, is_active: true })
+            body: JSON.stringify({ record_type: 'address', title: txt, payload, sort_order: state.addresses.length + 1, is_active: true })
           });
         }
         document.getElementById('admAddrInput').value = '';
+        document.getElementById('admAddrFeeType').value = 'standard';
+        document.getElementById('admAddrFixedAmount').value = '';
+        document.getElementById('admAddrNote').value = '';
+        toggleAdminAddrFeeInput();
         await refreshAll();
         showMsg('adminAddrMsg', 'ok', 'آدرس ذخیره شد.');
       } catch (_) {
@@ -1308,6 +1598,7 @@
           method: 'DELETE',
           headers: { Prefer: 'return=minimal' }
         });
+        if (state.selectedAddrId === id) state.selectedAddrId = '';
         await refreshAll();
         showMsg('adminAddrMsg', 'ok', 'آدرس حذف شد.');
       } catch (_) {
