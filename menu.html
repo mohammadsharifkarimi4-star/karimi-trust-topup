@@ -482,6 +482,31 @@
       box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
     }
 
+
+    .doc-btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .doc-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      padding: 10px 6px;
+      border-radius: 13px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .doc-btn.active {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 16px -8px rgba(79, 70, 229, 0.45);
+    }
+
     .dir-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -904,20 +929,30 @@
             <input id="senderName" type="text" class="input" placeholder="اسم کوتاه فرستنده" oninput="updatePreview()">
           </div>
 
-          <div class="info-note">در صورت داشتن تذکره برقی، اسم و لقب کفایت می‌کند؛ در صورت تذکره کاغذی، اسم و اسم پدر را وارد کنید.</div>
+          <div class="field">
+            <label>نوع سند گیرنده (یکی را انتخاب کنید)</label>
+            <div class="doc-btn-group">
+              <button type="button" id="docBtn_electronic" class="doc-btn" onclick="selectDocType('electronic')">تذکره برقی</button>
+              <button type="button" id="docBtn_paper" class="doc-btn" onclick="selectDocType('paper')">تذکره کاغذی</button>
+              <button type="button" id="docBtn_passport" class="doc-btn" onclick="selectDocType('passport')">پاسپورت</button>
+            </div>
+            <div id="docHint" class="info-note" style="display:none;"></div>
+          </div>
 
-          <div class="grid-3">
-            <div class="field">
-              <label for="receiverName">اسم</label>
-              <input id="receiverName" type="text" class="input" placeholder="اسم گیرنده" oninput="updatePreview()">
-            </div>
-            <div class="field">
-              <label for="receiverNickname">لقب</label>
-              <input id="receiverNickname" type="text" class="input" placeholder="لقب (تذکره برقی)" oninput="updatePreview()">
-            </div>
-            <div class="field">
-              <label for="receiverFather">اسم پدر</label>
-              <input id="receiverFather" type="text" class="input" placeholder="اسم پدر (تذکره کاغذی)" oninput="updatePreview()">
+          <div id="receiverFieldsWrap" style="display:none;">
+            <div class="grid-2">
+              <div class="field">
+                <label for="receiverName">اسم گیرنده (مطابق سند)</label>
+                <input id="receiverName" type="text" class="input" placeholder="اسم گیرنده" oninput="updatePreview()">
+              </div>
+              <div class="field" id="receiverNickWrap" style="display:none;">
+                <label for="receiverNickname">لقب (مطابق سند)</label>
+                <input id="receiverNickname" type="text" class="input" placeholder="لقب" oninput="updatePreview()">
+              </div>
+              <div class="field" id="receiverFatherWrap" style="display:none;">
+                <label for="receiverFather">اسم پدر (مطابق تذکره)</label>
+                <input id="receiverFather" type="text" class="input" placeholder="اسم پدر" oninput="updatePreview()">
+              </div>
             </div>
           </div>
 
@@ -1045,11 +1080,11 @@
     const DB = { url: '', key: '' };
 
     const PAIR_DEFS = [
-      { key: 'iqd_to_afn',   label: 'دینار به افغانی',   sub: 'اینجا ← افغانستان',   src: 'دینار',  dst: 'افغانی', srcCode: 'IQD', isToman: false },
-      { key: 'afn_to_iqd',   label: 'افغانی به دینار',   sub: 'افغانستان ← اینجا',   src: 'افغانی', dst: 'دینار',  srcCode: 'AFN', isToman: false },
-      { key: 'iqd_to_usd',   label: 'دینار به دلار',     sub: 'دینار ← دلار',        src: 'دینار',  dst: 'دلار',   srcCode: 'IQD', isToman: false },
-      { key: 'iqd_to_toman', label: 'دینار به تومان',    sub: 'دینار ← تومان',       src: 'دینار',  dst: 'تومان',  srcCode: 'IQD', isToman: true  },
-      { key: 'usd_to_afn',   label: 'دلار به افغانی',    sub: 'دلار ← افغانی',       src: 'دلار',   dst: 'افغانی', srcCode: 'USD', isToman: false }
+      { key: 'iqd_to_afn',   label: 'دینار به افغانی',   sub: 'اینجا ← افغانستان',   src: 'دینار',  dst: 'افغانی', srcCode: 'IQD', dstCode: 'AFN', isToman: false },
+      { key: 'afn_to_iqd',   label: 'افغانی به دینار',   sub: 'افغانستان ← اینجا',   src: 'افغانی', dst: 'دینار',  srcCode: 'AFN', dstCode: 'IQD', isToman: false },
+      { key: 'iqd_to_usd',   label: 'دینار به دلار',     sub: 'دینار ← دلار',        src: 'دینار',  dst: 'دلار',   srcCode: 'IQD', dstCode: 'USD', isToman: false },
+      { key: 'iqd_to_toman', label: 'دینار به تومان',    sub: 'دینار ← تومان',       src: 'دینار',  dst: 'تومان',  srcCode: 'IQD', dstCode: 'IRT', isToman: true  },
+      { key: 'usd_to_afn',   label: 'دلار به افغانی',    sub: 'دلار ← افغانی',       src: 'دلار',   dst: 'افغانی', srcCode: 'USD', dstCode: 'AFN', isToman: false }
     ];
 
     function defaultPairConfig(p) {
@@ -1074,6 +1109,7 @@
       pairs: Object.fromEntries(PAIR_DEFS.map(p => [p.key, defaultPairConfig(p)])),
       addresses: [],
       selectedAddrId: '',
+      docType: '',
       ownerPin: '',
       adminUnlocked: false,
       editingAddrId: null,
@@ -1083,10 +1119,30 @@
       calc: { sourceAmount: 0, sourceLabel: 'دینار', finalAmount: 0, currencyLabel: 'افغانی', isToman: false, minFeeApplied: false, minFeeText: '' }
     };
 
-    function roundDownTo5(num) {
+        function roundDownAfn(num) {
       const n = Number(num) || 0;
       if (n <= 0) return 0;
       return Math.floor(n / 5) * 5;
+    }
+
+    function roundUpIqd(num) {
+      const n = Number(num) || 0;
+      if (n <= 0) return 0;
+      return Math.ceil(n / 250) * 250;
+    }
+
+    function roundPayOut(num, dstCode) {
+      const n = Number(num) || 0;
+      if (n <= 0) return 0;
+      if (dstCode === 'AFN') return roundDownAfn(n);
+      return Math.floor(n);
+    }
+
+    function roundReceiveIn(num, srcCode) {
+      const n = Number(num) || 0;
+      if (n <= 0) return 0;
+      if (srcCode === 'IQD') return roundUpIqd(n);
+      return Math.ceil(n);
     }
 
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1106,7 +1162,61 @@
       state.secretTimer = setTimeout(() => { state.secretTaps = 0; }, 1600);
     }
 
+    function resetFlowFields() {
+      document.getElementById('calcAmount').value = '';
+      document.getElementById('senderName').value = '';
+      document.getElementById('receiverName').value = '';
+      if (document.getElementById('receiverNickname')) document.getElementById('receiverNickname').value = '';
+      if (document.getElementById('receiverFather')) document.getElementById('receiverFather').value = '';
+      if (document.getElementById('cardOwner')) document.getElementById('cardOwner').value = '';
+      if (document.getElementById('cardOrSheba')) document.getElementById('cardOrSheba').value = '';
+      if (document.getElementById('shebaNumber')) document.getElementById('shebaNumber').value = '';
+      state.selectedAddrId = '';
+      state.docType = '';
+      document.getElementById('reqAddress').value = '';
+      selectDocType('');
+      renderAddresses();
+      onCalcChange();
+    }
+
+    function selectDocType(type) {
+      state.docType = type;
+      ['electronic', 'paper', 'passport'].forEach(t => {
+        const b = document.getElementById('docBtn_' + t);
+        if (b) b.classList.toggle('active', t === type);
+      });
+      const wrap = document.getElementById('receiverFieldsWrap');
+      const nickWrap = document.getElementById('receiverNickWrap');
+      const fatherWrap = document.getElementById('receiverFatherWrap');
+      const hint = document.getElementById('docHint');
+      if (!type) {
+        if (wrap) wrap.style.display = 'none';
+        if (hint) { hint.style.display = 'none'; hint.textContent = ''; }
+        updatePreview();
+        return;
+      }
+      if (wrap) wrap.style.display = 'block';
+      if (type === 'paper') {
+        if (nickWrap) nickWrap.style.display = 'none';
+        if (fatherWrap) fatherWrap.style.display = 'block';
+        if (hint) { hint.style.display = 'block'; hint.textContent = 'برای تذکره کاغذی، اسم و اسم پدر مطابق تذکره را وارد کنید.'; }
+      } else {
+        if (nickWrap) nickWrap.style.display = 'block';
+        if (fatherWrap) fatherWrap.style.display = 'none';
+        if (hint) {
+          hint.style.display = 'block';
+          hint.textContent = type === 'passport'
+            ? 'برای پاسپورت، اسم و لقب مطابق پاسپورت را وارد کنید.'
+            : 'برای تذکره برقی، اسم و لقب مطابق تذکره را وارد کنید.';
+        }
+      }
+      updatePreview();
+    }
+
     function navigateTo(view, pairKey = '') {
+      if (view === 'send' && (!state.calc || !state.calc.finalAmount || state.calc.finalAmount <= 0)) {
+        view = 'calc';
+      }
       if (pairKey) {
         const sel = document.getElementById('pairSelect');
         if (sel && Array.from(sel.options).some(o => o.value === pairKey)) {
@@ -1136,6 +1246,7 @@
 
     function handleBottomBack() {
       if (state.currentView !== 'dashboard') {
+        resetFlowFields();
         navigateTo('dashboard');
         return;
       }
@@ -1415,7 +1526,7 @@
           feeVal = targetAmt * (feePct / 100);
         }
 
-        finalDisplayAmt = Math.max(0, roundDownTo5(targetAmt - feeVal));
+        finalDisplayAmt = Math.max(0, roundPayOut(targetAmt - feeVal, p.dstCode));
       } else {
         targetAmt = rawAmt;
         const baseSource = rate > 0 ? targetAmt / rate : 0;
@@ -1428,12 +1539,12 @@
           const minTarget = rate > 0 ? minFee * rate : 0;
           feeVal = minTarget * (feePct / 100);
           const grossSource = rate > 0 ? (targetAmt + feeVal) / rate : 0;
-          sourceAmt = Math.max(0, roundDownTo5(grossSource));
+          sourceAmt = Math.max(0, roundReceiveIn(grossSource, p.srcCode));
           minFeeText = `مبالغ زیر ${fmt(minFee, 0)} ${p.src} مشمول کارمزد کامل ${fmt(minFee, 0)} ${p.src} (${fmt(feeVal, 2)} ${p.dst}) هستند.`;
         } else {
           const grossSource = (feePct < 100) ? (baseSource / (1 - (feePct / 100))) : baseSource;
           feeVal = grossSource - baseSource;
-          sourceAmt = Math.max(0, roundDownTo5(grossSource));
+          sourceAmt = Math.max(0, roundReceiveIn(grossSource, p.srcCode));
         }
         finalDisplayAmt = sourceAmt;
       }
@@ -1526,7 +1637,7 @@
           sub = a.note || 'قبل از اجرا هماهنگ شود';
         }
         return `
-          <div class="addr-item ${active}" onclick="selectAddressById('${esc(a.id)}', true)">
+          <div class="addr-item ${active}" onclick="selectAddressById('${esc(a.id)}', false)">
             <div class="addr-item-main">
               <div class="addr-title">${esc(a.text)}</div>
               <div class="addr-sub">${esc(sub)}</div>
@@ -1552,7 +1663,11 @@
       document.getElementById('reqAddress').value = id;
       renderAddresses();
       updatePreview();
-      if (goSend) navigateTo('send');
+      if (!state.calc.finalAmount) {
+        navigateTo('calc');
+      } else if (goSend) {
+        navigateTo('send');
+      }
     }
 
     function syncAddrSelectionFromSelect() {
@@ -1586,7 +1701,7 @@
 
     function buildWhatsAppText() {
       const amtRaw = Number(document.getElementById('reqAmount').value.replace(/,/g, '')) || 0;
-      const amtRounded = roundDownTo5(amtRaw);
+      const amtRounded = state.calc.isToman ? Math.floor(amtRaw) : roundDownAfn(amtRaw);
       const amt = amtRounded ? fmt(amtRounded, 0) : '0';
       const cur = state.calc.currencyLabel || 'افغانی';
 
@@ -1650,8 +1765,10 @@
         const nick = document.getElementById('receiverNickname')?.value.trim() || '';
         const father = document.getElementById('receiverFather')?.value.trim() || '';
         if (!sender) return showMsg('formMsg', 'err', 'اسم فرستنده الزامی است.');
+        if (!state.docType) return showMsg('formMsg', 'err', 'لطفاً نوع سند (تذکره برقی، کاغذی یا پاسپورت) را انتخاب کنید.');
         if (!receiver) return showMsg('formMsg', 'err', 'اسم گیرنده را وارد کنید.');
-        if (!nick && !father) return showMsg('formMsg', 'err', 'برای تذکره برقی لقب و برای تذکره کاغذی اسم پدر را وارد کنید.');
+        if (state.docType === 'paper' && !father) return showMsg('formMsg', 'err', 'اسم پدر مطابق تذکره کاغذی الزامی است.');
+        if (state.docType !== 'paper' && !nick) return showMsg('formMsg', 'err', 'لقب مطابق سند الزامی است.');
         if (!state.selectedAddrId) return showMsg('formMsg', 'err', 'لطفاً آدرس را انتخاب کنید.');
       }
 
