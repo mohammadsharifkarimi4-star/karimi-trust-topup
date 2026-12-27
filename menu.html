@@ -477,6 +477,18 @@
       color: var(--text);
       outline: none;
     }
+
+    body.kb-open {
+      padding-bottom: 340px;
+    }
+    body.kb-open .bottom-nav {
+      display: none;
+    }
+    .input, .select, .doc-btn, .send-btn {
+      scroll-margin-top: 96px;
+      scroll-margin-bottom: 180px;
+    }
+
     .input:focus, .select:focus {
       border-color: var(--indigo);
       box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
@@ -1984,6 +1996,62 @@
       }
     }
 
+
+    function scrollFieldIntoView(el) {
+      if (!el || !el.scrollIntoView) return;
+      setTimeout(() => {
+        try {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (_) {
+          const rect = el.getBoundingClientRect();
+          const targetY = window.scrollY + rect.top - 120;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        }
+      }, 220);
+    }
+
+    function initKeyboardAutoScroll() {
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) {
+          document.body.classList.add('kb-open');
+          scrollFieldIntoView(t);
+        }
+      });
+
+      document.addEventListener('focusout', () => {
+        setTimeout(() => {
+          const active = document.activeElement;
+          const isField = active && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA');
+          if (!isField) {
+            document.body.classList.remove('kb-open');
+          }
+        }, 120);
+      });
+
+      if (window.visualViewport) {
+        const baseHeight = window.visualViewport.height;
+        window.visualViewport.addEventListener('resize', () => {
+          const vv = window.visualViewport;
+          const kbHeight = Math.max(0, baseHeight - vv.height);
+          if (kbHeight > 120) {
+            document.body.classList.add('kb-open');
+            document.body.style.paddingBottom = (kbHeight + 48) + 'px';
+            const active = document.activeElement;
+            if (active && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA')) {
+              scrollFieldIntoView(active);
+            }
+          } else {
+            document.body.style.paddingBottom = '';
+            const active = document.activeElement;
+            const isField = active && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA');
+            if (!isField) document.body.classList.remove('kb-open');
+          }
+        });
+      }
+    }
+
+    initKeyboardAutoScroll();
     refreshAll(false);
   </script>
 </body>
