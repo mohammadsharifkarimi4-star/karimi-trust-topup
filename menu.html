@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>امانت‌داری کریمی · نرخ‌ها و انتقال سریع</title>
+  <title>امانت‌داری کریمی · سامانه نرخ‌ها و انتقال</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --bg-grad: linear-gradient(135deg, #d4f1ea 0%, #e0edff 35%, #f0e7ff 68%, #d7f2ef 100%);
-      --glass: rgba(255, 255, 255, 0.9);
-      --glass-strong: rgba(255, 255, 255, 0.98);
-      --border: rgba(255, 255, 255, 0.96);
+      --bg-grad: linear-gradient(135deg, #d8f3ec 0%, #e2eeff 38%, #efe9ff 72%, #d9f3ef 100%);
+      --glass: rgba(255, 255, 255, 0.92);
+      --glass-strong: rgba(255, 255, 255, 0.99);
+      --border: rgba(255, 255, 255, 0.97);
       --teal: #0d9488;
       --teal-dark: #0f766e;
       --teal-soft: #ccfbf1;
@@ -29,8 +29,8 @@
       --text: #0f172a;
       --muted: #64748b;
       --line: rgba(148, 163, 184, 0.28);
-      --shadow: 0 18px 38px -16px rgba(15, 118, 110, 0.24);
-      --shadow-raised: 0 10px 24px -10px rgba(79, 70, 229, 0.22);
+      --shadow: 0 18px 38px -16px rgba(15, 118, 110, 0.22);
+      --shadow-raised: 0 12px 26px -12px rgba(79, 70, 229, 0.22);
     }
 
     * {
@@ -50,7 +50,7 @@
     }
 
     body {
-      padding: 10px 10px 92px;
+      padding: 10px 10px 96px;
     }
 
     .app {
@@ -63,28 +63,22 @@
     }
 
     @media (min-width: 768px) {
-      body { padding: 14px 20px 96px; }
-      .app { max-width: 960px; }
+      body { padding: 14px 20px 100px; }
+      .app { max-width: 980px; }
     }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
-    @keyframes ctaPulse {
-      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.45); }
-      50% { transform: translateY(-2px) scale(1.015); box-shadow: 0 16px 28px -8px rgba(13, 148, 136, 0.6); }
-    }
-
-    @keyframes floatGlow {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(12px, 10px) scale(1.08); }
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 10px 22px -8px rgba(13, 148, 136, 0.45); }
+      50% { box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.55); }
     }
 
     .view-section {
@@ -94,7 +88,7 @@
     }
     .view-section.active {
       display: flex;
-      animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: viewIn 0.22s ease both;
     }
 
     /* هدر شیشه‌ای */
@@ -134,7 +128,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       flex-shrink: 0;
       box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.45);
     }
@@ -151,8 +145,8 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.7rem;
+      gap: 6px;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--teal-dark);
       margin-top: 2px;
@@ -165,99 +159,100 @@
       background: var(--teal);
       box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
     }
+    .status-dot.loading {
+      background: var(--amber);
+      animation: spin 1s linear infinite;
+    }
 
     .icon-btn {
-      border: 1px solid rgba(13, 148, 136, 0.22);
-      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      background: #ffffff;
       color: var(--teal-dark);
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 12px;
-      font-size: 0.74rem;
-      font-weight: 800;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 13px;
+      font-size: 0.76rem;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.16);
+      gap: 6px;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.18);
       transition: transform 0.15s ease;
     }
     .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:disabled { opacity: 0.7; cursor: wait; }
 
-    /* کارت داشبورد رنگی + نوار نرخ متحرک در بالا */
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(15, 118, 110, 0.25);
+      border-top-color: var(--teal-dark);
+      border-radius: 50%;
+      display: none;
+      animation: spin 0.75s linear infinite;
+    }
+    .icon-btn.loading .spinner { display: inline-block; }
+
+    /* پنل نرخ‌های ثابت در بالای داشبورد (بدون حرکت مداوم) */
     .hero-card {
       background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4f46e5 100%);
       color: #fff;
       border-radius: 26px;
       padding: 16px 14px;
-      box-shadow: 0 22px 40px -16px rgba(2, 132, 199, 0.45);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 22px 40px -16px rgba(2, 132, 199, 0.42);
     }
-    .hero-card::after {
-      content: '';
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      top: -70px;
-      left: -55px;
-      pointer-events: none;
-      animation: floatGlow 6s ease-in-out infinite;
-    }
+
     .hero-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 1;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
-    .hero-title {
-      font-size: 1.02rem;
-      font-weight: 900;
+    .hero-title { font-size: 1.05rem; font-weight: 900; }
+    .hero-sub { font-size: 0.74rem; opacity: 0.94; font-weight: 700; }
+
+    .static-rates-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
-    .hero-sub {
-      font-size: 0.72rem;
-      opacity: 0.92;
-      font-weight: 700;
+    @media (min-width: 640px) {
+      .static-rates-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .rate-ticker-wrap {
-      position: relative;
-      z-index: 1;
-      overflow: hidden;
+    .static-rate-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.34);
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      color: #fff;
       border-radius: 16px;
-      padding: 8px 0;
-      cursor: pointer;
-    }
-    .rate-ticker-track {
+      padding: 11px 13px;
       display: flex;
-      width: max-content;
-      animation: tickerMove 24s linear infinite;
-    }
-    .rate-ticker-track:hover {
-      animation-play-state: paused;
-    }
-    .ticker-item {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 0 16px;
-      font-size: 0.78rem;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .static-rate-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .static-rate-btn:active { transform: scale(0.985); }
+
+    .static-rate-label { font-size: 0.85rem; font-weight: 900; }
+    .static-rate-sub { font-size: 0.69rem; opacity: 0.88; font-weight: 700; margin-top: 2px; }
+    .static-rate-val {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--indigo);
+      padding: 5px 10px;
+      border-radius: 11px;
+      font-size: 0.8rem;
       font-weight: 900;
       white-space: nowrap;
-      border-left: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .ticker-val {
-      background: rgba(255, 255, 255, 0.24);
-      padding: 2px 8px;
-      border-radius: 999px;
     }
 
     /* دکمه‌های اصلی داشبورد */
@@ -270,14 +265,14 @@
     .dash-tile {
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 15px 13px;
+      padding: 16px 13px;
       text-align: right;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 7px;
       box-shadow: var(--shadow-raised);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.15s ease;
     }
     .dash-tile:active { transform: scale(0.97); }
     .dash-tile.c-teal   { background: linear-gradient(145deg, #ffffff 0%, #ccfbf1 100%); }
@@ -286,13 +281,13 @@
     .dash-tile.c-green  { background: linear-gradient(145deg, #ffffff 0%, #dcfce7 100%); }
 
     .tile-ico {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       color: #fff;
       font-weight: 900;
       box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.25);
@@ -302,8 +297,8 @@
     .c-purple .tile-ico { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
     .c-green .tile-ico  { background: linear-gradient(135deg, #15803d, #22c55e); }
 
-    .tile-title { font-size: 0.9rem; font-weight: 900; color: var(--text); }
-    .tile-desc  { font-size: 0.71rem; font-weight: 700; color: var(--muted); }
+    .tile-title { font-size: 0.92rem; font-weight: 900; color: var(--text); }
+    .tile-desc  { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 
     /* کارت‌های اصلی */
     .card {
@@ -314,28 +309,40 @@
       border-radius: 24px;
       padding: 15px 14px;
       box-shadow: var(--shadow);
+      position: relative;
     }
+
+    .loading-overlay {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-overlay .spinner { display: inline-block; width: 20px; height: 20px; }
 
     .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 9px;
+      padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
-    .panel-head h2 {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--teal-dark);
-    }
+    .panel-head h2 { font-size: 0.98rem; font-weight: 900; color: var(--teal-dark); }
 
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.69rem;
+      font-size: 0.7rem;
       font-weight: 800;
       background: var(--teal-soft);
       color: var(--teal-dark);
@@ -347,19 +354,15 @@
     .badge.amber  { background: var(--amber-soft); color: var(--amber); }
     .badge.red    { background: var(--red-soft); color: var(--red); }
 
-    /* کارت‌های نرخ با نوار سرتاسری پایین و کلیک مستقیم به محاسبه */
-    .rate-cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* کارت‌های نرخ بزرگ و واضح با عمده و پرچون */
+    .rate-cards-list { display: flex; flex-direction: column; gap: 10px; }
 
     .rate-full-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.22);
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
@@ -370,39 +373,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 13px;
+      padding: 13px 14px;
     }
 
-    .rate-name { font-size: 0.9rem; font-weight: 900; color: var(--text); }
-    .rate-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .rate-name { font-size: 0.96rem; font-weight: 900; color: var(--text); }
+    .rate-sub { font-size: 0.73rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
     .rate-display-val {
       text-align: left;
-      font-size: 0.84rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: var(--indigo);
       background: var(--indigo-soft);
-      padding: 6px 10px;
-      border-radius: 11px;
+      padding: 7px 12px;
+      border-radius: 12px;
     }
 
-    .rate-full-bar {
-      width: 100%;
-      padding: 7px 13px;
+    .rate-tier-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 9px 14px;
       background: linear-gradient(90deg, #f0fdfa 0%, #e0f2fe 50%, #ede9fe 100%);
       border-top: 1px solid rgba(148, 163, 184, 0.22);
-      font-size: 0.73rem;
-      font-weight: 800;
-      color: var(--teal-dark);
+    }
+    .rate-tier-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 7px 10px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
     }
-    .rate-full-bar.no-fee {
-      background: linear-gradient(90deg, #dcfce7 0%, #f0fdfa 100%);
-      color: var(--green);
-    }
+    .rate-tier-box span { font-size: 0.68rem; font-weight: 800; color: var(--muted); }
+    .rate-tier-box strong { font-size: 0.92rem; font-weight: 900; color: var(--teal-dark); }
 
     /* فرم‌ها */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
@@ -411,7 +415,7 @@
     .field { margin-bottom: 10px; }
     .field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 5px;
@@ -419,15 +423,14 @@
 
     .input, .select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 13px;
+      padding: 11px 12px;
+      border-radius: 14px;
       border: 1.5px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.98);
-      font-size: 0.86rem;
+      background: #ffffff;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .input:focus, .select:focus {
       border-color: var(--indigo);
@@ -438,18 +441,18 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: rgba(226, 232, 240, 0.7);
+      background: rgba(226, 232, 240, 0.75);
       padding: 4px;
-      border-radius: 14px;
+      border-radius: 15px;
       margin-bottom: 10px;
     }
     .dir-btn {
       border: none;
       background: transparent;
-      padding: 9px 6px;
-      border-radius: 11px;
-      font-size: 0.76rem;
-      font-weight: 800;
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
       color: var(--muted);
       cursor: pointer;
     }
@@ -463,7 +466,7 @@
       background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 55%, #ede9fe 100%);
       border: 1px solid #99f6e4;
       border-radius: 18px;
-      padding: 12px 13px;
+      padding: 13px 14px;
       margin: 8px 0 12px;
     }
     .calc-line {
@@ -471,35 +474,44 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       padding: 5px 0;
     }
     .calc-line span { color: var(--muted); font-weight: 700; }
     .calc-line strong { font-weight: 900; text-align: left; }
     .calc-line.main {
-      margin-top: 5px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(15, 118, 110, 0.28);
+      margin-top: 6px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(15, 118, 110, 0.3);
     }
-    .calc-line.main strong { font-size: 1.08rem; color: var(--green); }
+    .calc-line.main strong { font-size: 1.1rem; color: var(--green); }
 
-    /* آدرس‌ها */
-    .addr-vertical-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .min-fee-notice {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: var(--amber);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.65;
+      display: none;
     }
+    .min-fee-notice.show { display: block; }
+
+    /* لیست عمودی دکمه‌ای (پشت سر هم، بدون قطار/حرکت) */
+    .addr-vertical-list { display: flex; flex-direction: column; gap: 8px; }
     .addr-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 15px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 11px 13px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .addr-item.active {
       background: var(--teal-soft);
@@ -507,8 +519,22 @@
       box-shadow: 0 8px 16px -10px rgba(13, 148, 136, 0.45);
     }
     .addr-item-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .addr-title { font-size: 0.86rem; font-weight: 900; color: var(--text); }
-    .addr-sub { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .addr-title { font-size: 0.88rem; font-weight: 900; color: var(--text); }
+    .addr-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+
+    .summary-banner {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      color: var(--green);
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.7;
+      display: none;
+    }
+    .summary-banner.show { display: block; }
 
     .info-note {
       background: var(--blue-soft);
@@ -516,7 +542,7 @@
       color: var(--blue);
       border-radius: 13px;
       padding: 9px 11px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 800;
       margin-bottom: 10px;
       line-height: 1.6;
@@ -546,13 +572,15 @@
       border: 1.5px dashed #94a3b8;
       border-radius: 15px;
       padding: 11px 12px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 800;
       color: var(--text);
       margin: 8px 0 10px;
-      line-height: 1.8;
+      line-height: 1.85;
       white-space: pre-line;
+      display: none;
     }
+    .preview-box.show { display: block; }
 
     .send-btn {
       width: 100%;
@@ -561,15 +589,14 @@
       border-radius: 15px;
       background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 10px 22px -8px rgba(22, 163, 74, 0.45);
-      transition: transform 0.15s ease;
     }
     .send-btn.indigo-btn {
       background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
-      animation: ctaPulse 2.4s ease-in-out infinite;
+      animation: pulseSoft 2.8s ease-in-out infinite;
     }
     .send-btn:active { transform: scale(0.985); }
 
@@ -591,9 +618,9 @@
       right: 10px;
       left: 10px;
       z-index: 60;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.98);
@@ -614,13 +641,9 @@
       color: var(--text);
       padding: 9px 12px;
       border-radius: 13px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 900;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
     }
     .nav-btn.primary { background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%); color: #fff; }
     .nav-btn.exit { background: #0f172a; color: #fff; }
@@ -646,13 +669,12 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--glass-strong);
       border-radius: 26px;
       padding: 16px 14px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.45);
     }
 
     .modal-head {
@@ -709,76 +731,78 @@
         <div class="brand-text">
           <h1>امانت‌داری کریمی</h1>
           <div class="status-pill">
-            <span class="status-dot"></span>
+            <span id="statusDot" class="status-dot"></span>
             <span id="statusSub">در حال اتصال...</span>
           </div>
         </div>
       </div>
 
-      <button type="button" class="icon-btn" onclick="refreshAll()">تازه‌سازی</button>
+      <button type="button" id="refreshBtn" class="icon-btn" onclick="refreshAll(true)">
+        <span class="spinner"></span>
+        <span>تازه‌سازی</span>
+      </button>
     </header>
 
-    <!-- صفحه ۱: داشبورد اصلی با نوار نرخ متحرک در بالا -->
+    <!-- صفحه ۱: داشبورد اصلی با کارت‌های نرخ ثابت و منظم (بدون حرکت مداوم) -->
     <main id="viewDashboard" class="view-section active">
       <section class="hero-card">
         <div class="hero-top-row">
-          <div class="hero-title">نرخ‌های لحظه‌ای</div>
+          <div class="hero-title">نرخ‌های روز (ثابت و قابل انتخاب)</div>
           <div class="hero-sub">بروزرسانی: <span id="heroUpdatedAt" class="ltr">-</span></div>
         </div>
-        <div class="rate-ticker-wrap" onclick="navigateTo('rates')" title="مشاهده جدول کامل نرخ‌ها">
-          <div id="rateTickerTrack" class="rate-ticker-track">
-            <div class="ticker-item">در حال بارگذاری نرخ‌ها...</div>
-          </div>
+        <div id="staticRatesGrid" class="static-rates-grid">
+          <div class="static-rate-btn">در حال بارگذاری نرخ‌ها...</div>
         </div>
       </section>
 
       <section class="dash-grid">
         <button type="button" class="dash-tile c-teal" onclick="navigateTo('rates')">
           <div class="tile-ico">٪</div>
-          <div class="tile-title">نرخ‌های روز</div>
-          <div class="tile-desc">مشاهده نرخ‌ها و کلیک مستقیم برای محاسبه</div>
+          <div class="tile-title">نرخ‌های روز و فیصدی</div>
+          <div class="tile-desc">عمده و پرچون واضح و بزرگ</div>
         </button>
 
         <button type="button" class="dash-tile c-blue" onclick="navigateTo('calc')">
           <div class="tile-ico">⇄</div>
-          <div class="tile-title">ماشین‌حساب دوطرفه</div>
-          <div class="tile-desc">تبدیل آسان و دقیق بر اساس نرخ روز</div>
+          <div class="tile-title">محاسبه و ثبت</div>
+          <div class="tile-desc">تبدیل دقیق و ثبت مستقیم انتقال</div>
         </button>
 
         <button type="button" class="dash-tile c-purple" onclick="navigateTo('addresses')">
           <div class="tile-ico">⌖</div>
-          <div class="tile-title">لیست آدرس‌ها</div>
-          <div class="tile-desc">بررسی کمیسیون اضافی یا هماهنگی</div>
+          <div class="tile-title">لیست آدرس‌های افغانستان</div>
+          <div class="tile-desc">مناطق عادی، کمیسیون اضافه و هماهنگی</div>
         </button>
 
         <button type="button" class="dash-tile c-green" onclick="navigateTo('send')">
           <div class="tile-ico">↗</div>
-          <div class="tile-title">ثبت و ارسال</div>
-          <div class="tile-desc">ثبت سریع و ارسال در واتس‌اپ</div>
+          <div class="tile-title">ثبت و ارسال واتس‌اپ</div>
+          <div class="tile-desc">تکمیل مشخصات و ارسال فوری</div>
         </button>
       </section>
     </main>
 
-    <!-- صفحه ۲: نرخ‌های روز -->
+    <!-- صفحه ۲: نرخ‌های روز و فیصدی عمده/پرچون -->
     <section id="viewRates" class="view-section">
       <div class="card">
         <div class="panel-head">
-          <h2>جدول نرخ‌های روز</h2>
+          <h2>نرخ‌های روز و فیصدی عمده / پرچون</h2>
           <span id="ratesUpdatedAt" class="badge blue ltr">بروزرسانی: -</span>
         </div>
-        <div id="ratesCardsContainer" class="rate-cards-list">
-          <div class="empty-text">در حال بارگذاری نرخ‌ها...</div>
-        </div>
+        <div id="ratesLoading" class="loading-overlay"><span class="spinner"></span><span>در حال دریافت نرخ‌ها از سرور...</span></div>
+        <div id="ratesCardsContainer" class="rate-cards-list"></div>
       </div>
     </section>
 
-    <!-- صفحه ۳: ماشین‌حساب دوطرفه (بدون نرخ محاسباتی گیج‌کننده) -->
+    <!-- صفحه ۳: محاسبه و ثبت یکپارچه -->
     <section id="viewCalc" class="view-section">
       <div class="card">
         <div class="panel-head">
-          <h2>ماشین‌حساب تبدیل ارز</h2>
-          <span id="tierBadge" class="badge blue">بدون کارمزد</span>
+          <h2>محاسبه و ثبت انتقال</h2>
+          <span id="tierBadge" class="badge blue">پرچون</span>
         </div>
+
+        <div class="info-note">طبق همین نرخ فعال، مبلغ خودکار محاسبه می‌شود و می‌توانید انتقال خود را ثبت کنید.</div>
 
         <div class="field">
           <label for="pairSelect">انتخاب مسیر تبدیل</label>
@@ -795,26 +819,28 @@
           <input id="calcAmount" type="number" min="0" step="any" class="input ltr" placeholder="مبلغ را وارد کنید" oninput="onCalcChange()">
         </div>
 
+        <div id="minFeeNotice" class="min-fee-notice"></div>
+
         <div class="calc-box">
-          <div class="calc-line"><span>نرخ نمایشی:</span><strong id="outDisplayRate">-</strong></div>
+          <div class="calc-line"><span>نرخ فعال:</span><strong id="outDisplayRate">-</strong></div>
           <div class="calc-line"><span>کارمزد (<span id="outFeePct">0%</span>):</span><strong id="outFee" class="ltr">0</strong></div>
           <div class="calc-line main"><span id="outResultLabel">نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
         </div>
 
-        <button type="button" class="send-btn indigo-btn" onclick="navigateTo('send')">ادامه به ثبت و ارسال ←</button>
+        <button type="button" class="send-btn indigo-btn" onclick="navigateTo('send')">ثبت انتقال با این مبلغ ←</button>
       </div>
     </section>
 
-    <!-- صفحه ۴: لیست آدرس‌ها -->
+    <!-- صفحه ۴: لیست آدرس‌های افغانستان -->
     <section id="viewAddresses" class="view-section">
       <div class="card">
         <div class="panel-head">
-          <h2>آدرس‌ها و وضعیت کمیسیون اضافی</h2>
+          <h2>لیست آدرس‌های افغانستان</h2>
           <span id="addrCountBadge" class="badge green ltr">0 مورد</span>
         </div>
-        <div id="addrList" class="addr-vertical-list">
-          <span class="empty-text">در حال بارگذاری آدرس‌ها...</span>
-        </div>
+        <div class="info-note">آدرس‌های ثبت‌شده برای اجرای انتقال شما در امانت‌داری کریمی:</div>
+        <div id="addrLoading" class="loading-overlay"><span class="spinner"></span><span>در حال دریافت آدرس‌ها...</span></div>
+        <div id="addrList" class="addr-vertical-list"></div>
       </div>
     </section>
 
@@ -825,6 +851,8 @@
           <h2>ثبت و ارسال در واتس‌اپ</h2>
           <span id="sendModeBadge" class="badge amber">انتقال ساده</span>
         </div>
+
+        <div id="paymentSummaryBanner" class="summary-banner"></div>
 
         <div class="grid-2">
           <div class="field">
@@ -838,20 +866,26 @@
         </div>
 
         <div id="nonTomanFields">
+          <div class="field">
+            <label for="senderName">اسم فرستنده (الزامی)</label>
+            <input id="senderName" type="text" class="input" placeholder="اسم فرستنده را وارد کنید" oninput="updatePreview()">
+          </div>
+
           <div class="info-note">در صورت استفاده از تذکره الکترونیکی، نام و لقب گیرنده را دقیق وارد کنید.</div>
 
-          <div class="field">
-            <label for="senderName">اسم فرستنده (کوتاه، اسم یا لقب)</label>
-            <input id="senderName" type="text" class="input" placeholder="اختیاری / کوتاه" oninput="updatePreview()">
+          <div class="grid-2">
+            <div class="field">
+              <label for="receiverName">اسم گیرنده (مطابق تذکره، اسم و لقب)</label>
+              <input id="receiverName" type="text" class="input" placeholder="اسم و لقب گیرنده" oninput="updatePreview()">
+            </div>
+            <div class="field">
+              <label for="receiverFather">اسم پدر (اختیاری)</label>
+              <input id="receiverFather" type="text" class="input" placeholder="مثلاً احمد" oninput="updatePreview()">
+            </div>
           </div>
 
           <div class="field">
-            <label for="receiverName">اسم گیرنده (مطابق تذکره، اسم و لقب)</label>
-            <input id="receiverName" type="text" class="input" placeholder="اسم و لقب مطابق تذکره" oninput="updatePreview()">
-          </div>
-
-          <div class="field">
-            <label for="reqAddress">انتخاب آدرس / مکان</label>
+            <label for="reqAddress">انتخاب آدرس در افغانستان</label>
             <select id="reqAddress" class="select" onchange="syncAddrSelectionFromSelect()">
               <option value="">انتخاب آدرس...</option>
             </select>
@@ -870,7 +904,7 @@
           </div>
         </div>
 
-        <div id="waPreview" class="preview-box">پیش‌نمایش متن ارسال در واتس‌اپ اینجا نمایش داده می‌شود...</div>
+        <div id="waPreview" class="preview-box"></div>
 
         <button type="button" class="send-btn" onclick="sendToWhatsApp()">ارسال در واتس‌اپ</button>
         <div id="formMsg" class="msg-box"></div>
@@ -909,16 +943,32 @@
       </div>
 
       <div id="adminPanelBox" style="display:none;">
+        <div class="admin-pair-card">
+          <div class="admin-pair-head">
+            <span class="admin-pair-title">حداقل کمیسیون (زیر ۱۰۰ واحد)</span>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>حداقل کمیسیون دینار (IQD)</label>
+              <input id="admMinFeeIqd" type="number" min="0" step="any" class="input ltr" value="100">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>حداقل کمیسیون دلار (USD)</label>
+              <input id="admMinFeeUsd" type="number" min="0" step="any" class="input ltr" value="100">
+            </div>
+          </div>
+        </div>
+
         <div id="adminPairsContainer"></div>
         <button type="button" id="saveRatesBtn" class="send-btn indigo-btn" onclick="saveRatesConfig()">ذخیره همه نرخ‌ها و تنظیمات</button>
         <div id="adminRatesMsg" class="msg-box"></div>
 
         <hr style="border:none; border-top:1px solid var(--line); margin:16px 0;">
 
-        <div style="font-size:0.88rem; font-weight:900; color:var(--indigo); margin-bottom:8px;">مدیریت آدرس‌ها و کمیسیون اضافی</div>
+        <div style="font-size:0.88rem; font-weight:900; color:var(--indigo); margin-bottom:8px;">مدیریت آدرس‌های افغانستان</div>
 
         <div class="field">
-          <label>نام آدرس / ولسوالی</label>
+          <label>نام آدرس / ولایت / ولسوالی</label>
           <input id="admAddrInput" type="text" class="input" placeholder="مثلاً کابل یا نام ولسوالی">
         </div>
 
@@ -953,11 +1003,11 @@
     const DB = { url: '', key: '' };
 
     const PAIR_DEFS = [
-      { key: 'iqd_to_afn',   label: 'دینار به افغانی',   sub: 'اینجا ← افغانستان',   src: 'دینار',  dst: 'افغانی', isToman: false },
-      { key: 'afn_to_iqd',   label: 'افغانی به دینار',   sub: 'افغانستان ← اینجا',   src: 'افغانی', dst: 'دینار',  isToman: false },
-      { key: 'iqd_to_usd',   label: 'دینار به دلار',     sub: 'دینار ← دلار',        src: 'دینار',  dst: 'دلار',   isToman: false },
-      { key: 'iqd_to_toman', label: 'دینار به تومان',    sub: 'دینار ← تومان',       src: 'دینار',  dst: 'تومان',  isToman: true  },
-      { key: 'usd_to_afn',   label: 'دلار به افغانی',    sub: 'دلار ← افغانی',       src: 'دلار',   dst: 'افغانی', isToman: false }
+      { key: 'iqd_to_afn',   label: 'دینار به افغانی',   sub: 'اینجا ← افغانستان',   src: 'دینار',  dst: 'افغانی', srcCode: 'IQD', isToman: false },
+      { key: 'afn_to_iqd',   label: 'افغانی به دینار',   sub: 'افغانستان ← اینجا',   src: 'افغانی', dst: 'دینار',  srcCode: 'AFN', isToman: false },
+      { key: 'iqd_to_usd',   label: 'دینار به دلار',     sub: 'دینار ← دلار',        src: 'دینار',  dst: 'دلار',   srcCode: 'IQD', isToman: false },
+      { key: 'iqd_to_toman', label: 'دینار به تومان',    sub: 'دینار ← تومان',       src: 'دینار',  dst: 'تومان',  srcCode: 'IQD', isToman: true  },
+      { key: 'usd_to_afn',   label: 'دلار به افغانی',    sub: 'دلار ← افغانی',       src: 'دلار',   dst: 'افغانی', srcCode: 'USD', isToman: false }
     ];
 
     function defaultPairConfig(p) {
@@ -977,6 +1027,8 @@
       currentView: 'dashboard',
       ratesRowId: null,
       ratesUpdatedAt: null,
+      minFeeIqd: 100,
+      minFeeUsd: 100,
       pairs: Object.fromEntries(PAIR_DEFS.map(p => [p.key, defaultPairConfig(p)])),
       addresses: [],
       selectedAddrId: '',
@@ -986,7 +1038,7 @@
       secretTaps: 0,
       secretTimer: null,
       inputSide: 'source',
-      calc: { finalAmount: 0, currencyLabel: 'افغانی', isToman: false }
+      calc: { sourceAmount: 0, sourceLabel: 'دینار', finalAmount: 0, currencyLabel: 'افغانی', isToman: false, minFeeApplied: false, minFeeText: '' }
     };
 
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1128,7 +1180,20 @@
       return { id: String(a.id), text, feeType, fixedAmount, note };
     }
 
-    async function refreshAll() {
+    function setLoadingState(isLoading) {
+      const btn = document.getElementById('refreshBtn');
+      const dot = document.getElementById('statusDot');
+      const sub = document.getElementById('statusSub');
+      btn.disabled = isLoading;
+      btn.classList.toggle('loading', isLoading);
+      dot.classList.toggle('loading', isLoading);
+      if (isLoading) sub.textContent = 'در حال بروزرسانی...';
+      document.getElementById('ratesLoading').classList.toggle('show', isLoading && !state.ratesRowId);
+      document.getElementById('addrLoading').classList.toggle('show', isLoading && !state.addresses.length);
+    }
+
+    async function refreshAll(showFeedback = false) {
+      setLoadingState(true);
       const sub = document.getElementById('statusSub');
       try {
         const [rows, ownerRows] = await Promise.all([
@@ -1145,45 +1210,54 @@
           PAIR_DEFS.forEach(p => {
             state.pairs[p.key] = { ...defaultPairConfig(p), ...(incomingPairs[p.key] || {}) };
           });
+          if (cfgRow.payload?.min_fee_iqd !== undefined) state.minFeeIqd = Number(cfgRow.payload.min_fee_iqd) || 0;
+          if (cfgRow.payload?.min_fee_usd !== undefined) state.minFeeUsd = Number(cfgRow.payload.min_fee_usd) || 0;
         }
         state.addresses = list.filter(r => r.record_type === 'address');
 
         const oRow = Array.isArray(ownerRows) && ownerRows[0] ? ownerRows[0] : null;
         state.ownerPin = String(oRow?.pin || '').trim();
 
-        sub.textContent = 'متصل';
-        renderTicker();
+        sub.textContent = showFeedback ? 'بروزرسانی شد' : 'متصل';
+        renderStaticRates();
         renderRatesCards();
         renderPairSelect();
         renderAddresses();
         onPairChange();
-        if (state.adminUnlocked) renderAdminAddresses();
+        if (state.adminUnlocked) renderAdminPanel();
       } catch (_) {
         sub.textContent = 'خطای اتصال';
+      } finally {
+        setLoadingState(false);
       }
     }
 
-    function renderTicker() {
+    function renderStaticRates() {
       const dt = formatDateTimeFa(state.ratesUpdatedAt);
       document.getElementById('heroUpdatedAt').textContent = dt;
       const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
-      const track = document.getElementById('rateTickerTrack');
+      const box = document.getElementById('staticRatesGrid');
       if (!visible.length) {
-        track.innerHTML = '<div class="ticker-item">نرخی فعال نیست</div>';
+        box.innerHTML = '<div class="static-rate-btn">نرخی فعال نیست.</div>';
         return;
       }
-      const items = visible.map(p => {
+      box.innerHTML = visible.map(p => {
         const cfg = state.pairs[p.key];
         const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
-        return `<div class="ticker-item"><span>${esc(p.label)}</span><span class="ticker-val">${esc(display)}</span></div>`;
+        return `
+          <button type="button" class="static-rate-btn" onclick="navigateTo('calc', '${p.key}')">
+            <div>
+              <div class="static-rate-label">${esc(p.label)}</div>
+              <div class="static-rate-sub">${esc(p.sub)}</div>
+            </div>
+            <div class="static-rate-val">${esc(display)}</div>
+          </button>`;
       }).join('');
-      track.innerHTML = items + items;
     }
 
     function renderRatesCards() {
       const dt = formatDateTimeFa(state.ratesUpdatedAt);
       document.getElementById('ratesUpdatedAt').textContent = 'بروزرسانی: ' + dt;
-
       const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
       const box = document.getElementById('ratesCardsContainer');
       if (!visible.length) {
@@ -1194,21 +1268,28 @@
       box.innerHTML = visible.map(p => {
         const cfg = state.pairs[p.key];
         const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
-        const barClass = cfg.no_fee ? 'rate-full-bar no-fee' : 'rate-full-bar';
-        const barText = cfg.no_fee
-          ? '<span>بدون کارمزد</span><span>کلیک = محاسبه</span>'
-          : `<span>پرچون: ${fmt(cfg.retail_fee_pct)}% · عمده: ${fmt(cfg.wholesale_fee_pct)}%</span><span class="ltr">مرز عمده: ${fmt(cfg.wholesale_threshold, 0)} ${esc(p.src)}</span>`;
+        const retailTxt = cfg.no_fee ? 'بدون کارمزد' : `${fmt(cfg.retail_fee_pct)}%`;
+        const wholesaleTxt = cfg.no_fee ? 'بدون کارمزد' : `${fmt(cfg.wholesale_fee_pct)}% (از ${fmt(cfg.wholesale_threshold, 0)} ${p.src})`;
 
         return `
           <div class="rate-full-card" onclick="navigateTo('calc', '${p.key}')">
             <div class="rate-full-top">
               <div>
                 <div class="rate-name">${esc(p.label)}</div>
-                <div class="rate-sub">${esc(p.sub)}</div>
+                <div class="rate-sub">${esc(p.sub)} · کلیک برای محاسبه</div>
               </div>
               <div class="rate-display-val">${esc(display)}</div>
             </div>
-            <div class="${barClass}">${barText}</div>
+            <div class="rate-tier-strip">
+              <div class="rate-tier-box">
+                <span>پرچون</span>
+                <strong>${esc(retailTxt)}</strong>
+              </div>
+              <div class="rate-tier-box">
+                <span>عمده</span>
+                <strong>${esc(wholesaleTxt)}</strong>
+              </div>
+            </div>
           </div>`;
       }).join('');
     }
@@ -1248,6 +1329,12 @@
       onCalcChange();
     }
 
+    function getMinFeeForCurrency(code) {
+      if (code === 'IQD') return Number(state.minFeeIqd) || 0;
+      if (code === 'USD') return Number(state.minFeeUsd) || 0;
+      return 0;
+    }
+
     function onCalcChange() {
       const p = getCurrentPairDef();
       const cfg = state.pairs[p.key] || defaultPairConfig(p);
@@ -1257,6 +1344,7 @@
       const threshold = Number(cfg.wholesale_threshold) || 0;
 
       let sourceAmt = 0, targetAmt = 0, isWholesale = false, feePct = 0, feeVal = 0, finalDisplayAmt = 0;
+      let minFeeApplied = false, minFeeText = '';
 
       if (state.inputSide === 'source') {
         sourceAmt = rawAmt;
@@ -1264,6 +1352,13 @@
         isWholesale = threshold > 0 && sourceAmt >= threshold;
         feePct = cfg.no_fee ? 0 : (isWholesale ? (Number(cfg.wholesale_fee_pct) || 0) : (Number(cfg.retail_fee_pct) || 0));
         feeVal = targetAmt * (feePct / 100);
+
+        const minFee = (!cfg.no_fee && rawAmt > 0) ? getMinFeeForCurrency(p.srcCode) : 0;
+        if (minFee > 0 && sourceAmt < minFee) {
+          minFeeApplied = true;
+          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است؛ حداقل کمیسیون ${fmt(minFee, 0)} ${p.src} اعمال می‌شود.`;
+        }
+
         finalDisplayAmt = Math.max(0, Math.round((targetAmt - feeVal) * 100) / 100);
       } else {
         targetAmt = rawAmt;
@@ -1273,7 +1368,22 @@
         const grossSource = (feePct < 100) ? (baseSource / (1 - (feePct / 100))) : baseSource;
         feeVal = grossSource - baseSource;
         sourceAmt = Math.max(0, Math.round(grossSource * 100) / 100);
+
+        const minFee = (!cfg.no_fee && rawAmt > 0) ? getMinFeeForCurrency(p.srcCode) : 0;
+        if (minFee > 0 && sourceAmt < minFee) {
+          minFeeApplied = true;
+          minFeeText = `مبلغ زیر ${fmt(minFee, 0)} ${p.src} است؛ حداقل کمیسیون ${fmt(minFee, 0)} ${p.src} اعمال می‌شود.`;
+        }
         finalDisplayAmt = sourceAmt;
+      }
+
+      const minNotice = document.getElementById('minFeeNotice');
+      if (minFeeApplied) {
+        minNotice.textContent = minFeeText;
+        minNotice.classList.add('show');
+      } else {
+        minNotice.classList.remove('show');
+        minNotice.textContent = '';
       }
 
       const tierBadge = document.getElementById('tierBadge');
@@ -1296,7 +1406,15 @@
       document.getElementById('outResult').textContent = `${fmt(finalDisplayAmt, 2)} ${outCur}`;
 
       const waAmt = state.inputSide === 'source' ? finalDisplayAmt : targetAmt;
-      state.calc = { finalAmount: waAmt, currencyLabel: p.dst, isToman: p.isToman };
+      state.calc = {
+        sourceAmount: state.inputSide === 'source' ? sourceAmt : finalDisplayAmt,
+        sourceLabel: p.src,
+        finalAmount: waAmt,
+        currencyLabel: p.dst,
+        isToman: p.isToman,
+        minFeeApplied,
+        minFeeText
+      };
 
       document.getElementById('reqAmount').value = rawAmt > 0 ? fmt(waAmt, 2) : '';
       document.getElementById('reqCurrency').value = p.dst;
@@ -1305,13 +1423,21 @@
       document.getElementById('nonTomanFields').style.display = p.isToman ? 'none' : 'block';
       document.getElementById('sendModeBadge').textContent = p.isToman ? 'کارت / شبا (تومان)' : 'انتقال ساده';
 
+      const banner = document.getElementById('paymentSummaryBanner');
+      if (rawAmt > 0) {
+        banner.textContent = `این مبلغ ${fmt(waAmt, 2)} ${p.dst} برای شما ارسال می‌شود و شما مبلغ ${fmt(state.calc.sourceAmount, 2)} ${p.src} پرداخت می‌کنید.`;
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+        banner.textContent = '';
+      }
+
       updatePreview();
     }
 
     function renderAddresses() {
       const box = document.getElementById('addrList');
       const sel = document.getElementById('reqAddress');
-
       document.getElementById('addrCountBadge').textContent = `${fmt(state.addresses.length, 0)} مورد`;
 
       if (!state.addresses.length) {
@@ -1403,29 +1529,47 @@
 
       const sender = document.getElementById('senderName').value.trim();
       const receiver = document.getElementById('receiverName').value.trim();
+      const father = document.getElementById('receiverFather').value.trim();
+      const receiverFull = father ? `${receiver || '---'} فرزند ${father}` : (receiver || '---');
       const a = getSelectedAddressMeta();
       const addrText = a ? a.text : '';
-      let line = `${sender ? sender + ' ← ' : ''}${receiver || '---'} ${amt || '0'} ${cur} ${addrText}`.trim();
-      if (a && a.feeType === 'fixed') line += `\n(کمیسیون اضافی ثابت: ${fmt(a.fixedAmount, 2)})`;
-      if (a && a.feeType === 'coordinate') line += `\n(نیاز به هماهنگی)`;
+      let line = `فرستنده: ${sender || '---'} | گیرنده: ${receiverFull} | ${amt || '0'} ${cur} | ${addrText}`.trim();
+      if (a && a.feeType === 'fixed') line += `\nکمیسیون اضافی ثابت: ${fmt(a.fixedAmount, 2)}`;
+      if (a && a.feeType === 'coordinate') line += `\nنیاز به هماهنگی`;
+      if (state.calc.minFeeApplied) line += `\n${state.calc.minFeeText}`;
       return line;
     }
 
     function updatePreview() {
-      document.getElementById('waPreview').textContent = buildWhatsAppText();
+      const box = document.getElementById('waPreview');
+      const amt = document.getElementById('reqAmount').value.trim();
+      const sender = document.getElementById('senderName').value.trim();
+      const receiver = document.getElementById('receiverName').value.trim();
+      const card = document.getElementById('cardOrSheba').value.trim();
+      const owner = document.getElementById('cardOwner').value.trim();
+      const hasContent = Boolean(amt || sender || receiver || card || owner || state.selectedAddrId);
+      if (!hasContent) {
+        box.classList.remove('show');
+        box.textContent = '';
+        return;
+      }
+      box.textContent = buildWhatsAppText();
+      box.classList.add('show');
     }
 
     function sendToWhatsApp() {
       hideMsg('formMsg');
       const amt = document.getElementById('reqAmount').value.trim();
-      if (!amt) return showMsg('formMsg', 'err', 'ابتدا مبلغ را در ماشین‌حساب وارد کنید.');
+      if (!amt) return showMsg('formMsg', 'err', 'ابتدا مبلغ را در بخش محاسبه وارد کنید.');
 
       if (state.calc.isToman) {
         const card = document.getElementById('cardOrSheba').value.trim();
         const owner = document.getElementById('cardOwner').value.trim();
         if (!card || !owner) return showMsg('formMsg', 'err', 'شماره کارت/شبا و نام صاحب کارت الزامی است.');
       } else {
+        const sender = document.getElementById('senderName').value.trim();
         const receiver = document.getElementById('receiverName').value.trim();
+        if (!sender) return showMsg('formMsg', 'err', 'اسم فرستنده الزامی است.');
         if (!receiver) return showMsg('formMsg', 'err', 'اسم گیرنده را مطابق تذکره وارد کنید.');
         if (!state.selectedAddrId) return showMsg('formMsg', 'err', 'لطفاً آدرس را انتخاب کنید.');
       }
@@ -1435,6 +1579,7 @@
 
       document.getElementById('senderName').value = '';
       document.getElementById('receiverName').value = '';
+      document.getElementById('receiverFather').value = '';
       document.getElementById('calcAmount').value = '';
       document.getElementById('cardOrSheba').value = '';
       document.getElementById('cardOwner').value = '';
@@ -1470,6 +1615,9 @@
     }
 
     function renderAdminPanel() {
+      document.getElementById('admMinFeeIqd').value = state.minFeeIqd;
+      document.getElementById('admMinFeeUsd').value = state.minFeeUsd;
+
       const box = document.getElementById('adminPairsContainer');
       box.innerHTML = PAIR_DEFS.map(p => {
         const c = state.pairs[p.key] || defaultPairConfig(p);
@@ -1512,7 +1660,11 @@
         };
       });
 
-      const payload = { pairs: nextPairs };
+      const payload = {
+        pairs: nextPairs,
+        min_fee_iqd: Number(document.getElementById('admMinFeeIqd').value) || 0,
+        min_fee_usd: Number(document.getElementById('admMinFeeUsd').value) || 0
+      };
       const nowIso = new Date().toISOString();
       const btn = document.getElementById('saveRatesBtn');
       btn.disabled = true;
@@ -1632,7 +1784,7 @@
       }
     }
 
-    refreshAll();
+    refreshAll(false);
   </script>
 </body>
 </html>
