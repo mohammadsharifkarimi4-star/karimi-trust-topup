@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>امانت‌داری کریمی · داشبورد نرخ‌ها و محاسبه</title>
+  <title>امانت‌داری کریمی · نرخ‌ها و انتقال سریع</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #d4f1ea 0%, #e0edff 35%, #f0e7ff 68%, #d7f2ef 100%);
-      --glass: rgba(255, 255, 255, 0.88);
+      --glass: rgba(255, 255, 255, 0.9);
       --glass-strong: rgba(255, 255, 255, 0.98);
       --border: rgba(255, 255, 255, 0.96);
       --teal: #0d9488;
@@ -68,8 +68,23 @@
     }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.45); }
+      50% { transform: translateY(-2px) scale(1.015); box-shadow: 0 16px 28px -8px rgba(13, 148, 136, 0.6); }
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(12px, 10px) scale(1.08); }
     }
 
     .view-section {
@@ -79,7 +94,7 @@
     }
     .view-section.active {
       display: flex;
-      animation: viewIn 0.28s ease both;
+      animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* هدر شیشه‌ای */
@@ -170,12 +185,12 @@
     }
     .icon-btn:active { transform: scale(0.95); }
 
-    /* کارت داشبورد رنگی */
+    /* کارت داشبورد رنگی + نوار نرخ متحرک در بالا */
     .hero-card {
       background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4f46e5 100%);
       color: #fff;
       border-radius: 26px;
-      padding: 18px 16px;
+      padding: 16px 14px;
       box-shadow: 0 22px 40px -16px rgba(2, 132, 199, 0.45);
       position: relative;
       overflow: hidden;
@@ -186,40 +201,63 @@
       width: 190px;
       height: 190px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       top: -70px;
       left: -55px;
       pointer-events: none;
+      animation: floatGlow 6s ease-in-out infinite;
+    }
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
     }
     .hero-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 900;
-      margin-bottom: 4px;
-      position: relative;
-      z-index: 1;
     }
     .hero-sub {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       opacity: 0.92;
       font-weight: 700;
+    }
+
+    .rate-ticker-wrap {
       position: relative;
       z-index: 1;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 8px 0;
+      cursor: pointer;
     }
-    .hero-badges {
+    .rate-ticker-track {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-      position: relative;
-      z-index: 1;
+      width: max-content;
+      animation: tickerMove 24s linear infinite;
     }
-    .hero-chip {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+    .rate-ticker-track:hover {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .ticker-val {
+      background: rgba(255, 255, 255, 0.24);
+      padding: 2px 8px;
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.7rem;
-      font-weight: 800;
     }
 
     /* دکمه‌های اصلی داشبورد */
@@ -232,12 +270,12 @@
     .dash-tile {
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 16px 13px;
+      padding: 15px 13px;
       text-align: right;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       box-shadow: var(--shadow-raised);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
@@ -248,13 +286,13 @@
     .dash-tile.c-green  { background: linear-gradient(145deg, #ffffff 0%, #dcfce7 100%); }
 
     .tile-ico {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #fff;
       font-weight: 900;
       box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.25);
@@ -309,7 +347,7 @@
     .badge.amber  { background: var(--amber-soft); color: var(--amber); }
     .badge.red    { background: var(--red-soft); color: var(--red); }
 
-    /* کارت‌های نرخ با نوار سرتاسری پایین */
+    /* کارت‌های نرخ با نوار سرتاسری پایین و کلیک مستقیم به محاسبه */
     .rate-cards-list {
       display: flex;
       flex-direction: column;
@@ -317,12 +355,15 @@
     }
 
     .rate-full-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
+    .rate-full-card:active { transform: scale(0.985); border-color: var(--teal); }
 
     .rate-full-top {
       display: flex;
@@ -332,17 +373,8 @@
       padding: 12px 13px;
     }
 
-    .rate-name {
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-    .rate-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .rate-name { font-size: 0.9rem; font-weight: 900; color: var(--text); }
+    .rate-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
     .rate-display-val {
       text-align: left;
       font-size: 0.84rem;
@@ -353,19 +385,19 @@
       border-radius: 11px;
     }
 
-    /* نوار سرتاسری پایین کارت نرخ */
     .rate-full-bar {
       width: 100%;
       padding: 7px 13px;
       background: linear-gradient(90deg, #f0fdfa 0%, #e0f2fe 50%, #ede9fe 100%);
       border-top: 1px solid rgba(148, 163, 184, 0.22);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       color: var(--teal-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .rate-full-bar.no-fee {
       background: linear-gradient(90deg, #dcfce7 0%, #f0fdfa 100%);
@@ -383,13 +415,6 @@
       font-weight: 800;
       color: var(--text);
       margin-bottom: 5px;
-    }
-    .field small.hint {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-top: 3px;
     }
 
     .input, .select {
@@ -439,15 +464,15 @@
       border: 1px solid #99f6e4;
       border-radius: 18px;
       padding: 12px 13px;
-      margin: 8px 0 8px;
+      margin: 8px 0 12px;
     }
     .calc-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.8rem;
-      padding: 4px 0;
+      font-size: 0.82rem;
+      padding: 5px 0;
     }
     .calc-line span { color: var(--muted); font-weight: 700; }
     .calc-line strong { font-weight: 900; text-align: left; }
@@ -458,7 +483,7 @@
     }
     .calc-line.main strong { font-size: 1.08rem; color: var(--green); }
 
-    /* آدرس‌ها - لیست عمودی با وضعیت هزینه */
+    /* آدرس‌ها */
     .addr-vertical-list {
       display: flex;
       flex-direction: column;
@@ -484,6 +509,18 @@
     .addr-item-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .addr-title { font-size: 0.86rem; font-weight: 900; color: var(--text); }
     .addr-sub { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+
+    .info-note {
+      background: var(--blue-soft);
+      border: 1px solid #bae6fd;
+      color: var(--blue);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
 
     .addr-notice {
       background: var(--amber-soft);
@@ -532,7 +569,7 @@
     }
     .send-btn.indigo-btn {
       background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
-      box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.45);
+      animation: ctaPulse 2.4s ease-in-out infinite;
     }
     .send-btn:active { transform: scale(0.985); }
 
@@ -556,7 +593,7 @@
       z-index: 60;
       max-width: 960px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.98);
@@ -569,11 +606,7 @@
       box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.25);
     }
 
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .nav-group { display: flex; align-items: center; gap: 6px; }
 
     .nav-btn {
       border: none;
@@ -589,18 +622,9 @@
       gap: 4px;
       transition: all 0.15s ease;
     }
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
-      color: #fff;
-    }
-    .nav-btn.exit {
-      background: #0f172a;
-      color: #fff;
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
-      color: #fff;
-    }
+    .nav-btn.primary { background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%); color: #fff; }
+    .nav-btn.exit { background: #0f172a; color: #fff; }
+    .nav-btn.active { background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%); color: #fff; }
     .nav-btn:active { transform: scale(0.95); }
 
     .ltr { direction: ltr; unicode-bidi: embed; }
@@ -659,14 +683,7 @@
       gap: 6px;
     }
     .admin-pair-title { font-size: 0.84rem; font-weight: 900; color: var(--indigo); }
-    .switch-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .switch-label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
 
     .admin-addr-item {
       display: flex;
@@ -679,14 +696,7 @@
       padding: 8px 10px;
       margin-bottom: 6px;
     }
-    .mini-btn {
-      border: none;
-      border-radius: 9px;
-      padding: 5px 9px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .mini-btn { border: none; border-radius: 9px; padding: 5px 9px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
     .mini-btn.edit { background: var(--blue-soft); color: var(--blue); }
     .mini-btn.del  { background: var(--red-soft); color: var(--red); }
   </style>
@@ -694,7 +704,6 @@
 <body>
   <div class="app">
     <header class="top-bar">
-      <!-- پنج بار لمس سریع روی لوگو/نام => ورود مخفی مدیریت -->
       <div class="brand" onclick="handleSecretTap()" title="امانت‌داری کریمی">
         <div class="brand-logo">ک</div>
         <div class="brand-text">
@@ -709,14 +718,17 @@
       <button type="button" class="icon-btn" onclick="refreshAll()">تازه‌سازی</button>
     </header>
 
-    <!-- صفحه ۱: داشبورد اصلی (بدون اسکرول شلوغ) -->
+    <!-- صفحه ۱: داشبورد اصلی با نوار نرخ متحرک در بالا -->
     <main id="viewDashboard" class="view-section active">
       <section class="hero-card">
-        <div class="hero-title">مرکز نرخ‌ها، محاسبه و ارسال سریع</div>
-        <div class="hero-sub">بروزرسانی نرخ‌ها: <span id="heroUpdatedAt" class="ltr">-</span></div>
-        <div class="hero-badges">
-          <span class="hero-chip" id="heroPairsCount">0 نرخ فعال</span>
-          <span class="hero-chip" id="heroAddrsCount">0 آدرس ثبت‌شده</span>
+        <div class="hero-top-row">
+          <div class="hero-title">نرخ‌های لحظه‌ای</div>
+          <div class="hero-sub">بروزرسانی: <span id="heroUpdatedAt" class="ltr">-</span></div>
+        </div>
+        <div class="rate-ticker-wrap" onclick="navigateTo('rates')" title="مشاهده جدول کامل نرخ‌ها">
+          <div id="rateTickerTrack" class="rate-ticker-track">
+            <div class="ticker-item">در حال بارگذاری نرخ‌ها...</div>
+          </div>
         </div>
       </section>
 
@@ -724,25 +736,25 @@
         <button type="button" class="dash-tile c-teal" onclick="navigateTo('rates')">
           <div class="tile-ico">٪</div>
           <div class="tile-title">نرخ‌های روز</div>
-          <div class="tile-desc">مشاهده نرخ‌ها و تعرفه عمده/پرچون</div>
+          <div class="tile-desc">مشاهده نرخ‌ها و کلیک مستقیم برای محاسبه</div>
         </button>
 
         <button type="button" class="dash-tile c-blue" onclick="navigateTo('calc')">
           <div class="tile-ico">⇄</div>
           <div class="tile-title">ماشین‌حساب دوطرفه</div>
-          <div class="tile-desc">تبدیل دقیق بر اساس نرخ واقعی</div>
+          <div class="tile-desc">تبدیل آسان و دقیق بر اساس نرخ روز</div>
         </button>
 
         <button type="button" class="dash-tile c-purple" onclick="navigateTo('addresses')">
           <div class="tile-ico">⌖</div>
           <div class="tile-title">لیست آدرس‌ها</div>
-          <div class="tile-desc">بررسی مناطق عادی و دارای هزینه داخلی</div>
+          <div class="tile-desc">بررسی کمیسیون اضافی یا هماهنگی</div>
         </button>
 
         <button type="button" class="dash-tile c-green" onclick="navigateTo('send')">
           <div class="tile-ico">↗</div>
           <div class="tile-title">ثبت و ارسال</div>
-          <div class="tile-desc">آماده‌سازی متن و ارسال در واتس‌اپ</div>
+          <div class="tile-desc">ثبت سریع و ارسال در واتس‌اپ</div>
         </button>
       </section>
     </main>
@@ -760,7 +772,7 @@
       </div>
     </section>
 
-    <!-- صفحه ۳: ماشین‌حساب دوطرفه -->
+    <!-- صفحه ۳: ماشین‌حساب دوطرفه (بدون نرخ محاسباتی گیج‌کننده) -->
     <section id="viewCalc" class="view-section">
       <div class="card">
         <div class="panel-head">
@@ -785,7 +797,6 @@
 
         <div class="calc-box">
           <div class="calc-line"><span>نرخ نمایشی:</span><strong id="outDisplayRate">-</strong></div>
-          <div class="calc-line"><span>نرخ محاسباتی سیستم:</span><strong id="outRate" class="ltr">0</strong></div>
           <div class="calc-line"><span>کارمزد (<span id="outFeePct">0%</span>):</span><strong id="outFee" class="ltr">0</strong></div>
           <div class="calc-line main"><span id="outResultLabel">نتیجه نهایی:</span><strong id="outResult" class="ltr">0</strong></div>
         </div>
@@ -798,7 +809,7 @@
     <section id="viewAddresses" class="view-section">
       <div class="card">
         <div class="panel-head">
-          <h2>آدرس‌ها و وضعیت هزینه داخلی</h2>
+          <h2>آدرس‌ها و وضعیت کمیسیون اضافی</h2>
           <span id="addrCountBadge" class="badge green ltr">0 مورد</span>
         </div>
         <div id="addrList" class="addr-vertical-list">
@@ -812,7 +823,7 @@
       <div class="card">
         <div class="panel-head">
           <h2>ثبت و ارسال در واتس‌اپ</h2>
-          <span id="sendModeBadge" class="badge amber">بدون ذخیره دائمی</span>
+          <span id="sendModeBadge" class="badge amber">انتقال ساده</span>
         </div>
 
         <div class="grid-2">
@@ -826,20 +837,19 @@
           </div>
         </div>
 
-        <!-- فیلدهای مخصوص غیرتومان (نام مطابق تذکره + آدرس) -->
         <div id="nonTomanFields">
+          <div class="info-note">در صورت استفاده از تذکره الکترونیکی، نام و لقب گیرنده را دقیق وارد کنید.</div>
+
           <div class="field">
-            <label for="senderName">اسم فرستنده (مطابق تذکره، اسم و لقب)</label>
-            <input id="senderName" type="text" class="input" placeholder="اسم و لقب مطابق تذکره" oninput="updatePreview()">
+            <label for="senderName">اسم فرستنده (کوتاه، اسم یا لقب)</label>
+            <input id="senderName" type="text" class="input" placeholder="اختیاری / کوتاه" oninput="updatePreview()">
           </div>
+
           <div class="field">
             <label for="receiverName">اسم گیرنده (مطابق تذکره، اسم و لقب)</label>
             <input id="receiverName" type="text" class="input" placeholder="اسم و لقب مطابق تذکره" oninput="updatePreview()">
           </div>
-          <div class="field">
-            <label for="receiverFather">اسم پدر گیرنده (اختیاری)</label>
-            <input id="receiverFather" type="text" class="input" placeholder="در صورت نیاز وارد کنید" oninput="updatePreview()">
-          </div>
+
           <div class="field">
             <label for="reqAddress">انتخاب آدرس / مکان</label>
             <select id="reqAddress" class="select" onchange="syncAddrSelectionFromSelect()">
@@ -849,7 +859,6 @@
           <div id="addrFeeNotice" class="addr-notice"></div>
         </div>
 
-        <!-- فیلدهای مخصوص تومان (فقط شماره کارت/شبا و اسم صاحب کارت) -->
         <div id="tomanFields" style="display:none;">
           <div class="field">
             <label for="cardOrSheba">شماره کارت یا شماره شبا</label>
@@ -906,7 +915,7 @@
 
         <hr style="border:none; border-top:1px solid var(--line); margin:16px 0;">
 
-        <div style="font-size:0.88rem; font-weight:900; color:var(--indigo); margin-bottom:8px;">مدیریت آدرس‌ها و هزینه داخلی</div>
+        <div style="font-size:0.88rem; font-weight:900; color:var(--indigo); margin-bottom:8px;">مدیریت آدرس‌ها و کمیسیون اضافی</div>
 
         <div class="field">
           <label>نام آدرس / ولسوالی</label>
@@ -915,11 +924,11 @@
 
         <div class="grid-2">
           <div class="field">
-            <label>وضعیت هزینه داخلی</label>
+            <label>وضعیت کمیسیون اضافی</label>
             <select id="admAddrFeeType" class="select" onchange="toggleAdminAddrFeeInput()">
-              <option value="standard">عادی (بدون هزینه اضافه)</option>
-              <option value="fixed">مبلغ ثابت اضافه</option>
-              <option value="coordinate">متغیر (نیاز به هماهنگی)</option>
+              <option value="standard">بدون کمیسیون اضافی</option>
+              <option value="fixed">با کمیسیون اضافی (ثابت)</option>
+              <option value="coordinate">نیاز به هماهنگی</option>
             </select>
           </div>
           <div class="field" id="admAddrFixedWrap" style="display:none;">
@@ -930,7 +939,7 @@
 
         <div class="field">
           <label>تذکر / توضیح اضافه (اختیاری)</label>
-          <input id="admAddrNote" type="text" class="input" placeholder="مثلاً هزینه داخلی قبل از اجرا هماهنگ شود">
+          <input id="admAddrNote" type="text" class="input" placeholder="مثلاً قبل از اجرا هماهنگ شود">
         </div>
 
         <button type="button" class="send-btn indigo-btn" style="padding:10px;" onclick="saveAddressItem()">افزودن / ذخیره آدرس</button>
@@ -997,7 +1006,14 @@
       state.secretTimer = setTimeout(() => { state.secretTaps = 0; }, 1600);
     }
 
-    function navigateTo(view) {
+    function navigateTo(view, pairKey = '') {
+      if (pairKey) {
+        const sel = document.getElementById('pairSelect');
+        if (sel && Array.from(sel.options).some(o => o.value === pairKey)) {
+          sel.value = pairKey;
+          onPairChange();
+        }
+      }
       state.currentView = view;
       const map = {
         dashboard: 'viewDashboard',
@@ -1105,7 +1121,7 @@
 
     function getAddrMeta(a) {
       const p = a?.payload || {};
-      const feeType = p.fee_type || 'standard'; // standard | fixed | coordinate
+      const feeType = p.fee_type || 'standard';
       const fixedAmount = Number(p.fixed_amount) || 0;
       const note = String(p.note || '').trim();
       const text = String(a?.title || p.text || '').trim();
@@ -1136,6 +1152,7 @@
         state.ownerPin = String(oRow?.pin || '').trim();
 
         sub.textContent = 'متصل';
+        renderTicker();
         renderRatesCards();
         renderPairSelect();
         renderAddresses();
@@ -1146,14 +1163,28 @@
       }
     }
 
+    function renderTicker() {
+      const dt = formatDateTimeFa(state.ratesUpdatedAt);
+      document.getElementById('heroUpdatedAt').textContent = dt;
+      const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
+      const track = document.getElementById('rateTickerTrack');
+      if (!visible.length) {
+        track.innerHTML = '<div class="ticker-item">نرخی فعال نیست</div>';
+        return;
+      }
+      const items = visible.map(p => {
+        const cfg = state.pairs[p.key];
+        const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
+        return `<div class="ticker-item"><span>${esc(p.label)}</span><span class="ticker-val">${esc(display)}</span></div>`;
+      }).join('');
+      track.innerHTML = items + items;
+    }
+
     function renderRatesCards() {
       const dt = formatDateTimeFa(state.ratesUpdatedAt);
       document.getElementById('ratesUpdatedAt').textContent = 'بروزرسانی: ' + dt;
-      document.getElementById('heroUpdatedAt').textContent = dt;
 
       const visible = PAIR_DEFS.filter(p => state.pairs[p.key]?.enabled !== false);
-      document.getElementById('heroPairsCount').textContent = `${fmt(visible.length, 0)} نرخ فعال`;
-
       const box = document.getElementById('ratesCardsContainer');
       if (!visible.length) {
         box.innerHTML = '<div class="empty-text">نرخی برای نمایش فعال نیست.</div>';
@@ -1165,11 +1196,11 @@
         const display = String(cfg.display_text || '').trim() || fmt(cfg.real_rate, 6);
         const barClass = cfg.no_fee ? 'rate-full-bar no-fee' : 'rate-full-bar';
         const barText = cfg.no_fee
-          ? '<span>بدون کارمزد</span><span>تشویقی / ویژه</span>'
-          : `<span>پرچون: ${fmt(cfg.retail_fee_pct)}% · عمده: ${fmt(cfg.wholesale_fee_pct)}%</span><span class="ltr">مرز عمده: ${fmt(cfg.wholesale_threshold, 2)}</span>`;
+          ? '<span>بدون کارمزد</span><span>کلیک = محاسبه</span>'
+          : `<span>پرچون: ${fmt(cfg.retail_fee_pct)}% · عمده: ${fmt(cfg.wholesale_fee_pct)}%</span><span class="ltr">مرز عمده: ${fmt(cfg.wholesale_threshold, 0)} ${esc(p.src)}</span>`;
 
         return `
-          <div class="rate-full-card">
+          <div class="rate-full-card" onclick="navigateTo('calc', '${p.key}')">
             <div class="rate-full-top">
               <div>
                 <div class="rate-name">${esc(p.label)}</div>
@@ -1250,7 +1281,7 @@
         tierBadge.textContent = 'بدون کارمزد';
         tierBadge.className = 'badge green';
       } else if (isWholesale) {
-        tierBadge.textContent = 'عمده';
+        tierBadge.textContent = `عمده (${fmt(threshold, 0)} ${p.src})`;
         tierBadge.className = 'badge amber';
       } else {
         tierBadge.textContent = 'پرچون';
@@ -1258,7 +1289,6 @@
       }
 
       document.getElementById('outDisplayRate').textContent = displayRate;
-      document.getElementById('outRate').textContent = fmt(rate, 6);
       document.getElementById('outFeePct').textContent = fmt(feePct) + '%';
       document.getElementById('outFee').textContent = fmt(feeVal, 2);
 
@@ -1273,7 +1303,7 @@
 
       document.getElementById('tomanFields').style.display = p.isToman ? 'block' : 'none';
       document.getElementById('nonTomanFields').style.display = p.isToman ? 'none' : 'block';
-      document.getElementById('sendModeBadge').textContent = p.isToman ? 'کارت / شبا (تومان)' : 'مطابق تذکره';
+      document.getElementById('sendModeBadge').textContent = p.isToman ? 'کارت / شبا (تومان)' : 'انتقال ساده';
 
       updatePreview();
     }
@@ -1283,7 +1313,6 @@
       const sel = document.getElementById('reqAddress');
 
       document.getElementById('addrCountBadge').textContent = `${fmt(state.addresses.length, 0)} مورد`;
-      document.getElementById('heroAddrsCount').textContent = `${fmt(state.addresses.length, 0)} آدرس ثبت‌شده`;
 
       if (!state.addresses.length) {
         box.innerHTML = '<span class="empty-text">هنوز آدرسی ثبت نشده است.</span>';
@@ -1294,17 +1323,17 @@
       box.innerHTML = state.addresses.map(raw => {
         const a = getAddrMeta(raw);
         const active = state.selectedAddrId === a.id ? 'active' : '';
-        let badge = '<span class="badge green">نرخ عادی</span>';
-        let sub = a.note || 'اجرا با همان نرخ و درصد سیستم';
+        let badge = '<span class="badge green">بدون کمیسیون اضافی</span>';
+        let sub = a.note || 'اجرا با نرخ و درصد سیستم';
         if (a.feeType === 'fixed') {
-          badge = `<span class="badge blue">+${fmt(a.fixedAmount, 2)} ثابت</span>`;
+          badge = `<span class="badge blue">با کمیسیون اضافی (+${fmt(a.fixedAmount, 2)})</span>`;
           sub = a.note || 'دارای هزینه داخلی ثابت';
         } else if (a.feeType === 'coordinate') {
           badge = '<span class="badge amber">نیاز به هماهنگی</span>';
-          sub = a.note || 'هزینه داخلی متغیر است؛ قبل از اجرا هماهنگ شود';
+          sub = a.note || 'قبل از اجرا هماهنگ شود';
         }
         return `
-          <div class="addr-item ${active}" onclick="selectAddressById('${esc(a.id)}')">
+          <div class="addr-item ${active}" onclick="selectAddressById('${esc(a.id)}', true)">
             <div class="addr-item-main">
               <div class="addr-title">${esc(a.text)}</div>
               <div class="addr-sub">${esc(sub)}</div>
@@ -1315,7 +1344,9 @@
 
       sel.innerHTML = '<option value="">انتخاب آدرس...</option>' + state.addresses.map(raw => {
         const a = getAddrMeta(raw);
-        const suffix = a.feeType === 'fixed' ? ` (+${fmt(a.fixedAmount, 2)} ثابت)` : (a.feeType === 'coordinate' ? ' (نیاز به هماهنگی)' : '');
+        const suffix = a.feeType === 'fixed'
+          ? ` (با کمیسیون اضافی +${fmt(a.fixedAmount, 2)})`
+          : (a.feeType === 'coordinate' ? ' (نیاز به هماهنگی)' : ' (بدون کمیسیون اضافی)');
         return `<option value="${esc(a.id)}">${esc(a.text + suffix)}</option>`;
       }).join('');
 
@@ -1323,12 +1354,12 @@
       renderAddressFeeNotice();
     }
 
-    function selectAddressById(id) {
+    function selectAddressById(id, goSend = false) {
       state.selectedAddrId = id;
       document.getElementById('reqAddress').value = id;
-      document.querySelectorAll('.addr-item').forEach(el => el.classList.remove('active'));
       renderAddresses();
       updatePreview();
+      if (goSend) navigateTo('send');
     }
 
     function syncAddrSelectionFromSelect() {
@@ -1353,10 +1384,10 @@
       }
       if (a.feeType === 'fixed') {
         box.className = 'addr-notice fixed show';
-        box.textContent = `توجه: این منطقه دارای هزینه داخلی ثابت به مبلغ ${fmt(a.fixedAmount, 2)} است.${a.note ? ' (' + a.note + ')' : ''}`;
+        box.textContent = `توجه: این آدرس با کمیسیون اضافی ثابت ${fmt(a.fixedAmount, 2)} است.${a.note ? ' (' + a.note + ')' : ''}`;
       } else {
         box.className = 'addr-notice show';
-        box.textContent = `تذکر: این آدرس در مناطق اطراف/ولسوالی است و هزینه داخلی آن متغیر است؛ قبل از ارسال نهایی باید هماهنگی شود.${a.note ? ' (' + a.note + ')' : ''}`;
+        box.textContent = `تذکر: این آدرس نیاز به هماهنگی دارد؛ قبل از ارسال نهایی هماهنگ شود.${a.note ? ' (' + a.note + ')' : ''}`;
       }
     }
 
@@ -1372,14 +1403,11 @@
 
       const sender = document.getElementById('senderName').value.trim();
       const receiver = document.getElementById('receiverName').value.trim();
-      const father = document.getElementById('receiverFather').value.trim();
       const a = getSelectedAddressMeta();
       const addrText = a ? a.text : '';
-      let line = `${sender || '---'} برای ${receiver || '---'}`;
-      if (father) line += ` (فرزند ${father})`;
-      line += ` ${amt || '0'} ${cur} ${addrText}`.trim();
-      if (a && a.feeType === 'fixed') line += `\n(هزینه داخلی ثابت: ${fmt(a.fixedAmount, 2)})`;
-      if (a && a.feeType === 'coordinate') line += `\n(هزینه داخلی: نیاز به هماهنگی)`;
+      let line = `${sender ? sender + ' ← ' : ''}${receiver || '---'} ${amt || '0'} ${cur} ${addrText}`.trim();
+      if (a && a.feeType === 'fixed') line += `\n(کمیسیون اضافی ثابت: ${fmt(a.fixedAmount, 2)})`;
+      if (a && a.feeType === 'coordinate') line += `\n(نیاز به هماهنگی)`;
       return line;
     }
 
@@ -1395,11 +1423,10 @@
       if (state.calc.isToman) {
         const card = document.getElementById('cardOrSheba').value.trim();
         const owner = document.getElementById('cardOwner').value.trim();
-        if (!card || !owner) return showMsg('formMsg', 'err', 'برای تومان، شماره کارت/شبا و نام صاحب کارت الزامی است.');
+        if (!card || !owner) return showMsg('formMsg', 'err', 'شماره کارت/شبا و نام صاحب کارت الزامی است.');
       } else {
-        const sender = document.getElementById('senderName').value.trim();
         const receiver = document.getElementById('receiverName').value.trim();
-        if (!sender || !receiver) return showMsg('formMsg', 'err', 'اسم فرستنده و گیرنده را مطابق تذکره وارد کنید.');
+        if (!receiver) return showMsg('formMsg', 'err', 'اسم گیرنده را مطابق تذکره وارد کنید.');
         if (!state.selectedAddrId) return showMsg('formMsg', 'err', 'لطفاً آدرس را انتخاب کنید.');
       }
 
@@ -1408,7 +1435,6 @@
 
       document.getElementById('senderName').value = '';
       document.getElementById('receiverName').value = '';
-      document.getElementById('receiverFather').value = '';
       document.getElementById('calcAmount').value = '';
       document.getElementById('cardOrSheba').value = '';
       document.getElementById('cardOwner').value = '';
@@ -1463,7 +1489,7 @@
             <div class="grid-3">
               <div class="field" style="margin-bottom:0;"><label>پرچون (%)</label><input id="adm_rp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.retail_fee_pct ?? 0)}"></div>
               <div class="field" style="margin-bottom:0;"><label>عمده (%)</label><input id="adm_wp_${p.key}" type="number" min="0" max="50" step="0.1" class="input ltr" value="${esc(c.wholesale_fee_pct ?? 0)}"></div>
-              <div class="field" style="margin-bottom:0;"><label>مرز عمده</label><input id="adm_th_${p.key}" type="number" min="0" step="any" class="input ltr" value="${esc(c.wholesale_threshold ?? 0)}"></div>
+              <div class="field" style="margin-bottom:0;"><label>مرز عمده (${esc(p.src)})</label><input id="adm_th_${p.key}" type="number" min="0" step="any" class="input ltr" value="${esc(c.wholesale_threshold ?? 0)}"></div>
             </div>
           </div>`;
       }).join('');
@@ -1526,7 +1552,7 @@
       }
       box.innerHTML = state.addresses.map(raw => {
         const a = getAddrMeta(raw);
-        const typeTxt = a.feeType === 'fixed' ? `ثابت: +${fmt(a.fixedAmount, 2)}` : (a.feeType === 'coordinate' ? 'نیاز به هماهنگی' : 'عادی');
+        const typeTxt = a.feeType === 'fixed' ? `ثابت: +${fmt(a.fixedAmount, 2)}` : (a.feeType === 'coordinate' ? 'نیاز به هماهنگی' : 'بدون کمیسیون اضافی');
         return `
           <div class="admin-addr-item">
             <div style="min-width:0;">
