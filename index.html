@@ -2107,6 +2107,240 @@
       margin-left: 5px;
     }
 
+
+    /* --- 1. Currency Switcher Prominent & Animated --- */
+    .currency-switcher {
+      display: flex;
+      gap: 6px;
+      background: linear-gradient(135deg, #e2e8f0 0%, #dbeafe 100%);
+      padding: 5px;
+      border-radius: 15px;
+      border: 2px solid rgba(13, 148, 136, 0.35);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+      flex-shrink: 0;
+    }
+
+    .curr-pill-btn {
+      flex: 1;
+      padding: 9px 6px;
+      border: 1.5px solid rgba(13, 148, 136, 0.25);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--emerald-900);
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .curr-pill-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+    }
+
+    .curr-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .curr-pill-btn.active {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.38);
+      transform: scale(1.04);
+      animation: currPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes currPulse {
+      0%, 100% { box-shadow: 0 5px 14px rgba(5, 150, 105, 0.35); }
+      50% { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.58); }
+    }
+
+    /* --- 2. Compact Full-Width Table-like Transactions --- */
+    #tabTxView .tx-feed-card {
+      border-radius: 14px;
+    }
+
+    .tx-mode-toggle-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #0d9488;
+      background: #ffffff;
+      color: #0f766e;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tx-mode-toggle-btn.pdf-active {
+      background: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
+      color: #ffffff;
+      border-color: #064e3b;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.25);
+    }
+
+    .tx-item-row {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .tx-item-row:hover {
+      background: #f8fafc;
+    }
+    .tx-badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .tx-badge-icon.credit {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+      border: 1.5px solid #22c55e !important;
+    }
+    .tx-badge-icon.debit {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      border: 1.5px solid #ef4444 !important;
+    }
+
+    .tx-desc-sub {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+      line-height: 1.4;
+      color: var(--slate-700);
+      font-size: 0.69rem;
+    }
+    .tx-desc-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .tx-desc-copy-btn:active {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    .tx-running-bal-box {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 0.66rem;
+      font-weight: 900;
+    }
+
+    /* --- 3. Official Full-Width PDF Mode Table --- */
+    .tx-pdf-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+    }
+    .tx-pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.68rem;
+      min-width: 100%;
+    }
+    .tx-pdf-table thead th {
+      background: #064e3b;
+      color: #ffffff;
+      font-weight: 900;
+      padding: 7px 5px;
+      border: 1px solid #047857;
+      text-align: center;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .tx-pdf-table tbody td {
+      padding: 6px 5px;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+      color: #0f172a;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .tx-pdf-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .tx-pdf-table tbody tr:hover {
+      background: #ecfdf5;
+    }
+    .tx-pdf-cell-desc {
+      max-width: 170px;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+      text-align: right;
+    }
+    .tx-pdf-credit {
+      color: #15803d !important;
+      font-weight: 900 !important;
+      white-space: nowrap;
+    }
+    .tx-pdf-debit {
+      color: #b91c1c !important;
+      font-weight: 900 !important;
+      white-space: nowrap;
+    }
+    .tx-pdf-bal {
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 900 !important;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* --- 4. Self Debit Button in Home Grid --- */
+    .home-triple-actions-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 5px !important;
+    }
+    .home-slim-action-btn.slim-debit-btn {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      color: #991b1b;
+      border: 1.5px solid #f87171;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.14);
+    }
+    .slim-debit-btn .home-slim-action-icon {
+      background: rgba(220, 38, 38, 0.15);
+      color: #b91c1c;
+    }
+
   </style>
 </head>
 <body>
@@ -2310,6 +2544,11 @@
               <div class="home-slim-action-icon">⇄</div>
               <span class="home-slim-action-title">انتقال موجودی</span>
             </button>
+
+            <button type="button" class="home-slim-action-btn slim-debit-btn" onclick="openSelfDebitModal()">
+              <div class="home-slim-action-icon">➖</div>
+              <span class="home-slim-action-title">ثبت بدهکاری</span>
+            </button>
           </div>
 
           <!-- پنل انتقال موجودی مستقیم در صفحه اصلی -->
@@ -2382,8 +2621,14 @@
         <div id="tabTxView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
           <div class="tx-feed-card">
             <div class="tx-feed-head">
-              <span style="font-size:0.88rem; font-weight:900; color:var(--slate-900);">تراکنش‌ها</span>
-              <span id="txCountBadge" class="eng-num" style="font-size:0.72rem; background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; padding:2px 8px; border-radius:8px; font-weight:800;">0</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.88rem; font-weight:900; color:var(--slate-900);">تراکنش‌ها</span>
+                <span id="txCountBadge" class="eng-num" style="font-size:0.72rem; background:var(--emerald-50); color:var(--emerald-800); border:1px solid #a7f3d0; padding:2px 8px; border-radius:8px; font-weight:800;">0</span>
+              </div>
+              <button type="button" id="txPdfModeToggleBtn" class="tx-mode-toggle-btn" onclick="toggleTxPdfMode()">
+                <span>📄</span>
+                <span id="txPdfModeToggleText">حالت PDF رسمی</span>
+              </button>
             </div>
             <div class="tx-header-summary-bar">
               <div id="txOverallCurrencySummary" class="tx-total-currencies-wrap"></div>
@@ -3205,6 +3450,39 @@
       </div>
 
       <button type="button" class="btn btn-outline" style="margin-top:6px;" onclick="closeCreditWalletModal()">بستن</button>
+    </div>
+  </div>
+
+
+  <!-- مودال ثبت بدهکاری (فقط بدهکار) -->
+  <div id="selfDebitModal" class="center-dialog-backdrop hidden">
+    <div class="center-dialog-box" style="text-align:right;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="font-size:0.96rem; font-weight:900; color:#b91c1c;">ثبت بدهکاری در حساب</h3>
+        <button type="button" class="mini-copy-btn" onclick="closeSelfDebitModal()">بستن</button>
+      </div>
+      <div class="warn-callout-box">
+        در این بخش فقط می‌توانید <b>بدهکاری</b> در حساب خود ثبت کنید. امکان ثبت بستانکاری وجود ندارد.
+      </div>
+      <div class="form-group">
+        <label for="selfDebitCurrencySelect">ارز</label>
+        <select id="selfDebitCurrencySelect">
+          <option value="IQD">IQD (دینار)</option>
+          <option value="AFN">AFN (افغانی)</option>
+          <option value="USD">USD (دلار)</option>
+          <option value="تومان">تومان</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="selfDebitAmountInput">مبلغ بدهکاری</label>
+        <input type="number" id="selfDebitAmountInput" placeholder="مثلاً 50000" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label for="selfDebitDescInput">شرح بدهکاری</label>
+        <textarea id="selfDebitDescInput" rows="2" placeholder="توضیح یا بابت بدهکاری..."></textarea>
+      </div>
+      <button type="button" class="btn" style="background:linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color:#fff; margin-bottom:6px;" onclick="submitSelfDebitEntry()">ثبت قطعی بدهکاری</button>
+      <button type="button" class="btn btn-outline" onclick="closeSelfDebitModal()">انصراف</button>
     </div>
   </div>
 
@@ -4696,7 +4974,7 @@
         unModal.classList.remove('open');
         return true;
       }
-      const ids = ['creditWalletModal', 'txPinConfirmModal', 'setPinModal', 'legacyPinActivationModal', 'biometricPromptModal', 'errorModal', 'notifSettingsModal', 'topupRawErrorModal', 'managementModal', 'chargeAccountModal'];
+      const ids = ['creditWalletModal', 'txPinConfirmModal', 'setPinModal', 'legacyPinActivationModal', 'biometricPromptModal', 'errorModal', 'notifSettingsModal', 'topupRawErrorModal', 'managementModal', 'chargeAccountModal', 'selfDebitModal'];
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) {
@@ -7829,8 +8107,53 @@
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
     }
 
+    let isTxPdfMode = false;
+
+    function toggleTxPdfMode() {
+      playSound('click');
+      isTxPdfMode = !isTxPdfMode;
+      const btn = document.getElementById('txPdfModeToggleBtn');
+      const txt = document.getElementById('txPdfModeToggleText');
+      if (btn) btn.classList.toggle('pdf-active', isTxPdfMode);
+      if (txt) txt.innerText = isTxPdfMode ? 'حالت عادی' : 'حالت PDF رسمی';
+      renderTransactionsList();
+    }
+
+    function copyTxDescText(ev, text) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (!text) return;
+      navigator.clipboard?.writeText(String(text));
+      playSound('success');
+    }
+
+    function escapeForJsSingleQuote(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
+    }
+
     function renderTransactionsList() {
       const homeContainer = document.getElementById('transactionsContainer');
+      const allChronAsc = sortChronologically(customerTransactions, true);
+
+      // Compute global running balance per currency and reverse sequence number (oldest = #1, newest = N)
+      const runningBalByCurr = {};
+      const metaByTxObj = new WeakMap();
+      allChronAsc.forEach((tx, idx) => {
+        const curr = normalizeCurrencyCode(getVal(tx, ['Currency', 'currency']) || 'IQD');
+        const amt = parseFloat(toEnglishDigits(getVal(tx, ['Amount', 'amount', 'value']) || 0)) || 0;
+        const dir = String(getVal(tx, ['Direction', 'direction']) || '').trim();
+        if (runningBalByCurr[curr] === undefined) runningBalByCurr[curr] = 0;
+        if (dir.includes('بستانکار') || dir.includes('دریافت')) {
+          runningBalByCurr[curr] += amt;
+        } else if (dir.includes('بدهکار') || dir.includes('پرداخت')) {
+          runningBalByCurr[curr] -= amt;
+        }
+        metaByTxObj.set(tx, {
+          seqNum: idx + 1,
+          balAfter: runningBalByCurr[curr],
+          currCode: curr
+        });
+      });
+
       const allSorted = sortChronologically(customerTransactions, false);
       populateTxCurrencyFilterOptions(allSorted);
       renderOverallCurrencyHeader(computeCurrencyBreakdown(allSorted));
@@ -7878,6 +8201,62 @@
         return;
       }
 
+      // === Official PDF Continuous Table Mode (no day dividers) ===
+      if (isTxPdfMode) {
+        let tblRows = '';
+        filteredList.forEach(tx => {
+          const meta = metaByTxObj.get(tx) || { seqNum: 0, balAfter: 0, currCode: 'IQD' };
+          const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
+          const dir = String(getVal(tx, ['Direction', 'direction']));
+          const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
+          const amt = parseFloat(getVal(tx, ['Amount', 'amount', 'value'])) || 0;
+          const opType = getVal(tx, ['OperationType', 'operationtype', 'type']) || 'تراکنش';
+          const dateOnly = extractDateOnly(getVal(tx, ['Date', 'date', 'created_at']) || '');
+          const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ');
+          const currStr = getVal(tx, ['Currency', 'currency']) || 'IQD';
+          const origIdx = tid
+            ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
+            : customerTransactions.indexOf(tx);
+          const escDesc = escapeForJsSingleQuote(descStr);
+
+          tblRows += `
+            <tr onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})" style="cursor:pointer;">
+              <td class="eng-num" style="text-align:center; font-weight:900;">#${toEnglishDigits(meta.seqNum)}</td>
+              <td class="eng-num" style="text-align:center; white-space:nowrap;">${dateOnly}</td>
+              <td style="white-space:nowrap; font-weight:800;">${opType}</td>
+              <td class="tx-pdf-cell-desc">
+                ${descStr}
+                ${descStr ? `<button type="button" class="tx-desc-copy-btn" onclick="copyTxDescText(event, '${escDesc}')">کپی</button>` : ''}
+              </td>
+              <td class="eng-num ${isCredit ? 'tx-pdf-credit' : 'tx-pdf-debit'}" style="text-align:left;">
+                ${isCredit ? '+' : '-'}${formatEnMoney(amt)} ${currStr}
+              </td>
+              <td class="eng-num tx-pdf-bal">${formatEnMoney(meta.balAfter)} ${meta.currCode}</td>
+            </tr>`;
+        });
+
+        homeContainer.innerHTML = `
+          <div class="tx-pdf-table-wrap">
+            <table class="tx-pdf-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>تاریخ</th>
+                  <th>عملیات</th>
+                  <th>شرح</th>
+                  <th>مبلغ</th>
+                  <th>مانده بعد</th>
+                </tr>
+              </thead>
+              <tbody>${tblRows}</tbody>
+            </table>
+          </div>`;
+        updateChargeTransactionsBadge();
+        renderChargeTabList();
+        return;
+      }
+
+      // === Normal Compact Day-by-Day Mode ===
       const groups = [];
       const groupMap = {};
 
@@ -7892,7 +8271,6 @@
 
       dailyWhatsAppReportsCache = {};
       let html = '';
-      let globalSeq = 1;
 
       groups.forEach(group => {
         const dayName = getPersianDayName(group.date);
@@ -7909,22 +8287,24 @@
             </div>
           </div>`;
 
-        const daySummaryLines = Object.keys(dayMap).map(curr => {
-          const st = dayMap[curr];
-          const netColor = st.net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
-          return `
-            <div class="day-curr-summary-line">
-              <span class="eng-num"><b>${curr}</b></span>
-              <span class="eng-num" style="color:var(--emerald-700);">بستانکار: +${formatEnMoney(st.credit)}</span>
-              <span class="eng-num" style="color:var(--danger);">بدهکار: -${formatEnMoney(st.debit)}</span>
-              <span class="eng-num" style="color:${netColor};">مانده روز: ${formatEnMoney(st.net)}</span>
-            </div>`;
-        }).join('');
-
-        html += `<div class="day-summary-box">${daySummaryLines}</div>`;
+        // Hide day summary box when there is only 1 transaction in that day
+        if (group.items.length > 1) {
+          const daySummaryLines = Object.keys(dayMap).map(curr => {
+            const st = dayMap[curr];
+            const netColor = st.net < 0 ? 'var(--danger)' : 'var(--emerald-800)';
+            return `
+              <div class="day-curr-summary-line">
+                <span class="eng-num"><b>${curr}</b></span>
+                <span class="eng-num" style="color:var(--emerald-700);">بستانکار: +${formatEnMoney(st.credit)}</span>
+                <span class="eng-num" style="color:var(--danger);">بدهکار: -${formatEnMoney(st.debit)}</span>
+                <span class="eng-num" style="color:${netColor};">مانده روز: ${formatEnMoney(st.net)}</span>
+              </div>`;
+          }).join('');
+          html += `<div class="day-summary-box">${daySummaryLines}</div>`;
+        }
 
         group.items.forEach(tx => {
-          const seqNum = globalSeq++;
+          const meta = metaByTxObj.get(tx) || { seqNum: 0, balAfter: 0, currCode: 'IQD' };
           const tid = String(getVal(tx, ['TransID', 'transid', 'id', 'transaction_id']) || '');
           const dir = String(getVal(tx, ['Direction', 'direction']));
           const isCredit = dir.includes('بستانکار') || dir.includes('دریافت');
@@ -7933,6 +8313,7 @@
           const timeStr = extractTimeOnly(getVal(tx, ['Date', 'date', 'created_at'])) || '';
           const descStr = String(getVal(tx, ['Description', 'description', 'desc']) || '').replaceAll('+', ' ');
           const currStr = getVal(tx, ['Currency', 'currency']) || 'IQD';
+          const escDesc = escapeForJsSingleQuote(descStr);
 
           const origIdx = tid
             ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
@@ -7940,14 +8321,20 @@
 
           html += `
             <div class="tx-item-row" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
-              <div class="tx-badge-icon ${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? 'verified-green' : (isCredit ? 'credit' : 'debit')}">${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? '✓' : (isCredit ? '↓' : '↑')}</div>
+              <div class="tx-badge-icon ${isCredit ? 'credit' : 'debit'}">${isCredit ? '↓' : '↑'}</div>
               <div class="tx-main-info">
-                <div class="tx-op-title"><span class="tx-seq-badge eng-num">#${toEnglishDigits(seqNum)}</span>${opType}</div>
-                <div class="tx-desc-sub">${descStr}</div>
+                <div class="tx-op-title">
+                  <span class="tx-seq-badge eng-num">#${toEnglishDigits(meta.seqNum)}</span>${opType}
+                  ${timeStr ? `<span class="tx-time-meta eng-num" style="margin-right:6px;">${timeStr}</span>` : ''}
+                </div>
+                <div class="tx-desc-sub">
+                  ${descStr}
+                  ${descStr ? `<button type="button" class="tx-desc-copy-btn" onclick="copyTxDescText(event, '${escDesc}')">کپی</button>` : ''}
+                </div>
               </div>
               <div class="tx-amount-col">
-                <span class="tx-amt-val ${isCredit ? 'credit' : 'debit'} eng-num">${isCredit ? '+' : '-'}${formatEnMoney(amt)} ${currStr}</span>
-                <span class="tx-time-meta eng-num">${timeStr}</span>
+                <span class="tx-amt-val ${isCredit ? 'credit' : 'debit'} eng-num" style="color:${isCredit ? '#15803d' : '#b91c1c'};">${isCredit ? '+' : '-'}${formatEnMoney(amt)} ${currStr}</span>
+                <span class="tx-running-bal-box eng-num">مانده: ${formatEnMoney(meta.balAfter)} ${meta.currCode}</span>
               </div>
             </div>`;
         });
@@ -7956,6 +8343,78 @@
       homeContainer.innerHTML = html;
       updateChargeTransactionsBadge();
       renderChargeTabList();
+    }
+
+    function openSelfDebitModal() {
+      playSound('click');
+      if (!currentFoundUser) {
+        alert('ابتدا وارد حساب خود شوید.');
+        return;
+      }
+      const amtInp = document.getElementById('selfDebitAmountInput');
+      const descInp = document.getElementById('selfDebitDescInput');
+      if (amtInp) amtInp.value = '';
+      if (descInp) descInp.value = '';
+      document.getElementById('selfDebitModal')?.classList.remove('hidden');
+      ensureSentinelHistory();
+    }
+
+    function closeSelfDebitModal() {
+      playSound('click');
+      document.getElementById('selfDebitModal')?.classList.add('hidden');
+    }
+
+    async function submitSelfDebitEntry() {
+      playSound('click');
+      if (!currentFoundUser) return;
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+      const curr = String(document.getElementById('selfDebitCurrencySelect')?.value || 'IQD').trim();
+      const amt = parseFloat(toEnglishDigits(document.getElementById('selfDebitAmountInput')?.value || '0'));
+      const desc = String(document.getElementById('selfDebitDescInput')?.value || '').trim();
+
+      if (isNaN(amt) || amt <= 0) {
+        alert('مبلغ بدهکاری را به درستی وارد کنید.');
+        return;
+      }
+
+      const assigned = getVal(currentFoundUser, ['AssignedUserEmail', 'assigneduseremail']) || OWNER_EMAIL;
+      const nowIso = new Date().toISOString();
+      const txId = 'DB-' + Math.floor(100000 + Math.random() * 900000);
+
+      showRealLoading('در حال ثبت بدهکاری...', 'ذخیره در دیتابیس');
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) {
+        hideRealLoading();
+        alert('اتصال به دیتابیس برقرار نیست.');
+        return;
+      }
+
+      const debitRow = {
+        TransID: txId,
+        AccountID: accId,
+        Date: nowIso,
+        Amount: Number(amt),
+        Currency: curr,
+        Direction: 'بدهکار',
+        OperationType: 'ثبت بدهکاری',
+        Description: desc || 'ثبت بدهکاری توسط صاحب حساب',
+        AssignedUserEmail: assigned,
+        Status: 'ثبت شده'
+      };
+
+      const { error } = await _supabase.from('transactions').insert([debitRow]);
+      if (error) {
+        hideRealLoading();
+        alert('خطا در ثبت بدهکاری: ' + error.message);
+        return;
+      }
+
+      closeSelfDebitModal();
+      await fetchDataFromSupabaseFresh();
+      processDashboard(accId, false);
+      hideRealLoading();
+      playSound('success');
+      showReceiptForTransactionData(debitRow);
     }
 
     function openDetailModal(idx) {
