@@ -2394,41 +2394,121 @@
       border-color: transparent;
       box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
     }
+    .day-divider {
+      background: #eef3f1 !important;
+      color: #1f3a34 !important;
+      border-top: 2px solid #94b8ad;
+      border-bottom: 1.5px solid #c5d8d2;
+      padding: 7px 12px !important;
+      font-size: 0.72rem !important;
+      font-weight: 900 !important;
+    }
+    .day-summary-box {
+      background: #f6f9f8 !important;
+      border-bottom: 1px solid #d5e2dd !important;
+      padding: 6px 10px !important;
+      gap: 4px !important;
+    }
+    .day-curr-summary-line {
+      background: #ffffff !important;
+      border: 1px solid #d5e2dd !important;
+      border-radius: 8px !important;
+      padding: 5px 9px !important;
+      font-size: 0.69rem !important;
+    }
     .tx-item-row.compact-full {
-      padding: 7px 10px;
-      gap: 7px;
+      padding: 6px 10px;
+      gap: 8px;
+      grid-template-columns: 26px minmax(0, 1fr) minmax(96px, auto);
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 3px solid transparent;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .tx-item-row.compact-full.tx-row-credit {
+      background: #f7fbf9;
+      border-right-color: #68b895;
+    }
+    .tx-item-row.compact-full.tx-row-debit {
+      background: #fdf8f8;
+      border-right-color: #d98a8a;
+    }
+    .tx-item-row.compact-full:hover {
+      background: #f1f5f9;
     }
     .tx-item-row.compact-full .tx-badge-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+    }
+    .tx-item-row.compact-full .tx-main-info {
+      min-width: 0;
+      overflow: hidden;
     }
     .tx-item-row.compact-full .tx-op-title {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tx-item-row.compact-full .tx-desc-sub {
       font-size: 0.63rem;
       margin-top: 1px;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      word-break: normal !important;
+      max-width: 100%;
+      display: block;
     }
+    .tx-item-row.compact-full .tx-amount-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      max-width: 148px;
+      min-width: 0;
+    }
+    .tx-item-row.compact-full .tx-amt-val {
+      font-size: 0.76rem;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .tx-item-row.compact-full .tx-amt-val.credit { color: #237a57; }
+    .tx-item-row.compact-full .tx-amt-val.debit { color: #b54848; }
     .tx-after-bal-box {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #4ade80;
-      border-radius: 7px;
-      padding: 2px 6px;
-      font-size: 0.63rem;
-      font-weight: 900;
+      justify-content: flex-end;
+      gap: 2px;
+      background: #e9f5ef;
+      color: #1f6b4c;
+      border: 1px solid #b8decb;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 0.6rem;
+      font-weight: 800;
       white-space: nowrap;
-      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      margin-top: 0;
     }
     .tx-after-bal-box.neg {
-      background: #fef2f2;
-      color: #b91c1c;
-      border-color: #fca5a5;
+      background: #faecec;
+      color: #a83c3c;
+      border-color: #e6b8b8;
+    }
+    .tx-item-row.compact-full .tx-time-meta {
+      font-size: 0.58rem;
+      line-height: 1.1;
+      white-space: nowrap;
     }
     .tx-pdf-table-wrap {
       width: 100%;
@@ -2805,8 +2885,7 @@
             <div class="tx-mode-toolbar">
               <button type="button" id="txModeNormalBtn" class="tx-mode-btn active" onclick="setTxViewMode('normal')">حالت رسمی / عادی</button>
               <button type="button" id="txModePdfBtn" class="tx-mode-btn" onclick="setTxViewMode('pdf')">حالت PDF سرتاسری</button>
-              <button type="button" id="txPrintPdfBtn" class="mini-copy-btn hidden" onclick="printTransactionsPdfView()">چاپ / ذخیره PDF</button>
-            </div>
+              </div>
             <div class="tx-header-summary-bar">
               <div id="txOverallCurrencySummary" class="tx-total-currencies-wrap"></div>
               <div class="tx-filter-controls">
@@ -8367,7 +8446,6 @@
       currentTxViewMode = (mode === 'pdf') ? 'pdf' : 'normal';
       document.getElementById('txModeNormalBtn')?.classList.toggle('active', currentTxViewMode === 'normal');
       document.getElementById('txModePdfBtn')?.classList.toggle('active', currentTxViewMode === 'pdf');
-      document.getElementById('txPrintPdfBtn')?.classList.toggle('hidden', currentTxViewMode !== 'pdf');
       renderTransactionsList();
     }
 
@@ -8642,8 +8720,9 @@
             ? customerTransactions.findIndex(item => String(getVal(item, ['TransID', 'transid', 'id', 'transaction_id'])) === tid)
             : customerTransactions.indexOf(tx);
 
+          const rowToneCls = isCredit ? 'tx-row-credit' : 'tx-row-debit';
           html += `
-            <div class="tx-item-row compact-full" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
+            <div class="tx-item-row compact-full ${rowToneCls}" onclick="openDetailModal(${origIdx >= 0 ? origIdx : 0})">
               <div class="tx-badge-icon ${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? 'verified-green' : (isCredit ? 'credit' : 'debit')}">${(String(getVal(tx, ['Status', 'status']) || '').includes('تایید') || String(getVal(tx, ['Status', 'status']) || '').includes('موفق')) ? '✓' : (isCredit ? '↓' : '↑')}</div>
               <div class="tx-main-info">
                 <div class="tx-op-title"><span class="tx-seq-badge eng-num">#${toEnglishDigits(seqNum)}</span>${opType}</div>
