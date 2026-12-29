@@ -2825,7 +2825,7 @@
 
           <div class="currency-switcher" id="currencyTabs"></div>
 
-          <div class="home-triple-actions-grid">
+          <div class="home-triple-actions-grid" style="grid-template-columns: 1.25fr 0.9fr 0.72fr 0.95fr !important;">
             <button type="button" class="home-slim-action-btn slim-wallet-btn" onclick="switchBottomTab('services')">
               <div class="home-slim-action-icon">💳</div>
               <span class="home-slim-action-title">کیف پول، کردیت و بسته‌ها</span>
@@ -2836,9 +2836,9 @@
               <span class="home-slim-action-title">نرخ و آدرس ها</span>
             </a>
 
-            <button type="button" class="home-slim-action-btn slim-transfer-btn" onclick="openHomeDirectTransfer()">
-              <div class="home-slim-action-icon">⇄</div>
-              <span class="home-slim-action-title">انتقال موجودی</span>
+            <button type="button" class="home-slim-action-btn slim-transfer-btn" style="padding:6px 4px; min-height:56px;" onclick="openHomeDirectTransfer()">
+              <div class="home-slim-action-icon" style="width:22px; height:22px; font-size:0.82rem;">⇄</div>
+              <span class="home-slim-action-title" style="font-size:0.64rem;">انتقال</span>
             </button>
 
             <button type="button" class="home-slim-action-btn slim-debit-btn" onclick="openSelfDebitModal()">
@@ -8522,6 +8522,84 @@
       document.getElementById('debitOnlyModal')?.classList.add('hidden');
     }
 
+    function openSelfDebitModal() {
+      playSound('click');
+      if (!currentFoundUser) {
+        openDebitOnlyModal();
+        return;
+      }
+      const amtInp = document.getElementById('selfDebitAmountInput');
+      const descInp = document.getElementById('selfDebitDescInput');
+      if (amtInp) amtInp.value = '';
+      if (descInp) descInp.value = '';
+      document.getElementById('selfDebitModal')?.classList.remove('hidden');
+      ensureSentinelHistory();
+    }
+
+    function closeSelfDebitModal() {
+      playSound('click');
+      document.getElementById('selfDebitModal')?.classList.add('hidden');
+    }
+
+    async function submitSelfDebitEntry() {
+      playSound('click');
+      if (!currentFoundUser) {
+        alert('ابتدا وارد حساب خود شوید.');
+        return;
+      }
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+      const curr = String(document.getElementById('selfDebitCurrencySelect')?.value || 'IQD').trim();
+      const amt = parseFloat(toEnglishDigits(document.getElementById('selfDebitAmountInput')?.value || '0'));
+      const desc = String(document.getElementById('selfDebitDescInput')?.value || '').trim() || 'ثبت بدهکاری';
+
+      if (!accId) {
+        alert('شناسه حساب یافت نشد.');
+        return;
+      }
+      if (isNaN(amt) || amt <= 0) {
+        alert('مبلغ بدهکاری را وارد کنید.');
+        return;
+      }
+
+      showRealLoading('در حال ثبت بدهکاری...', 'ثبت تراکنش بدهکار در دیتابیس');
+      const ready = await initSupabaseFromEnv();
+      if (!ready || !_supabase) {
+        hideRealLoading();
+        alert('اتصال به دیتابیس برقرار نیست.');
+        return;
+      }
+
+      const txId = 'DB-' + Math.floor(100000 + Math.random() * 900000);
+      const nowIso = new Date().toISOString();
+      const assigned = getVal(currentFoundUser, ['AssignedUserEmail', 'assigneduseremail']) || OWNER_EMAIL;
+      const debitRow = {
+        TransID: txId,
+        AccountID: accId,
+        Date: nowIso,
+        Amount: Number(amt),
+        Currency: curr,
+        Direction: 'بدهکار',
+        OperationType: 'ثبت بدهکاری',
+        Description: desc,
+        AssignedUserEmail: assigned,
+        Status: 'ثبت شده'
+      };
+
+      const { error } = await _supabase.from('transactions').insert([debitRow]);
+      if (error) {
+        hideRealLoading();
+        alert('خطا در ثبت بدهکاری: ' + error.message);
+        return;
+      }
+
+      await fetchDataFromSupabaseFresh();
+      processDashboard(accId, false);
+      hideRealLoading();
+      playSound('success');
+      closeSelfDebitModal();
+      alert(`بدهکاری ${formatEnMoney(amt)} ${curr} با کد ${txId} ثبت شد.`);
+    }
+
     async function submitDebitOnlyTransaction() {
       playSound('click');
       const accId = toEnglishDigits((document.getElementById('debitOnlyAccountId')?.value || '').trim());
@@ -8618,7 +8696,18 @@
       const dateFrom = toEnglishDigits((document.getElementById('txDateFromInput')?.value || '').trim());
       const dateTo = toEnglishDigits((document.getElementById('txDateToInput')?.value || '').trim());
 
-      const filteredList = allSorted.filter(tx => {
+      const hasActiveFilter = Boolean(
+        searchRaw ||
+        currFilter !== 'ALL' ||
+        dirFilter !== 'ALL' ||
+        dateFrom ||
+        dateTo
+      );
+      const sourceForFilter = (!hasActiveFilter && !window._showAllTxExpanded)
+        ? allSorted.slice(0, 30)
+        : allSorted;
+
+      const filteredList = sourceForFilter.filter(tx => {
         const txCurr = normalizeCurrencyCode(getVal(tx, ['Currency', 'currency']) || 'IQD');
         if (currFilter !== 'ALL' && txCurr !== currFilter) return false;
 
@@ -8646,7 +8735,7 @@
       });
 
       const badge = document.getElementById('txCountBadge');
-      if (badge) badge.innerText = `${toEnglishDigits(filteredList.length)}`;
+      if (badge) badge.innerText = `${toEnglishDigits(filteredList.length)} / ${toEnglishDigits(allSorted.length)}`;
 
       if (filteredList.length === 0) {
         homeContainer.innerHTML = `<div class="empty-state-box"><div style="font-size:0.86rem; font-weight:800; color:var(--slate-500);">تراکنشی با این مشخصات یافت نشد</div></div>`;
@@ -8781,6 +8870,17 @@
         });
       });
 
+      if (!hasActiveFilter && allSorted.length > 30) {
+        if (!window._showAllTxExpanded) {
+          html += `<div style="padding:10px; text-align:center; background:#f8fafc; border-top:1px solid #e2e8f0;">
+            <button type="button" class="btn btn-soft-emerald" onclick="window._showAllTxExpanded=true; renderTransactionsList();">نمایش همه ${toEnglishDigits(allSorted.length)} تراکنش</button>
+          </div>`;
+        } else {
+          html += `<div style="padding:10px; text-align:center; background:#f8fafc; border-top:1px solid #e2e8f0;">
+            <button type="button" class="btn btn-outline" onclick="window._showAllTxExpanded=false; renderTransactionsList();">نمایش ۳۰ تراکنش اخیر</button>
+          </div>`;
+        }
+      }
       homeContainer.innerHTML = html;
       updateChargeTransactionsBadge();
       renderChargeTabList();
