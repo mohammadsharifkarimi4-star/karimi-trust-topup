@@ -2394,45 +2394,89 @@
       border-color: transparent;
       box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
     }
+    /* Official full-width ledger styling (targeted strictly to transactions view) */
+    #tabTxView {
+      margin-left: -14px;
+      margin-right: -14px;
+      width: calc(100% + 28px);
+    }
+    #tabTxView .tx-feed-card {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    #tabTxView .tx-header-summary-bar {
+      padding: 9px 10px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      border-bottom: 1.5px solid #cbd5e1;
+    }
     .day-divider {
-      background: #eef3f1 !important;
-      color: #1f3a34 !important;
-      border-top: 2px solid #94b8ad;
-      border-bottom: 1.5px solid #c5d8d2;
-      padding: 7px 12px !important;
-      font-size: 0.72rem !important;
+      background: linear-gradient(135deg, #1e3a5f 0%, #274c77 100%) !important;
+      color: #f8fafc !important;
+      border-top: 2px solid #0f243d !important;
+      border-bottom: 2px solid #6096ba !important;
+      padding: 7px 10px !important;
+      font-size: 0.73rem !important;
       font-weight: 900 !important;
+      letter-spacing: -0.1px;
     }
     .day-summary-box {
-      background: #f6f9f8 !important;
-      border-bottom: 1px solid #d5e2dd !important;
-      padding: 6px 10px !important;
+      background: #eef4f9 !important;
+      border-bottom: 1.5px solid #c6d8e8 !important;
+      padding: 6px 8px !important;
       gap: 4px !important;
     }
     .day-curr-summary-line {
       background: #ffffff !important;
-      border: 1px solid #d5e2dd !important;
-      border-radius: 8px !important;
-      padding: 5px 9px !important;
+      border: 1px solid #bfd3e4 !important;
+      border-right: 3px solid #274c77 !important;
+      border-radius: 6px !important;
+      padding: 5px 8px !important;
       font-size: 0.69rem !important;
     }
     .tx-item-row.compact-full {
-      padding: 6px 10px;
-      gap: 8px;
-      grid-template-columns: 26px minmax(0, 1fr) minmax(96px, auto);
+      padding: 7px 8px;
+      gap: 7px;
+      grid-template-columns: 28px minmax(0, 1fr) minmax(108px, auto);
       background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      border-right: 3px solid transparent;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 4px solid #94a3b8;
+      border-left: 1px solid #e2e8f0;
       max-width: 100%;
       overflow: hidden;
     }
     .tx-item-row.compact-full.tx-row-credit {
-      background: #f7fbf9;
-      border-right-color: #68b895;
+      background: linear-gradient(90deg, #ecfdf5 0%, #f7fef9 100%);
+      border-right-color: #059669;
     }
     .tx-item-row.compact-full.tx-row-debit {
-      background: #fdf8f8;
-      border-right-color: #d98a8a;
+      background: linear-gradient(90deg, #fef2f2 0%, #fff9f9 100%);
+      border-right-color: #dc2626;
+    }
+    .tx-item-row.compact-full.tx-row-credit .tx-badge-icon {
+      background: #d1fae5 !important;
+      color: #047857 !important;
+      border: 1.5px solid #10b981 !important;
+    }
+    .tx-item-row.compact-full.tx-row-debit .tx-badge-icon {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      border: 1.5px solid #ef4444 !important;
+    }
+    .tx-item-row.compact-full .tx-amt-val.credit {
+      color: #047857 !important;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .tx-item-row.compact-full .tx-amt-val.debit {
+      color: #b91c1c !important;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 1px 6px;
+      border-radius: 6px;
     }
     .tx-item-row.compact-full:hover {
       background: #f1f5f9;
