@@ -2703,7 +2703,6 @@
           <button type="button" class="btn btn-primary" onclick="checkPhone()">برای ادامه بزن</button>
 
           <button type="button" class="btn btn-soft-emerald" style="margin-top:8px;" onclick="openSelfRegister()">اگر هنوز حساب نداری اینجا بزن</button>
-          <button type="button" class="btn btn-outline" style="margin-top:6px; border-color:#fca5a5; color:#b91c1c; background:#fef2f2;" onclick="openDebitOnlyModal()">ثبت بدهکاری (فقط بدهکار)</button>
 
           <div id="biometricBtnWrapper" class="hidden" style="margin-top:8px;">
             <button type="button" class="btn btn-soft-emerald" onclick="loginWithBiometric()">وارد شدن با اثر انکشت</button>
@@ -3260,17 +3259,6 @@
                 </div>
               </div>
               <span id="notifModeSub" class="admin-badge-pill">صدا و لرزش</span>
-            </button>
-
-            <button type="button" class="menu-row-item" onclick="openDebitOnlyModal()">
-              <div class="menu-row-right">
-                <div class="menu-row-icon danger">➖</div>
-                <div>
-                  <span class="menu-row-title" style="color:var(--danger);">ثبت بدهکاری</span>
-                  <span class="menu-row-sub">ثبت بدهکاری در حساب خود (بدون بستانکار)</span>
-                </div>
-              </div>
-              <span style="color:var(--danger); font-weight:900;">‹</span>
             </button>
 
             <button type="button" class="menu-row-item" onclick="logout()">
@@ -8515,9 +8503,11 @@
 
     function openDebitOnlyModal() {
       playSound('click');
+      if (!currentFoundUser) return;
       const accInp = document.getElementById('debitOnlyAccountId');
-      if (accInp && currentFoundUser) {
+      if (accInp) {
         accInp.value = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
+        accInp.readOnly = true;
       }
       document.getElementById('debitOnlyModal')?.classList.remove('hidden');
       ensureSentinelHistory();
@@ -8608,7 +8598,11 @@
 
     async function submitDebitOnlyTransaction() {
       playSound('click');
-      const accId = toEnglishDigits((document.getElementById('debitOnlyAccountId')?.value || '').trim());
+      if (!currentFoundUser) {
+        alert('ابتدا وارد حساب خود شوید.');
+        return;
+      }
+      const accId = String(getVal(currentFoundUser, ['AccountID', 'accountid', 'ID', 'account_id']) || '').trim();
       const curr = String(document.getElementById('debitOnlyCurrency')?.value || 'IQD').trim();
       const amt = parseFloat(toEnglishDigits(document.getElementById('debitOnlyAmount')?.value || '0'));
       const desc = String(document.getElementById('debitOnlyDesc')?.value || '').trim() || 'ثبت بدهکاری';
